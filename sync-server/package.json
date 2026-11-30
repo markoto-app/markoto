@@ -16,14 +16,14 @@
     "@hocuspocus/server": "^3.4.4",
     "@markoto/shared": "workspace:*",
     "@sentry/bun": "^10.78.0",
-    "ioredis": "^6.0.0",
+    "ioredis": "^6.1.0",
     "pg": "^8.23.1",
     "yjs": "^13.6.33"
   },
   "devDependencies": {
-    "@types/bun": "1.4.4",
+    "@types/bun": "1.4.5",
     "@types/pg": "^8.23.1",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.1"
   }
 }
