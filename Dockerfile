@@ -1,7 +1,7 @@
 # --- Builder stage ---------------------------------------------------------
 # We run the build as the built-in `bun` user (uid 1000) so the resulting
 # node_modules/.output trees aren't owned by root when copied across stages.
-FROM oven/bun:1.4.4-alpine@sha256:4cf82f5686b196504fe119db3fcd9185b191f82ece82c40680e597228ec6070a AS builder
+FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS builder
 # WORKDIR creates /app owned by root by default: must chown before USER switch
 # or bun install can't write node_modules.
 USER root
@@ -50,7 +50,7 @@ RUN bun build scripts/cancel-sandbox-subscriptions.ts --target=bun --outfile=cli
 #
 # Production command per https://bun.com/docs/guides/ecosystem/nuxt:
 # `bun run ./.output/server/index.mjs`.
-FROM oven/bun:1.4.4-alpine@sha256:4cf82f5686b196504fe119db3fcd9185b191f82ece82c40680e597228ec6070a
+FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b
 
 USER root
 RUN mkdir -p /app && chown bun:bun /app
