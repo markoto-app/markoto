@@ -115,6 +115,11 @@ updates:
       # aliases. Plan: replace the module with our own vite.resolve.dedupe.
       - dependency-name: "nuxt-codemirror"
         versions: [">= 0.0.12"]
+      # @vite-pwa/nuxt 2: its workbox-build / unplugin-pwa chain imports
+      # `findPackageJSON` from node:module, which Bun (1.4.5) does not
+      # export, so `nuxt prepare` fails at install. Revisit once Bun has it.
+      - dependency-name: "@vite-pwa/nuxt"
+        versions: ["2.x"]
       # Playwright on npm must equal the renderer image
       # (renderer/Dockerfile, mcr.microsoft.com/playwright), or the launcher
       # wedges. The docker ecosystem above bumps the image; that PR must
