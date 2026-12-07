@@ -132,7 +132,7 @@ services:
     entrypoint: ["/bin/sh", "/db-init.sh"]
 
   litellm:
-    image: ghcr.io/berriai/litellm:1.108.21@sha256:3feea1510aece7a1a867268a802559a800d3eaad56bd658fd4f917c15cac70e1
+    image: ghcr.io/berriai/litellm:1.108.26@sha256:ec551cfe56c7c3366279f0b711afd813ed27c5d190cd23b48160f2d15ced1fdf
     restart: unless-stopped
     # Since 1.108 the proxy drains open requests for up to 30 s
     # (GRACEFUL_SHUTDOWN_TIMEOUT) on SIGTERM; compose's 10 s default would
