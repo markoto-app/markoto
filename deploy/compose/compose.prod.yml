@@ -137,7 +137,7 @@ services:
     <<: *hardening
 
   traefik:
-    image: traefik:v3.7.19@sha256:a6c0194dda77bcb804824580f36fa7edc56e315b1acfe933366c8b52844a78a4
+    image: traefik:v3.8.0@sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17
     restart: unless-stopped
     # Every client connection passes through Traefik, and a proxied
     # WebSocket costs it about 320 KiB (TLS state, copy buffers of both
@@ -748,7 +748,7 @@ services:
   umami:
     profiles:
       - analytics
-    image: ghcr.io/umami-software/umami:3.5.0@sha256:b64f40400d77bcadd39cf5c62a1e368c99524ca442024f96e1133355a19a5dbc
+    image: ghcr.io/umami-software/umami:3.5.1@sha256:3a7d6bc4a873db874c0674fd38cddb2507d416dc7beccacd19e2d196d02222a0
     restart: unless-stopped
     # Next.js server + Prisma (migrations at start); ~250 MiB steady.
     mem_limit: 768m
