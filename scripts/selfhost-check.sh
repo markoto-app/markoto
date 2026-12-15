@@ -249,7 +249,7 @@ check_isolation "prod" "$tmp/iso.json"
 
 # Cookieless analytics (docs/SELF-HOSTING.md#analytics-optional): Umami runs only with
 # the `analytics` profile; hardened like the rest; on the main domain only
-# POST /a/api/send reaches it; its dashboard host always has a login; it
+# POST /a/api/send reaches it; its dashboard host rate-limits the login; it
 # keeps no visitor IP beyond the daily-salted hash; the app never has an
 # analytics URL without it; db-init creates its database only then.
 if jq -e '.services.umami' "$tmp/iso.json" > /dev/null; then
@@ -264,7 +264,6 @@ cp "$tmp/prod.env" "$tmp/prod-analytics.env"
 cat >> "$tmp/prod-analytics.env" <<'EOF5'
 UMAMI_APP_SECRET=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 UMAMI_HOST=stats.docs.example.org
-UMAMI_BASIC_AUTH_USERS=stats:placeholder
 POSTGRES_UMAMI_USER=umami
 POSTGRES_UMAMI_PASSWORD=placeholder
 EOF5
@@ -275,19 +274,15 @@ out="$(jq -r '
   | [
       ( select(($u.labels["traefik.http.routers.umami-collect.rule"] // "") != "Host(`docs.example.org`) && Method(`POST`) && Path(`/a/api/send`)")
         | "umami-collect must route only POST /a/api/send on the main domain" ),
-      ( select(($u.labels["traefik.http.routers.umami.middlewares"] // "") | contains("umami-auth") | not)
-        | "the Umami dashboard router lacks its edge login" ),
-      ( select(($u.labels["traefik.http.routers.umami.rule"] // "") != "Host(`stats.docs.example.org`)")
-        | "the Umami dashboard must be on UMAMI_HOST only" ),
-      ( select(($u.labels["traefik.http.routers.umami-api.rule"] // "") != "Host(`stats.docs.example.org`) && PathPrefix(`/api/`) && !PathPrefix(`/api/send`) && !PathPrefix(`/api/batch`)")
-        | "umami-api must route only the dashboard API on UMAMI_HOST, without the event endpoints" ),
-      ( select(($u.labels["traefik.http.routers.umami-api.middlewares"] // "") | contains("umami-auth"))
-        | "umami-api must not carry the edge login (it rejects the Bearer header of the Umami client)" ),
+      ( select(($u.labels["traefik.http.routers.umami.rule"] // "") != "Host(`stats.docs.example.org`) && !PathPrefix(`/api/send`) && !PathPrefix(`/api/batch`)")
+        | "the Umami dashboard must be on UMAMI_HOST only, without the event endpoints" ),
+      ( select($u.labels | to_entries | any(.key | test("^traefik\\.http\\.middlewares\\.umami.*\\.basicauth\\.")))
+        | "the Umami dashboard must not carry a Basic login (its client sends its own Authorization header)" ),
       ( select(($u.labels["traefik.http.routers.umami-login.rule"] // "") != "Host(`stats.docs.example.org`) && PathPrefix(`/api/auth/login`)"
             or (($u.labels["traefik.http.routers.umami-login.middlewares"] // "") | contains("umami-login-limit") | not)
             or ($u.labels["traefik.http.middlewares.umami-login-limit.ratelimit.average"] // "0") == "0"
-            or (($u.labels["traefik.http.routers.umami-login.priority"] // "0") | tonumber) <= (($u.labels["traefik.http.routers.umami-api.priority"] // "0") | tonumber))
-        | "the Umami login must be rate-limited and win over umami-api" ),
+            or (($u.labels["traefik.http.routers.umami-login.priority"] // "0") | tonumber) < 1000)
+        | "the Umami login must be rate-limited and win over the dashboard router" ),
       ( select($u.environment.SALT_ROTATION != "day") | "Umami must rotate its visitor salt daily" ),
       ( select($u.environment.CLIENT_IP_HEADER != "x-real-ip") | "Umami must take the client IP from X-Real-Ip (set by Traefik)" ),
       ( select($u.environment.DISABLE_TELEMETRY != "1" or $u.environment.DISABLE_UPDATES != "1") | "Umami telemetry / update checks must be off" ),

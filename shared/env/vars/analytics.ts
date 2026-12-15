@@ -101,14 +101,6 @@ export const analytics = defineNamespace({
       doc: 'Host name of the Umami dashboard (e.g. stats.markoto.app); needs a DNS record.',
       services: ['compose'],
       scope: 'hosted'
-    }),
-    umamiBasicAuthUsers: v({
-      name: 'UMAMI_BASIC_AUTH_USERS',
-      type: string,
-      secret: true,
-      doc: 'htpasswd line(s) (`user:<bcrypt>`) of the edge login in front of the Umami dashboard, on top of Umami\'s own login.',
-      services: ['compose'],
-      scope: 'hosted'
     })
   }
 })

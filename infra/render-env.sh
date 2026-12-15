@@ -86,7 +86,7 @@ INPUTS=(
   TIER_FREE_WEB_TOOLS_PER_DAY TIER_FREE_WORKSPACES_OWNED
   TIER_PRO_FEATURE_AUDIT_LOG TIER_PRO_FEATURE_BRAND_KIT
   TIER_PRO_FEATURE_GUESTS TIER_PRO_FEATURE_SSO TIER_TEAM_FEATURE_AUDIT_LOG
-  TIER_TEAM_FEATURE_SSO UMAMI_APP_SECRET UMAMI_BASIC_AUTH_USERS UMAMI_HOST
+  TIER_TEAM_FEATURE_SSO UMAMI_APP_SECRET UMAMI_HOST
   VALKEY_DB VALKEY_PASSWORD
 )
 if [[ "${1:-}" = --keys ]]; then
@@ -282,14 +282,12 @@ fi
 
 # Cookieless analytics (docs/SELF-HOSTING.md#analytics-optional). UMAMI_APP_SECRET set
 # = the `analytics` profile runs Umami (database `umami`, db-init); its
-# dashboard host needs a DNS record and always gets an edge login, since
-# Umami starts with a default admin password until the first login changes
-# it. The browser side stays off until NUXT_PUBLIC_ANALYTICS_WEBSITE_ID is
+# dashboard host needs a DNS record and is public behind Umami's own login:
+# a fresh Umami starts with a default admin password, so change it right
+# after the first start. The browser side stays off until NUXT_PUBLIC_ANALYTICS_WEBSITE_ID is
 # set (the website id Umami shows after the website is added).
 UMAMI_APP_SECRET="${UMAMI_APP_SECRET:-}"
 UMAMI_HOST="${UMAMI_HOST:-}"
-UMAMI_BASIC_AUTH_USERS="${UMAMI_BASIC_AUTH_USERS:-}"
-while [[ "$UMAMI_BASIC_AUTH_USERS" == *$'\n' || "$UMAMI_BASIC_AUTH_USERS" == *$'\r' ]]; do UMAMI_BASIC_AUTH_USERS="${UMAMI_BASIC_AUTH_USERS%?}"; done
 POSTGRES_UMAMI_USER="${POSTGRES_UMAMI_USER:-}"
 POSTGRES_UMAMI_PASSWORD="${POSTGRES_UMAMI_PASSWORD:-}"
 NUXT_PUBLIC_ANALYTICS_WEBSITE_ID="${NUXT_PUBLIC_ANALYTICS_WEBSITE_ID:-}"
@@ -305,10 +303,6 @@ if [[ -n "$UMAMI_APP_SECRET" ]]; then
       exit 1
       ;;
   esac
-  if ! [[ "$UMAMI_BASIC_AUTH_USERS" =~ ^[A-Za-z0-9._-]+:\$2[aby]\$[0-9]{2}\$[./A-Za-z0-9]{53}(,[A-Za-z0-9._-]+:\$2[aby]\$[0-9]{2}\$[./A-Za-z0-9]{53})*$ ]]; then
-    echo "render-env: UMAMI_APP_SECRET is set, so UMAMI_BASIC_AUTH_USERS must be htpasswd lines with bcrypt hashes (user:\$2y\$...), comma-separated" >&2
-    exit 1
-  fi
   if [[ -n "$POSTGRES_UMAMI_USER" && -z "$POSTGRES_UMAMI_PASSWORD" ]]; then
     echo "render-env: POSTGRES_UMAMI_USER is set but POSTGRES_UMAMI_PASSWORD is empty" >&2
     exit 1
@@ -537,7 +531,6 @@ NUXT_CANONICAL_SITE_URL=${NUXT_CANONICAL_SITE_URL:-}
 # Empty UMAMI_APP_SECRET = no Umami; empty website id = the browser sends nothing.
 UMAMI_APP_SECRET=${UMAMI_APP_SECRET}
 UMAMI_HOST=${UMAMI_HOST}
-UMAMI_BASIC_AUTH_USERS=${UMAMI_BASIC_AUTH_USERS}
 NUXT_PUBLIC_ANALYTICS_WEBSITE_ID=${NUXT_PUBLIC_ANALYTICS_WEBSITE_ID}
 NUXT_PUBLIC_ANALYTICS_ADS_CONVERSIONS=${NUXT_PUBLIC_ANALYTICS_ADS_CONVERSIONS}
 
