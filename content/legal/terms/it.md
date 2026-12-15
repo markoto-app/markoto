@@ -1,14 +1,14 @@
 ---
 slug: terms
 locale: it
-version: 4
-effectiveDate: 2026-11-17
+version: 5
+effectiveDate: 2026-12-15
 translationStatus: machine-translated
 ---
 
 # Termini di servizio
 
-> **In breve:** markoto è un servizio gratuito, fornito “così com'è”. Dovete avere almeno 16 anni. Utilizzatelo in modo lecito e rispettate le regole di uso consentito della sezione 6. I documenti creati senza account possono essere aperti e modificati da chiunque disponga del link, vengono eliminati dopo 30 giorni senza modifiche e possono essere eliminati soltanto dal browser che li ha creati. Non rivendichiamo alcun diritto sui risultati che l'IA produce per voi; verificateli prima di farvi affidamento. Se collegate un vostro provider IA, ne sostenete voi i costi. Possiamo rimuovere i contenuti o sospendere gli account che violano i presenti Termini, e ve ne comunichiamo il motivo quando siamo in grado di contattarvi.
+> **In breve:** markoto offre un piano gratuito, fornito “così com'è”, e piani a pagamento che acquistate da Link, una società del gruppo Stripe, secondo le nostre condizioni dei piani a pagamento. Dovete avere almeno 16 anni. Utilizzatelo in modo lecito e rispettate le regole di uso consentito della sezione 6. I documenti creati senza account possono essere aperti e modificati da chiunque disponga del link, vengono eliminati dopo 30 giorni senza modifiche e possono essere eliminati soltanto dal browser che li ha creati. Non rivendichiamo alcun diritto sui risultati che l'IA produce per voi; verificateli prima di farvi affidamento. Se collegate un vostro provider IA, ne sostenete voi i costi. Possiamo rimuovere i contenuti o sospendere gli account che violano i presenti Termini, e ve ne comunichiamo il motivo quando siamo in grado di contattarvi.
 
 **Indice**
 
@@ -24,15 +24,15 @@ markoto è un editor Markdown collaborativo gestito da **{{controllerName}}** ({
 - **Sanzioni.** Non potete utilizzare markoto se vi trovate o risiedete abitualmente in un paese o in una regione soggetti a sanzioni globali della Svizzera, dell'UE o dell'ONU, se figurate in un elenco di sanzioni svizzero (SECO), dell'UE, dell'ONU o degli Stati Uniti, oppure se agite per conto di una persona che vi figura.
 - **Utenti professionali e consumatori.** Se utilizzate markoto per un'organizzazione o per la vostra attività commerciale, imprenditoriale o professionale (anche come lavoratori autonomi), agite in qualità di **utenti professionali**. Se lo utilizzate per un'organizzazione, confermate di avere il potere di vincolarla ai presenti Termini. Se utilizzate markoto per scopi privati, siete **consumatori**.
 - **Una persona per account.** Un account appartiene a una sola persona fisica. Non condividete account o credenziali di accesso e non create più account per aggirare i limiti o una sospensione.
-- **Sicurezza dell'accesso.** L'accesso avviene tramite un provider come GitHub o Google. Proteggete tale account, ad esempio con l'autenticazione a due fattori, e informateci all'indirizzo **{{privacyContactEmail}}** se ritenete che qualcun altro abbia avuto accesso al vostro account markoto.
+- **Sicurezza dell'accesso.** L'accesso avviene tramite un provider come GitHub o Google, oppure tramite il Single Sign-On della vostra organizzazione, se la vostra area di lavoro lo utilizza. Proteggete tale account, ad esempio con l'autenticazione a due fattori, e informateci all'indirizzo **{{privacyContactEmail}}** se ritenete che qualcun altro abbia avuto accesso al vostro account markoto.
 
-## 3. Servizio gratuito, uso corretto e limiti
+## 3. Piano gratuito, piani a pagamento, uso corretto e limiti
 
-Potete utilizzare markoto gratuitamente. I piani a pagamento e i punti IA extra sono facoltativi; finché non sono offerti su markoto.app, non è in vigore alcuna condizione di pagamento.
+Potete utilizzare markoto gratuitamente con il piano gratuito. I piani a pagamento sono facoltativi; pagate soltanto ciò che acquistate.
 
 Per mantenere il servizio disponibile per tutti applichiamo limiti di frequenza e limiti di utilizzo, ad esempio sulla creazione di documenti, sull'uso dell'IA, sullo spazio della base di conoscenza, sullo spazio per le immagini, sul numero di aree di lavoro di cui potete essere proprietari e sulla ricerca web e sulla lettura di pagine web da parte dell'IA. Questi limiti possono cambiare. Non cercate di aggirarli.
 
-Quando li offriamo, i piani a pagamento (Pro, Team e Business) e i punti IA extra sono venduti tramite **Link** (Sold through Link, LLC, una società del gruppo Stripe), che agisce in qualità di rivenditore e venditore ufficiale (merchant of record): Link incassa il pagamento, addebita e versa l'IVA o l'imposta sulle vendite applicabile, emette la fattura e decide sui rimborsi, e all'acquisto si applicano le condizioni per gli acquirenti di Link ([link.com/terms](https://link.com/terms)). Le nostre condizioni dei piani a pagamento ([/legal/paid-terms](/legal/paid-terms)), che accettate prima dell'acquisto, stabiliscono che cosa comprende un piano, come si rinnova e come lo si disdice. Il servizio acquistato è fornito da noi. Nulla di ciò che avete utilizzato gratuitamente sarà addebitato retroattivamente.
+I piani a pagamento (Pro, Team e Business) e, ove li offriamo, i pacchetti di punti IA extra sono venduti tramite **Link** (Sold through Link, LLC, una società del gruppo Stripe), che agisce in qualità di rivenditore e venditore ufficiale (merchant of record): Link incassa il pagamento, addebita e versa l'IVA o l'imposta sulle vendite applicabile, emette la fattura e decide sui rimborsi, e all'acquisto si applicano le condizioni per gli acquirenti di Link ([link.com/terms](https://link.com/terms)). Le nostre condizioni dei piani a pagamento ([/legal/paid-terms](/legal/paid-terms)), che accettate prima dell'acquisto, stabiliscono che cosa comprende un piano, come si rinnova e come lo si disdice. Il servizio acquistato è fornito da noi. Nulla di ciò che avete utilizzato gratuitamente sarà addebitato retroattivamente.
 
 ## 4. Documenti anonimi
 
@@ -100,7 +100,7 @@ Se non siete certi che qualcosa sia consentito, scrivete a **{{abuseContactEmail
 
 ### Quota IA gratuita
 
-Se avete effettuato l'accesso e non avete collegato un vostro provider per l'assistente di scrittura, potete utilizzarlo entro una quota mensile gratuita:
+Se avete effettuato l'accesso con il piano gratuito e non avete collegato un vostro provider per l'assistente di scrittura, potete utilizzarlo entro una quota mensile gratuita (i piani a pagamento dispongono invece di un budget IA mensile secondo le condizioni dei piani a pagamento):
 
 - La quota si basa su modelli IA eseguiti da Mistral AI nell'UE; l'informativa sulla privacy indica i modelli attuali.
 - Ogni account ha un limite mensile, e tutti gli account gratuiti condividono una riserva mensile comune. La quota è disponibile soltanto finché dura la riserva condivisa di questo mese; entrambi si azzerano all'inizio di ogni mese. La quota non utilizzata non viene riportata al mese successivo e non ha alcun valore in denaro.
@@ -131,7 +131,7 @@ Questa sezione descrive come gestiamo i contenuti che possono essere illegali o 
 
 ## 9. Disponibilità, modifiche e funzioni beta
 
-Ci adoperiamo per mantenere markoto disponibile, ma non sono garantiti tempi di attività, tempi di risposta o assistenza. La manutenzione può interrompere brevemente il servizio. Conservate una vostra copia di tutto ciò che è importante: potete scaricare i documenti in formato Markdown ed esportare i vostri dati in qualsiasi momento.
+Ci adoperiamo per mantenere markoto disponibile, ma non sono garantiti tempi di attività, tempi di risposta o assistenza. Ciò vale per ogni piano, gratuito o a pagamento, salvo che le condizioni dei piani a pagamento dispongano diversamente. La manutenzione può interrompere brevemente il servizio. Conservate una vostra copia di tutto ciò che è importante: potete scaricare i documenti in formato Markdown ed esportare i vostri dati in qualsiasi momento.
 
 Alcune funzioni sono contrassegnate come **beta** o sperimentali. Possono essere incomplete, cambiare senza preavviso o essere ritirate.
 
@@ -139,12 +139,14 @@ Possiamo modificare, limitare o dismettere funzioni, o l'intero servizio. Se dis
 
 ## 10. Garanzia
 
-markoto è gratuito ed è fornito **“così com'è” e “come disponibile”**. Nella misura consentita dalla legge, non prestiamo alcuna garanzia, espressa o implicita, ad esempio che il servizio sarà ininterrotto o privo di errori, che i dati non andranno mai persi o che esso sia idoneo a uno scopo particolare. Restano impregiudicati i diritti di garanzia inderogabili che vi spettano in qualità di consumatori.
+markoto è fornito **“così com'è” e “come disponibile”**. Che cosa comprende un piano a pagamento è stabilito nelle condizioni dei piani a pagamento. Al di là di ciò, e nella misura consentita dalla legge, non prestiamo alcuna garanzia, espressa o implicita, ad esempio che il servizio sarà ininterrotto o privo di errori, che i dati non andranno mai persi o che esso sia idoneo a uno scopo particolare. Restano impregiudicati i diritti di garanzia inderogabili che vi spettano in qualità di consumatori.
 
 ## 11. Responsabilità
 
 - Rispondiamo senza limitazioni dei danni causati con dolo o colpa grave, delle lesioni alla vita, all'integrità fisica o alla salute e nei casi in cui lo imponga una norma inderogabile (come la normativa sulla responsabilità per danno da prodotti).
-- Per i danni causati con colpa lieve, la nostra responsabilità è esclusa nella misura consentita dalla legge. Ove non possa essere esclusa, è limitata ai danni prevedibili e tipici per un servizio gratuito di questo genere, e complessivamente a **CHF 100** per persona per tutte le pretese sorte in un anno civile.
+- Per i danni causati con colpa lieve, la nostra responsabilità è esclusa nella misura consentita dalla legge. Ove non possa essere esclusa, è limitata ai danni prevedibili e tipici per un servizio di questo genere, e complessivamente:
+  - con il piano gratuito, a **CHF 100** per persona per tutte le pretese sorte in un anno civile;
+  - per un piano a pagamento, ai corrispettivi pagati per tale piano nei 12 mesi precedenti il fatto che ha dato origine alla pretesa, e almeno a **CHF 100**.
 - Non rispondiamo dei servizi di terzi che scegliete di utilizzare con markoto, compresi i provider IA che collegate voi stessi, né dei contenuti creati da altri utenti.
 - Queste limitazioni tutelano anche i nostri dipendenti e ausiliari.
 - Se siete consumatori, nulla nei presenti Termini limita i diritti che vi sono riconosciuti dalle norme inderogabili a tutela dei consumatori del paese in cui avete la residenza abituale.
@@ -183,6 +185,7 @@ Possiamo modificare i presenti Termini, ad esempio per tenere conto di nuove fun
 
 Questa è la **versione {{currentVersion}}**, in vigore dal **{{effectiveDate}}**.
 
+- **v5 (2026-12-15).** markoto offre un piano gratuito e piani a pagamento, che sono offerti su markoto.app e venduti tramite Link; i pacchetti di punti IA extra soltanto ove li offriamo (sezione 3). La responsabilità per colpa lieve per un piano a pagamento è limitata ai corrispettivi pagati per esso nei 12 mesi precedenti il fatto che ha dato origine alla pretesa, e almeno a CHF 100; il piano gratuito mantiene il massimale di CHF 100 per persona e per anno civile (sezione 11). Nessuna garanzia di tempi di attività, tempi di risposta o assistenza per alcun piano, salvo che le condizioni dei piani a pagamento dispongano diversamente (sezioni 9 e 10). Accesso tramite il Single Sign-On della vostra organizzazione (sezione 2). La quota IA gratuita si applica al piano gratuito (sezione 7).
 - **v4 (2026-11-17).** I piani a pagamento e i punti IA extra, una volta offerti, sono venduti tramite Link (Sold through Link, LLC, una società del gruppo Stripe) in qualità di rivenditore e venditore ufficiale (merchant of record), secondo le condizioni per gli acquirenti di Link e le nostre condizioni dei piani a pagamento (sezione 3).
 - **v3 (2026-11-03).** Documenti anonimi (controllo anti-bot, accettazione dei Termini, eliminazione 30 giorni dopo l'ultima modifica, eliminazione soltanto da parte del browser che li ha creati); una sezione completa sull'uso consentito; moderazione dei contenuti e gestione dei reclami ai sensi del regolamento sui servizi digitali; regola dei 16 anni ovunque; sanzioni e una persona per account; titolarità, esattezza e trasparenza dei risultati dell'IA; funzioni beta; nuova clausola di responsabilità con un massimale fisso, manleva per gli utenti professionali, foro competente; preavviso di 30 giorni per le modifiche; disposizioni generali. Quota IA gratuita per gli utenti che hanno effettuato l'accesso, entro un limite mensile per account e una riserva mensile condivisa, senza garanzia (sezione 7).
 - **v2 (2026-10-26).** Allineamento al servizio esclusivamente gratuito: nessun piano a pagamento né condizione di pagamento in vigore, uso corretto e limiti, pulizia dei documenti anonimi, responsabilità relative al provider IA con chiave propria (bring your own key), clausole “così com'è” e di dismissione.

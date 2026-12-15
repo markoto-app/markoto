@@ -709,7 +709,7 @@
         "reason": "Läuft im Hintergrund. Du kannst sie abbrechen und im Aktivitätsprotokoll rückgängig machen.",
         "start": "Starten",
         "cancel": "Abbrechen",
-        "share": "etwa {share} deines KI-Kontingents für diesen Monat",
+        "share": "etwa {share} deiner KI-Punkte für diesen Monat",
         "tokens": "etwa {tokens} Tokens auf deinem eigenen Schlüssel",
         "minutes": "etwa {minutes} Min.",
         "modes": {
@@ -775,7 +775,7 @@
     "exhaustedPlaceholderFree": "Keine KI-Punkte mehr: Sie werden im nächsten Abrechnungszeitraum aufgefüllt",
     "budgetExhaustedResetDescription": "Deine KI-Punkte für diesen Abrechnungszeitraum sind aufgebraucht. Sie werden zu Beginn des nächsten Zeitraums aufgefüllt.",
     "webToolsHourlyLimit": "Stundenlimit für die Websuche erreicht. Versuche es später erneut oder arbeite ohne sie weiter.",
-    "webToolsDailyLimit": "Du hast das Tageslimit für Websuche und Seitenabruf erreicht. Versuche es morgen erneut oder arbeite ohne Web-Werkzeuge weiter.",
+    "webToolsDailyLimit": "Du hast das 24-Stunden-Limit für Websuche und Seitenabruf erreicht. Versuche es später erneut oder arbeite ohne Web-Werkzeuge weiter.",
     "budgetExhaustedComingSoonDescription": "Deine KI-Punkte für diesen Abrechnungszeitraum sind aufgebraucht. Sie werden im nächsten Zeitraum wieder aufgefüllt.",
     "freeAllowanceExhaustedTitle": "Kostenloses KI-Kontingent aufgebraucht",
     "freeAllowanceExhaustedUpgrade": "Das kostenlose KI-Kontingent dieses Monats ist aufgebraucht. Wechsle zu Pro oder hinterlege deinen eigenen Schlüssel, um weiterzumachen.",
@@ -819,7 +819,7 @@
     "workspaceBudgetExhaustedAdminDescription": "Die KI-Punkte dieses Workspace sind für diesen Monat aufgebraucht. Füge unter Abrechnung Plätze hinzu oder kaufe KI-Punkte.",
     "workspaceBudgetExhaustedAdminSeatsDescription": "Die KI-Punkte dieses Workspace sind für diesen Monat aufgebraucht. Sie werden nächsten Monat aufgefüllt, oder füge unter Abrechnung Plätze hinzu, um jetzt mehr zu haben.",
     "workspaceBillingCta": "Zur Abrechnung",
-    "workspaceExhaustedPlaceholderAdmin": "KI-Punkte des Workspace aufgebraucht: Stocke unter Abrechnung auf",
+    "workspaceExhaustedPlaceholderAdmin": "KI-Punkte des Workspace aufgebraucht: Füge unter Abrechnung Plätze hinzu",
     "step": {
       "thinking": "Denkt nach…",
       "done": "Fertig",
@@ -833,7 +833,7 @@
       "pointsExhausted": "KI-Punkte aufgebraucht",
       "aiUnavailable": "Die KI ist gerade nicht verfügbar. Versuche es gleich noch einmal.",
       "aiRateLimited": "Zu viele KI-Anfragen in kurzer Zeit. Warte eine Minute und versuche es noch einmal.",
-      "teamBudgetExhausted": "Die KI-Punkte dieses Workspace sind für diesen Monat aufgebraucht. Bitte einen Admin, Plätze oder KI-Punkte hinzuzufügen.",
+      "teamBudgetExhausted": "Die KI-Punkte dieses Workspace sind für diesen Monat aufgebraucht. Bitte einen Admin, Plätze hinzuzufügen.",
       "memberLimitReached": "Du hast dein KI-Limit in diesem Workspace für diesen Monat erreicht. Bitte einen Admin, es zu erhöhen.",
       "freeAllowanceExhausted": "Das kostenlose KI-Kontingent für diesen Monat ist aufgebraucht. Hinterlege unter Einstellungen → KI-Anbieter deinen eigenen Schlüssel, um weiterzumachen.",
       "webSearch": "Sucht im Web nach „{query}“",
@@ -916,7 +916,7 @@
       "dismiss": "Schliessen",
       "done": "Fertig: {done} von {total} Teilen geändert.",
       "cancelled": "Nach {done} von {total} Teilen abgebrochen.",
-      "paused": "Pausiert: Das KI-Kontingent ist aufgebraucht.",
+      "paused": "Pausiert: Die KI-Punkte sind aufgebraucht.",
       "interrupted": "Unterbrochen. Setze sie fort, um weiterzumachen.",
       "failed": "Die Bearbeitung im Hintergrund wurde gestoppt. {reason}",
       "reverted": "Rückgängig gemacht.",
@@ -928,7 +928,8 @@
       "keptExpired": "{count} Teil bleibt so, weil die Kopie zum Rückgängigmachen nur 7 Tage aufbewahrt wird: {headings}. | {count} Teile bleiben so, weil die Kopie zum Rückgängigmachen nur 7 Tage aufbewahrt wird: {headings}.",
       "skipped": "{count} Teile blieben unverändert.",
       "flagged": "{count} Teile solltest du ansehen."
-    }
+    },
+    "budgetExhaustedPlansDescription": "Deine KI-Punkte für diesen Abrechnungszeitraum sind aufgebraucht. Sie werden zu Beginn des nächsten Zeitraums aufgefüllt; auf der Preisseite siehst du deine Tarifoptionen."
   },
   "mobileTabBar": {
     "label": "Dokument-Panels",
@@ -966,9 +967,9 @@
   },
   "pricing": {
     "title": "Preise",
-    "subtitle": "Die Tarife legen deine KI-Punkte, Workspaces und deinen Speicher fest. KI mit deinem eigenen Schlüssel ist nie begrenzt.",
-    "metaDescription": "markoto-Tarife im Vergleich: KI-Punkte, Workspaces und Speicher pro Tarif. KI über deinen eigenen Anbieterschlüssel ist nie begrenzt.",
-    "creditsHint": "Mit KI-Punkten bezahlst du die KI, die markoto für dich betreibt. Eine kurze Änderung braucht wenige, ein langer Text oder ein Bild mehr. KI mit deinem eigenen Schlüssel braucht keine Punkte.",
+    "subtitle": "Die Tarife legen deine KI-Punkte, Limits und Funktionen fest. Chat und Änderungen mit deinem eigenen KI-Schlüssel verbrauchen keine KI-Punkte.",
+    "metaDescription": "markoto-Tarife im Vergleich: KI-Punkte, Limits und Funktionen pro Tarif. Chat und Änderungen mit deinem eigenen KI-Schlüssel verbrauchen keine KI-Punkte.",
+    "creditsHint": "Mit KI-Punkten bezahlst du die KI, die markoto für dich betreibt. Eine kurze Änderung braucht wenige, ein langer Text oder ein Bild mehr. Chat und Änderungen mit deinem eigenen Schlüssel brauchen keine; Websuche und das Lesen von Webseiten schon.",
     "currentPlan": "Aktueller Tarif",
     "manageSubscription": "Abonnement verwalten",
     "upgrade": "Wechseln",
@@ -982,10 +983,10 @@
     "selfHostedTitle": "Limits dieser Instanz",
     "selfHostedSubtitle": "Diese markoto-Instanz verkauft keine Tarife. Jedes Konto erhält die unten aufgeführten Limits; der Betreiber dieser Instanz kann sie ändern.",
     "tiers": {
-      "free": "Alle Schreibfunktionen und ein Startkontingent an KI-Punkten.",
-      "pro": "Für Einzelpersonen: mehr KI-Punkte, Workspaces und Speicher.",
+      "free": "Die meisten Schreibfunktionen und ein Startkontingent an KI-Punkten.",
+      "pro": "Für Einzelpersonen: mehr KI-Punkte, höhere Limits und mehr Funktionen.",
       "team": "Für Teams: Preis pro Platz, KI-Punkte und Speicher gemeinsam genutzt, Verwaltung durch Admins.",
-      "business": "Für Organisationen: Team plus Single Sign-on, Audit-Export und eigene Limits."
+      "business": "Für Organisationen: Team plus Single Sign-on, Audit-Log und mehr Speicher."
     },
     "freeAllowanceNote": "Das kostenlose Kontingent läuft auf einem Modell, das Mistral AI in der EU betreibt, solange der gemeinsame Topf dieses Monats reicht. Für mehr hinterlege deinen eigenen Schlüssel.",
     "price": {
@@ -999,7 +1000,7 @@
       "plannedShort": "(geplant)"
     },
     "freeAccount": {
-      "byok": "Unbegrenzte KI über deinen eigenen Anbieterschlüssel.",
+      "byok": "Chat und Änderungen über deinen eigenen Anbieterschlüssel, ohne KI-Punkte.",
       "signIn": "Anmelden"
     },
     "paid": {
@@ -1008,7 +1009,8 @@
       "setUpInWorkspaceHint": "Öffne den Workspace und dort den Tab „Abrechnung“. Nur Admins des Workspace können kaufen."
     },
     "instance": {
-      "title": "Jedes Konto"
+      "title": "Jedes Konto",
+      "tagline": "Alle Schreibfunktionen und ein Startkontingent an KI-Punkten."
     },
     "count": {
       "aiPoints": "{n} KI-Punkt pro Monat | {n} KI-Punkte pro Monat",
@@ -1050,17 +1052,19 @@
       "brandKit": "Brand-Kit und Workspace-Vorlagen",
       "guests": "Gäste im Workspace",
       "sso": "Single Sign-on (SSO) und SCIM",
-      "auditLog": "Audit-Log des Workspace"
+      "auditLog": "Audit-Log des Workspace",
+      "priceMonthlyPerSeat": "{price} pro Platz und Monat",
+      "pricePlannedPerSeat": "{price} pro Platz und Monat (geplant)"
     },
     "faq": {
       "title": "Fragen",
       "comingSoonQ": "Was bedeutet „Demnächst“?",
       "comingSoonA": "Kostenpflichtige Tarife sind noch nicht erhältlich. Die Preise auf dieser Seite sind geplant; sie und die Limits können sich bis zum Start noch ändern. Bis dahin ist jedes Konto im kostenlosen Tarif. Trage dich in die Warteliste ein, dann erhältst du eine einzige E-Mail, sobald die kostenpflichtigen Tarife starten.",
       "byokQ": "Kann ich KI ohne kostenpflichtigen Tarif nutzen?",
-      "byokA": "Ja. Hinterlege unter Einstellungen → KI-Anbieter einen Schlüssel eines OpenAI-kompatiblen Anbieters. Diese Anfragen rechnet dein Anbieter ab; sie verbrauchen keine KI-Punkte, und kein Tarif begrenzt sie. Kostenlose Konten erhalten zusätzlich ein monatliches Kontingent an KI-Punkten.",
+      "byokA": "Ja. Hinterlege unter Einstellungen → KI-Anbieter einen Schlüssel eines OpenAI-kompatiblen Anbieters. Chat und Änderungen laufen dann über deinen Schlüssel: Dein Anbieter rechnet sie ab, und sie verbrauchen keine KI-Punkte. Websuche, das Lesen von Webseiten und die Wissenssuche laufen weiter über markotos Anbieter, innerhalb der Limits deines Tarifs, und dein Tarif legt fest, wie viele KI-Bearbeitungen du in 24 Stunden starten kannst. Kostenlose Konten erhalten zusätzlich ein monatliches Kontingent an KI-Punkten.",
       "pointsQ": "Was sind KI-Punkte?",
       "euQ": "Wo werden meine Daten verarbeitet?",
-      "euA": "Dokumente, Dateien und Backups speichert OVHcloud in der EU. Die KI, die markoto.app bezahlt, läuft bei Anbietern in der EU: Mistral AI (Text, Sprache, Wissenssuche), Staan (Websuche, Lesen von Webseiten) und Black Forest Labs (Bilder). Mit deinem eigenen KI-Schlüssel gehen Anfragen an den Anbieter, den du gewählt hast. Die Datenschutzerklärung nennt alle Unterauftragsverarbeiter.",
+      "euA": "Dokumente, Dateien und Backups speichert OVHcloud in der EU. Die KI, die markoto.app bezahlt, läuft bei Anbietern in der EU: Mistral AI (Text, Sprache, Wissenssuche), Staan (Websuche, Lesen von Webseiten) und Black Forest Labs (Bilder). Mit deinem eigenen KI-Schlüssel gehen Chat und Änderungen an den Anbieter, den du gewählt hast; Websuche, das Lesen von Webseiten und die Wissenssuche laufen weiter bei Staan und Mistral AI. Die Datenschutzerklärung nennt alle Unterauftragsverarbeiter.",
       "anonQ": "Was passiert mit Dokumenten, die ich ohne Konto schreibe?",
       "anonA": "Jeder mit dem Link kann sie lesen und bearbeiten. Sie werden nach {n} Tag ohne Änderung gelöscht, und nur der Browser, der ein Dokument erstellt hat, kann es früher löschen. Melde dich an, um Dokumente zu behalten, privat zu stellen oder mit einem Passwort zu schützen. | Jeder mit dem Link kann sie lesen und bearbeiten. Sie werden nach {n} Tagen ohne Änderungen gelöscht, und nur der Browser, der ein Dokument erstellt hat, kann es früher löschen. Melde dich an, um Dokumente zu behalten, privat zu stellen oder mit einem Passwort zu schützen.",
       "anonKeptA": "Jeder mit dem Link kann sie lesen und bearbeiten, und nur der Browser, der ein Dokument erstellt hat, kann es löschen. Melde dich an, um Dokumente privat zu stellen oder mit einem Passwort zu schützen.",
@@ -1734,7 +1738,7 @@
       "revoke": "Einladung zurückziehen",
       "revokeFailed": "Einladung konnte nicht zurückgezogen werden",
       "invitePeople": "Personen einladen",
-      "guestHint": "Ein Gast sieht nur die Dokumente, die du mit ihm teilst, belegt keinen Platz und nutzt sein eigenes KI-Budget."
+      "guestHint": "Ein Gast sieht nur die Dokumente, die du mit ihm teilst, belegt keinen Platz und nutzt seine eigenen KI-Punkte."
     },
     "capReachedFree": "{used} von {limit} Workspaces genutzt. Lösche einen, um einen neuen anzulegen.",
     "capReachedShortFree": "Workspace-Limit erreicht",
@@ -1756,7 +1760,7 @@
         "missingToken": "Dieser Einladungslink ist unvollständig. Öffne ihn erneut aus der E-Mail.",
         "home": "Zum Dashboard"
       },
-      "planIncluded": "{name} nutzt den Tarif {plan}: Darin gelten dessen Funktionen und KI-Budget auch für dich."
+      "planIncluded": "{name} nutzt den Tarif {plan}: Darin gelten dessen Funktionen und KI-Punkte auch für dich."
     },
     "actions": "Workspace-Aktionen",
     "billing": {
@@ -1766,7 +1770,7 @@
       "paymentProblemTitle": "Zahlungsproblem",
       "paymentProblemBody": "Die letzte Zahlung ist fehlgeschlagen. Aktualisiere die Zahlungsmethode unter „Abrechnung verwalten“, damit dein Tarif erhalten bleibt.",
       "buyTitle": "Diesen Workspace upgraden",
-      "buyBody": "Team und Business werden pro Platz bezahlt. Alle im Workspace erhalten darin die Funktionen des Tarifs, mit einem gemeinsamen monatlichen KI-Budget.",
+      "buyBody": "Team und Business werden pro Platz bezahlt. Alle im Workspace erhalten darin die Funktionen des Tarifs, mit gemeinsamen monatlichen KI-Punkten.",
       "planLabel": "Tarif",
       "seatsLabel": "Plätze",
       "seatsHint": "Mindestens {min} (alle im Workspace, Einladungen eingeschlossen)",
@@ -1782,7 +1786,7 @@
       "manage": "Abrechnung verwalten",
       "seatCounter": "{used} von {seats} Plätzen belegt",
       "updateSeats": "Plätze ändern",
-      "seatsFootnote": "Zusätzliche Plätze werden jetzt anteilig berechnet. Entfernte Plätze werden nicht erstattet und behalten ihr KI-Budget bis Monatsende. Du brauchst mindestens einen Platz pro Person.",
+      "seatsFootnote": "Zusätzliche Plätze werden jetzt anteilig berechnet. Entfernte Plätze werden nicht erstattet und behalten ihre KI-Punkte bis Monatsende. Du brauchst mindestens einen Platz pro Person.",
       "switchToBusiness": "Zu Business wechseln",
       "switchToTeam": "Zu Team wechseln",
       "switchToAnnual": "Zu jährlicher Abrechnung wechseln",
@@ -1809,7 +1813,7 @@
       "checkoutSuccessBody": "Der Tarif ist aktiv, sobald Stripe ihn bestätigt, meist innerhalb weniger Sekunden.",
       "checkoutCancelled": "Zahlung abgebrochen",
       "addSeatTitle": "Alle {seats} Plätze sind belegt",
-      "addSeatBody": "Wenn du {email} einlädst, kommt ein Platz zum Tarif dieses Workspace hinzu; er wird auf der nächsten Rechnung anteilig berechnet.",
+      "addSeatBody": "Wenn du {email} einlädst, kommt ein Platz zum Tarif dieses Workspace hinzu; er wird sofort anteilig berechnet.",
       "addSeatConfirm": "Platz hinzufügen und einladen",
       "pricePerSeatMonth": "Ein Platz kostet {price} pro Monat.",
       "pricePerSeatYear": "Ein Platz kostet {price} pro Jahr.",
@@ -1838,7 +1842,7 @@
     "description": "Lade PDFs, Word-Dateien, Folien oder Tabellen hoch. Die KI kann sie in jedem Dokument dieses Workspace durchsuchen.",
     "upload": "Dateien hochladen",
     "capFilesReached": "Dieser Workspace hat das Dateilimit ({limit}) erreicht. Lösche eine Datei oder führe ein Upgrade durch, um weitere hinzuzufügen.",
-    "capBytesReached": "Dieser Workspace hat sein Speicherlimit ({limit} MB) erreicht. Lösche eine Datei oder führe ein Upgrade durch, um weitere hinzuzufügen.",
+    "capBytesReached": "Dieser Workspace hat sein Speicherlimit ({limit}) erreicht. Lösche eine Datei oder führe ein Upgrade durch, um weitere hinzuzufügen.",
     "capReachedShort": "Am Limit: Upgrade",
     "empty": "Noch keine Wissensdateien.",
     "emptyDescription": "Lade ein PDF oder Word-Dokument hoch, damit markoto beim Schreiben Kontext hat.",
@@ -1858,7 +1862,7 @@
       "failed": "Fehlgeschlagen"
     },
     "capFilesReachedFree": "Dieser Workspace hat sein Dateilimit ({limit}) erreicht. Lösche eine Datei, um eine weitere hinzuzufügen.",
-    "capBytesReachedFree": "Dieser Workspace hat sein Speicherlimit ({limit} MB) erreicht. Lösche eine Datei, um Platz zu schaffen.",
+    "capBytesReachedFree": "Dieser Workspace hat sein Speicherlimit ({limit}) erreicht. Lösche eine Datei, um Platz zu schaffen.",
     "capReachedShortFree": "Limit erreicht",
     "uploadStorageFailed": "Die Datei konnte nicht in den Speicher hochgeladen werden (Status {status}).",
     "uploadNetworkError": "Netzwerkfehler beim Hochladen."
@@ -1920,7 +1924,7 @@
       "no-vision": "Dein KI-Anbieter kann keine Bilder lesen. Wähle ein Modell, das Bilder lesen kann, und versuche es erneut.",
       "provider-missing": "Es ist kein KI-Anbieter eingerichtet. Füge einen in den KI-Einstellungen hinzu.",
       "provider-error": "Dein KI-Anbieter hat einen Fehler gemeldet. Prüfe die KI-Einstellungen und versuche es erneut.",
-      "budget": "Dein KI-Budget für diesen Monat ist aufgebraucht.",
+      "budget": "Deine KI-Punkte für diesen Monat sind aufgebraucht.",
       "unreadable": "Die Datei konnte nicht gelesen werden. Prüfe, ob es ein PDF- oder Word-Dokument ist, das sich normal öffnen lässt.",
       "too-large": "Die Datei ist zu gross. Wähle eine Datei bis 20 MB.",
       "format": "Wähle eine PDF- oder Word-Datei (.docx).",
@@ -2191,7 +2195,7 @@
         "paymentOverdueTitle": "Zahlung überfällig",
         "paymentOverdueBody": "Die letzte Zahlung für Pro ist fehlgeschlagen und wird erneut versucht. Aktualisiere die Zahlungsmethode unter „Abrechnung verwalten“, damit dein Tarif erhalten bleibt.",
         "coveringTitle": "Workspaces, deren Tarif für dich gilt",
-        "coveringHint": "In diesen Workspaces gelten deren Tarif und das gemeinsame KI-Budget. Überall sonst gilt dein eigener Tarif.",
+        "coveringHint": "In diesen Workspaces gelten deren Tarif und die gemeinsamen KI-Punkte. Überall sonst gilt dein eigener Tarif.",
         "pricePerMonth": "{price} pro Monat",
         "pricePerYear": "{price} pro Jahr"
       },
@@ -2283,7 +2287,7 @@
     },
     "planUpdated": {
       "title": "Tarif aktualisiert",
-      "description": "Du nutzt jetzt den Tarif {plan}. Dein neues KI-Budget steht sofort zur Verfügung."
+      "description": "Du nutzt jetzt den Tarif {plan}. Deine neuen KI-Punkte stehen sofort zur Verfügung."
     },
     "completePayment": "Zahlung abschliessen",
     "soldThroughLink": {
@@ -2312,12 +2316,12 @@
       "savedThemes": "Du hast das Limit deines Tarifs für gespeicherte Designs erreicht. Lösche eines, um ein neues zu speichern.",
       "importMaxBytes": "Diese Datei ist grösser, als dein Tarif für Importe erlaubt.",
       "aiJobUnitsPerJob": "Diese KI-Bearbeitung ist grösser, als dein Tarif erlaubt. Wähle weniger Abschnitte.",
-      "aiJobsPerDay": "Du hast die KI-Bearbeitungen deines Tarifs für heute aufgebraucht. Versuche es morgen erneut.",
+      "aiJobsPerDay": "Du hast das Limit deines Tarifs für KI-Bearbeitungen in den letzten 24 Stunden erreicht. Versuche es später erneut.",
       "historyEntry": "Diese Änderung ist älter als der Verlauf, den der Tarif dieses Dokuments enthält.",
-      "mcpToolCallsPerDay": "Du hast die MCP-Werkzeugaufrufe deines Tarifs für heute aufgebraucht. Versuche es morgen erneut.",
+      "mcpToolCallsPerDay": "Du hast das Limit deines Tarifs für MCP-Werkzeugaufrufe in den letzten 24 Stunden erreicht. Versuche es später erneut.",
       "importFilesPerJob": "Dieser Import enthält mehr Dateien, als dein Tarif für einen Import erlaubt.",
       "importBytesPerJob": "Dieser Import ist grösser, als dein Tarif für einen Import erlaubt.",
-      "importJobsPerDay": "Du hast die Importe deines Tarifs für heute aufgebraucht. Versuche es morgen erneut."
+      "importJobsPerDay": "Du hast das Limit deines Tarifs für Importe in den letzten 24 Stunden erreicht. Versuche es später erneut."
     },
     "notice": {
       "historyHidden": "Aktivitäten, die älter als {days} Tage sind, werden im Tarif dieses Dokuments ausgeblendet. Sie bleiben gespeichert und erscheinen wieder, sobald der Tarif mehr Verlauf enthält."
@@ -2364,7 +2368,7 @@
     "platformNote": "Wissensdatenbank-Suche, Websuche und Seitenabruf laufen immer über markotos eigene Anbieter.",
     "allowedProvidersNote": "Auf dieser Instanz erlaubte Anbieter: {list}",
     "privateAllowedNote": "Diese Instanz akzeptiert auch Anbieter in deinem privaten Netzwerk, zum Beispiel Ollama.",
-    "pointsOwnKeyHint": "Aufrufe mit deinem eigenen Anbieterschlüssel rechnet dein Anbieter ab; sie verbrauchen keine KI-Punkte.",
+    "pointsOwnKeyHint": "Chat und Änderungen mit deinem eigenen Anbieterschlüssel rechnet dein Anbieter ab; sie verbrauchen keine KI-Punkte. Websuche, das Lesen von Webseiten und die Wissenssuche laufen weiter über markotos Anbieter, innerhalb der Limits deines Tarifs.",
     "capability": {
       "chat": {
         "title": "Schreibassistent",
@@ -2455,9 +2459,9 @@
       "title": "KI-Modell",
       "description": "Welches Modell dieser Instanz die KI für dich verwendet. Ein eigener Chat-Schlüssel hat immer Vorrang.",
       "fast": "Schnell",
-      "fastHint": "Schnelle Antworten und Änderungen. Braucht weniger von deinem KI-Budget.",
+      "fastHint": "Schnelle Antworten und Änderungen. Braucht weniger KI-Punkte.",
       "strong": "Stark",
-      "strongHint": "Besser bei langen, sorgfältigen Texten und kniffligen Änderungen. Braucht mehr von deinem KI-Budget.",
+      "strongHint": "Besser bei langen, sorgfältigen Texten und kniffligen Änderungen. Braucht mehr KI-Punkte.",
       "locked": "Das starke Modell gehört zu den kostenpflichtigen Tarifen.",
       "saveFailed": "Modell konnte nicht gespeichert werden"
     }

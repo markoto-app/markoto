@@ -29,9 +29,11 @@ Until a visitor enters the password, markoto doesn't send them the
 document at all, neither the text nor live edits, so there is nothing to
 reveal by poking at the page. The password itself is never stored, only
 a one-way hash of it. A visitor who entered it stays unlocked for up to
-two hours, so they aren't asked again on every page load. Changing the
-password or the access mode applies to new visits right away; someone who
-already unlocked the document keeps access until those two hours are up.
+two hours, so they aren't asked again on every page load. Setting a new
+password or making the access mode stricter applies at once, also to
+people who have the document open: their connection is closed and they
+have to enter the new password (or lose access) before they see the
+document again.
 
 Repeated wrong guesses are slowed down and, after too many failures, the
 password check pauses for a while.

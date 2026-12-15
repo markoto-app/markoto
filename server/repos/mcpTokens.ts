@@ -36,6 +36,39 @@ export async function listActiveMcpTokens(self: UserScope) {
     .orderBy(desc(mcpPersonalTokens.createdAt))
 }
 
+/**
+ * Data export: every token of the user, revoked ones included, as metadata.
+ * Never the hash: it is a credential verifier, not data about the person.
+ */
+export async function listMcpTokensForExport(self: UserScope) {
+  return useDatabase().select({
+    tokenId: mcpPersonalTokens.tokenId,
+    name: mcpPersonalTokens.name,
+    scopes: mcpPersonalTokens.scopes,
+    createdAt: mcpPersonalTokens.createdAt,
+    lastUsedAt: mcpPersonalTokens.lastUsedAt,
+    expiresAt: mcpPersonalTokens.expiresAt,
+    revokedAt: mcpPersonalTokens.revokedAt
+  })
+    .from(mcpPersonalTokens)
+    .where(eq(mcpPersonalTokens.userId, self.userId))
+    .orderBy(desc(mcpPersonalTokens.createdAt))
+}
+
+/** Data export: the user's MCP client connections not yet swept. */
+export async function listMcpSessionsForExport(self: UserScope) {
+  return useDatabase().select({
+    tokenId: mcpSessions.tokenId,
+    clientName: mcpSessions.clientName,
+    userAgent: mcpSessions.userAgent,
+    startedAt: mcpSessions.startedAt,
+    lastActiveAt: mcpSessions.lastActiveAt
+  })
+    .from(mcpSessions)
+    .where(eq(mcpSessions.userId, self.userId))
+    .orderBy(desc(mcpSessions.startedAt))
+}
+
 export async function countActiveMcpTokens(self: UserScope): Promise<number> {
   const rows = await useDatabase().select({ n: sql<number>`count(*)::int` })
     .from(mcpPersonalTokens)

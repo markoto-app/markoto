@@ -27,8 +27,8 @@ strings:
     text: Ne figure pas parmi les fonctionnalités annoncées
   - en: Comments and version history
     text: Commentaires et historique des versions
-  - en: Comment threads; every edit with a diff and restore
-    text: Fils de commentaires ; chaque modification avec diff et restauration
+  - en: Comment threads; every edit with a diff and restore (30 days back on the free plan)
+    text: Fils de commentaires ; chaque modification avec diff et restauration (jusqu'à 30 jours en arrière avec le forfait gratuit)
   - en: Editing style
     text: Mode d'édition
   - en: Markdown source next to a live paged preview

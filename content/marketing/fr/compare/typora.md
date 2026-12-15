@@ -12,7 +12,7 @@ keywords:
 navGroup: compare
 navLabel: markoto vs Typora
 navOrder: 60
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -41,7 +41,7 @@ Si vous écrivez seul, sur votre propre ordinateur, Typora est difficile à batt
 
 ## Là où markoto fait mieux
 
-- **Collaboration.** Plusieurs personnes tapent dans le même document en même temps et voient les curseurs des autres. Les fils de commentaires restent ancrés au texte, et chaque modification est conservée, avec un diff et un bouton de restauration. Typora n'a pas de fonctions de collaboration qui lui soient propres ; vous partagez les fichiers par un dossier synchronisé.
+- **Collaboration.** Plusieurs personnes tapent dans le même document en même temps et voient les curseurs des autres. Les fils de commentaires restent ancrés au texte, et chaque modification est conservée, avec un diff et un bouton de restauration (jusqu'à 30 jours en arrière avec le forfait gratuit de markoto.app). Typora n'a pas de fonctions de collaboration qui lui soient propres ; vous partagez les fichiers par un dossier synchronisé.
 - **Rien à installer.** markoto s'ouvre dans n'importe quel navigateur, sur n'importe quel appareil, même prêté. Toute personne disposant du lien peut modifier, sans compte, si le propriétaire l'autorise.
 - **Les pages pendant que vous écrivez.** L'aperçu affiche des pages A4 ou Letter avec les sauts de page là où ils tomberont, une page de couverture et une table des matières avec numéros de page. Dans Typora, vous écrivez sur une seule page continue et vous découvrez la mise en page dans le PDF exporté.
 - **Thèmes d'impression.** Des préréglages intégrés (dont les mises en page arXiv et article IEEE sur deux colonnes) et un éditeur de thème pour les polices, les couleurs, les marges, les colonnes, les en-têtes, les pieds de page et la couverture, sans écrire de CSS.

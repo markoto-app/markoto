@@ -11,7 +11,7 @@ keywords:
 navGroup: compare
 navLabel: markoto vs Overleaf
 navOrder: 30
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -39,7 +39,7 @@ Overleaf et markoto permettent tous deux à plusieurs personnes d'écrire un mê
 ## Là où markoto fait mieux
 
 - **Pas de LaTeX à apprendre.** Titres, listes, tableaux, notes de bas de page, formules en syntaxe LaTeX (rendues avec KaTeX) et diagrammes Mermaid, le tout en Markdown.
-- **Des collaborateurs dans le forfait gratuit.** Un document markoto n'a pas de limite de collaborateurs, et l'on peut le rejoindre avec le lien, sans compte. Le forfait gratuit d'Overleaf autorise 1 collaborateur par projet.
+- **Des collaborateurs dans le forfait gratuit.** Un nombre illimité de personnes peuvent modifier un document markoto par son lien de modification, sans compte, et un espace de travail gratuit sur markoto.app accueille jusqu'à 3 personnes. Le forfait gratuit d'Overleaf autorise 1 collaborateur par projet.
 - **Les suggestions dans le forfait gratuit.** Les collaborateurs peuvent proposer des modifications que d'autres acceptent ou rejettent, comme avec un suivi des modifications. Overleaf réserve le suivi des modifications à ses forfaits payants.
 - **Un historique modification par modification.** markoto enregistre chaque modification et restaure n'importe quel état antérieur : jusqu'à 30 jours en arrière avec le forfait gratuit de markoto.app, sans limite en auto-hébergement. Le forfait gratuit d'Overleaf n'affiche que les 24 dernières heures.
 - **Aperçu paginé en direct.** Les pages se mettent à jour pendant que vous tapez ; il n'y a pas d'étape de compilation.
@@ -69,7 +69,7 @@ items:
   - q: markoto a-t-il un suivi des modifications ?
     a: Oui, dans tous les forfaits. En mode Suggestion, vos modifications apparaissent comme des propositions que d'autres acceptent ou rejettent, et un propriétaire peut imposer les suggestions. Chaque modification est en outre enregistrée : vous voyez ce qui a changé et pouvez restaurer une version antérieure. Overleaf réserve le suivi des modifications à ses forfaits payants.
   - q: markoto est-il gratuit ?
-    a: Oui. markoto.app propose un forfait gratuit, sans limite de collaborateurs et avec l'export PDF. Les forfaits payants (Pro pour une personne, Team et Business par place pour un espace de travail) relèvent les limites.
+    a: Oui. markoto.app propose un forfait gratuit, avec l'export PDF et sans limite du nombre de personnes qui modifient un document par son lien ; un espace de travail gratuit accueille jusqu'à 3 personnes. Les forfaits payants (Pro pour une personne, Team et Business par place pour un espace de travail) relèvent les limites.
 ---
 ::
 

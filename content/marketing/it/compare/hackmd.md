@@ -11,7 +11,7 @@ keywords:
 navGroup: compare
 navLabel: markoto vs HackMD
 navOrder: 10
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -39,7 +39,7 @@ HackMD e markoto sono entrambi editor Markdown collaborativi nel browser: più p
 ## Dove markoto è migliore
 
 - **Anteprima in pagine e PDF in ogni piano.** markoto mostra pagine A4 o Letter mentre scrivi, con temi di stampa, copertina, intestazioni, piè di pagina e numeri di pagina. Il PDF viene generato sul server a partire dallo stesso layout. HackMD elenca l'esportazione in PDF tra le funzioni del piano Prime.
-- **Nessun limite di collaboratori nel piano gratuito.** Chiunque abbia il link può entrare in un documento markoto, senza account. Il piano gratuito di HackMD consente fino a 3 membri del team e 3 invitati.
+- **Nessun limite di collaboratori tramite link.** Chiunque abbia un link di modifica può entrare in un documento markoto, senza account e con qualsiasi piano. Un'area di lavoro nel piano gratuito di markoto.app ospita fino a 3 persone, come il piano gratuito di HackMD (fino a 3 membri del team e 3 invitati); i piani a pagamento ne consentono di più.
 - **Modalità Suggerimento.** I collaboratori propongono modifiche che chi modifica il documento accetta o rifiuta, e un proprietario può richiedere i suggerimenti. La modalità “Suggest edit” di HackMD è in beta.
 - **Cronologia modifica per modifica.** markoto registra ogni modifica, mostra che cosa è cambiato e ripristina qualsiasi stato precedente: fino a 30 giorni indietro nel piano gratuito di markoto.app, senza limiti con il self-hosting. Il piano gratuito di HackMD conserva le ultime 10 versioni.
 - **Assistente di scrittura IA.** L'assistente di markoto modifica direttamente il documento, risponde nei commenti e può usare i file che carichi in un'area di lavoro. Funziona con il tuo provider IA, oppure con una piccola quota mensile gratuita su markoto.app.
@@ -49,9 +49,9 @@ HackMD e markoto sono entrambi editor Markdown collaborativi nel browser: più p
 
 ## Quale scegliere
 
-Scegli **HackMD** se le tue note stanno accanto al codice su GitHub, o se usi le note per fare presentazioni.
+Scegli **HackMD** se le tue note stanno accanto al codice su GitHub, se usi le note per fare presentazioni, o se ti servono tipi di diagramma oltre a Mermaid, come Graphviz o PlantUML.
 
-Scegli **markoto** se il risultato deve essere un PDF ben impaginato, se lavorate in più di tre persone con un piano gratuito, o se i tuoi dati devono restare nell'UE o sul tuo server.
+Scegli **markoto** se il risultato deve essere un PDF ben impaginato, se più di tre persone devono modificare un documento tramite link senza pagare, o se i tuoi dati devono restare nell'UE o sul tuo server.
 
 ## Passare da HackMD a markoto
 
@@ -63,7 +63,7 @@ Scarica una nota da HackMD come Markdown e aprila in markoto con **File › Impo
 ---
 items:
   - q: markoto è gratuito?
-    a: Sì. markoto.app ha un piano gratuito, senza limite di collaboratori e con l'esportazione in PDF inclusa. I piani a pagamento (Pro per una persona, Team e Business per un'area di lavoro, con prezzo per posto) alzano i limiti. Anche il self-hosting è gratuito.
+    a: Sì. markoto.app ha un piano gratuito, con l'esportazione in PDF inclusa e senza limite al numero di persone che modificano un documento tramite il suo link; un'area di lavoro gratuita ospita fino a 3 persone. I piani a pagamento (Pro per una persona, Team e Business per un'area di lavoro, con prezzo per posto) alzano i limiti. Anche il self-hosting è gratuito.
   - q: markoto ha una modalità presentazione come HackMD?
     a: No. markoto produce documenti in pagine e PDF, non presentazioni.
   - q: markoto si può sincronizzare con GitHub?

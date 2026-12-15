@@ -25,6 +25,7 @@ import { latestYjsId } from '../../repos/yjsLog'
 import { listAiSessionProvenanceForUser } from '../../repos/aiSessionProvenance'
 import { listAiJobsForUser } from '../../repos/aiJobs'
 import { listContextLinks } from '../../repos/projectContext'
+import { listMcpSessionsForExport, listMcpTokensForExport } from '../../repos/mcpTokens'
 import { ZIP_README } from './dataExportReadme'
 import {
   addAdConversionsEntry,
@@ -63,6 +64,7 @@ import {
 //   ai/messages.ndjson              ← prompt + tool-call history
 //   ai/jobs.ndjson                  ← delegated AI edits you started (settings, counts, cost)
 //   ai/providers.json               ← BYOK provider configs (never the key)
+//   mcp_access.json                 ← personal access tokens (metadata, never the hash) + MCP client sessions
 //   activity.ndjson                 ← rows where user_id = $userId
 //   audit.ndjson                    ← rows scoped to or by the user
 //   consent.ndjson
@@ -154,6 +156,7 @@ export async function buildExportZip(by: SystemActor, userId: number): Promise<B
   await addPublishingEntries(entries, user)
   await addAdConversionsEntry(entries, user)
   await addImportJobsEntry(entries, user)
+  await addMcpAccessEntry(entries, user)
 
   return {
     bytes: zipSync(entries, { level: 6 }),
@@ -496,4 +499,19 @@ async function addDocumentSharesEntry(entries: Entries, user: UserScope): Promis
 async function addBrandAssetsEntry(entries: Entries, user: UserScope): Promise<void> {
   const rows = await listBrandAssetsUploadedBy(user)
   entries['brand_assets.json'] = strToU8(JSON.stringify(rows.map(r => ({ ...r, createdAt: r.createdAt.toISOString() })), null, 2))
+}
+
+/**
+ * MCP: the personal access tokens this account created (name, scopes,
+ * dates; never the token or its hash) and the AI-client connections made
+ * with them that the 90-day sweep has not removed yet.
+ */
+async function addMcpAccessEntry(entries: Entries, user: UserScope): Promise<void> {
+  const tokens = await listMcpTokensForExport(user)
+  const sessions = await listMcpSessionsForExport(user)
+  const iso = (d: Date | null) => d?.toISOString() ?? null
+  entries['mcp_access.json'] = strToU8(JSON.stringify({
+    tokens: tokens.map(t => ({ ...t, createdAt: t.createdAt.toISOString(), lastUsedAt: iso(t.lastUsedAt), expiresAt: iso(t.expiresAt), revokedAt: iso(t.revokedAt) })),
+    sessions: sessions.map(s => ({ ...s, startedAt: s.startedAt.toISOString(), lastActiveAt: s.lastActiveAt.toISOString() }))
+  }, null, 2))
 }

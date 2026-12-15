@@ -229,7 +229,7 @@
       "content-type-mismatch": "Die hochgeladene Datei hat nicht den erwarteten Typ.",
       "editor-required": "Nur Admins und Bearbeiter können die Wissensdatenbank ändern.",
       "empty-upload": "Die hochgeladene Datei ist leer.",
-      "file-too-large": "Die Datei ist zu gross (höchstens {maxMb} MB).",
+      "file-too-large": "Die Datei ist zu gross (höchstens {limit}).",
       "invalid-key": "Der Speicherschlüssel gehört nicht zur Wissensdatenbank dieses Workspace.",
       "key-mismatch": "knowledgeId muss mit dem s3Key übereinstimmen.",
       "not-found": "Wissensdatei nicht gefunden.",
@@ -238,9 +238,9 @@
       "too-many-pending": "Zu viele Uploads sind ausstehend. Versuche es gleich noch einmal.",
       "unsupported-format": "Nicht unterstütztes Format: .{ext}. Erlaubt: {allowed}.",
       "upload-not-found": "Upload nicht gefunden. Fordere einen neuen Upload an und versuche es erneut.",
-      "user-bytes-cap": "Du hast dein Speicherlimit für die Wissensdatenbank erreicht ({maxMb} MB).",
+      "user-bytes-cap": "Du hast dein Speicherlimit für die Wissensdatenbank erreicht ({limit}).",
       "user-file-cap": "Du hast dein Upload-Limit für die Wissensdatenbank erreicht ({max} Dateien).",
-      "workspace-bytes-cap": "Dieser Workspace hat sein Speicherlimit für die Wissensdatenbank erreicht ({maxMb} MB).",
+      "workspace-bytes-cap": "Dieser Workspace hat sein Speicherlimit für die Wissensdatenbank erreicht ({limit}).",
       "workspace-file-cap": "Dieser Workspace hat sein Dateilimit für die Wissensdatenbank erreicht ({max} Dateien)."
     },
     "legal": {

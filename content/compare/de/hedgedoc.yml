@@ -11,8 +11,8 @@ strings:
     text: AGPL-3.0 (Open Source)
   - en: Price
     text: Preis
-  - en: Free, hosted or self-hosted
-    text: Kostenlos, gehostet oder selbst gehostet
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Kostenloser Tarif; Pro 9 pro Monat, Team 12 und Business 20 pro Platz und Monat (EUR oder CHF)
   - en: Free
     text: Kostenlos
   - en: Self-hosting
@@ -45,8 +45,8 @@ strings:
     text: 6 Berechtigungsstufen pro Notiz
   - en: Version history
     text: Versionsverlauf
-  - en: Every edit, with a diff and restore
-    text: Jede Bearbeitung, mit Diff und Wiederherstellen
+  - en: Every edit, with a diff and restore (30 days back on the free plan)
+    text: Jede Bearbeitung, mit Diff und Wiederherstellen (30 Tage zurück im kostenlosen Tarif)
   - en: Revisions you can compare, download or revert to
     text: Revisionen zum Vergleichen, Herunterladen oder Zurücksetzen
   - en: Slide mode

@@ -17,7 +17,8 @@ import { litellmCompletion, litellmTranscription } from '../../utils/litellm/cre
 import { providerMissingError, requireAiProviders } from '../../utils/aiProviders/guard'
 import { providerRequestFields, withProviderErrors } from '../../utils/aiProviders/requestFields'
 import type { ResolvedAiProvider } from '../../utils/aiProviders/resolve'
-import { budgetExhaustedMessageKey, limitRecovery } from '../../utils/billing/billingMode'
+import { budgetExhaustedMessageKey, budgetExhaustedRecovery } from '../../utils/billing/billingMode'
+import type { PlanName } from '~~/shared/config/tiers'
 import { isTestModeEnabled } from '../../../shared/utils/security/testMode'
 import { TRANSCRIBE_AUDIO_MAX_BYTES } from '~~/shared/config/uploads'
 import { transcribeBody } from '~~/shared/api/ai'
@@ -86,7 +87,7 @@ export default defineApiHandler({
     if (provider.credentials) {
       return await transcribeViaByok({ audioB64, mimeType, isoLanguage, provider, virtualKey: billing.virtualKey })
     }
-    return await transcribeViaVoxtral({ audioB64, mimeType, isoLanguage, userId, model: provider.model, virtualKey: billing.virtualKey })
+    return await transcribeViaVoxtral({ audioB64, mimeType, isoLanguage, userId, model: provider.model, virtualKey: billing.virtualKey, plan: billing.plan })
   }
 })
 
@@ -132,6 +133,8 @@ async function transcribeViaVoxtral(args: {
   userId: number
   model: string
   virtualKey: string
+  /** The paying plan: words a budget refusal. */
+  plan: PlanName
 }): Promise<{ text: string, inaudible: boolean }> {
   // Test-mode short-circuit: the integration LiteLLM proxy has a stub Mistral
   // key, so a real call would 401 and stall on SDK retries; validation tests
@@ -178,7 +181,7 @@ async function transcribeViaVoxtral(args: {
     })
     if (isFreeAllowanceExhaustedError(e)) throw freeAllowanceExhaustedHttpError()
     if (isBudgetExceededError(e)) {
-      throw apiError('ai/budget-exhausted', { messageKey: budgetExhaustedMessageKey(), recovery: limitRecovery() })
+      throw apiError('ai/budget-exhausted', { messageKey: budgetExhaustedMessageKey(args.plan), recovery: budgetExhaustedRecovery(args.plan) })
     }
     throw apiError('ai/transcription-failed')
   }

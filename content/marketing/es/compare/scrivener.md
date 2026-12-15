@@ -12,7 +12,7 @@ keywords:
 navGroup: compare
 navLabel: markoto vs Scrivener
 navOrder: 80
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -44,7 +44,7 @@ Tanto Scrivener como markoto pueden contener una novela, pero están hechos para
 - **Comentarios de los lectores.** Los lectores beta comentan los pasajes a los que se refieren, tú respondes y resuelves, en el mismo documento. La web de Scrivener no describe ninguna función para esto; dos autores fusionan copias de un proyecto.
 - **Escritura conjunta en directo.** Dos personas pueden escribir a la vez en el mismo documento.
 - **Un PDF que coincide.** La vista previa muestra las páginas mientras escribes, y el PDF son esas páginas.
-- **Historial edición por edición.** Cada cambio queda registrado y se puede restaurar cualquier estado anterior, no solo las secciones de las que te acordaste de hacer una instantánea.
+- **Historial edición por edición.** Cada cambio queda registrado y se puede restaurar cualquier estado anterior, no solo las secciones de las que te acordaste de hacer una instantánea: hasta 30 días atrás en el plan gratuito de markoto.app, sin límite si lo autoalojas.
 - **Una correctora con IA que controlas tú.** Reescribe un pasaje seleccionado, responde a una pregunta en un comentario y responde a partir de los archivos que has subido, cuando se lo pides. Cada cambio se puede deshacer.
 - **Precio y alojamiento.** Gratis en markoto.app, alojado en la UE y gestionado por una empresa suiza, o autoalojado.
 

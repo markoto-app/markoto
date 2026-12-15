@@ -229,7 +229,7 @@
       "content-type-mismatch": "Le fichier téléversé n’est pas du type attendu.",
       "editor-required": "Seuls les administrateurs et les éditeurs peuvent modifier la base de connaissances.",
       "empty-upload": "Le fichier téléversé est vide.",
-      "file-too-large": "Le fichier est trop volumineux ({maxMb} Mo au maximum).",
+      "file-too-large": "Le fichier est trop volumineux ({limit} au maximum).",
       "invalid-key": "La clé de stockage n’appartient pas à la base de connaissances de cet espace de travail.",
       "key-mismatch": "knowledgeId doit correspondre à s3Key.",
       "not-found": "Fichier de connaissances introuvable.",
@@ -238,9 +238,9 @@
       "too-many-pending": "Trop de téléversements sont en attente. Veuillez réessayer dans un instant.",
       "unsupported-format": "Format non pris en charge : .{ext}. Formats autorisés : {allowed}.",
       "upload-not-found": "Téléversement introuvable. Demandez un nouveau téléversement et réessayez.",
-      "user-bytes-cap": "Vous avez atteint votre limite de stockage de connaissances ({maxMb} Mo).",
+      "user-bytes-cap": "Vous avez atteint votre limite de stockage de connaissances ({limit}).",
       "user-file-cap": "Vous avez atteint votre limite de fichiers de connaissances ({max} fichiers).",
-      "workspace-bytes-cap": "Cet espace de travail a atteint sa limite de stockage de connaissances ({maxMb} Mo).",
+      "workspace-bytes-cap": "Cet espace de travail a atteint sa limite de stockage de connaissances ({limit}).",
       "workspace-file-cap": "Cet espace de travail a atteint sa limite de fichiers de connaissances ({max} fichiers)."
     },
     "legal": {

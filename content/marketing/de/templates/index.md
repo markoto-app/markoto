@@ -12,7 +12,7 @@ keywords:
   - bachelorarbeit vorlage markdown
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Alle Vorlagen"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -20,7 +20,7 @@ reviewed: true
 
 Die meisten Markdown-Vorlagen sind eine Datei mit Überschriften, die du in deinen Editor kopierst. Diese Vorlagen für Dokumente bringen die Seite gleich mit: Jede öffnet sich als markoto-Dokument mit einem Design. Die Vorschau zeigt, wie das Dokument gedruckt aussieht, und das PDF stimmt damit überein.
 
-Alle Vorlagen findest du auch im Dialog „Neues Dokument“, jeweils als Bild der ersten Seite. **Diese Vorlage verwenden** auf den einzelnen Seiten öffnet diesen Dialog mit der gewählten Vorlage und ihrem Design; du gibst nur noch einen Titel ein. Jede Vorlage gibt es auf Englisch, Deutsch, Französisch, Spanisch und Italienisch; Lebenslauf und Bericht auch auf Japanisch und Chinesisch. Die Sprache wählst du im Dialog.
+Alle Vorlagen findest du auch im Dialog „Neues Dokument“, jeweils als Bild der ersten Seite. **Diese Vorlage verwenden** auf den einzelnen Seiten öffnet diesen Dialog mit der gewählten Vorlage und ihrem Design; du gibst nur noch einen Titel ein. Jede Vorlage gibt es auf Englisch, Deutsch, Französisch, Spanisch und Italienisch; Lebenslauf, Bericht und die markoto-Demo auch auf Japanisch und Chinesisch. Die Sprache wählst du im Dialog.
 
 ::template-cards
 ---

@@ -44,7 +44,7 @@ describe('workspace billing emails', () => {
     expect(buildWorkspaceBillingEmail('seat_added', 'it', { workspace: 'N', seats: 2 }, null).body).toContain('Un amministratore ha aggiunto un posto')
     expect(buildWorkspaceBillingEmail('ending', 'it', vars, null).body).toContain('non si rinnova e termina il 1 dicembre 2027.')
     expect(buildWorkspaceBillingEmail('ending', 'it', { workspace: 'N' }, null).body).toContain('non si rinnova. Dopodiché')
-    expect(buildWorkspaceBillingEmail('budget_100', 'it', { workspace: 'N' }, null).body).toContain('non si ricarica. Aggiungendo')
+    expect(buildWorkspaceBillingEmail('budget_100', 'it', { workspace: 'N' }, null).body).toContain('non si ricaricano. Aggiungendo')
   })
 
   it('German copy uses ss, never ß', () => {

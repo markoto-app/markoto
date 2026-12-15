@@ -12,7 +12,7 @@ keywords:
   - markdown pdf avec table des matières
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Markdown en PDF"
-updated: '2026-12-14'
+updated: '2026-12-15'
 howTo:
   name: "Convertir du Markdown en PDF avec markoto"
   steps:
@@ -97,7 +97,7 @@ Pour aller plus loin, dans la documentation (en anglais) : [choisir un thème](/
 
 ## Vous avez déjà un fichier .md ?
 
-Créez un document, choisissez **Fichier › Importer**, puis sélectionnez le fichier. Les fichiers Markdown jusqu'à 10 Mo sont chargés tels quels. Les fichiers Word (.docx), PDF, PowerPoint, Excel, HTML et EPUB (jusqu'à 10 Mo avec le forfait gratuit de markoto.app, jusqu'à 50 Mo en auto-hébergement) sont d'abord convertis en Markdown. Exportez ensuite avec **Fichier › Exporter › PDF**.
+Créez un document, choisissez **Fichier › Importer**, puis sélectionnez le fichier. Les fichiers Markdown jusqu'à 10 Mo sont chargés tels quels. Les fichiers Word (.docx), PDF, PowerPoint, Excel, HTML et EPUB (jusqu'à 10 Mo avec le forfait gratuit de markoto.app, jusqu'à 50 Mo avec ses forfaits payants et en auto-hébergement) sont d'abord convertis en Markdown. Exportez ensuite avec **Fichier › Exporter › PDF**.
 
 ::flow-strip{id="import-existing-document" frames="11" caption="Un fichier importé dans l'éditeur, avec l'aperçu paginé à côté."}
 ::

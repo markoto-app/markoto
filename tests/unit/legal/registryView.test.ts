@@ -7,9 +7,12 @@ import {
 import { PROCESSING_PURPOSES } from '../../../server/legal/lawfulBasis'
 import { SUB_PROCESSORS } from '../../../server/legal/subProcessors'
 
-const ALL = { billing: true, analytics: true, adsConversions: true }
-const OFF = { billing: false, analytics: false, adsConversions: false }
-const HOSTED = { billing: false, analytics: true, adsConversions: true }
+const ALL = { billing: true, analytics: true, adsConversions: true, waitlist: true }
+const OFF = { billing: false, analytics: false, adsConversions: false, waitlist: false }
+/** Free-only hosted service announcing paid plans: the waitlist is open. */
+const HOSTED = { billing: false, analytics: true, adsConversions: true, waitlist: true }
+/** markoto.app selling paid plans: billing on, the waitlist closed. */
+const SELLING = { billing: true, analytics: true, adsConversions: true, waitlist: false }
 
 describe('registry views', () => {
   it('billing on shows the full registries', () => {
@@ -33,6 +36,14 @@ describe('registry views', () => {
     expect(visibleProcessingPurposes({ ...OFF, analytics: true }).map(p => p.id)).toContain('web_analytics')
     expect(renderProcessingPurposesMarkdown(OFF)).not.toContain('Google Ads')
     expect(renderProcessingPurposesMarkdown(HOSTED)).toContain('Google Ireland Limited (Google Ads)')
+  })
+
+  it('shows the paid-plans waitlist only while it accepts sign-ups', () => {
+    expect(visibleProcessingPurposes(HOSTED).map(p => p.id)).toContain('paid_plans_waitlist')
+    expect(visibleProcessingPurposes(SELLING).map(p => p.id)).not.toContain('paid_plans_waitlist')
+    expect(visibleProcessingPurposes(SELLING)).toHaveLength(PROCESSING_PURPOSES.length - 1)
+    expect(visibleSubProcessors(SELLING)).toEqual(SUB_PROCESSORS)
+    expect(renderProcessingPurposesMarkdown(SELLING)).not.toContain('waitlist')
   })
 
   it('renders one row per visible purpose with a header', () => {

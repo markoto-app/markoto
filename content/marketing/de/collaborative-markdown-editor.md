@@ -11,7 +11,7 @@ keywords:
   - etherpad alternative
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Gemeinsam bearbeiten"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -48,7 +48,7 @@ captions:
 
 ## Jede Änderung, mit Diff
 
-Der Tab „Aktivität“ führt jede Bearbeitung auf: wer sie gemacht hat, wann, und wie viele Zeilen sich geändert haben. Öffne einen Eintrag, und du siehst den Diff. Kommentare, Änderungen an Titel und Design und die Bearbeitungen der KI stehen in derselben Liste. **Wiederherstellen** setzt das Dokument für alle auf den Stand direkt vor einer Änderung zurück. Auch die Wiederherstellung steht danach in der Liste und lässt sich also ebenfalls rückgängig machen.
+Der Tab „Aktivität“ führt jede Bearbeitung auf: wer sie gemacht hat, wann, und wie viele Zeilen sich geändert haben. Öffne einen Eintrag, und du siehst den Diff. Kommentare, Änderungen an Titel und Design und die Bearbeitungen der KI stehen in derselben Liste. **Wiederherstellen** setzt das Dokument für alle auf den Stand direkt vor einer Änderung zurück. Auch die Wiederherstellung steht danach in der Liste und lässt sich also ebenfalls rückgängig machen. Im kostenlosen Tarif von markoto.app reicht der Tab „Aktivität“ 30 Tage zurück; kostenpflichtige Tarife und selbst gehostete Installationen haben keine Begrenzung.
 
 ::flow-strip{id="see-what-changed-in-past-edits" frames="05" caption="Ein geöffneter Eintrag im Tab „Aktivität“ mit seinem Diff: neue Zeilen grün, entfernte rot."}
 ::
@@ -94,11 +94,11 @@ items:
   - q: Ist die Zusammenarbeit in Echtzeit kostenlos?
     a: Ja. Gleichzeitiges Bearbeiten, Kommentare und der Verlauf gehören auf markoto.app zum kostenlosen Tarif, und anonyme Dokumente lassen sich ohne Konto gemeinsam bearbeiten.
   - q: Wie viele Personen können ein Dokument gleichzeitig bearbeiten?
-    a: Pro Dokument gibt es keine Obergrenze. Mitmachen können alle, die einen Link zum Bearbeiten haben oder im Workspace die Rolle Bearbeiter.
+    a: Pro Dokument gibt es keine Obergrenze. Mitmachen können alle, die einen Link zum Bearbeiten haben oder im Workspace die Rolle Bearbeiter haben. Im kostenlosen Tarif von markoto.app fasst ein Workspace bis zu 3 Personen (Mitglieder plus offene Einladungen); kostenpflichtige Tarife erlauben mehr, und eine selbst gehostete Installation hat keine solche Begrenzung.
   - q: Brauchen die anderen ein Konto?
     a: Nicht für ein Dokument, das per Link zum Bearbeiten oder Lesen geteilt ist. Wer einem Workspace beitreten will, braucht ein Konto mit der eingeladenen E-Mail-Adresse.
   - q: Sehe ich, wer was geändert hat?
-    a: Ja. Der Tab Aktivität führt jede Änderung mit Person und Zeitpunkt auf, zeigt den Diff und kann das Dokument auf den Stand vor einer beliebigen Änderung zurücksetzen.
+    a: Ja. Der Tab Aktivität führt jede Änderung mit Person und Zeitpunkt auf, zeigt den Diff und kann das Dokument auf den Stand vor einer beliebigen Änderung zurücksetzen (30 Tage zurück im kostenlosen Tarif von markoto.app).
   - q: Gibt es einen Vorschlagsmodus oder „Änderungen nachverfolgen“?
     a: Ja. Im Modus Vorschlagen erscheinen deine Änderungen als Vorschläge, und die Personen, die das Dokument bearbeiten, nehmen jeden einzeln an oder lehnen ihn ab. Die Eigentümerin oder der Eigentümer kann auch verlangen, dass alle Vorschläge machen, statt direkt zu bearbeiten. Zudem bewahrt der Verlauf jede Version auf, sodass sich jede Änderung nachträglich prüfen und rückgängig machen lässt.
   - q: Können wir markoto selbst hosten?

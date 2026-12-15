@@ -9,7 +9,7 @@ keywords:
   - design doc pdf
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Plantilla de documento de diseño"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -98,7 +98,7 @@ Las indicaciones bajo los encabezados son comentarios de Markdown: visibles en e
 
 - **Comentarios sobre un pasaje.** Los revisores seleccionan una frase y comentan, y tú respondes o resuelves en el mismo sitio. Los hilos siguen unidos al texto cuando cambia.
 - **Edición en directo.** Varios autores escriben a la vez y ven los cursores de los demás.
-- **Historial.** El registro de actividad muestra quién cambió qué y cuándo, y se puede restaurar cualquier estado anterior.
+- **Historial.** El registro de actividad muestra quién cambió qué y cuándo, y se puede restaurar cualquier estado anterior. En el plan gratuito de markoto.app, el historial llega hasta 30 días atrás; una instancia autoalojada no tiene límite.
 - **Código y diagramas.** Bloques de código con resaltado de sintaxis, y Mermaid para diagramas de flujo, de secuencia y otros, dibujados en la página.
 - **PDF.** Exporta un PDF paginado para la reunión de revisión o para el archivo.
 

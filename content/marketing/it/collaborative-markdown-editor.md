@@ -9,7 +9,7 @@ keywords:
   - editor di testo online condiviso
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Scrittura collaborativa"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -46,7 +46,7 @@ captions:
 
 ## Ogni modifica, con le differenze
 
-La scheda Attività elenca ogni modifica con chi l'ha fatta, quando e quante righe sono cambiate. Apri una voce per vedere le differenze. Nello stesso elenco ci sono i commenti, le modifiche al titolo e al tema e le modifiche dell'IA. **Ripristina** riporta il documento a com'era subito prima di una modifica, per tutti, e anche il ripristino compare nell'elenco, quindi si può annullare a sua volta.
+La scheda Attività elenca ogni modifica con chi l'ha fatta, quando e quante righe sono cambiate. Apri una voce per vedere le differenze. Nello stesso elenco ci sono i commenti, le modifiche al titolo e al tema e le modifiche dell'IA. **Ripristina** riporta il documento a com'era subito prima di una modifica, per tutti, e anche il ripristino compare nell'elenco, quindi si può annullare a sua volta. Nel piano gratuito di markoto.app la scheda Attività risale a 30 giorni; i piani a pagamento e le istanze self-hosted non hanno limiti.
 
 ::flow-strip{id="see-what-changed-in-past-edits" frames="05" caption="Una voce della scheda Attività, aperta per mostrarne le differenze: in verde le righe aggiunte, in rosso quelle rimosse."}
 ::
@@ -92,11 +92,11 @@ items:
   - q: La collaborazione in tempo reale è gratis?
     a: Sì. La scrittura a più mani dal vivo, i commenti e la cronologia fanno parte del piano gratuito di markoto.app, e i documenti anonimi si possono modificare insieme senza account.
   - q: Quante persone possono modificare un documento contemporaneamente?
-    a: Non c'è un limite di collaboratori per documento. Può partecipare chiunque abbia un link di modifica o il ruolo di editor nell'area di lavoro.
+    a: Non c'è un limite di collaboratori per documento. Può partecipare chiunque abbia un link di modifica o il ruolo di editor nell'area di lavoro. Nel piano gratuito di markoto.app un'area di lavoro ospita fino a 3 persone (membri più inviti in sospeso); i piani a pagamento ne consentono di più, e un'istanza self-hosted non ha questo limite.
   - q: I collaboratori devono avere un account?
     a: No, per un documento condiviso con un link di modifica o di visualizzazione. Per entrare in un'area di lavoro serve un account con l'indirizzo email invitato.
   - q: Posso vedere chi ha cambiato che cosa?
-    a: Sì. La scheda Attività elenca ogni modifica con autore e ora, mostra le differenze e può ripristinare il documento a com'era prima di qualsiasi modifica.
+    a: Sì. La scheda Attività elenca ogni modifica con autore e ora, mostra le differenze e può ripristinare il documento a com'era prima di qualsiasi modifica (fino a 30 giorni indietro nel piano gratuito di markoto.app).
   - q: C'è una modalità per suggerire o tenere traccia delle modifiche?
     a: Sì. In modalità Suggerimento le tue modifiche compaiono come proposte, e chi può modificare il documento accetta o rifiuta ciascuna proposta. Il proprietario può anche richiedere che tutti suggeriscano invece di modificare. La cronologia conserva inoltre ogni versione, così ogni modifica si può rivedere e annullare in seguito.
   - q: Possiamo installarlo sui nostri server?

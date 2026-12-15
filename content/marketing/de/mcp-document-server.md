@@ -10,7 +10,7 @@ keywords:
   - ki agent dokumente bearbeiten
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "MCP-Server für Agenten"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -51,8 +51,8 @@ markoto bietet 49 Werkzeuge an. Welche davon ein Client sieht, hängt von den Sc
 
 | Scope | Werkzeuge |
 |---|---|
-| `documents:read` | Deine Dokumente und Ordner und die eines Workspace auflisten; über Dokumente hinweg suchen; ein Dokument, eine Gliederung oder einen Abschnitt lesen, mit Zeilennummern; Kommentare, das Design und das Aktivitätsprotokoll lesen; Seiten zählen; gerenderte Seiten und Bilder ansehen; als Markdown oder PDF exportieren |
-| `documents:write` | Dokumente erstellen, duplizieren und verschieben, Ordner erstellen; Dokumente bearbeiten (Zeilen einfügen, ersetzen und bearbeiten, alles ersetzen, Abschnitte verschieben, tauschen, löschen oder neu nummerieren), den Titel setzen, das Design ändern, ein Design speichern; Kommentare hinzufügen, beantworten, auflösen und löschen; ein Bild für ein Dokument generieren |
+| `documents:read` | Deine Dokumente und Ordner und die eines Workspace auflisten; über Dokumente hinweg suchen; ein Dokument, eine Gliederung oder einen Abschnitt lesen, mit Zeilennummern; Kommentare, das Design, den Projektkontext und das Aktivitätsprotokoll lesen und im Aktivitätsprotokoll suchen; die offenen Vorschläge eines Dokuments auflisten; Seiten zählen; gerenderte Seiten und Bilder ansehen; als Markdown oder PDF exportieren |
+| `documents:write` | Dokumente erstellen, duplizieren und verschieben, Ordner erstellen; Dokumente bearbeiten (Zeilen einfügen, ersetzen und bearbeiten, alles ersetzen, Abschnitte verschieben, tauschen, löschen oder neu nummerieren), den Titel setzen, das Design ändern, ein Design speichern; Kommentare hinzufügen, beantworten, auflösen und löschen; Änderungen als Vorschläge einbringen und Vorschläge annehmen oder ablehnen; ein Bild für ein Dokument generieren |
 | `knowledge:read` | Die Wissensdateien der Workspaces durchsuchen und lesen, in denen du Mitglied bist |
 | `web:fetch` | Im Web suchen und eine Webseite lesen |
 
@@ -73,7 +73,7 @@ Dein Agent tritt dem Dokument als eigene Person bei. Die Änderung erscheint liv
 - **Tokens werden als Hash gespeichert.** Widerrufst du eines auf der Seite „Integrationen“, funktioniert es sofort nicht mehr. Du kannst bis zu 20 haben.
 - **Rate Limits.** 120 Werkzeugaufrufe pro Minute und Konto, 300 Anfragen pro Minute und Netzwerkadresse und 240 pro Token. Das Rendern von Seiten oder PDFs teilt sich das PDF-Kontingent des Editors (10 pro Minute); die Bildgenerierung ist auf 20 pro Stunde begrenzt. Pro Konto sind bis zu 20 Verbindungen gleichzeitig offen; eine weitere schliesst diejenige, die am längsten nicht benutzt wurde, und der Client verbindet sich neu.
 - **Kostenloser Tarif auf markoto.app.** MCP erlaubt dort nur Lesezugriff: Der Agent kann deine Dokumente auflisten, durchsuchen und lesen, aber nicht ändern, und der kostenlose Tarif erlaubt 100 Werkzeugaufrufe pro Tag. Schreibzugriff und die Werkzeuge, die uns pro Aufruf Geld kosten (Websuche, Seiten lesen, Rendern, Bildgenerierung), brauchen einen kostenpflichtigen Tarif (ab Pro). Eine selbst gehostete Instanz hat keine solchen Grenzen, ausser ihr Betreiber setzt welche.
-- **Websuche und das Lesen von Seiten** teilen sich das Kontingent des Assistenten in der App (standardmässig 30 pro Stunde und 100 pro Tag). Die Ergebnisse werden bei markoto zusammengefasst, und zwar von deinem Chat-Anbieter (deinem eigenen oder über das kostenlose Monatskontingent). Für die Bildgenerierung muss in deinen [Einstellungen zum KI-Anbieter](/docs/ai/provider) ein Bildanbieter eingetragen sein.
+- **Websuche und das Lesen von Seiten** (auf markoto.app ab Pro) teilen sich das Kontingent des Assistenten in der App: standardmässig höchstens 30 Aufrufe pro Stunde und 100 pro Tag pro Konto, was der Betreiber ändern kann. Im kostenlosen Tarif von markoto.app hat der Assistent in der App 20 pro Tag. Die Ergebnisse werden bei markoto zusammengefasst, und zwar von deinem Chat-Anbieter (deinem eigenen oder über das kostenlose Monatskontingent). Für die Bildgenerierung muss in deinen [Einstellungen zum KI-Anbieter](/docs/ai/provider) ein Bildanbieter eingetragen sein.
 - **Das Modell deines Agenten.** Gedacht wird in deinem MCP-Client, mit seinem eigenen Modell und seinen eigenen Einstellungen für Bestätigungen. markoto fragt nicht nach, ob du die Werkzeugaufrufe des Clients erlaubst; das macht dein Client.
 
 ## Auch auf selbst gehosteten Instanzen

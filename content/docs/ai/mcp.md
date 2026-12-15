@@ -57,7 +57,7 @@ A token acts as you, limited to its scopes. New tokens get all four:
 | `knowledge:read` | Search and read knowledge files in workspaces you belong to |
 | `web:fetch` | Web search and URL reading |
 
-**On markoto.app's free plan MCP is read-only** and limited to 100 tool calls a day: only the reading tools are listed, so the write scopes have no effect until a plan with MCP write access is live. Self-hosted instances have write access and no daily cap unless the operator sets one.
+**On markoto.app's free plan MCP is read-only** and limited to 100 tool calls a day: only the reading tools are listed, so the write scopes have no effect. Tools that cost the instance money on every call are left out too, even though some sit under `documents:read`: PDF export, page images and the page count, as well as web search, URL reading and image generation. Pro, Team and Business include MCP write access and these tools, with no daily cap. Self-hosted instances have write access and no daily cap unless the operator sets one.
 
 A token can never exceed your own access: it can't edit a document you can't
 edit, or read a workspace you aren't in. Tools for a scope the token lacks

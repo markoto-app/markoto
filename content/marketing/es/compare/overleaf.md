@@ -11,7 +11,7 @@ keywords:
 navGroup: compare
 navLabel: markoto vs Overleaf
 navOrder: 30
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -39,7 +39,7 @@ Tanto Overleaf como markoto permiten que varias personas escriban un mismo docum
 ## En qué es mejor markoto
 
 - **Sin LaTeX que aprender.** Encabezados, listas, tablas, notas al pie, fórmulas en sintaxis de LaTeX (dibujadas con KaTeX) y diagramas Mermaid, todo en Markdown.
-- **Colaboradores en el plan gratuito.** Un documento de markoto no tiene límite de colaboradores, y la gente puede unirse con el enlace sin tener cuenta. El plan gratuito de Overleaf admite 1 colaborador por proyecto.
+- **Colaboradores en el plan gratuito.** Cualquier número de personas puede editar un documento de markoto a través de su enlace de edición, sin tener cuenta, y un espacio de trabajo gratuito en markoto.app admite hasta 3 personas. El plan gratuito de Overleaf admite 1 colaborador por proyecto.
 - **Sugerencias en el plan gratuito.** Los colaboradores pueden proponer cambios que otros aceptan o rechazan, como en un control de cambios. Overleaf tiene control de cambios en sus planes de pago.
 - **Historial edición por edición.** markoto registra cada edición y restaura cualquier estado anterior: hasta 30 días atrás en el plan gratuito de markoto.app, sin límite si lo autoalojas. El plan gratuito de Overleaf muestra las últimas 24 horas.
 - **Vista previa paginada en directo.** Las páginas se actualizan mientras escribes; no hay paso de compilación.
@@ -69,7 +69,7 @@ items:
   - q: ¿markoto tiene control de cambios?
     a: Sí, en todos los planes. En el modo Sugiriendo, los cambios aparecen como propuestas que otros aceptan o rechazan, y un propietario puede exigir sugerencias. Además, cada edición queda registrada, con sus diferencias y la opción de restaurar una versión anterior. Overleaf tiene control de cambios en sus planes de pago.
   - q: ¿markoto es gratis?
-    a: Sí. markoto.app tiene un plan gratuito, sin límite de colaboradores y con la exportación a PDF incluida. Los planes de pago (Pro para una persona, Team y Business por puesto para un espacio de trabajo) amplían los límites.
+    a: Sí. markoto.app tiene un plan gratuito, con la exportación a PDF incluida y sin límite de personas que editan un documento a través de su enlace; un espacio de trabajo gratuito admite hasta 3 personas. Los planes de pago (Pro para una persona, Team y Business por puesto para un espacio de trabajo) amplían los límites.
 ---
 ::
 

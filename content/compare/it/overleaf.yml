@@ -17,8 +17,8 @@ strings:
     text: Gratis; Student 13 $, Standard 25 $, Pro 45 $ al mese (con fatturazione mensile)
   - en: Collaborators per project
     text: Collaboratori per progetto
-  - en: No limit
-    text: Nessun limite
+  - en: No limit by link; up to 3 people per workspace on the free plan
+    text: Nessun limite tramite link; fino a 3 persone per area di lavoro nel piano gratuito
   - en: 1 on Free, 10 on Student and Standard, unlimited on Pro
     text: 1 in Free, 10 in Student e Standard, illimitati in Pro
   - en: Real-time co-editing
@@ -33,8 +33,8 @@ strings:
     text: Piani a pagamento
   - en: Version history
     text: Cronologia delle versioni
-  - en: Every edit, with a diff and restore
-    text: Ogni modifica, con differenze e ripristino
+  - en: Every edit, with a diff and restore (30 days back on the free plan)
+    text: Ogni modifica, con differenze e ripristino (fino a 30 giorni indietro nel piano gratuito)
   - en: Last 24 hours on Free; full history on paid plans
     text: Ultime 24 ore in Free; cronologia completa nei piani a pagamento
   - en: Citations and bibliography

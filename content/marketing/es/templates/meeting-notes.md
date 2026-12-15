@@ -9,7 +9,7 @@ keywords:
   - plantilla de tareas y acuerdos
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Plantilla de acta de reunión"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -87,7 +87,7 @@ Para equipos que toman notas en un documento compartido durante la reunión. Tod
 - **Escribid juntos.** Abre el documento en la pantalla compartida y deja que cada persona añada sus propias tareas.
 - **Marca las tareas.** Cambia `[ ]` por `[x]` cuando una tarea esté hecha; la vista previa la muestra marcada.
 - **Mantén una serie.** Con una cuenta, duplica las notas de la semana pasada (**Archivo › Duplicar…**) para conservar los asistentes y los puntos fijos del orden del día.
-- **Mira quién cambió qué.** El registro de actividad recoge cada edición, y se puede restaurar cualquier estado anterior.
+- **Mira quién cambió qué.** El registro de actividad recoge cada edición, y se puede restaurar cualquier estado anterior. En el plan gratuito de markoto.app, el historial llega hasta 30 días atrás; una instancia autoalojada no tiene límite.
 - **Pide un resumen a la IA.** Con una cuenta, el asistente de escritura puede convertir el debate en un resumen breve para quienes se perdieron la reunión.
 
 ## Preguntas

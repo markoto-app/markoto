@@ -1,6 +1,6 @@
 // @vitest-environment nuxt
 import { describe, it, expect } from 'vitest'
-import { mountSuspended, registerEndpoint } from '@nuxt/test-utils/runtime'
+import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { CommonAppOverlays } from '#components'
 import { MINIMAL_INSTANCE_CONFIG, type InstanceConfig } from '~~/shared/config/instance'
@@ -8,13 +8,10 @@ import { MINIMAL_INSTANCE_CONFIG, type InstanceConfig } from '~~/shared/config/i
 // App-level overlays with the legal surfaces on (hosted SaaS).
 //
 // markoto stores only essential cookies, so there is no cookie banner at
-// all (CONSENT_VERSION 2): even if the consent endpoint asked for a
-// prompt, nothing may paint a consent bar over a page. The server-render
+// all (CONSENT_VERSION 2): nothing may paint a consent bar over a page. The server-render
 // page (/_internal/render/*, captured as PDF/PNG by the Playwright
 // sidecar) must stay free of every overlay; regression: a consent banner
 // once painted over rendered pages.
-
-registerEndpoint('/api/consent', () => ({ promptRequired: true, decisions: {}, currentVersion: 2 }))
 
 function bodyHas(selector: string): boolean {
   return document.body.querySelector(selector) !== null

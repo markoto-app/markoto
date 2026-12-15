@@ -28,15 +28,15 @@ the editor. Because the doc already had the Demo content
 seeded, markoto offered to either replace or append; you chose
 replace.
 
-The accepted formats: `.docx`, `.pdf`, `.pptx`, `.xlsx`, `.html`,
-`.htm`, `.epub`. Up to 50 MB on a self-hosted instance (the
+The accepted formats: `.docx`, `.pdf`, `.pptx`, `.xlsx`, `.xls`, `.html`,
+`.htm`, `.epub`, and Markdown (`.md`, `.markdown`). Up to 50 MB on a self-hosted instance (the
 limit an operator can lower), 10 MB on markoto.app's free plan. The conversion preserves structure;
 custom fonts and page chrome are dropped (you're going to re-style
 with a markoto theme anyway).
 
 ## Markdown files
 
-A `.md` file (up to 10 MB) needs no conversion: its text goes into the
+A `.md` or `.markdown` file (up to 10 MB) needs no conversion: its text goes into the
 editor as it is.
 
 If the file was [saved from markoto](/docs/import-export/save-markdown),

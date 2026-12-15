@@ -23,8 +23,8 @@ strings:
     text: Modo de sugerencias
   - en: Version history
     text: Historial de versiones
-  - en: Every edit, with a diff and restore
-    text: Cada edición, con diferencias y restauración
+  - en: Every edit, with a diff and restore (30 days back on the free plan)
+    text: Cada edición, con diferencias y restauración (hasta 30 días atrás en el plan gratuito)
   - en: Restore earlier versions; up to 40 named versions
     text: Restaurar versiones anteriores; hasta 40 versiones con nombre
   - en: Offline editing

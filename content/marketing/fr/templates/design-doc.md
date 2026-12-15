@@ -8,7 +8,7 @@ keywords:
   - document de conception technique
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Modèle de document de conception"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -97,7 +97,7 @@ Les consignes placées sous les titres sont des commentaires Markdown : visibles
 
 - **Des commentaires sur un passage.** Les relecteurs sélectionnent une phrase et commentent ; vous répondez ou résolvez au même endroit. Les fils restent attachés au texte quand il change.
 - **L'édition en direct.** Plusieurs auteurs écrivent en même temps et voient les curseurs des autres.
-- **L'historique.** Le journal d'activité montre qui a modifié quoi et quand, et n'importe quel état antérieur peut être restauré.
+- **L'historique.** Le journal d'activité montre qui a modifié quoi et quand, et n'importe quel état antérieur peut être restauré. Avec le forfait gratuit de markoto.app, l'historique remonte jusqu'à 30 jours en arrière ; une instance auto-hébergée n'a pas de limite.
 - **Du code et des diagrammes.** Des blocs de code avec coloration syntaxique, et Mermaid pour les diagrammes de flux, de séquence et d'autres encore, dessinés sur la page.
 - **Un PDF.** Exportez un PDF mis en pages pour la réunion de relecture ou pour les archives.
 

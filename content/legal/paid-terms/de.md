@@ -1,14 +1,14 @@
 ---
 slug: paid-terms
 locale: de
-version: 2
-effectiveDate: 2026-11-17
+version: 3
+effectiveDate: 2026-12-15
 translationStatus: machine-translated
 ---
 
 # Bedingungen für kostenpflichtige Tarife
 
-> **Kurz gesagt:** Diese Bedingungen ergänzen die Nutzungsbedingungen, wenn du Pro, Team, Business oder zusätzliche KI-Punkte kaufst. Du kaufst bei **Link** (Sold through Link, LLC, ein Unternehmen von Stripe), das markoto als Merchant of Record weiterverkauft: Link zieht die Zahlung ein, kümmert sich um die MWST, sendet die Rechnung und entscheidet nach seinen Käuferbedingungen über Rückerstattungen. Tarife verlängern sich jeden Monat oder jedes Jahr, bis du kündigst; eine Kündigung verhindert die nächste Verlängerung, und du behältst den Tarif bis zum Ende des Abrechnungszeitraums. Team und Business werden für einen Workspace gekauft und pro Platz abgerechnet, mit mindestens 3 Plätzen. Zusätzliche KI-Punkte ergänzen das monatliche KI-Budget, werden erst verbraucht, wenn das Budget des Tarifs aufgebraucht ist, und verfallen 12 Monate nach dem Kauf. Konsumentinnen und Konsumenten in der EU und in der Schweiz behalten ihre gesetzlichen Rechte; wenn du bittest, den Tarif sofort zu beginnen, kostet ein Widerruf innerhalb von 14 Tagen den Anteil des Abrechnungszeitraums, den du genutzt hast.
+> **Kurz gesagt:** Diese Bedingungen ergänzen die Nutzungsbedingungen, wenn du Pro, Team oder Business kaufst, oder zusätzliche KI-Punkte, wo wir sie anbieten. Du kaufst bei **Link** (Sold through Link, LLC, ein Unternehmen von Stripe), das markoto als Merchant of Record weiterverkauft: Link zieht die Zahlung ein, kümmert sich um die MWST, sendet die Rechnung und entscheidet nach seinen Käuferbedingungen über Rückerstattungen. Tarife verlängern sich jeden Monat oder jedes Jahr, bis du kündigst; eine Kündigung verhindert die nächste Verlängerung, und du behältst den Tarif bis zum Ende des Abrechnungszeitraums. Team und Business werden für einen Workspace gekauft und pro Platz abgerechnet, mit mindestens 3 Plätzen. Wo wir Pakete zusätzlicher KI-Punkte anbieten, ergänzen sie das monatliche KI-Budget, werden erst verbraucht, wenn das Budget des Tarifs aufgebraucht ist, und verfallen 12 Monate nach dem Kauf. Konsumentinnen und Konsumenten in der EU und in der Schweiz behalten ihre gesetzlichen Rechte; wenn du bittest, den Tarif sofort zu beginnen, kostet ein Widerruf innerhalb von 14 Tagen den Anteil des Abrechnungszeitraums, den du genutzt hast.
 
 **Inhalt**
 
@@ -16,7 +16,7 @@ translationStatus: machine-translated
 
 ## 1. Geltungsbereich und Verkäuferin
 
-Diese Bedingungen gelten, wenn du auf markoto.app einen kostenpflichtigen Tarif (Pro, Team oder Business) oder zusätzliche KI-Punkte kaufst. Sie ergänzen unsere Nutzungsbedingungen ([/legal/terms](/legal/terms)); wo die beiden voneinander abweichen, gehen diese Bedingungen für kostenpflichtige Tarife und zusätzliche KI-Punkte vor. Du akzeptierst sie, indem du vor dem Bezahlvorgang das Kästchen ankreuzt. Die aktuellen Tarife, Limiten und Preise findest du auf der Preisseite ([/pricing](/pricing)).
+Diese Bedingungen gelten, wenn du auf markoto.app einen kostenpflichtigen Tarif (Pro, Team oder Business) kaufst, oder zusätzliche KI-Punkte, wo wir Pakete davon anbieten. Sie ergänzen unsere Nutzungsbedingungen ([/legal/terms](/legal/terms)); wo die beiden voneinander abweichen, gehen diese Bedingungen für kostenpflichtige Tarife und zusätzliche KI-Punkte vor. Du akzeptierst sie, indem du vor dem Bezahlvorgang das Kästchen ankreuzt. Die aktuellen Tarife, Limiten und Preise findest du auf der Preisseite ([/pricing](/pricing)).
 
 - **Wer verkauft.** Kostenpflichtige Tarife und zusätzliche KI-Punkte werden dir von **Sold through Link, LLC** („Link“), einer Tochtergesellschaft von Stripe, als Wiederverkäuferin und Merchant of Record verkauft. Der Bezahlvorgang zeigt „Sold through Link“. Link zieht die Zahlung ein, berechnet und entrichtet die MWST oder Verkaufssteuer, stellt Quittungen und Rechnungen in eigenem Namen aus und kümmert sich um Bestellsupport und Rückerstattungen. Für den Kauf und die Zahlung gelten die **Käuferbedingungen von Link** ([link.com/terms](https://link.com/terms)).
 - **Wer den Dienst erbringt.** **{{controllerName}}** ({{controllerAddress}}), „wir“, betreibt markoto und erbringt, was dein Tarif oder deine zusätzlichen KI-Punkte umfassen. Diese Bedingungen legen fest, was das ist, wie es sich verlängert und wie es endet. Fragen zu markoto selbst richtest du an uns; Link kann dich dafür an uns verweisen.
@@ -39,14 +39,14 @@ Diese Bedingungen gelten, wenn du auf markoto.app einen kostenpflichtigen Tarif 
 ## 4. Verlängerung und Kündigung
 
 - Abonnements verlängern sich am Ende jedes Monats oder Jahres automatisch, bis du kündigst.
-- Du kannst jederzeit kündigen: für Pro in den Abrechnungseinstellungen (im Kundenportal von Stripe), für Team und Business im Tab „Abrechnung“ des Workspace oder in deinem Link-Konto auf link.com. Die Kündigung verhindert die nächste Verlängerung; der Tarif bleibt bis zum Ende des bereits bezahlten Abrechnungszeitraums aktiv. Bereits bezahlte Abrechnungszeiträume werden nicht zurückerstattet, ausser wie in §6 festgelegt oder wenn Link nach seinen Käuferbedingungen eine Rückerstattung gewährt.
-- **Das Löschen eines Workspace** mit einem Team- oder Business-Tarif beendet dessen Abonnement sofort; der ungenutzte Anteil des Abrechnungszeitraums bleibt als Guthaben auf dem Kundenkonto des Workspace erhalten und wird nicht zurückerstattet. Schreibe uns an **{{privacyContactEmail}}**, wenn du stattdessen eine Rückerstattung benötigst; wir bitten Link, sie auszustellen.
-- **Das Löschen deines Kontos** beendet deinen Pro-Tarif sofort. Ein Team- oder Business-Abonnement, das du bezahlst, geht auf den am längsten tätigen anderen Admin des Workspace über oder endet am Ende des Abrechnungszeitraums, wenn es keinen gibt.
+- Du kannst jederzeit kündigen: für Pro in den Abrechnungseinstellungen (im Kundenportal von Stripe), für Team und Business im Tab „Abrechnung“ des Workspace oder in deinem Link-Konto auf link.com. Die Kündigung verhindert die nächste Verlängerung; der Tarif bleibt bis zum Ende des bereits bezahlten Abrechnungszeitraums aktiv. Bereits bezahlte Abrechnungszeiträume werden nicht zurückerstattet, ausser wie in §6 und §7 festgelegt oder wenn Link nach seinen Käuferbedingungen eine Rückerstattung gewährt.
+- **Das Löschen eines Workspace** mit einem Team- oder Business-Tarif beendet dessen Abonnement sofort. Bei jährlicher Abrechnung bleibt der ungenutzte Anteil des Jahres als Guthaben auf dem Kundenkonto des Workspace erhalten und wird nicht zurückerstattet; bei monatlicher Abrechnung wird der laufende Monat nicht gutgeschrieben. Schreibe uns an **{{privacyContactEmail}}**, wenn du stattdessen eine Rückerstattung benötigst; wir bitten Link, sie auszustellen.
+- **Das Löschen deines Kontos** beendet deinen Pro-Tarif, wenn die Löschung ausgeführt wird, 30 Tage nachdem du sie beantragt hast; bis dahin bleibt der Tarif aktiv und verlängert sich wie gewohnt, kündige ihn also zuerst, wenn er sich in diesen 30 Tagen nicht verlängern soll. Der ungenutzte Anteil des Abrechnungszeitraums wird nicht zurückerstattet. Gleichzeitig geht ein Team- oder Business-Abonnement, das du bezahlst, auf den am längsten tätigen anderen Admin des Workspace über oder endet am Ende des Abrechnungszeitraums, wenn es keinen gibt; ein Workspace, der mit deinem Konto gelöscht wird, weil du sein einziges Mitglied bist, beendet sein Abonnement wie beim Löschen eines Workspace beschrieben.
 
 ## 5. KI-Budget und zusätzliche KI-Punkte
 
 - Jeder Tarif hat ein **monatliches KI-Budget**, angezeigt als KI-Punkte (1000 Punkte = 1 US-Dollar KI-Kosten zu den Preisen unserer Anbieter). Es wird jeden Monat zurückgesetzt und nicht übertragen. In einem Team- oder Business-Workspace wird das Budget geteilt; die Admins des Workspace können ein Limit pro Mitglied festlegen.
-- Pro-Nutzende sowie Admins von Team- oder Business-Workspaces können **zusätzliche KI-Punkte** in festen Paketen kaufen. Zusätzliche KI-Punkte werden erst verbraucht, wenn das Tarifbudget des Monats aufgebraucht ist. Ungenutzte zusätzliche KI-Punkte werden von Monat zu Monat übertragen und verfallen **12 Monate** nach dem Kauf. Zusätzliche KI-Punkte sind nur nutzbar, solange ein kostenpflichtiger Tarif aktiv ist; sie sind kein Geld, können nicht ausbezahlt und nicht auf ein anderes Konto oder einen anderen Workspace übertragen werden.
+- Wo wir sie auf markoto.app anbieten, können Pro-Nutzende sowie Admins von Team- oder Business-Workspaces **zusätzliche KI-Punkte** in festen Paketen kaufen; die Preis- und die Abrechnungsseite zeigen, ob Pakete verfügbar sind. Zusätzliche KI-Punkte werden erst verbraucht, wenn das Tarifbudget des Monats aufgebraucht ist. Ungenutzte zusätzliche KI-Punkte werden von Monat zu Monat übertragen und verfallen **12 Monate** nach dem Kauf. Zusätzliche KI-Punkte sind nur nutzbar, solange ein kostenpflichtiger Tarif aktiv ist; sie sind kein Geld, können nicht ausbezahlt und nicht auf ein anderes Konto oder einen anderen Workspace übertragen werden.
 - KI, die du über deinen eigenen KI-Anbieter nutzt (eigener Schlüssel), verbraucht nie dein Budget oder deine zusätzlichen KI-Punkte.
 
 ## 6. Rückerstattungen und Widerrufsrecht
@@ -64,7 +64,7 @@ Andere gesetzliche Rechte von Konsumentinnen und Konsumenten nach EU-Recht, Schw
 
 - **Der Wechsel** eines Workspace zwischen Team und Business oder zwischen monatlicher und jährlicher Abrechnung wird wirksam, sobald der Anteil der Preisdifferenz für den Rest des Abrechnungszeitraums bezahlt ist; er wird sofort belastet. Wenn deine Bank dich bittet, die Zahlung zu bestätigen, wartet der Wechsel, bis du das tust; wird die Zahlung nicht innerhalb von etwa einem Tag abgeschlossen, ändert sich nichts. Dasselbe gilt für hinzugefügte Plätze.
 - **Das Beenden eines Tarifs** (Kündigung) führt das Konto oder den Workspace am Ende des Abrechnungszeitraums zum kostenlosen Tarif zurück. Nichts wird gelöscht: Inhalte über den Limiten des kostenlosen Tarifs bleiben bestehen, aber du kannst keine weiteren hinzufügen, bis du wieder unter dem Limit liegst, und Funktionen, die der kostenlose Tarif nicht umfasst, werden pausiert (zum Beispiel eigenes CSS, älterer Verlauf oder mehr Mitglieder, als der Tarif erlaubt). Dasselbe gilt für ein Dokument, das aus einem Team- oder Business-Workspace verschoben wird.
-- Wir können ändern, was ein Tarif umfasst. Wenn eine Änderung das, wofür du bezahlt hast, wesentlich einschränkt, informieren wir dich mindestens **30 Tage** im Voraus, und du kannst mit Rückerstattung des ungenutzten Anteils des laufenden Abrechnungszeitraums kündigen.
+- Wir können ändern, was ein Tarif umfasst. Wenn eine Änderung das, wofür du bezahlt hast, wesentlich einschränkt, informieren wir dich mindestens **30 Tage** im Voraus, und du kannst mit Rückerstattung des ungenutzten Anteils des laufenden Abrechnungszeitraums kündigen; Link stellt diese Rückerstattung auf unsere Anweisung aus.
 
 ## 8. Rechnungen und Aufzeichnungen
 
@@ -76,5 +76,6 @@ Fragen zu markoto und zu deinem Tarif: **{{privacyContactEmail}}**. Fragen zu ei
 
 ---
 
+- **v3 (2026-12-15).** Eine Rückerstattung nach einer Tarifänderung, die das, wofür du bezahlt hast, wesentlich einschränkt (§7), ist jetzt unter den Ausnahmen von „keine Rückerstattung“ aufgeführt (§4), und Link stellt sie auf unsere Anweisung aus (§7). Das Löschen deines Kontos beendet einen Pro-Tarif, wenn die Löschung ausgeführt wird, 30 Tage nachdem du sie beantragt hast, nicht sofort (§4). Das Löschen eines Workspace schreibt den ungenutzten Anteil nur eines jährlichen Abrechnungszeitraums gut, nicht eines monatlichen (§4). Pakete zusätzlicher KI-Punkte gelten nur, wo wir sie anbieten (§1, §5).
 - **v2 (2026-11-17).** Kostenpflichtige Tarife und zusätzliche KI-Punkte werden über Link (Sold through Link, LLC, ein Unternehmen von Stripe) als Wiederverkäuferin und Merchant of Record verkauft (§1); die Käuferbedingungen von Link gelten für den Kauf, Link kümmert sich um MWST, Rechnungen und Rückerstattungen (§3, §6, §8); Ermächtigung zur Belastung bei Verlängerung (§3); der Widerruf wird gegenüber Link ausgeübt (§6); ein kostenpflichtiger Wechsel wartet, bis seine Zahlung abgeschlossen ist (§7).
 - **v1 (2026-11-09).** Erste Version.

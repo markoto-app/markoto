@@ -116,7 +116,7 @@ describe('AIPromptBar: confirmation request', () => {
     }
     const wrapper = await mountSuspended(AIPromptBar, { props: { ai: aiProps(request, answer) } })
     expect(wrapper.find('[data-testid="ai-confirm-panel"]').attributes('data-kind')).toBe('job')
-    expect(wrapper.find('[data-testid="ai-confirm-question"]').text()).toBe('Translate 152 sections to English, about 5 min (about 22 % of this month\'s AI allowance).')
+    expect(wrapper.find('[data-testid="ai-confirm-question"]').text()).toBe('Translate 152 sections to English, about 5 min (about 22 % of this month\'s AI Points).')
     expect(wrapper.find('[data-testid="ai-confirm-panel"]').text()).not.toContain('$')
     expect(wrapper.find('[data-testid="ai-confirm-allow"]').text()).toBe('Start')
     expect(wrapper.find('[data-testid="ai-confirm-deny"]').text()).toBe('Cancel')

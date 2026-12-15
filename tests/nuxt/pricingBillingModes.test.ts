@@ -392,7 +392,10 @@ describe('pricing page: billing off, plans coming soon (hosted SaaS)', () => {
     const row = wrapper.find('[data-testid="pricing-compare-row-knowledgeFiles"]')
     expect(row.text()).toContain('7')
     expect(row.text()).toContain(String(DEFAULT_TIERS.business.knowledgeFiles.toLocaleString('en')))
-    expect(wrapper.find('[data-testid="pricing-compare-row-price"]').text()).toContain('€9 per month (planned)')
+    const priceRow = wrapper.find('[data-testid="pricing-compare-row-price"]').text()
+    expect(priceRow).toContain('€9 per month (planned)')
+    // Team and Business are priced per seat.
+    expect(priceRow).toContain('per seat per month (planned)')
     // Plan limits and features come from the same tier map.
     const members = wrapper.find('[data-testid="pricing-compare-row-members"]').text()
     expect(members).toContain('3')

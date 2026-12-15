@@ -41,11 +41,10 @@ describe('isOnboardingGatedRequest', () => {
     expect(isOnboardingGatedRequest('HEAD', '/api/docs/abc/token')).toBe(false)
   })
 
-  it('exempts accepting, leaving, exporting, logging out and consent paths', () => {
+  it('exempts accepting, leaving, exporting and logging out', () => {
     for (const [method, path] of [
       ['POST', '/api/user/onboarding-accept'],
       ['DELETE', '/api/_auth/session'],
-      ['POST', '/api/consent'],
       ['POST', '/api/user/delete'],
       ['POST', '/api/user/delete-cancel'],
       ['POST', '/api/user/export'],

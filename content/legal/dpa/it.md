@@ -1,8 +1,8 @@
 ---
 slug: dpa
 locale: it
-version: 3
-effectiveDate: 2026-11-03
+version: 4
+effectiveDate: 2026-12-15
 translationStatus: machine-translated
 ---
 
@@ -92,7 +92,7 @@ Queste sono le misure che il Responsabile del trattamento adotta ai sensi dell'a
 
 ### 2. Controllo degli accessi
 
-- **Utenti:** accesso soltanto tramite provider di identità affermati (GitHub, Google); i cookie di sessione sono HTTP-only, `SameSite=Lax` e revocabili (“Esci da tutti i dispositivi”); le azioni sensibili richiedono un accesso recente; ogni richiesta che modifica lo stato è verificata contro la falsificazione di richieste tra siti (cross-site request forgery).
+- **Utenti:** accesso soltanto tramite provider di identità affermati (GitHub, Google) oppure, se il Titolare del trattamento configura il Single Sign-On, tramite il provider di identità proprio del Titolare del trattamento (OpenID Connect o SAML); i cookie di sessione sono HTTP-only, `SameSite=Lax` e revocabili (“Esci da tutti i dispositivi”); le azioni sensibili richiedono un accesso recente; ogni richiesta che modifica lo stato è verificata contro la falsificazione di richieste tra siti (cross-site request forgery).
 - **Autorizzazione:** l'accesso a ciascun documento è verificato a ogni richiesta in base alla sua modalità di accesso e al ruolo del membro nell'area di lavoro; la modifica in tempo reale richiede un token di breve durata limitato al documento; i link ai file scadono dopo due minuti.
 - **Operatori:** l'accesso amministrativo ai server è limitato a personale nominativamente designato, soltanto mediante chiave SSH (nessuna password, nessun accesso come root), dietro un firewall dell'host con protezione contro gli attacchi a forza bruta. Le funzioni amministrative nell'applicazione richiedono un contrassegno esplicito di amministratore e sono registrate nel registro di audit.
 
@@ -150,6 +150,7 @@ Per l'elenco aggiornato, comprensivo dell'ubicazione e del meccanismo di trasfer
 
 Questa è la **versione {{currentVersion}}**, in vigore dal **{{effectiveDate}}**.
 
+- **v4 (2026-12-15).** Gli utenti possono accedere anche tramite il provider di identità proprio del Titolare del trattamento quando l'area di lavoro utilizza il Single Sign-On (Allegato I, controllo degli accessi).
 - **v3 (2026-11-03).** Trasferimenti descritti dal punto di vista di un responsabile del trattamento svizzero (adeguatezza riconosciuta dall'UE alla Svizzera, art. 16 LPD per i trasferimenti successivi); riferimenti alla LPD accanto al GDPR; cancellazione e conservazione dei backup; procedura di audit; un Allegato I completo delle misure tecniche e organizzative.
 - **v2 (2026-10-26).** I provider IA propri dei membri (bring your own key) non sono sub-responsabili del trattamento.
 - **v1 (2026-05-04).** Prima pubblicazione.

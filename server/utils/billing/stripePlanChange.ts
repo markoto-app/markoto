@@ -62,6 +62,26 @@ export async function findLiveSubscription(
 }
 
 /**
+ * End a Pro subscription at once because its account is being deleted.
+ * Deleting the Stripe customer afterwards would end it too, but Stripe may
+ * refuse to delete a Managed Payments customer, and the subscription would
+ * then keep renewing for an account that no longer exists. No proration:
+ * the Paid Plans Terms keep paid periods unrefunded. A subscription that is
+ * already gone or ended is fine (a retried deletion); any other failure
+ * throws, so the account stays and the deletion sweep tries again.
+ */
+export async function cancelProSubscriptionNow(stripe: Stripe, stripeSubscriptionId: string): Promise<void> {
+  try {
+    await stripe.subscriptions.cancel(stripeSubscriptionId, { prorate: false, invoice_now: false })
+  } catch (e) {
+    if ((e as { code?: string })?.code === 'resource_missing') return
+    const current = await stripe.subscriptions.retrieve(stripeSubscriptionId).catch(() => null)
+    if (current && !isLiveSubscriptionStatus(current.status)) return
+    throw e
+  }
+}
+
+/**
  * How a change that costs money is paid (plan, billing period, more seats).
  *
  * - `always_invoice`: the prorated difference is invoiced and charged NOW;

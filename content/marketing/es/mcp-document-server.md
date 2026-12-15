@@ -10,7 +10,7 @@ keywords:
   - editar documentos con mcp
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Servidor MCP para agentes"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -51,8 +51,8 @@ markoto ofrece 49 herramientas. Cuáles ve un cliente depende de los permisos (*
 
 | Permiso | Herramientas |
 |---|---|
-| `documents:read` | Listar tus documentos, tus carpetas y los de un espacio de trabajo; buscar en los documentos; leer un documento, un esquema o una sección, con números de línea; leer los comentarios, el tema y el registro de actividad; contar páginas; ver las páginas maquetadas y las imágenes; exportar a Markdown o PDF |
-| `documents:write` | Crear, duplicar y mover documentos y crear carpetas; editar documentos (insertar, reemplazar y editar líneas, reemplazar todo, y mover, intercambiar, borrar o renumerar secciones), fijar el título, cambiar el tema, guardar un preajuste de tema; añadir, responder, resolver y borrar comentarios; generar una imagen dentro de un documento |
+| `documents:read` | Listar tus documentos, tus carpetas y los de un espacio de trabajo; buscar en los documentos; leer un documento, un esquema o una sección, con números de línea; leer los comentarios, el tema, el contexto del proyecto y el registro de actividad, y buscar en el registro de actividad; listar las sugerencias abiertas de un documento; contar páginas; ver las páginas maquetadas y las imágenes; exportar a Markdown o PDF |
+| `documents:write` | Crear, duplicar y mover documentos y crear carpetas; editar documentos (insertar, reemplazar y editar líneas, reemplazar todo, y mover, intercambiar, borrar o renumerar secciones), fijar el título, cambiar el tema, guardar un preajuste de tema; añadir, responder, resolver y borrar comentarios; proponer ediciones como sugerencias y aceptar o rechazar sugerencias; generar una imagen dentro de un documento |
 | `knowledge:read` | Buscar y leer los archivos de conocimiento de los espacios de trabajo a los que perteneces |
 | `web:fetch` | Buscar en la web y leer una página web |
 
@@ -73,7 +73,7 @@ Tu agente entra en el documento como un colaborador aparte. La edición aparece 
 - **Los tokens se guardan como hash.** Revoca uno en la página de Integraciones y deja de funcionar al instante. Puedes tener hasta 20.
 - **Límites de uso.** 120 llamadas a herramientas por minuto por cuenta, 300 peticiones por minuto por dirección de red y 240 por token. Generar páginas o PDF consume la misma cuota de PDF que el editor (10 por minuto); la generación de imágenes está limitada a 20 por hora. Hasta 20 conexiones abiertas por cuenta; al abrir una más se cierra la que lleva más tiempo sin usarse, y el cliente se reconecta.
 - **Plan gratuito en markoto.app.** Ahí MCP es de solo lectura: el agente puede listar, buscar y leer tus documentos, pero no cambiarlos, y el plan gratuito permite 100 llamadas a herramientas al día. El acceso de escritura y las herramientas que nos cuestan dinero por llamada (búsqueda web, lectura de páginas, maquetación, generación de imágenes) requieren un plan de pago (Pro y superiores). Una instancia autoalojada no tiene esos límites salvo que su operador los fije.
-- **La búsqueda web y la lectura de páginas** comparten la cuota del asistente integrado (de forma predeterminada, 30 por hora y 100 al día). Sus resultados los resume, del lado de markoto, tu proveedor de chat (el tuyo propio o la asignación mensual gratuita). La generación de imágenes necesita un proveedor de imágenes en tus [ajustes de proveedor de IA](/docs/ai/provider).
+- **La búsqueda web y la lectura de páginas** (Pro y superiores en markoto.app) comparten la cuota del asistente integrado: de forma predeterminada, como máximo 30 llamadas por hora y 100 al día por cuenta, algo que el operador puede cambiar. En el plan gratuito de markoto.app, el asistente integrado tiene 20 al día. Sus resultados los resume, del lado de markoto, tu proveedor de chat (el tuyo propio o la asignación mensual gratuita). La generación de imágenes necesita un proveedor de imágenes en tus [ajustes de proveedor de IA](/docs/ai/provider).
 - **El modelo de tu agente.** El razonamiento se hace en tu cliente MCP, con su propio modelo y sus propios ajustes de confirmación. markoto no te pide que confirmes las llamadas a herramientas del cliente; eso lo hace tu cliente.
 
 ## También en instancias autoalojadas

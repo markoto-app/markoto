@@ -8,7 +8,7 @@ keywords:
   - overleaf alternative markdown
   - obsidian alternative
   - typora alternative
-updated: '2026-12-14'
+updated: '2026-12-15'
 navGroup: compare
 navLabel: All comparisons
 navOrder: 0
@@ -20,7 +20,7 @@ markoto is a collaborative Markdown editor for documents that end up as pages: t
 
 ## HackMD
 
-HackMD is the more established tool for team notes, with slide mode and GitHub sync; markoto is for paged documents and PDFs, with no collaborator cap on the free plan and EU hosting.
+HackMD is the more established tool for team notes, with slide mode and GitHub sync; markoto is for paged documents and PDFs, with no cap on people editing by link, also on the free plan, and EU hosting.
 
 [markoto vs HackMD: the full comparison](/compare/hackmd)
 

@@ -10,9 +10,11 @@ content/legal/
     _meta.json           # version, effective date, authoritative locale
     en.md                # AUTHORITATIVE
     fr.md, de.md, es.md, it.md  # translations
-  dpa/
   terms/
+  paid-terms/            # Paid Plans Terms, accepted at checkout
+  dpa/
   abuse-policy/
+  imprint/               # provider identification (facts from shared/legal/entity.ts)
 ```
 
 ## Authoring rules

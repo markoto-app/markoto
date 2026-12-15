@@ -9,7 +9,7 @@ keywords:
   - alternativa a obsidian
   - alternativa a typora
 navLabel: Todas las comparativas
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -19,7 +19,7 @@ markoto es un editor Markdown colaborativo para documentos que acaban siendo pá
 
 ## HackMD
 
-HackMD es la herramienta más asentada para notas de equipo, con modo de diapositivas y sincronización con GitHub; markoto es para documentos paginados y PDF, sin tope de colaboradores en el plan gratuito y con alojamiento en la UE.
+HackMD es la herramienta más asentada para notas de equipo, con modo de diapositivas y sincronización con GitHub; markoto es para documentos paginados y PDF, sin tope de personas que editan por enlace, también en el plan gratuito, y con alojamiento en la UE.
 
 [markoto vs HackMD: la comparativa completa](/es/compare/hackmd)
 

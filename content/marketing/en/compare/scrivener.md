@@ -7,7 +7,7 @@ keywords:
   - scrivener alternative browser
   - scrivener alternative markdown
   - novel writing software comparison
-updated: '2026-11-25'
+updated: '2026-12-15'
 navGroup: compare
 navLabel: markoto vs Scrivener
 navOrder: 80
@@ -41,7 +41,7 @@ Scrivener and markoto can both hold a novel, but they are built for different pa
 - **Comments from readers.** Beta readers comment on the passages they mean, you reply and resolve, in the same document. Scrivener's own pages don't describe a feature for this; two authors merge copies of a project.
 - **Live co-writing.** Two people can write in the same document at once.
 - **A PDF that matches.** The preview shows pages as you type, and the PDF is those pages.
-- **Edit-level history.** Every change is recorded and any earlier state can be restored, not only the sections you remembered to snapshot.
+- **Edit-level history.** Every change is recorded and any earlier state can be restored, not only the sections you remembered to snapshot: 30 days back on the free plan on markoto.app, unlimited when you self-host.
 - **An AI editor you control.** It rewrites a selected passage, answers a question in a comment and answers from files you uploaded, when you ask. Every change can be undone.
 - **Price and hosting.** Free on markoto.app, hosted in the EU and operated by a Swiss company, or self-hosted.
 

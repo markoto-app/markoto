@@ -39,8 +39,8 @@ strings:
     text: Geteilte Vaults in Sync (bis zu 20 Personen); Änderungen werden beim Synchronisieren zusammengeführt, kein Live-Bearbeiten derselben Notiz
   - en: Version history
     text: Versionsverlauf
-  - en: Every edit, with a diff and restore
-    text: Jede Bearbeitung, mit Diff und Wiederherstellen
+  - en: Every edit, with a diff and restore (30 days back on the free plan)
+    text: Jede Bearbeitung, mit Diff und Wiederherstellen (30 Tage zurück im kostenlosen Tarif)
   - en: With Sync, 1 month (Standard) or 12 months (Plus)
     text: 'Mit Sync: 1 Monat (Standard) oder 12 Monate (Plus)'
   - en: Encryption

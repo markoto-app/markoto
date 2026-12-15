@@ -27,8 +27,8 @@ strings:
     text: Nicht unter den aufgeführten Funktionen
   - en: Comments and version history
     text: Kommentare und Versionsverlauf
-  - en: Comment threads; every edit with a diff and restore
-    text: Kommentar-Threads; jede Bearbeitung mit Diff und Wiederherstellen
+  - en: Comment threads; every edit with a diff and restore (30 days back on the free plan)
+    text: Kommentar-Threads; jede Bearbeitung mit Diff und Wiederherstellen (30 Tage zurück im kostenlosen Tarif)
   - en: Editing style
     text: Schreibansicht
   - en: Markdown source next to a live paged preview

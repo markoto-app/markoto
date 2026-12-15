@@ -15,9 +15,9 @@ rows:
       checked: '2026-11-04'
   - feature: People on the free plan
     markoto:
-      value: No collaborator limit; anyone with the link can join
-      source: /docs/sharing
-      checked: '2026-11-04'
+      value: Up to 3 people per workspace; no limit on people editing by link
+      source: /docs/plans/limits
+      checked: '2026-12-15'
     competitor:
       value: Up to 3 teammates and 3 invitees
       source: https://hackmd.io/pricing
@@ -51,9 +51,9 @@ rows:
       checked: '2026-11-04'
   - feature: Version history
     markoto:
-      value: Every edit, with a diff and restore
+      value: Every edit, with a diff and restore (30 days back on the free plan)
       source: /docs/import-export
-      checked: '2026-11-04'
+      checked: '2026-12-15'
     competitor:
       value: Last 10 versions on Free; unlimited on Prime
       source: https://hackmd.io/pricing

@@ -11,7 +11,7 @@ keywords:
   - markdown a pdf con números de página
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Markdown a PDF"
-updated: '2026-12-14'
+updated: '2026-12-15'
 howTo:
   name: "Convertir Markdown a PDF con markoto"
   steps:
@@ -96,7 +96,7 @@ Más en la documentación (en inglés): [elegir un tema](/docs/themes/pick-a-the
 
 ## ¿Ya tienes un archivo .md?
 
-Crea un documento, elige **Archivo › Importar** y selecciona el archivo. Los archivos Markdown de hasta 10 MB se cargan tal cual. Los archivos Word (.docx), PDF, PowerPoint, Excel, HTML y EPUB (hasta 10 MB en el plan gratuito de markoto.app, hasta 50 MB si lo autoalojas) se convierten antes a Markdown. Después, pasa el md a PDF con **Archivo › Exportar › PDF**.
+Crea un documento, elige **Archivo › Importar** y selecciona el archivo. Los archivos Markdown de hasta 10 MB se cargan tal cual. Los archivos Word (.docx), PDF, PowerPoint, Excel, HTML y EPUB (hasta 10 MB en el plan gratuito de markoto.app, hasta 50 MB en sus planes de pago y si lo autoalojas) se convierten antes a Markdown. Después, pasa el md a PDF con **Archivo › Exportar › PDF**.
 
 ::flow-strip{id="import-existing-document" frames="11" caption="Un archivo importado en el editor, con la vista previa paginada al lado."}
 ::

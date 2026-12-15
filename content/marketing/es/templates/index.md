@@ -10,7 +10,7 @@ keywords:
   - plantilla currículum markdown
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Todas las plantillas"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -18,7 +18,7 @@ reviewed: true
 
 La mayoría de las plantillas Markdown son un archivo de encabezados que copias en tu editor. Estas vienen con la página incluida: cada una se abre como un documento de markoto con un tema, así que la vista previa muestra cómo se imprimirá y el PDF sale igual.
 
-Todas las plantillas están también en el diálogo de nuevo documento, como una imagen de su primera página. **Usar esta plantilla**, en cada página, abre ese diálogo con la plantilla seleccionada y con su tema; tú solo añades un título. Todas las plantillas están escritas en español, inglés, alemán, francés e italiano; el currículum y el informe, también en japonés y chino. Elige el idioma en el diálogo.
+Todas las plantillas están también en el diálogo de nuevo documento, como una imagen de su primera página. **Usar esta plantilla**, en cada página, abre ese diálogo con la plantilla seleccionada y con su tema; tú solo añades un título. Todas las plantillas están escritas en español, inglés, alemán, francés e italiano; el currículum, el informe y la demo de markoto, también en japonés y chino. Elige el idioma en el diálogo.
 
 ::template-cards
 ---

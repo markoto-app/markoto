@@ -10,7 +10,7 @@ keywords:
   - modello curriculum markdown
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Tutti i modelli"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -18,7 +18,7 @@ reviewed: true
 
 La maggior parte dei modelli Markdown è un file di titoli da copiare nel tuo editor. Questi arrivano già impaginati: ognuno si apre come documento markoto con un tema, quindi l'anteprima mostra come verrà stampato e il PDF è identico.
 
-Ogni modello è anche nella finestra del nuovo documento, come immagine della sua prima pagina. **Usa questo modello**, in ciascuna pagina, apre quella finestra con il modello selezionato e con il suo tema; tu aggiungi solo un titolo. Tutti i modelli sono scritti in inglese, tedesco, francese, spagnolo e italiano; il curriculum e il report anche in giapponese e cinese. Scegli la lingua nella finestra.
+Ogni modello è anche nella finestra del nuovo documento, come immagine della sua prima pagina. **Usa questo modello**, in ciascuna pagina, apre quella finestra con il modello selezionato e con il suo tema; tu aggiungi solo un titolo. Tutti i modelli sono scritti in inglese, tedesco, francese, spagnolo e italiano; il curriculum, il report e la demo di markoto anche in giapponese e cinese. Scegli la lingua nella finestra.
 
 ::template-cards
 ---

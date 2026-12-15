@@ -11,7 +11,7 @@ keywords:
 navGroup: compare
 navLabel: markoto vs Google Docs
 navOrder: 40
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -43,7 +43,7 @@ Google Docs e markoto sono entrambi editor online in cui più persone scrivono l
 - **Formule e diagrammi nel testo.** Formule in sintassi LaTeX (KaTeX), diagrammi Mermaid, note a piè di pagina, avvisi e un sommario, scritti in Markdown.
 - **Self-hosting.** markoto si installa gratis sul tuo server. Google Docs è disponibile solo come servizio cloud di Google.
 - **Dati nell'UE nel piano gratuito.** markoto.app conserva i documenti presso OVHcloud in Francia. In Google Workspace, scegliere l'Europa per i dati conservati (Data Regions) richiede Business Standard o un'edizione superiore.
-- **Modalità Suggerimento, in Markdown.** Come Google Docs, markoto permette di proporre modifiche che altri accettano o rifiutano, e un proprietario può richiedere i suggerimenti. Ogni versione viene inoltre conservata, con le differenze e un pulsante di ripristino.
+- **Modalità Suggerimento, in Markdown.** Come Google Docs, markoto permette di proporre modifiche che altri accettano o rifiutano, e un proprietario può richiedere i suggerimenti. Ogni versione viene inoltre conservata, con le differenze e un pulsante di ripristino (fino a 30 giorni indietro nel piano gratuito di markoto.app).
 - **Nessun account necessario.** Puoi scrivere e condividere un documento markoto senza accedere.
 - **IA con il tuo provider.** L'assistente di markoto funziona con il tuo provider IA (o con un modello locale in self-hosting), oppure con una piccola quota gratuita su markoto.app. Gemini in Docs richiede un piano Google idoneo.
 

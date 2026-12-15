@@ -229,7 +229,7 @@
       "content-type-mismatch": "El archivo subido no tiene el tipo esperado.",
       "editor-required": "Solo los administradores y editores pueden cambiar la base de conocimiento.",
       "empty-upload": "El archivo subido está vacío.",
-      "file-too-large": "El archivo es demasiado grande (como máximo {maxMb} MB).",
+      "file-too-large": "El archivo es demasiado grande (como máximo {limit}).",
       "invalid-key": "La clave de almacenamiento no pertenece a la base de conocimiento de este espacio de trabajo.",
       "key-mismatch": "knowledgeId debe coincidir con s3Key.",
       "not-found": "No se ha encontrado el archivo de conocimiento.",
@@ -238,9 +238,9 @@
       "too-many-pending": "Hay demasiadas subidas pendientes. Inténtalo de nuevo en un momento.",
       "unsupported-format": "Formato no compatible: .{ext}. Permitidos: {allowed}.",
       "upload-not-found": "No se ha encontrado la subida. Solicita una nueva subida e inténtalo de nuevo.",
-      "user-bytes-cap": "Has alcanzado tu límite de almacenamiento de conocimiento ({maxMb} MB).",
+      "user-bytes-cap": "Has alcanzado tu límite de almacenamiento de conocimiento ({limit}).",
       "user-file-cap": "Has alcanzado tu límite de subidas de conocimiento ({max} archivos).",
-      "workspace-bytes-cap": "Este espacio de trabajo ha alcanzado su límite de almacenamiento de conocimiento ({maxMb} MB).",
+      "workspace-bytes-cap": "Este espacio de trabajo ha alcanzado su límite de almacenamiento de conocimiento ({limit}).",
       "workspace-file-cap": "Este espacio de trabajo ha alcanzado su límite de archivos de conocimiento ({max} archivos)."
     },
     "legal": {

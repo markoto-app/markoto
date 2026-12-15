@@ -11,7 +11,7 @@ keywords:
 navGroup: compare
 navLabel: markoto vs. Scrivener
 navOrder: 80
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -43,7 +43,7 @@ In Scrivener und in markoto kannst du einen Roman schreiben, aber sie sind für 
 - **Kommentare von Leserinnen und Lesern.** Testleserinnen und Testleser kommentieren die Textstellen, die sie meinen, du antwortest und löst die Kommentare auf, im selben Dokument. Auf den Seiten von Scrivener selbst ist dafür keine Funktion beschrieben; zwei Schreibende führen Kopien eines Projekts zusammen.
 - **Gemeinsames Schreiben in Echtzeit.** Zwei Personen können gleichzeitig im selben Dokument schreiben.
 - **Ein PDF, das der Vorschau entspricht.** Die Vorschau zeigt beim Tippen Seiten, und das PDF besteht aus genau diesen Seiten.
-- **Verlauf jeder einzelnen Änderung.** Jede Änderung wird aufgezeichnet, und jeder frühere Stand lässt sich wiederherstellen, nicht nur die Abschnitte, für die du an einen Schnappschuss gedacht hast.
+- **Verlauf jeder einzelnen Änderung.** Jede Änderung wird aufgezeichnet, und jeder frühere Stand lässt sich wiederherstellen, nicht nur die Abschnitte, für die du an einen Schnappschuss gedacht hast: 30 Tage zurück im kostenlosen Tarif auf markoto.app, unbegrenzt, wenn du selbst hostest.
 - **Ein KI-Lektorat, das du steuerst.** Die KI schreibt eine markierte Textstelle um, beantwortet eine Frage in einem Kommentar und antwortet anhand von Dateien, die du hochgeladen hast, jeweils nur, wenn du sie darum bittest. Jede Änderung lässt sich rückgängig machen.
 - **Preis und Hosting.** Kostenlos auf markoto.app, in der EU gehostet und von einem Schweizer Unternehmen betrieben, oder selbst gehostet.
 

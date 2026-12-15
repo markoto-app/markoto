@@ -260,7 +260,10 @@ export const PROCESSING_PURPOSES: readonly ProcessingPurpose[] = [
   // No `product_analytics` / `session_replay` purposes: no such script is
   // loaded, so listing them would be a false disclosure.
   {
-    // Paid-plans waitlist (hosted SaaS while billing is off). Opt-in via
+    // Paid-plans waitlist: exists only while paid plans are announced as
+    // coming soon and not yet sold (`isWaitlistOpen()`); `registryView.ts`
+    // hides the row otherwise. Rows already collected are still deleted on
+    // the schedule below. Opt-in via
     // an unticked checkbox + double opt-in email. Retention: until the
     // person unsubscribes (one-click link in the confirmation email;
     // deletes the row), or until their launch email for paid plans went
@@ -340,13 +343,18 @@ export const PROCESSING_PURPOSES: readonly ProcessingPurpose[] = [
   {
     // Cookieless page analytics: a self-hosted Umami on our own servers
     // (no third party). Counted: page views of the public pages (never
-    // documents or published pages), the conversion events of
-    // shared/analytics/events.ts and the UTM parameters of the landing URL.
+    // documents), the conversion events of shared/analytics/events.ts and
+    // the UTM parameters of the landing URL. Published pages carry no
+    // script: the server adds one to an aggregate `published_page_view`
+    // count per view (server/utils/analytics/serverEvent.ts), with no
+    // visitor address, user agent, referrer or page, and regardless of
+    // Global Privacy Control / Do Not Track since nothing about the visitor
+    // is sent.
     // Umami derives country / region / city, browser, OS and device type
     // from the request and forms a visitor hash of IP + user agent with a
     // salt that changes daily; the IP address itself is never stored.
     // Nothing is stored in the browser. Global Privacy Control / Do Not
-    // Track switch it off. Deleted after 13 months by the app's
+    // Track switch off the browser-side counting. Deleted after 13 months by the app's
     // `analytics-retention-sweep`. Shown only where analytics is on.
     id: 'web_analytics',
     label: 'Visitor statistics of the public pages (cookieless)',
@@ -389,6 +397,32 @@ export const PROCESSING_PURPOSES: readonly ProcessingPurpose[] = [
     dataCategories: ['ad_click_id', 'conversion_kind', 'conversion_time', 'account_id_if_signed_in'],
     retention: 90,
     subProcessors: ['ovh_postgres', 'google_ads']
+  },
+  {
+    // Personal access tokens for the MCP interface (`mcp_personal_tokens`):
+    // the name the user gave a token, its scopes, when it was created, last
+    // used, expires or was revoked, and a SHA-256 hash of the token (the
+    // token itself is shown once and never stored). Revoking keeps the row
+    // (so its sessions stay attributable); everything goes with the account.
+    id: 'mcp_personal_tokens',
+    label: 'Personal access tokens for AI clients (MCP)',
+    basis: 'contract',
+    dataCategories: ['token_name', 'token_scopes', 'token_hash', 'token_dates'],
+    retention: 'until_deletion',
+    subProcessors: ['ovh_postgres']
+  },
+  {
+    // One row per MCP client connection (`mcp_sessions`): which token,
+    // the client's name ("Claude Desktop"), the user agent of its first
+    // request, start and last activity. Lets the activity log name the
+    // person and client behind an MCP edit. `mcp-sessions-sweep` deletes a
+    // session 90 days after its last activity; with the account at once.
+    id: 'mcp_sessions',
+    label: 'Connections of AI clients over MCP',
+    basis: 'contract',
+    dataCategories: ['mcp_client_name', 'user_agent', 'session_times', 'token_reference'],
+    retention: 90,
+    subProcessors: ['ovh_postgres']
   },
   {
     id: 'error_monitoring',

@@ -39,8 +39,8 @@ strings:
     text: Coffres partagés dans Sync (jusqu'à 20 personnes) ; les modifications sont fusionnées à la synchronisation, pas de coédition en direct d'une note
   - en: Version history
     text: Historique des versions
-  - en: Every edit, with a diff and restore
-    text: Chaque modification, avec diff et restauration
+  - en: Every edit, with a diff and restore (30 days back on the free plan)
+    text: Chaque modification, avec diff et restauration (jusqu'à 30 jours en arrière avec le forfait gratuit)
   - en: With Sync, 1 month (Standard) or 12 months (Plus)
     text: Avec Sync, 1 mois (Standard) ou 12 mois (Plus)
   - en: Encryption

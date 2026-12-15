@@ -10,7 +10,7 @@ keywords:
   - alternative google docs
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Édition collaborative"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -47,7 +47,7 @@ captions:
 
 ## Chaque modification, avec son diff
 
-L'onglet Activité liste chaque modification avec son auteur, sa date et le nombre de lignes modifiées. Ouvrez une entrée pour voir le diff. Les commentaires, les changements de titre et de thème et les modifications de l'IA figurent dans la même liste. **Restaurer** remet le document, pour tout le monde, dans l'état où il était juste avant une modification. La restauration figure elle aussi dans la liste : elle peut donc être annulée à son tour.
+L'onglet Activité liste chaque modification avec son auteur, sa date et le nombre de lignes modifiées. Ouvrez une entrée pour voir le diff. Les commentaires, les changements de titre et de thème et les modifications de l'IA figurent dans la même liste. **Restaurer** remet le document, pour tout le monde, dans l'état où il était juste avant une modification. La restauration figure elle aussi dans la liste : elle peut donc être annulée à son tour. Avec le forfait gratuit de markoto.app, l'onglet Activité remonte jusqu'à 30 jours en arrière ; les forfaits payants et les instances auto-hébergées n'ont pas de limite.
 
 ::flow-strip{id="see-what-changed-in-past-edits" frames="05" caption="Une entrée de l'onglet Activité, ouverte sur son diff : lignes ajoutées en vert, lignes supprimées en rouge."}
 ::
@@ -93,11 +93,11 @@ items:
   - q: La collaboration en temps réel est-elle gratuite ?
     a: Oui. La coédition en direct, les commentaires et l'historique font partie du forfait gratuit de markoto.app, et les documents anonymes peuvent être modifiés à plusieurs sans compte.
   - q: Combien de personnes peuvent modifier un document en même temps ?
-    a: Le nombre de collaborateurs par document n'est pas limité. Toute personne disposant d'un lien de modification, ou ayant le rôle d'éditeur dans l'espace de travail, peut participer.
+    a: Le nombre de collaborateurs par document n'est pas limité. Toute personne disposant d'un lien de modification, ou ayant le rôle d'éditeur dans l'espace de travail, peut participer. Avec le forfait gratuit de markoto.app, un espace de travail accueille jusqu'à 3 personnes (membres et invitations en attente) ; les forfaits payants en autorisent davantage, et une instance auto-hébergée n'a pas cette limite.
   - q: Les collaborateurs ont-ils besoin d'un compte ?
     a: Pas pour un document partagé par un lien de modification ou de lecture. Pour rejoindre un espace de travail, il faut un compte associé à l'adresse e-mail invitée.
   - q: Puis-je voir qui a modifié quoi ?
-    a: Oui. L'onglet Activité liste chaque modification avec son auteur et sa date, affiche le diff et peut remettre le document dans l'état où il était avant n'importe quelle modification.
+    a: Oui. L'onglet Activité liste chaque modification avec son auteur et sa date, affiche le diff et peut remettre le document dans l'état où il était avant n'importe quelle modification (jusqu'à 30 jours en arrière avec le forfait gratuit de markoto.app).
   - q: Existe-t-il un mode suggestion ou un suivi des modifications ?
     a: Oui. En mode Suggestion, vos modifications apparaissent comme des propositions, et les personnes qui modifient le document acceptent ou rejettent chacune d'elles. Le propriétaire peut aussi demander que tout le monde suggère au lieu de modifier. L'historique conserve en outre chaque version : toute modification peut être relue et annulée après coup.
   - q: Pouvons-nous l'héberger nous-mêmes ?

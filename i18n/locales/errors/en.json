@@ -229,7 +229,7 @@
       "content-type-mismatch": "The uploaded file does not have the expected type.",
       "editor-required": "Only admins and editors can change the knowledge base.",
       "empty-upload": "The uploaded file is empty.",
-      "file-too-large": "The file is too large (at most {maxMb} MB).",
+      "file-too-large": "The file is too large (at most {limit}).",
       "invalid-key": "The storage key does not belong to this workspace's knowledge base.",
       "key-mismatch": "knowledgeId must match the s3Key.",
       "not-found": "Knowledge file not found.",
@@ -238,9 +238,9 @@
       "too-many-pending": "Too many uploads are pending. Try again in a moment.",
       "unsupported-format": "Unsupported format: .{ext}. Allowed: {allowed}.",
       "upload-not-found": "Upload not found. Request a new upload and try again.",
-      "user-bytes-cap": "You've reached your knowledge storage limit ({maxMb} MB).",
+      "user-bytes-cap": "You've reached your knowledge storage limit ({limit}).",
       "user-file-cap": "You've reached your knowledge upload limit ({max} files).",
-      "workspace-bytes-cap": "This workspace has reached its knowledge storage limit ({maxMb} MB).",
+      "workspace-bytes-cap": "This workspace has reached its knowledge storage limit ({limit}).",
       "workspace-file-cap": "This workspace has reached its knowledge file limit ({max} files)."
     },
     "legal": {

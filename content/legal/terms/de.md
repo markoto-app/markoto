@@ -1,14 +1,14 @@
 ---
 slug: terms
 locale: de
-version: 4
-effectiveDate: 2026-11-17
+version: 5
+effectiveDate: 2026-12-15
 translationStatus: machine-translated
 ---
 
 # Nutzungsbedingungen
 
-> **Kurz gesagt:** markoto ist ein kostenloser Dienst und wird so bereitgestellt, wie er ist. Du musst mindestens 16 Jahre alt sein. Nutze den Dienst rechtmässig und halte die Regeln zur zulässigen Nutzung in §6 ein. Dokumente, die du ohne Konto erstellst, kann jede Person mit dem Link öffnen und bearbeiten; sie werden nach 30 Tagen ohne Bearbeitung gelöscht und können nur von dem Browser gelöscht werden, mit dem sie erstellt wurden. An KI-Ausgaben, die für dich erzeugt werden, beanspruchen wir keine Rechte; prüfe sie, bevor du dich darauf verlässt. Wenn du deinen eigenen KI-Anbieter anbindest, trägst du dessen Kosten. Wir können Inhalte entfernen oder Konten sperren, die gegen diese Bedingungen verstossen, und nennen dir die Gründe, wenn wir dich erreichen können.
+> **Kurz gesagt:** markoto hat einen kostenlosen Tarif, der so bereitgestellt wird, wie er ist, und kostenpflichtige Tarife, die du nach unseren Bedingungen für kostenpflichtige Tarife bei Link, einem Unternehmen von Stripe, kaufst. Du musst mindestens 16 Jahre alt sein. Nutze den Dienst rechtmässig und halte die Regeln zur zulässigen Nutzung in §6 ein. Dokumente, die du ohne Konto erstellst, kann jede Person mit dem Link öffnen und bearbeiten; sie werden nach 30 Tagen ohne Bearbeitung gelöscht und können nur von dem Browser gelöscht werden, mit dem sie erstellt wurden. An KI-Ausgaben, die für dich erzeugt werden, beanspruchen wir keine Rechte; prüfe sie, bevor du dich darauf verlässt. Wenn du deinen eigenen KI-Anbieter anbindest, trägst du dessen Kosten. Wir können Inhalte entfernen oder Konten sperren, die gegen diese Bedingungen verstossen, und nennen dir die Gründe, wenn wir dich erreichen können.
 
 **Inhalt**
 
@@ -24,15 +24,15 @@ markoto ist ein kollaborativer Markdown-Editor, betrieben von **{{controllerName
 - **Sanktionen.** Du darfst markoto nicht nutzen, wenn du dich in einem Land oder einer Region aufhältst oder dort deinen gewöhnlichen Aufenthalt hast, das oder die umfassenden Sanktionen der Schweiz, der EU oder der UNO unterliegt, oder wenn du auf einer Sanktionsliste der Schweiz (SECO), der EU, der UNO oder der USA aufgeführt bist oder im Auftrag einer gelisteten Person handelst.
 - **Geschäftliche Nutzung und Konsumentinnen und Konsumenten.** Wenn du markoto für eine Organisation oder für deine gewerbliche oder berufliche Tätigkeit nutzt (auch als selbständig erwerbende Person), handelst du als **geschäftliche Nutzende**. Wenn du markoto für eine Organisation nutzt, bestätigst du, dass du diese an diese Bedingungen binden darfst. Wenn du markoto für private Zwecke nutzt, bist du **Konsumentin oder Konsument**.
 - **Eine Person pro Konto.** Ein Konto gehört einer natürlichen Person. Teile keine Konten oder Anmeldedaten, und erstelle nicht mehrere Konten, um Limiten oder eine Sperre zu umgehen.
-- **Sicherheit der Anmeldung.** Du meldest dich über einen Anbieter wie GitHub oder Google an. Schütze dieses Konto, zum Beispiel mit einer Zwei-Faktor-Authentifizierung, und informiere uns unter **{{privacyContactEmail}}**, wenn du vermutest, dass jemand anderes auf dein markoto-Konto zugegriffen hat.
+- **Sicherheit der Anmeldung.** Du meldest dich über einen Anbieter wie GitHub oder Google an, oder über das Single Sign-on deiner Organisation, wenn dein Workspace es verwendet. Schütze dieses Konto, zum Beispiel mit einer Zwei-Faktor-Authentifizierung, und informiere uns unter **{{privacyContactEmail}}**, wenn du vermutest, dass jemand anderes auf dein markoto-Konto zugegriffen hat.
 
-## 3. Kostenloser Dienst, faire Nutzung und Limiten
+## 3. Kostenloser Tarif, kostenpflichtige Tarife, faire Nutzung und Limiten
 
-Du kannst markoto kostenlos nutzen. Kostenpflichtige Tarife und zusätzliche KI-Punkte sind optional; solange sie auf markoto.app nicht angeboten werden, gelten keine Zahlungsbedingungen.
+Du kannst markoto mit dem kostenlosen Tarif kostenlos nutzen. Kostenpflichtige Tarife sind optional; du bezahlst nur, was du kaufst.
 
 Damit der Dienst für alle verfügbar bleibt, wenden wir Ratenbegrenzungen und Nutzungslimiten an, zum Beispiel für das Erstellen von Dokumenten, die KI-Nutzung, den Speicher der Wissensdatenbank, den Bildspeicher, die Anzahl der Workspaces, die du besitzen kannst, sowie für Websuche und Seitenabruf durch die KI. Diese Limiten können sich ändern. Versuche nicht, sie zu umgehen.
 
-Wenn wir sie anbieten, werden kostenpflichtige Tarife (Pro, Team und Business) und zusätzliche KI-Punkte über **Link** (Sold through Link, LLC, ein Unternehmen von Stripe) verkauft, das als Wiederverkäuferin und Merchant of Record auftritt: Link zieht die Zahlung ein, erhebt und entrichtet die anfallende MWST oder Verkaufssteuer, stellt die Rechnung aus und entscheidet über Rückerstattungen, und für den Kauf gelten die Käuferbedingungen von Link ([link.com/terms](https://link.com/terms)). Unsere Bedingungen für kostenpflichtige Tarife ([/legal/paid-terms](/legal/paid-terms)), die du vor dem Kauf akzeptierst, legen fest, was ein Tarif umfasst, wie er sich verlängert und wie du ihn kündigst. Wir erbringen den Dienst, den du kaufst. Nichts, was du kostenlos genutzt hast, wird dir rückwirkend in Rechnung gestellt.
+Kostenpflichtige Tarife (Pro, Team und Business) und, wo wir sie anbieten, Pakete zusätzlicher KI-Punkte werden über **Link** (Sold through Link, LLC, ein Unternehmen von Stripe) verkauft, das als Wiederverkäuferin und Merchant of Record auftritt: Link zieht die Zahlung ein, erhebt und entrichtet die anfallende MWST oder Verkaufssteuer, stellt die Rechnung aus und entscheidet über Rückerstattungen, und für den Kauf gelten die Käuferbedingungen von Link ([link.com/terms](https://link.com/terms)). Unsere Bedingungen für kostenpflichtige Tarife ([/legal/paid-terms](/legal/paid-terms)), die du vor dem Kauf akzeptierst, legen fest, was ein Tarif umfasst, wie er sich verlängert und wie du ihn kündigst. Wir erbringen den Dienst, den du kaufst. Nichts, was du kostenlos genutzt hast, wird dir rückwirkend in Rechnung gestellt.
 
 ## 4. Anonyme Dokumente
 
@@ -100,7 +100,7 @@ Wenn du unsicher bist, ob etwas erlaubt ist, schreibe an **{{abuseContactEmail}}
 
 ### Kostenloses KI-Kontingent
 
-Wenn du angemeldet bist und für den Schreibassistenten keinen eigenen Anbieter angebunden hast, kannst du ihn im Rahmen eines kostenlosen monatlichen Kontingents nutzen:
+Wenn du mit dem kostenlosen Tarif angemeldet bist und für den Schreibassistenten keinen eigenen Anbieter angebunden hast, kannst du ihn im Rahmen eines kostenlosen monatlichen Kontingents nutzen (kostenpflichtige Tarife haben stattdessen ein monatliches KI-Budget nach den Bedingungen für kostenpflichtige Tarife):
 
 - Das Kontingent läuft auf KI-Modellen, die Mistral AI in der EU bereitstellt; die Datenschutzerklärung nennt die aktuellen Modelle.
 - Jedes Konto hat ein monatliches Limit, und alle kostenlosen Konten teilen sich einen monatlichen Topf. Das Kontingent steht nur zur Verfügung, solange der Topf dieses Monats reicht; beide werden zu Beginn jedes Monats zurückgesetzt. Nicht genutztes Kontingent verfällt und hat keinen Geldwert.
@@ -131,7 +131,7 @@ Dieser Abschnitt beschreibt, wie wir mit Inhalten umgehen, die rechtswidrig sein
 
 ## 9. Verfügbarkeit, Änderungen und Beta-Funktionen
 
-Wir bemühen uns, markoto verfügbar zu halten, garantieren aber weder Verfügbarkeit noch Reaktionszeiten noch Support. Wartungsarbeiten können den Dienst kurzzeitig unterbrechen. Bewahre von allem Wichtigen eine eigene Kopie auf: du kannst Dokumente jederzeit als Markdown herunterladen und deine Daten exportieren.
+Wir bemühen uns, markoto verfügbar zu halten, garantieren aber weder Verfügbarkeit noch Reaktionszeiten noch Support. Das gilt für jeden Tarif, kostenlos oder kostenpflichtig, sofern die Bedingungen für kostenpflichtige Tarife nichts anderes vorsehen. Wartungsarbeiten können den Dienst kurzzeitig unterbrechen. Bewahre von allem Wichtigen eine eigene Kopie auf: du kannst Dokumente jederzeit als Markdown herunterladen und deine Daten exportieren.
 
 Einige Funktionen sind als **Beta** oder experimentell gekennzeichnet. Sie können unvollständig sein, sich ohne Vorankündigung ändern oder zurückgezogen werden.
 
@@ -139,12 +139,14 @@ Wir können Funktionen oder den gesamten Dienst ändern, einschränken oder eins
 
 ## 10. Gewährleistung
 
-markoto ist kostenlos und wird **„wie besehen“ und „wie verfügbar“** bereitgestellt. Soweit gesetzlich zulässig, geben wir keine ausdrücklichen oder stillschweigenden Gewährleistungen ab, zum Beispiel dafür, dass der Dienst unterbrechungs- oder fehlerfrei ist, dass Daten nie verloren gehen oder dass er sich für einen bestimmten Zweck eignet. Zwingende Gewährleistungsrechte, die dir als Konsumentin oder Konsument zustehen, bleiben unberührt.
+markoto wird **„wie besehen“ und „wie verfügbar“** bereitgestellt. Was ein kostenpflichtiger Tarif umfasst, legen die Bedingungen für kostenpflichtige Tarife fest. Darüber hinaus und soweit gesetzlich zulässig geben wir keine ausdrücklichen oder stillschweigenden Gewährleistungen ab, zum Beispiel dafür, dass der Dienst unterbrechungs- oder fehlerfrei ist, dass Daten nie verloren gehen oder dass er sich für einen bestimmten Zweck eignet. Zwingende Gewährleistungsrechte, die dir als Konsumentin oder Konsument zustehen, bleiben unberührt.
 
 ## 11. Haftung
 
 - Wir haften unbeschränkt für Schäden, die vorsätzlich oder grob fahrlässig verursacht wurden, für die Verletzung von Leben, Körper oder Gesundheit und dort, wo zwingendes Recht (etwa das Produkthaftungsrecht) dies verlangt.
-- Für leicht fahrlässig verursachte Schäden ist unsere Haftung ausgeschlossen, soweit das Gesetz dies zulässt. Wo sie nicht ausgeschlossen werden kann, ist sie auf vorhersehbare, für einen kostenlosen Dienst dieser Art typische Schäden beschränkt, und insgesamt auf **CHF 100** pro Person für alle in einem Kalenderjahr entstehenden Ansprüche.
+- Für leicht fahrlässig verursachte Schäden ist unsere Haftung ausgeschlossen, soweit das Gesetz dies zulässt. Wo sie nicht ausgeschlossen werden kann, ist sie auf vorhersehbare, für einen Dienst dieser Art typische Schäden beschränkt, und insgesamt:
+  - beim kostenlosen Tarif auf **CHF 100** pro Person für alle in einem Kalenderjahr entstehenden Ansprüche;
+  - bei einem kostenpflichtigen Tarif auf die Gebühren, die für diesen Tarif in den 12 Monaten vor dem Ereignis bezahlt wurden, aus dem der Anspruch entsteht, mindestens aber auf **CHF 100**.
 - Wir haften nicht für Dienste Dritter, die du zusammen mit markoto nutzt, einschliesslich KI-Anbietern, die du selbst anbindest, und nicht für Inhalte, die andere Nutzende erstellen.
 - Diese Beschränkungen schützen auch unsere Mitarbeitenden und Hilfspersonen.
 - Wenn du Konsumentin oder Konsument bist, schränkt nichts in diesen Bedingungen die Rechte ein, die dir das zwingende Konsumentenschutzrecht des Landes deines gewöhnlichen Aufenthalts gewährt.
@@ -183,6 +185,7 @@ Wir können diese Bedingungen ändern, zum Beispiel um neue Funktionen oder rech
 
 Dies ist **Version {{currentVersion}}**, gültig ab **{{effectiveDate}}**.
 
+- **v5 (2026-12-15).** markoto hat einen kostenlosen Tarif und kostenpflichtige Tarife, die auf markoto.app angeboten und über Link verkauft werden; Pakete zusätzlicher KI-Punkte nur, wo wir sie anbieten (§3). Die Haftung für leichte Fahrlässigkeit ist bei einem kostenpflichtigen Tarif auf die Gebühren beschränkt, die dafür in den 12 Monaten vor dem Ereignis bezahlt wurden, aus dem der Anspruch entsteht, mindestens CHF 100; beim kostenlosen Tarif bleibt die Obergrenze von CHF 100 pro Person und Kalenderjahr (§11). Keine garantierte Verfügbarkeit, keine garantierten Reaktionszeiten und kein garantierter Support bei irgendeinem Tarif, sofern die Bedingungen für kostenpflichtige Tarife nichts anderes vorsehen (§9, §10). Anmeldung über das Single Sign-on deiner Organisation (§2). Das kostenlose KI-Kontingent gilt für den kostenlosen Tarif (§7).
 - **v4 (2026-11-17).** Kostenpflichtige Tarife und zusätzliche KI-Punkte werden, sobald sie angeboten werden, über Link (Sold through Link, LLC, ein Unternehmen von Stripe) als Wiederverkäuferin und Merchant of Record verkauft, nach den Käuferbedingungen von Link und unseren Bedingungen für kostenpflichtige Tarife (§3).
 - **v3 (2026-11-03).** Anonyme Dokumente (Bot-Prüfung, Akzeptieren der Bedingungen, Löschung 30 Tage nach der letzten Bearbeitung, Löschung nur durch den erstellenden Browser); ein vollständiger Abschnitt zur zulässigen Nutzung; Moderation von Inhalten und Behandlung von Beschwerden nach dem Digital Services Act; Altersgrenze von 16 Jahren überall; Sanktionen und eine Person pro Konto; Eigentum, Genauigkeit und Transparenz von KI-Ausgaben; Beta-Funktionen; neue Haftungsklausel mit fester Obergrenze, Freistellung für geschäftliche Nutzende, Gerichtsstand; Ankündigung von Änderungen 30 Tage im Voraus; allgemeine Bestimmungen. Kostenloses KI-Kontingent für angemeldete Nutzerinnen und Nutzer im Rahmen eines monatlichen Limits pro Konto und eines gemeinsamen Monatstopfs, ohne Gewähr (§7).
 - **v2 (2026-10-26).** An den ausschliesslich kostenlosen Dienst angepasst: keine kostenpflichtigen Tarife oder Zahlungsbedingungen in Kraft, faire Nutzung und Limiten, Bereinigung anonymer Dokumente, Pflichten bei Anbindung eines eigenen KI-Anbieters, Klauseln zu „wie besehen“ und zur Einstellung des Dienstes.

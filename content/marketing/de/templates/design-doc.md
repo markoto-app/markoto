@@ -10,7 +10,7 @@ keywords:
   - rfc template markdown
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Design-Doc-Vorlage"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -99,7 +99,7 @@ Die Hinweise unter den Überschriften sind Markdown-Kommentare: im Editor und f�
 
 - **Kommentare zu einer Textstelle.** Reviewer markieren einen Satz und kommentieren ihn; du antwortest oder löst den Kommentar an derselben Stelle auf. Die Kommentare bleiben am Text, auch wenn er sich ändert.
 - **Gleichzeitig bearbeiten.** Mehrere Autorinnen und Autoren schreiben zur selben Zeit und sehen die Cursor der anderen.
-- **Verlauf.** Das Aktivitätsprotokoll zeigt, wer was wann geändert hat, und jeder frühere Stand lässt sich wiederherstellen.
+- **Verlauf.** Das Aktivitätsprotokoll zeigt, wer was wann geändert hat, und jeder frühere Stand lässt sich wiederherstellen. Im kostenlosen Tarif von markoto.app reicht der Verlauf 30 Tage zurück; eine selbst gehostete Installation hat keine Begrenzung.
 - **Code und Diagramme.** Codeblöcke mit Syntaxhervorhebung, dazu Mermaid für Flussdiagramme, Sequenzdiagramme und mehr, gezeichnet direkt auf der Seite.
 - **PDF.** Exportiere ein PDF mit Seiten für das Review-Meeting oder fürs Archiv.
 

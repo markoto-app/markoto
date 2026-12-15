@@ -11,8 +11,8 @@ strings:
     text: Gratis; Prime 5 $ por puesto al mes, con facturación anual
   - en: People on the free plan
     text: Personas en el plan gratuito
-  - en: No collaborator limit; anyone with the link can join
-    text: Sin límite de colaboradores; cualquiera con el enlace puede unirse
+  - en: Up to 3 people per workspace; no limit on people editing by link
+    text: Hasta 3 personas por espacio de trabajo; sin límite de personas que editan por enlace
   - en: Up to 3 teammates and 3 invitees
     text: Hasta 3 compañeros de equipo y 3 invitados
   - en: Real-time co-editing
@@ -25,8 +25,8 @@ strings:
     text: '«Suggest edit» (beta)'
   - en: Version history
     text: Historial de versiones
-  - en: Every edit, with a diff and restore
-    text: Cada edición, con diferencias y restauración
+  - en: Every edit, with a diff and restore (30 days back on the free plan)
+    text: Cada edición, con diferencias y restauración (hasta 30 días atrás en el plan gratuito)
   - en: Last 10 versions on Free; unlimited on Prime
     text: Últimas 10 versiones en Free; ilimitadas en Prime
   - en: Math and diagrams

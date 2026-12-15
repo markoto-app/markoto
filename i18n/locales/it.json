@@ -709,7 +709,7 @@
         "reason": "L'operazione viene eseguita in background. Puoi annullarla e ripristinare il testo dal registro delle attività.",
         "start": "Avvia",
         "cancel": "Annulla",
-        "share": "circa {share} della quota IA di questo mese",
+        "share": "circa {share} dei punti IA di questo mese",
         "tokens": "circa {tokens} token con la tua chiave",
         "minutes": "circa {minutes} min",
         "modes": {
@@ -775,7 +775,7 @@
     "exhaustedPlaceholderFree": "Punti IA esauriti: si ricaricano nel prossimo periodo",
     "budgetExhaustedResetDescription": "I tuoi punti IA per questo periodo sono esauriti. Si ricaricano all'inizio del prossimo periodo.",
     "webToolsHourlyLimit": "Limite orario della ricerca web raggiunto. Riprova più tardi o continua senza.",
-    "webToolsDailyLimit": "Hai raggiunto il limite giornaliero per la ricerca web e la lettura di pagine web. Riprova domani o continua senza gli strumenti web.",
+    "webToolsDailyLimit": "Hai raggiunto il limite di 24 ore per la ricerca web e la lettura di pagine web. Riprova più tardi o continua senza gli strumenti web.",
     "budgetExhaustedComingSoonDescription": "I tuoi punti IA per questo periodo sono esauriti. Si ricaricano nel prossimo periodo.",
     "freeAllowanceExhaustedTitle": "Quota IA gratuita esaurita",
     "freeAllowanceExhaustedUpgrade": "La quota IA gratuita di questo mese è esaurita. Passa a Pro o aggiungi la tua chiave per continuare.",
@@ -819,7 +819,7 @@
     "workspaceBudgetExhaustedAdminDescription": "I punti IA di quest'area di lavoro per questo mese sono esauriti. Aggiungi posti o acquista punti IA in Fatturazione.",
     "workspaceBudgetExhaustedAdminSeatsDescription": "I punti IA di quest'area di lavoro per questo mese sono esauriti. Si ricaricano il mese prossimo; per averne subito altri, aggiungi posti in Fatturazione.",
     "workspaceBillingCta": "Apri fatturazione",
-    "workspaceExhaustedPlaceholderAdmin": "Punti IA dell'area di lavoro esauriti: aggiungine altri in Fatturazione",
+    "workspaceExhaustedPlaceholderAdmin": "Punti IA dell'area di lavoro esauriti: aggiungi posti in Fatturazione",
     "step": {
       "thinking": "Elaborazione…",
       "done": "Fatto",
@@ -833,7 +833,7 @@
       "pointsExhausted": "Punti IA esauriti",
       "aiUnavailable": "L'IA non è disponibile in questo momento. Riprova tra poco.",
       "aiRateLimited": "Troppe richieste all'IA in poco tempo. Attendi un minuto e riprova.",
-      "teamBudgetExhausted": "I punti IA di quest'area di lavoro per questo mese sono esauriti. Chiedi a un amministratore dell'area di lavoro di aggiungere posti o punti IA.",
+      "teamBudgetExhausted": "I punti IA di quest'area di lavoro per questo mese sono esauriti. Chiedi a un amministratore dell'area di lavoro di aggiungere posti.",
       "memberLimitReached": "Hai raggiunto il tuo limite IA in quest'area di lavoro per questo mese. Chiedi a un amministratore dell'area di lavoro di aumentarlo.",
       "freeAllowanceExhausted": "La quota IA gratuita di questo mese è esaurita. Aggiungi la tua chiave in Impostazioni → Provider IA per continuare.",
       "webSearch": "Ricerca sul web di “{query}”",
@@ -916,7 +916,7 @@
       "dismiss": "Chiudi",
       "done": "Fatto: {done} parti modificate su {total}.",
       "cancelled": "Operazione annullata dopo {done} parti su {total}.",
-      "paused": "In pausa: la quota IA è esaurita.",
+      "paused": "In pausa: i punti IA sono esauriti.",
       "interrupted": "Operazione interrotta. Riprendila per continuare.",
       "failed": "La modifica in background si è interrotta. {reason}",
       "reverted": "Modifiche annullate.",
@@ -928,7 +928,8 @@
       "keptExpired": "{count} parte resta com'è perché la copia per l'annullamento viene conservata solo per 7 giorni: {headings}. | {count} parti restano come sono perché la copia per l'annullamento viene conservata solo per 7 giorni: {headings}.",
       "skipped": "{count} parti lasciate com'erano.",
       "flagged": "{count} parti da controllare."
-    }
+    },
+    "budgetExhaustedPlansDescription": "I tuoi punti IA per questo periodo sono esauriti. Si ricaricano all'inizio del prossimo periodo; la pagina dei prezzi mostra le opzioni dei piani."
   },
   "mobileTabBar": {
     "label": "Pannelli del documento",
@@ -966,9 +967,9 @@
   },
   "pricing": {
     "title": "Prezzi",
-    "subtitle": "I piani definiscono punti IA, aree di lavoro e spazio di archiviazione. L'IA con la tua chiave non ha mai limiti.",
-    "metaDescription": "Confronta i piani di markoto: punti IA, aree di lavoro e spazio di archiviazione. L'IA con la tua chiave del provider non è mai limitata da un piano.",
-    "creditsHint": "Con i punti IA paghi l'IA che markoto esegue per te. Una modifica breve ne usa pochi, un testo lungo o un'immagine di più. L'IA con la tua chiave non usa punti.",
+    "subtitle": "I piani definiscono punti IA, limiti e funzioni. Chat e modifiche con la tua chiave IA non usano punti IA.",
+    "metaDescription": "Confronta i piani di markoto: punti IA, limiti e funzioni per piano. Chat e modifiche con la tua chiave IA non usano punti IA.",
+    "creditsHint": "Con i punti IA paghi l'IA che markoto esegue per te. Una modifica breve ne usa pochi, un testo lungo o un'immagine di più. Chat e modifiche con la tua chiave non ne usano; la ricerca web e la lettura di pagine web sì.",
     "currentPlan": "Piano attuale",
     "manageSubscription": "Gestisci abbonamento",
     "upgrade": "Fai l'upgrade",
@@ -982,10 +983,10 @@
     "selfHostedTitle": "Limiti su questa istanza",
     "selfHostedSubtitle": "Questa istanza di markoto non vende piani. Ogni account ha i limiti indicati qui sotto; il gestore dell'istanza può modificarli.",
     "tiers": {
-      "free": "Tutte le funzioni di scrittura, più una quota iniziale di punti IA.",
-      "pro": "Per chi scrive in autonomia: più punti IA, aree di lavoro e spazio di archiviazione.",
+      "free": "La maggior parte delle funzioni di scrittura, più una quota iniziale di punti IA.",
+      "pro": "Per chi scrive in autonomia: più punti IA, limiti più alti e più funzioni.",
       "team": "Per i team: prezzo per posto, punti IA e spazio di archiviazione condivisi, controlli di amministrazione.",
-      "business": "Per le organizzazioni: Team più Single Sign-On, esportazione del registro di audit e limiti personalizzati."
+      "business": "Per le organizzazioni: Team più Single Sign-On, registro di audit e più spazio di archiviazione."
     },
     "freeAllowanceNote": "La quota gratuita usa un modello IA ospitato da Mistral AI nell'UE, finché dura la riserva condivisa di questo mese. Per avere di più, aggiungi la tua chiave.",
     "price": {
@@ -999,7 +1000,7 @@
       "plannedShort": "(previsto)"
     },
     "freeAccount": {
-      "byok": "IA illimitata con la tua chiave del provider.",
+      "byok": "Chat e modifiche con la tua chiave del provider, senza punti IA.",
       "signIn": "Accedi"
     },
     "paid": {
@@ -1008,7 +1009,8 @@
       "setUpInWorkspaceHint": "Apri l'area di lavoro, poi la scheda Fatturazione. Solo gli amministratori dell'area di lavoro possono acquistare."
     },
     "instance": {
-      "title": "Ogni account"
+      "title": "Ogni account",
+      "tagline": "Tutte le funzioni di scrittura, più una quota iniziale di punti IA."
     },
     "count": {
       "aiPoints": "{n} punto IA al mese | {n} punti IA al mese",
@@ -1050,17 +1052,19 @@
       "brandKit": "Kit del brand e modelli dell'area di lavoro",
       "guests": "Ospiti dell'area di lavoro",
       "sso": "Single Sign-On (SSO) e SCIM",
-      "auditLog": "Registro di audit dell'area di lavoro"
+      "auditLog": "Registro di audit dell'area di lavoro",
+      "priceMonthlyPerSeat": "{price} per posto al mese",
+      "pricePlannedPerSeat": "{price} per posto al mese (previsto)"
     },
     "faq": {
       "title": "Domande",
       "comingSoonQ": "Che cosa significa “prossimamente”?",
       "comingSoonA": "I piani a pagamento non sono ancora in vendita. I prezzi su questa pagina sono quelli che prevediamo di applicare; prezzi e limiti possono ancora cambiare prima del lancio. Fino ad allora ogni account ha il piano gratuito. Iscriviti alla lista d'attesa per ricevere una sola email quando partono i piani a pagamento.",
       "byokQ": "Posso usare l'IA senza un piano a pagamento?",
-      "byokA": "Sì. Aggiungi una chiave di un provider compatibile con OpenAI in Impostazioni → Provider IA. Queste richieste vengono fatturate dal tuo provider, non usano punti IA e non sono limitate da alcun piano. Gli account gratuiti ricevono anche una quota mensile di punti IA.",
+      "byokA": "Sì. Aggiungi una chiave di un provider compatibile con OpenAI in Impostazioni → Provider IA. Chat e modifiche passano allora dalla tua chiave: le fattura il tuo provider e non usano punti IA. La ricerca web, la lettura di pagine web e la ricerca nella base di conoscenza usano comunque i provider di markoto, entro i limiti del tuo piano, e il tuo piano stabilisce quante operazioni IA puoi avviare in 24 ore. Gli account gratuiti ricevono anche una quota mensile di punti IA.",
       "pointsQ": "Che cosa sono i punti IA?",
       "euQ": "Dove vengono trattati i miei dati?",
-      "euA": "Documenti, file e backup sono archiviati da OVHcloud nell'UE. L'IA pagata da markoto.app è fornita da provider dell'UE: Mistral AI (testo, voce, ricerca nella base di conoscenza), Staan (ricerca web, lettura di pagine web) e Black Forest Labs (immagini). Con la tua chiave IA, le richieste vanno al provider che hai scelto. L'informativa sulla privacy elenca tutti i sub-responsabili del trattamento.",
+      "euA": "Documenti, file e backup sono archiviati da OVHcloud nell'UE. L'IA pagata da markoto.app è fornita da provider dell'UE: Mistral AI (testo, voce, ricerca nella base di conoscenza), Staan (ricerca web, lettura di pagine web) e Black Forest Labs (immagini). Con la tua chiave IA, chat e modifiche vanno al provider che hai scelto; la ricerca web, la lettura di pagine web e la ricerca nella base di conoscenza usano comunque Staan e Mistral AI. L'informativa sulla privacy elenca tutti i sub-responsabili del trattamento.",
       "anonQ": "Che cosa succede ai documenti che scrivo senza un account?",
       "anonA": "Chiunque abbia il link può leggerli e modificarli. Vengono eliminati dopo {n} giorno senza modifiche, e solo il browser che ha creato un documento può eliminarlo prima. Accedi per conservare i documenti, renderli privati o proteggerli con una password. | Chiunque abbia il link può leggerli e modificarli. Vengono eliminati dopo {n} giorni senza modifiche, e solo il browser che ha creato un documento può eliminarlo prima. Accedi per conservare i documenti, renderli privati o proteggerli con una password.",
       "anonKeptA": "Chiunque abbia il link può leggerli e modificarli, e solo il browser che ha creato un documento può eliminarlo. Accedi per rendere privati i documenti o proteggerli con una password.",
@@ -1734,7 +1738,7 @@
       "revoke": "Revoca invito",
       "revokeFailed": "Impossibile revocare l'invito",
       "invitePeople": "Invita persone",
-      "guestHint": "Gli ospiti vedono solo i documenti che condividi con loro, non occupano un posto e usano il proprio budget IA."
+      "guestHint": "Gli ospiti vedono solo i documenti che condividi con loro, non occupano un posto e usano i propri punti IA."
     },
     "capReachedFree": "{used} aree di lavoro usate su {limit}. Eliminane una per crearne un'altra.",
     "capReachedShortFree": "Limite di aree di lavoro raggiunto",
@@ -1756,7 +1760,7 @@
         "missingToken": "Questo link di invito è incompleto. Aprilo di nuovo dall'email.",
         "home": "Vai alla dashboard"
       },
-      "planIncluded": "{name} ha il piano {plan}: al suo interno, le funzioni e il budget IA del piano valgono anche per te."
+      "planIncluded": "{name} ha il piano {plan}: al suo interno, le funzioni e i punti IA del piano valgono anche per te."
     },
     "actions": "Azioni dell'area di lavoro",
     "billing": {
@@ -1766,7 +1770,7 @@
       "paymentProblemTitle": "Problema di pagamento",
       "paymentProblemBody": "L'ultimo pagamento non è riuscito. Aggiorna il metodo di pagamento in “Gestisci fatturazione” per mantenere il tuo piano.",
       "buyTitle": "Fai l'upgrade di quest'area di lavoro",
-      "buyBody": "Team e Business si pagano per posto. Tutte le persone dell'area di lavoro hanno al suo interno le funzioni del piano, con un budget IA mensile condiviso.",
+      "buyBody": "Team e Business si pagano per posto. Tutte le persone dell'area di lavoro hanno al suo interno le funzioni del piano, con punti IA mensili condivisi.",
       "planLabel": "Piano",
       "seatsLabel": "Posti",
       "seatsHint": "Almeno {min} (tutte le persone dell'area di lavoro, inviti inclusi)",
@@ -1782,7 +1786,7 @@
       "manage": "Gestisci fatturazione",
       "seatCounter": "{used} posti occupati su {seats}",
       "updateSeats": "Aggiorna posti",
-      "seatsFootnote": "I posti aggiunti vengono addebitati subito pro rata. I posti rimossi non vengono rimborsati e mantengono il loro budget IA fino alla fine del mese. Serve almeno un posto per persona.",
+      "seatsFootnote": "I posti aggiunti vengono addebitati subito pro rata. I posti rimossi non vengono rimborsati e mantengono i loro punti IA fino alla fine del mese. Serve almeno un posto per persona.",
       "switchToBusiness": "Passa a Business",
       "switchToTeam": "Passa a Team",
       "switchToAnnual": "Passa alla fatturazione annuale",
@@ -1809,7 +1813,7 @@
       "checkoutSuccessBody": "Il piano è attivo non appena Stripe lo conferma, di solito entro pochi secondi.",
       "checkoutCancelled": "Pagamento annullato",
       "addSeatTitle": "Tutti i {seats} posti sono occupati",
-      "addSeatBody": "Invitando {email} aggiungi un posto al piano di quest'area di lavoro, addebitato pro rata nella prossima fattura.",
+      "addSeatBody": "Invitando {email} aggiungi un posto al piano di quest'area di lavoro, addebitato subito pro rata.",
       "addSeatConfirm": "Aggiungi un posto e invita",
       "pricePerSeatMonth": "Un posto costa {price} al mese.",
       "pricePerSeatYear": "Un posto costa {price} all'anno.",
@@ -1838,7 +1842,7 @@
     "description": "Carica PDF, file Word, presentazioni o fogli di calcolo. L'IA può consultarli in ogni documento di quest'area di lavoro.",
     "upload": "Carica file",
     "capFilesReached": "Quest'area di lavoro ha raggiunto il limite di file ({limit}). Elimina un file o fai l'upgrade per aggiungerne altri.",
-    "capBytesReached": "Quest'area di lavoro ha raggiunto il limite di spazio di archiviazione ({limit} MB). Elimina un file o fai l'upgrade per aggiungerne altri.",
+    "capBytesReached": "Quest'area di lavoro ha raggiunto il limite di spazio di archiviazione ({limit}). Elimina un file o fai l'upgrade per aggiungerne altri.",
     "capReachedShort": "Limite raggiunto: fai l'upgrade",
     "empty": "Ancora nessun file di conoscenza.",
     "emptyDescription": "Carica un PDF o un documento Word, così markoto ha il contesto quando scrivi.",
@@ -1858,7 +1862,7 @@
       "failed": "Non riuscito"
     },
     "capFilesReachedFree": "Quest'area di lavoro ha raggiunto il limite di file ({limit}). Elimina un file per aggiungerne un altro.",
-    "capBytesReachedFree": "Quest'area di lavoro ha raggiunto il limite di spazio di archiviazione ({limit} MB). Elimina un file per liberare spazio.",
+    "capBytesReachedFree": "Quest'area di lavoro ha raggiunto il limite di spazio di archiviazione ({limit}). Elimina un file per liberare spazio.",
     "capReachedShortFree": "Limite raggiunto",
     "uploadStorageFailed": "Impossibile caricare il file nello spazio di archiviazione (stato {status}).",
     "uploadNetworkError": "Errore di rete durante il caricamento."
@@ -1920,7 +1924,7 @@
       "no-vision": "Il tuo provider IA non può leggere le immagini. Scegli un modello IA che possa farlo, poi riprova.",
       "provider-missing": "Nessun provider IA configurato. Aggiungine uno nelle impostazioni IA.",
       "provider-error": "Il tuo provider IA ha restituito un errore. Controlla le impostazioni IA e riprova.",
-      "budget": "Il tuo budget IA di questo mese è esaurito.",
+      "budget": "I tuoi punti IA di questo mese sono esauriti.",
       "unreadable": "Impossibile leggere il file. Controlla che sia un PDF o un documento Word che si apre normalmente.",
       "too-large": "Il file è troppo grande. Scegli un file fino a 20 MB.",
       "format": "Scegli un file PDF o Word (.docx).",
@@ -2191,7 +2195,7 @@
         "paymentOverdueTitle": "Pagamento scaduto",
         "paymentOverdueBody": "L'ultimo pagamento per Pro non è riuscito e verrà ritentato. Aggiorna il metodo di pagamento in “Gestisci fatturazione” per mantenere il tuo piano.",
         "coveringTitle": "Aree di lavoro che coprono il tuo utilizzo",
-        "coveringHint": "In queste aree di lavoro valgono il loro piano e il loro budget IA condiviso. Altrove vale il tuo piano.",
+        "coveringHint": "In queste aree di lavoro valgono il loro piano e i loro punti IA condivisi. Altrove vale il tuo piano.",
         "pricePerMonth": "{price} al mese",
         "pricePerYear": "{price} all'anno"
       },
@@ -2283,7 +2287,7 @@
     },
     "planUpdated": {
       "title": "Piano aggiornato",
-      "description": "Ora hai il piano {plan}. Il tuo nuovo budget IA è disponibile da subito."
+      "description": "Ora hai il piano {plan}. I tuoi nuovi punti IA sono disponibili da subito."
     },
     "completePayment": "Completa pagamento",
     "soldThroughLink": {
@@ -2312,12 +2316,12 @@
       "savedThemes": "Hai raggiunto il limite di temi salvati del tuo piano. Eliminane uno per salvare un nuovo tema.",
       "importMaxBytes": "Questo file supera la dimensione che il tuo piano consente per le importazioni.",
       "aiJobUnitsPerJob": "Questa operazione supera la dimensione consentita dal tuo piano. Scegli meno sezioni.",
-      "aiJobsPerDay": "Hai già avviato le operazioni IA di oggi incluse nel tuo piano. Riprova domani.",
+      "aiJobsPerDay": "Hai raggiunto il limite di operazioni IA del tuo piano nelle ultime 24 ore. Riprova più tardi.",
       "historyEntry": "Questa modifica è più vecchia della cronologia inclusa nel piano di questo documento.",
-      "mcpToolCallsPerDay": "Hai esaurito le chiamate di strumenti MCP di oggi incluse nel tuo piano. Riprova domani.",
+      "mcpToolCallsPerDay": "Hai raggiunto il limite di chiamate di strumenti MCP del tuo piano nelle ultime 24 ore. Riprova più tardi.",
       "importFilesPerJob": "Questa importazione contiene più file di quanti il tuo piano ne consenta per una sola importazione.",
       "importBytesPerJob": "Questa importazione supera la dimensione che il tuo piano consente per una sola importazione.",
-      "importJobsPerDay": "Hai già avviato le importazioni di oggi incluse nel tuo piano. Riprova domani."
+      "importJobsPerDay": "Hai raggiunto il limite di importazioni del tuo piano nelle ultime 24 ore. Riprova più tardi."
     },
     "notice": {
       "historyHidden": "Con il piano di questo documento l'attività più vecchia di {days} giorni è nascosta. Viene conservata e torna visibile quando il piano include più cronologia."
@@ -2364,7 +2368,7 @@
     "platformNote": "La ricerca nella base di conoscenza, la ricerca web e la lettura delle pagine web usano sempre i provider di markoto.",
     "allowedProvidersNote": "Provider consentiti su questa istanza: {list}",
     "privateAllowedNote": "Questa istanza accetta anche provider sulla tua rete privata, come Ollama.",
-    "pointsOwnKeyHint": "Le chiamate fatte con la tua chiave vengono fatturate dal tuo provider e non consumano punti IA.",
+    "pointsOwnKeyHint": "Chat e modifiche fatte con la tua chiave vengono fatturate dal tuo provider e non consumano punti IA. La ricerca web, la lettura di pagine web e la ricerca nella base di conoscenza usano comunque i provider di markoto, entro i limiti del tuo piano.",
     "capability": {
       "chat": {
         "title": "Assistente di scrittura",
@@ -2455,9 +2459,9 @@
       "title": "Modello IA",
       "description": "Quale dei modelli IA di questa istanza viene usato per te. Se aggiungi una tua chiave per l'assistente, ha sempre la precedenza.",
       "fast": "Veloce",
-      "fastHint": "Risposte e modifiche rapide. Consuma meno budget IA.",
+      "fastHint": "Risposte e modifiche rapide. Consuma meno punti IA.",
       "strong": "Potente",
-      "strongHint": "Più adatto a testi lunghi e curati e a modifiche complesse. Consuma più budget IA.",
+      "strongHint": "Più adatto a testi lunghi e curati e a modifiche complesse. Consuma più punti IA.",
       "locked": "Il modello potente fa parte dei piani a pagamento.",
       "saveFailed": "Impossibile salvare il modello IA"
     }

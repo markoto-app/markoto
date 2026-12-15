@@ -9,7 +9,7 @@ keywords:
   - modello azioni da svolgere
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Modello di verbale di riunione"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -87,7 +87,7 @@ Ai team che tengono il verbale in un documento condiviso durante la riunione. Ch
 - **Scrivi insieme agli altri.** Apri il documento sullo schermo condiviso e lascia che ciascuno aggiunga le proprie azioni da svolgere.
 - **Spunta le attività.** Cambia `[ ]` in `[x]` quando una voce è conclusa; l'anteprima la mostra spuntata.
 - **Tieni una serie.** Con un account, duplica il verbale della settimana scorsa (**File › Duplica…**) per conservare i presenti e i punti fissi dell'ordine del giorno.
-- **Guarda chi ha cambiato che cosa.** Il registro delle attività elenca ogni modifica, e qualsiasi stato precedente può essere ripristinato.
+- **Guarda chi ha cambiato che cosa.** Il registro delle attività elenca ogni modifica, e qualsiasi stato precedente può essere ripristinato. Nel piano gratuito di markoto.app la cronologia risale a 30 giorni; un'istanza self-hosted non ha limiti.
 - **Chiedi un riepilogo all'IA.** Con un account, l'assistente di scrittura può trasformare la discussione in un breve riepilogo per chi ha saltato la riunione.
 
 ## Domande

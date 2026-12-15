@@ -10,7 +10,7 @@ keywords:
   - édition de documents par agent ia
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Serveur MCP pour agents"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -51,8 +51,8 @@ markoto propose 49 outils. Ceux que voit un client dépendent des portées du je
 
 | Portée | Outils |
 |---|---|
-| `documents:read` | Lister vos documents, vos dossiers et ceux d'un espace de travail ; chercher dans l'ensemble des documents ; lire un document, son plan ou une seule section, avec les numéros de ligne ; lire les commentaires, le thème et le journal d'activité ; compter les pages ; voir le rendu des pages et les images ; exporter en Markdown ou en PDF |
-| `documents:write` | Créer, dupliquer et déplacer des documents, créer des dossiers ; modifier des documents (insérer, remplacer et modifier des lignes, tout remplacer, et déplacer, permuter, supprimer ou renuméroter des sections), définir le titre, changer le thème, enregistrer un préréglage de thème ; ajouter des commentaires, y répondre, les résoudre et les supprimer ; générer une image dans un document |
+| `documents:read` | Lister vos documents, vos dossiers et ceux d'un espace de travail ; chercher dans l'ensemble des documents ; lire un document, son plan ou une seule section, avec les numéros de ligne ; lire les commentaires, le thème, le contexte du projet et le journal d'activité, et chercher dans le journal d'activité ; lister les suggestions ouvertes d'un document ; compter les pages ; voir le rendu des pages et les images ; exporter en Markdown ou en PDF |
+| `documents:write` | Créer, dupliquer et déplacer des documents, créer des dossiers ; modifier des documents (insérer, remplacer et modifier des lignes, tout remplacer, et déplacer, permuter, supprimer ou renuméroter des sections), définir le titre, changer le thème, enregistrer un préréglage de thème ; ajouter des commentaires, y répondre, les résoudre et les supprimer ; proposer des modifications sous forme de suggestions, et accepter ou rejeter des suggestions ; générer une image dans un document |
 | `knowledge:read` | Chercher dans les fichiers de connaissances des espaces de travail dont vous êtes membre, et les lire |
 | `web:fetch` | Chercher sur le web et lire une page web |
 
@@ -73,7 +73,7 @@ Votre agent rejoint le document comme un collaborateur distinct. La modification
 - **Les jetons sont stockés sous forme d'empreinte (hash).** Révoquez-en un sur la page Intégrations, et il cesse aussitôt de fonctionner. Vous pouvez en avoir jusqu'à 20.
 - **Limites de débit.** 120 appels d'outils par minute et par compte, 300 requêtes par minute par adresse réseau et 240 par jeton. Le rendu de pages ou de PDF partage le quota PDF de l'éditeur (10 par minute) ; la génération d'images est limitée à 20 par heure. Jusqu'à 20 connexions ouvertes par compte ; en ouvrir une de plus ferme celle dont la dernière utilisation est la plus ancienne, et le client se reconnecte.
 - **Forfait gratuit de markoto.app.** MCP y est en lecture seule : l'agent peut lister vos documents, y faire des recherches et les lire, mais pas les modifier, et le forfait gratuit autorise 100 appels d'outils par jour. L'accès en écriture et les outils dont chaque appel nous coûte de l'argent (recherche web, lecture de pages, rendu, génération d'images) nécessitent un forfait payant (à partir de Pro). Une instance auto-hébergée n'a pas ces limites, sauf si son exploitant en fixe.
-- **La recherche web et la lecture de pages** partagent le quota de l'assistant intégré (30 par heure et 100 par jour par défaut). Leurs résultats sont résumés du côté de markoto par votre fournisseur de chat (le vôtre, ou le quota mensuel gratuit). La génération d'images nécessite un fournisseur d'images dans vos [réglages du fournisseur d'IA](/docs/ai/provider).
+- **La recherche web et la lecture de pages** (à partir de Pro sur markoto.app) partagent le quota de l'assistant intégré : par défaut, 30 appels par heure et 100 par jour au maximum par compte, ce que l'exploitant peut modifier. Avec le forfait gratuit de markoto.app, l'assistant intégré en a 20 par jour. Leurs résultats sont résumés du côté de markoto par votre fournisseur de chat (le vôtre, ou le quota mensuel gratuit). La génération d'images nécessite un fournisseur d'images dans vos [réglages du fournisseur d'IA](/docs/ai/provider).
 - **Le modèle de votre agent reste le vôtre.** Le raisonnement se déroule dans votre client MCP, avec son propre modèle et ses propres réglages de confirmation. markoto ne vous demande pas de confirmer les appels d'outils du client : c'est votre client qui s'en charge.
 
 ## Aussi sur les instances auto-hébergées

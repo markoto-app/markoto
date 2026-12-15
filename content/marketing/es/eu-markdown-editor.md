@@ -11,7 +11,7 @@ keywords:
   - editor colaborativo rgpd
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Alojado en la UE"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -40,6 +40,7 @@ En resumen: el almacenamiento y todos los proveedores de IA están en la UE. Los
 
 - **Google y GitHub**, solo si eliges iniciar sesión con ellos. markoto lee tu nombre, tu dirección de correo verificada y el identificador de la cuenta, y nada más de esas cuentas.
 - **Resend** entrega los pocos correos que envía markoto (por ejemplo, invitaciones y confirmaciones de eliminación de cuenta).
+- **Stripe** se encarga de los planes de pago: guarda los registros de suscripciones y pagos, y en la compra en sí el vendedor es Link (una empresa de Stripe). markoto no ve los datos de tu tarjeta.
 - **Google Ads** recibe el identificador de clic del anuncio descrito más abajo, en «Sin cookies de seguimiento», solo si la medición de conversiones publicitarias está activada.
 - **Sentry** recibe los informes de errores. Se guardan en la región europea de Sentry (Fráncfort); la empresa estadounidense puede acceder a ellos para soporte y operaciones.
 
@@ -93,7 +94,7 @@ items:
   - q: ¿markoto cumple el RGPD?
     a: markoto.app se gestiona para cumplir el RGPD y la ley suiza de protección de datos (FADP), y la Política de privacidad explica cómo. No existe una certificación oficial del RGPD para productos, así que markoto no afirma tenerla. Contrasta la Política de privacidad, la Adenda de tratamiento de datos y la lista de subencargados con tus propios requisitos.
   - q: ¿Reciben mis documentos empresas estadounidenses?
-    a: No. Los documentos se guardan en la UE y los proveedores de IA están en la UE. Los proveedores con sede en Estados Unidos se encargan del inicio de sesión con Google o GitHub (si lo eliges), del correo transaccional y de los informes de errores.
+    a: No. Los documentos se guardan en la UE y los proveedores de IA están en la UE. Los proveedores con sede en Estados Unidos se encargan del inicio de sesión con Google o GitHub (si lo eliges), de los pagos y los registros de suscripción de los planes de pago (Stripe, con Link como vendedor), del correo transaccional y de los informes de errores.
   - q: ¿markoto usa mis documentos para entrenar IA?
     a: No. markoto no entrena modelos, y ha desactivado el entrenamiento en los proveedores de IA que ofrecen esa opción.
   - q: ¿Hay una adenda de tratamiento de datos?

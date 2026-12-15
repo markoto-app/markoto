@@ -79,6 +79,7 @@ describe('buildExportZip', () => {
       'custom_domains.json',
       'document_shares.json',
       'imports.json',
+      'mcp_access.json',
       'moderation_notices.ndjson',
       'profile.json',
       'published_pages.json',
@@ -97,6 +98,7 @@ describe('buildExportZip', () => {
     expect(readEntry(result.bytes, 'waitlist.ndjson')).toBe('')
     expect(result.counts.waitlistSignups).toBe(0)
     expect(JSON.parse(readEntry(result.bytes, 'workspace_invites.json'))).toEqual({ received: [], sent: [] })
+    expect(JSON.parse(readEntry(result.bytes, 'mcp_access.json'))).toEqual({ tokens: [], sessions: [] })
 
     // README is non-empty + describes the layout.
     const readme = readEntry(result.bytes, 'README.txt')
@@ -191,6 +193,32 @@ describe('buildExportZip', () => {
     const themes = JSON.parse(readEntry(result.bytes, 'themes.json')) as Array<{ themeId: string, name: string, description: string }>
     expect(themes).toHaveLength(1)
     expect(themes[0]).toMatchObject({ themeId: 'th-export-1', name: 'Paper', description: 'Two columns, serif body' })
+  })
+
+  it('includes personal access tokens (revoked too) and MCP sessions, never the token hash', async () => {
+    const u = await createUser()
+    const other = await createUser()
+    await testDb().query(
+      `INSERT INTO mcp_personal_tokens (token_id, user_id, name, token_hash, scopes, last_used_at, revoked_at)
+       VALUES ('mkt_pat_a', $1, 'Laptop', 'pat-hash-secret-a', ARRAY['documents:read'], NOW(), NULL),
+              ('mkt_pat_b', $1, 'Old', 'pat-hash-secret-b', ARRAY['documents:read', 'documents:write'], NULL, NOW()),
+              ('mkt_pat_c', $2, 'Not mine', 'pat-hash-secret-c', ARRAY['documents:read'], NULL, NULL)`,
+      [u.id, other.id]
+    )
+    await testDb().query(
+      `INSERT INTO mcp_sessions (mcp_session_id, user_id, token_id, client_name, user_agent)
+       VALUES ('sess-1', $1, 'mkt_pat_a', 'Claude Desktop', 'ua-1'), ('sess-2', $2, 'mkt_pat_c', 'Cursor', 'ua-2')`,
+      [u.id, other.id]
+    )
+    const result = await buildExportZip(sys(), u.id)
+    const raw = readEntry(result.bytes, 'mcp_access.json')
+    expect(raw).not.toContain('hash-secret')
+    const mcp = JSON.parse(raw)
+    expect(mcp.tokens.map((t: { name: string }) => t.name).sort()).toEqual(['Laptop', 'Old'])
+    expect(mcp.tokens.find((t: { name: string }) => t.name === 'Old')).toMatchObject({ tokenId: 'mkt_pat_b', scopes: ['documents:read', 'documents:write'], lastUsedAt: null })
+    expect(mcp.tokens.find((t: { name: string }) => t.name === 'Old').revokedAt).not.toBeNull()
+    expect(mcp.sessions).toHaveLength(1)
+    expect(mcp.sessions[0]).toMatchObject({ tokenId: 'mkt_pat_a', clientName: 'Claude Desktop', userAgent: 'ua-1' })
   })
 
   it('includes the user\'s linked waitlist sign-up without any token hashes', async () => {

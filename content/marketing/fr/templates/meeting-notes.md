@@ -9,7 +9,7 @@ keywords:
   - markdown meeting notes template
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Modèle de compte rendu de réunion"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -87,7 +87,7 @@ Aux équipes qui prennent leurs notes dans un document partagé pendant la réun
 - **Écrire à plusieurs.** Ouvrez le document sur l'écran partagé et laissez chacun ajouter ses propres actions.
 - **Cocher les tâches.** Remplacez `[ ]` par `[x]` quand une action est terminée ; l'aperçu l'affiche cochée.
 - **Tenir une série.** Avec un compte, dupliquez le compte rendu de la semaine précédente (**Fichier › Dupliquer…**) pour conserver les participants et les points récurrents de l'ordre du jour.
-- **Voir qui a modifié quoi.** Le journal d'activité liste chaque modification, et n'importe quel état antérieur peut être restauré.
+- **Voir qui a modifié quoi.** Le journal d'activité liste chaque modification, et n'importe quel état antérieur peut être restauré. Avec le forfait gratuit de markoto.app, l'historique remonte jusqu'à 30 jours en arrière ; une instance auto-hébergée n'a pas de limite.
 - **Demander un résumé à l'IA.** Avec un compte, l'assistant d'écriture peut transformer la discussion en un court résumé pour les absents.
 
 ## Questions

@@ -51,8 +51,8 @@ describe('published-page view count', () => {
 describe('registry flags', () => {
   it('follow the deployment', () => {
     stubEnv({ NUXT_BILLING_ENABLED: 'false', NUXT_PUBLIC_ANALYTICS_WEBSITE_ID: ID, NUXT_PUBLIC_ANALYTICS_ADS_CONVERSIONS: 'true' })
-    expect(currentRegistryFlags()).toEqual({ billing: false, analytics: true, adsConversions: true })
+    expect(currentRegistryFlags()).toEqual({ billing: false, analytics: true, adsConversions: true, waitlist: false })
     stubEnv({ NUXT_PUBLIC_ANALYTICS_WEBSITE_ID: undefined, NUXT_PUBLIC_ANALYTICS_ADS_CONVERSIONS: undefined })
-    expect(currentRegistryFlags()).toEqual({ billing: false, analytics: false, adsConversions: false })
+    expect(currentRegistryFlags()).toEqual({ billing: false, analytics: false, adsConversions: false, waitlist: false })
   })
 })

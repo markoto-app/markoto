@@ -159,7 +159,7 @@ describe('AI Points notices: the budget runs out while writing', () => {
     const toast = toastAdd.mock.calls[0]?.[0]
     expect(toast.description).toBe('This workspace’s AI Points for this month are used up. Add seats or buy AI Points under Billing.')
     expect(toast.actions.map((a: { label: string }) => a.label)).toEqual(['Open billing'])
-    expect(placeholder(wrapper)).toBe('Workspace AI Points used up: add more under Billing')
+    expect(placeholder(wrapper)).toBe('Workspace AI Points used up: add seats under Billing')
   })
 
   it('workspace admin with top-ups switched off: seats or the monthly refill, no AI Points to buy', async () => {

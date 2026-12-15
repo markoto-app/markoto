@@ -41,8 +41,8 @@ strings:
     text: Notes, PDF, images et pages web à côté du brouillon, jusqu'à quatre documents côte à côte
   - en: Earlier versions
     text: Versions antérieures
-  - en: Every edit is recorded; restore any earlier state
-    text: Chaque modification est enregistrée ; n'importe quel état antérieur peut être restauré
+  - en: Every edit is recorded; restore any earlier state (30 days back on the free plan)
+    text: Chaque modification est enregistrée ; n'importe quel état antérieur peut être restauré (jusqu'à 30 jours en arrière avec le forfait gratuit)
   - en: Snapshots of a section, taken before a rewrite, with a compare view
     text: Instantanés d'une section, pris avant une réécriture, avec une vue de comparaison
   - en: Writing targets

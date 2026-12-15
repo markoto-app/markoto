@@ -1,8 +1,8 @@
 ---
 slug: dpa
 locale: fr
-version: 3
-effectiveDate: 2026-11-03
+version: 4
+effectiveDate: 2026-12-15
 translationStatus: machine-translated
 ---
 
@@ -92,7 +92,7 @@ Il s'agit des mesures que le Sous-traitant prend au titre de l'article 32 du RGP
 
 ### 2. Contrôle d'accès
 
-- **Utilisateurs :** connexion uniquement via des fournisseurs d'identité reconnus (GitHub, Google) ; les cookies de session sont HTTP-only, `SameSite=Lax` et révocables (« Se déconnecter partout ») ; les actions sensibles exigent une connexion récente ; chaque requête modifiant un état est contrôlée contre la falsification de requêtes intersites (CSRF).
+- **Utilisateurs :** connexion uniquement via des fournisseurs d'identité reconnus (GitHub, Google) ou, lorsque le Responsable du traitement met en place l'authentification unique, via le propre fournisseur d'identité du Responsable du traitement (OpenID Connect ou SAML) ; les cookies de session sont HTTP-only, `SameSite=Lax` et révocables (« Se déconnecter partout ») ; les actions sensibles exigent une connexion récente ; chaque requête modifiant un état est contrôlée contre la falsification de requêtes intersites (CSRF).
 - **Autorisation :** l'accès à chaque document est contrôlé à chaque requête en fonction de son mode d'accès et du rôle du membre dans l'espace de travail ; l'édition en temps réel nécessite un jeton éphémère limité au document ; les liens vers les fichiers expirent au bout de deux minutes.
 - **Exploitants :** l'accès administratif aux serveurs est limité à des membres du personnel nommément désignés, uniquement par clé SSH (pas de mot de passe, pas de connexion root), derrière un pare-feu d'hôte doté d'une protection contre les attaques par force brute. Les fonctions administratives de l'application exigent un indicateur administrateur explicite et sont enregistrées dans le journal d'audit.
 
@@ -150,6 +150,7 @@ Voir [/legal/sub-processors](/legal/sub-processors) pour la liste à jour, y com
 
 Il s'agit de la **version {{currentVersion}}**, en vigueur le **{{effectiveDate}}**.
 
+- **v4 (2026-12-15).** Les utilisateurs peuvent également se connecter via le propre fournisseur d'identité du Responsable du traitement lorsque l'espace de travail utilise l'authentification unique (annexe I, contrôle d'accès).
 - **v3 (2026-11-03).** Description des transferts du point de vue d'un sous-traitant suisse (adéquation de la Suisse reconnue par l'UE, art. 16 LPD pour les transferts ultérieurs) ; renvois à la LPD aux côtés du RGPD ; suppression et conservation des sauvegardes ; procédure d'audit ; annexe I complète des mesures techniques et organisationnelles.
 - **v2 (2026-10-26).** Les fournisseurs d'IA propres aux membres (apportez votre propre clé) ne sont pas des sous-traitants ultérieurs.
 - **v1 (2026-05-04).** Publication initiale.

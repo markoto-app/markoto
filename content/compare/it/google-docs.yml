@@ -23,8 +23,8 @@ strings:
     text: Modalità Suggerimento
   - en: Version history
     text: Cronologia delle versioni
-  - en: Every edit, with a diff and restore
-    text: Ogni modifica, con differenze e ripristino
+  - en: Every edit, with a diff and restore (30 days back on the free plan)
+    text: Ogni modifica, con differenze e ripristino (fino a 30 giorni indietro nel piano gratuito)
   - en: Restore earlier versions; up to 40 named versions
     text: Ripristino delle versioni precedenti; fino a 40 versioni con nome
   - en: Offline editing

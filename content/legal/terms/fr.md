@@ -1,14 +1,14 @@
 ---
 slug: terms
 locale: fr
-version: 4
-effectiveDate: 2026-11-17
+version: 5
+effectiveDate: 2026-12-15
 translationStatus: machine-translated
 ---
 
 # Conditions d'utilisation
 
-> **En bref :** markoto est un service gratuit, fourni « en l'état ». Vous devez avoir au moins 16 ans. Utilisez-le de manière licite et respectez les règles d'utilisation acceptable de l'article 6. Les documents que vous créez sans compte peuvent être ouverts et modifiés par toute personne disposant du lien, sont supprimés après 30 jours sans modification et ne peuvent être supprimés que par le navigateur qui les a créés. Nous ne revendiquons aucun droit sur les résultats que l'IA produit pour vous ; vérifiez-les avant de vous y fier. Si vous connectez votre propre fournisseur d'IA, vous en supportez les coûts. Nous pouvons retirer des contenus ou suspendre des comptes qui enfreignent les présentes conditions, et nous vous en indiquons les motifs lorsque nous pouvons vous joindre.
+> **En bref :** markoto propose un forfait gratuit, fourni « en l'état », et des forfaits payants que vous achetez auprès de Link, une société du groupe Stripe, selon nos conditions des offres payantes. Vous devez avoir au moins 16 ans. Utilisez-le de manière licite et respectez les règles d'utilisation acceptable de l'article 6. Les documents que vous créez sans compte peuvent être ouverts et modifiés par toute personne disposant du lien, sont supprimés après 30 jours sans modification et ne peuvent être supprimés que par le navigateur qui les a créés. Nous ne revendiquons aucun droit sur les résultats que l'IA produit pour vous ; vérifiez-les avant de vous y fier. Si vous connectez votre propre fournisseur d'IA, vous en supportez les coûts. Nous pouvons retirer des contenus ou suspendre des comptes qui enfreignent les présentes conditions, et nous vous en indiquons les motifs lorsque nous pouvons vous joindre.
 
 **Sommaire**
 
@@ -24,15 +24,15 @@ markoto est un éditeur Markdown collaboratif exploité par **{{controllerName}}
 - **Sanctions.** Vous ne pouvez pas utiliser markoto si vous vous trouvez ou résidez habituellement dans un pays ou une région faisant l'objet de sanctions globales de la Suisse, de l'UE ou de l'ONU, si vous figurez sur une liste de sanctions suisse (SECO), de l'UE, de l'ONU ou des États-Unis, ou si vous agissez pour le compte d'une personne inscrite sur une telle liste.
 - **Utilisateurs professionnels et consommateurs.** Si vous utilisez markoto pour une organisation ou pour votre activité commerciale, artisanale ou professionnelle (y compris en tant qu'indépendant), vous agissez en qualité d'**utilisateur professionnel**. Si vous l'utilisez pour une organisation, vous confirmez être habilité à l'engager au titre des présentes conditions. Si vous utilisez markoto à des fins privées, vous êtes un **consommateur**.
 - **Une personne par compte.** Un compte appartient à une seule personne physique. Ne partagez ni vos comptes ni vos identifiants de connexion, et ne créez pas plusieurs comptes pour contourner des limites ou une suspension.
-- **Sécurité de la connexion.** Vous vous connectez par l'intermédiaire d'un fournisseur tel que GitHub ou Google. Protégez ce compte, par exemple avec une authentification à deux facteurs, et prévenez-nous à l'adresse **{{privacyContactEmail}}** si vous pensez qu'un tiers a accédé à votre compte markoto.
+- **Sécurité de la connexion.** Vous vous connectez par l'intermédiaire d'un fournisseur tel que GitHub ou Google, ou par l'authentification unique de votre organisation si votre espace de travail l'utilise. Protégez ce compte, par exemple avec une authentification à deux facteurs, et prévenez-nous à l'adresse **{{privacyContactEmail}}** si vous pensez qu'un tiers a accédé à votre compte markoto.
 
-## 3. Service gratuit, usage raisonnable et limites
+## 3. Forfait gratuit, forfaits payants, usage raisonnable et limites
 
-Vous pouvez utiliser markoto gratuitement. Les forfaits payants et les points IA supplémentaires sont facultatifs ; tant qu'ils ne sont pas proposés sur markoto.app, aucune condition de paiement n'est en vigueur.
+Vous pouvez utiliser markoto sans frais avec le forfait gratuit. Les forfaits payants sont facultatifs ; vous ne payez que ce que vous achetez.
 
 Pour que le service reste disponible pour tous, nous appliquons des limites de débit et d'utilisation, par exemple sur la création de documents, l'usage de l'IA, le stockage de la base de connaissances, le stockage d'images, le nombre d'espaces de travail que vous pouvez posséder, ainsi que la recherche web et la récupération de pages par l'IA. Ces limites peuvent évoluer. Ne cherchez pas à les contourner.
 
-Lorsque nous les proposons, les forfaits payants (Pro, Team et Business) et les points IA supplémentaires sont vendus par l'intermédiaire de **Link** (Sold through Link, LLC, une société de Stripe), qui agit en tant que revendeur et marchand de référence (merchant of record) : Link encaisse le paiement, facture et reverse la TVA ou la taxe de vente applicable, émet la facture et décide des remboursements, et les conditions d'achat de Link ([link.com/terms](https://link.com/terms)) s'appliquent à l'achat. Nos conditions des offres payantes ([/legal/paid-terms](/legal/paid-terms)), que vous acceptez avant tout achat, précisent ce que comprend un forfait, comment il se renouvelle et comment le résilier. Nous fournissons le service que vous achetez. Rien de ce que vous avez utilisé gratuitement ne vous sera facturé rétroactivement.
+Les forfaits payants (Pro, Team et Business) et, lorsque nous les proposons, les packs de points IA supplémentaires sont vendus par l'intermédiaire de **Link** (Sold through Link, LLC, une société de Stripe), qui agit en tant que revendeur et marchand de référence (merchant of record) : Link encaisse le paiement, facture et reverse la TVA ou la taxe de vente applicable, émet la facture et décide des remboursements, et les conditions d'achat de Link ([link.com/terms](https://link.com/terms)) s'appliquent à l'achat. Nos conditions des offres payantes ([/legal/paid-terms](/legal/paid-terms)), que vous acceptez avant tout achat, précisent ce que comprend un forfait, comment il se renouvelle et comment le résilier. Nous fournissons le service que vous achetez. Rien de ce que vous avez utilisé gratuitement ne vous sera facturé rétroactivement.
 
 ## 4. Documents anonymes
 
@@ -100,7 +100,7 @@ En cas de doute sur ce qui est autorisé, écrivez à **{{abuseContactEmail}}**.
 
 ### Quota IA gratuit
 
-Si vous êtes connecté à votre compte et n'avez pas configuré votre propre fournisseur pour l'assistant d'écriture, vous pouvez l'utiliser dans la limite d'un quota IA mensuel gratuit :
+Si vous êtes connecté à votre compte au forfait gratuit et n'avez pas configuré votre propre fournisseur pour l'assistant d'écriture, vous pouvez l'utiliser dans la limite d'un quota IA mensuel gratuit (les forfaits payants disposent à la place d'un budget IA mensuel selon les conditions des offres payantes) :
 
 - Le quota fonctionne avec des modèles d'IA fournis par Mistral AI dans l'UE ; la Politique de confidentialité indique les modèles actuels.
 - Chaque compte dispose d'une limite mensuelle, et tous les comptes gratuits partagent une réserve mensuelle commune. Le quota n'est disponible que tant que la réserve de ce mois n'est pas épuisée ; les deux sont remises à zéro au début de chaque mois. Le quota non utilisé n'est pas reporté et n'a aucune valeur monétaire.
@@ -131,7 +131,7 @@ Cet article décrit la manière dont nous traitons les contenus susceptibles d'�
 
 ## 9. Disponibilité, modifications et fonctionnalités bêta
 
-Nous nous efforçons de maintenir markoto disponible, mais aucune disponibilité, aucun délai de réponse et aucune assistance ne sont garantis. Des opérations de maintenance peuvent brièvement interrompre le service. Conservez votre propre copie de tout ce qui est important : vous pouvez télécharger vos documents au format Markdown et exporter vos données à tout moment.
+Nous nous efforçons de maintenir markoto disponible, mais aucune disponibilité, aucun délai de réponse et aucune assistance ne sont garantis. Cela vaut pour tous les forfaits, gratuits ou payants, sauf disposition contraire des conditions des offres payantes. Des opérations de maintenance peuvent brièvement interrompre le service. Conservez votre propre copie de tout ce qui est important : vous pouvez télécharger vos documents au format Markdown et exporter vos données à tout moment.
 
 Certaines fonctionnalités sont signalées comme **bêta** ou expérimentales. Elles peuvent être incomplètes, changer sans préavis ou être retirées.
 
@@ -139,12 +139,14 @@ Nous pouvons modifier, limiter ou interrompre des fonctionnalités, ou l'ensembl
 
 ## 10. Garantie
 
-markoto est gratuit et fourni **« en l'état » et « selon disponibilité »**. Dans la mesure permise par la loi, nous n'accordons aucune garantie, expresse ou implicite, par exemple que le service sera ininterrompu ou exempt d'erreurs, que des données ne seront jamais perdues ou qu'il conviendra à un usage particulier. Les droits de garantie impératifs dont vous bénéficiez en tant que consommateur ne sont pas affectés.
+markoto est fourni **« en l'état » et « selon disponibilité »**. Ce que comprend un forfait payant est défini dans les conditions des offres payantes. Au-delà, et dans la mesure permise par la loi, nous n'accordons aucune garantie, expresse ou implicite, par exemple que le service sera ininterrompu ou exempt d'erreurs, que des données ne seront jamais perdues ou qu'il conviendra à un usage particulier. Les droits de garantie impératifs dont vous bénéficiez en tant que consommateur ne sont pas affectés.
 
 ## 11. Responsabilité
 
 - Nous répondons sans limitation des dommages causés intentionnellement ou par négligence grave, des atteintes à la vie, à l'intégrité corporelle ou à la santé, ainsi que dans les cas où le droit impératif (tel que le droit de la responsabilité du fait des produits) l'exige.
-- Pour les dommages causés par négligence légère, notre responsabilité est exclue dans la mesure permise par la loi. Lorsqu'elle ne peut être exclue, elle est limitée aux dommages prévisibles typiques d'un service gratuit de ce type et, au total, à **100 CHF** par personne pour l'ensemble des réclamations nées au cours d'une année civile.
+- Pour les dommages causés par négligence légère, notre responsabilité est exclue dans la mesure permise par la loi. Lorsqu'elle ne peut être exclue, elle est limitée aux dommages prévisibles typiques d'un service de ce type et, au total :
+  - au forfait gratuit, à **100 CHF** par personne pour l'ensemble des réclamations nées au cours d'une année civile ;
+  - pour un forfait payant, aux sommes payées pour ce forfait au cours des 12 mois précédant le fait générateur de la réclamation, et au minimum à **100 CHF**.
 - Nous ne sommes pas responsables des services de tiers que vous choisissez d'utiliser avec markoto, y compris les fournisseurs d'IA que vous connectez vous-même, ni des contenus créés par d'autres utilisateurs.
 - Ces limitations protègent également nos employés et nos auxiliaires.
 - Si vous êtes consommateur, rien dans les présentes conditions ne limite les droits que vous confère le droit impératif de protection des consommateurs du pays de votre résidence habituelle.
@@ -183,6 +185,7 @@ Nous pouvons modifier les présentes conditions, par exemple pour tenir compte d
 
 Il s'agit de la **version {{currentVersion}}**, en vigueur le **{{effectiveDate}}**.
 
+- **v5 (2026-12-15).** markoto propose un forfait gratuit et des forfaits payants, qui sont proposés sur markoto.app et vendus par l'intermédiaire de Link ; les packs de points IA supplémentaires uniquement lorsque nous les proposons (point 3). En cas de négligence légère, la responsabilité pour un forfait payant est limitée aux sommes payées pour celui-ci au cours des 12 mois précédant le fait générateur de la réclamation, et au minimum à 100 CHF ; le forfait gratuit conserve le plafond de 100 CHF par personne et par année civile (point 11). Aucune disponibilité, aucun délai de réponse ni aucune assistance garantis, quel que soit le forfait, sauf disposition contraire des conditions des offres payantes (points 9 et 10). Connexion par l'authentification unique de votre organisation (point 2). Le quota IA gratuit s'applique au forfait gratuit (point 7).
 - **v4 (2026-11-17).** Les forfaits payants et les points IA supplémentaires, dès qu'ils sont proposés, sont vendus par l'intermédiaire de Link (Sold through Link, LLC, une société de Stripe) en tant que revendeur et marchand de référence, selon les conditions d'achat de Link et nos conditions des offres payantes (point 3).
 - **v3 (2026-11-03).** Documents anonymes (vérification anti-robots, acceptation des conditions, suppression 30 jours après la dernière modification, suppression uniquement par le navigateur créateur) ; article complet sur l'utilisation acceptable ; modération des contenus et traitement des réclamations au titre du règlement sur les services numériques ; âge minimal de 16 ans partout ; sanctions et une personne par compte ; propriété, exactitude et transparence des résultats de l'IA ; fonctionnalités bêta ; nouvelle clause de responsabilité avec plafond fixe, garantie contre les réclamations de tiers pour les utilisateurs professionnels, for ; préavis de 30 jours pour les modifications ; dispositions générales. Quota IA gratuit pour les utilisateurs connectés, dans le cadre d'une limite mensuelle par compte et d'une réserve mensuelle commune, sans garantie (point 7).
 - **v2 (2026-10-26).** Alignement sur le service exclusivement gratuit : aucun forfait payant ni condition de paiement en vigueur, usage raisonnable et limites, nettoyage des documents anonymes, responsabilités liées à la connexion d'un fournisseur d'IA personnel, clauses « en l'état » et d'interruption du service.

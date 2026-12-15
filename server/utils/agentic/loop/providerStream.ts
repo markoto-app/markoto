@@ -30,6 +30,7 @@ import { AI_SESSION_WRAP_UP_MARGIN_MS } from '../limits'
 import { buildCallUsageRecord, CALL_USAGE_EVENT } from './callUsage'
 import { withRateLimitRetry } from './rateLimitRetry'
 import type { LoopContext, ResponseParts } from './loopContext'
+import type { PlanName } from '~~/shared/config/tiers'
 
 const usageLog = useLogger('ai-loop')
 
@@ -54,7 +55,7 @@ interface CallStats {
   providerModel: string | null
 }
 
-function emitBudgetBreadcrumb(ctx: LoopContext, plan: string): void {
+function emitBudgetBreadcrumb(ctx: LoopContext, plan: PlanName): void {
   // Wording depends on the billing mode, never link a purchase that
   // doesn't exist on this deployment.
   const msg = budgetExhaustedBreadcrumb(plan)

@@ -9,7 +9,7 @@ keywords:
   - design doc pdf
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Modello di documento di design"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -98,7 +98,7 @@ Le indicazioni sotto i titoli sono commenti Markdown: visibili nell'editor e all
 
 - **Commenti su un passaggio.** I revisori selezionano una frase e commentano, e tu rispondi o risolvi nello stesso punto. Le discussioni restano legate al testo mentre cambia.
 - **Modifica in tempo reale.** Più autori scrivono nello stesso momento e vedono i cursori gli uni degli altri.
-- **Cronologia.** Il registro delle attività mostra chi ha cambiato che cosa e quando, e qualsiasi stato precedente può essere ripristinato.
+- **Cronologia.** Il registro delle attività mostra chi ha cambiato che cosa e quando, e qualsiasi stato precedente può essere ripristinato. Nel piano gratuito di markoto.app la cronologia risale a 30 giorni; un'istanza self-hosted non ha limiti.
 - **Codice e diagrammi.** Blocchi di codice con evidenziazione della sintassi, e Mermaid per diagrammi di flusso, diagrammi di sequenza e altro, disegnati sulla pagina.
 - **PDF.** Esporta un PDF impaginato per la riunione di revisione o per l'archivio.
 

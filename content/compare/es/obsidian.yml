@@ -39,8 +39,8 @@ strings:
     text: Bóvedas compartidas en Sync (hasta 20 personas); los cambios se fusionan al sincronizar, sin coedición en directo de una nota
   - en: Version history
     text: Historial de versiones
-  - en: Every edit, with a diff and restore
-    text: Cada edición, con diferencias y restauración
+  - en: Every edit, with a diff and restore (30 days back on the free plan)
+    text: Cada edición, con diferencias y restauración (hasta 30 días atrás en el plan gratuito)
   - en: With Sync, 1 month (Standard) or 12 months (Plus)
     text: Con Sync, 1 mes (Standard) o 12 meses (Plus)
   - en: Encryption

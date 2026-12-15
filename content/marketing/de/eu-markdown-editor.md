@@ -12,7 +12,7 @@ keywords:
   - cryptpad alternative
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Gehostet in der EU"
-updated: '2026-12-14'
+updated: '2026-12-15'
 # Legal facts follow content/legal/privacy/de.md (version 8).
 reviewed: true
 ---
@@ -42,6 +42,7 @@ Kurz gesagt: Der Speicher und alle KI-Anbieter befinden sich in der EU. Anbieter
 
 - **Google und GitHub** nur, wenn du dich über einen dieser Dienste anmeldest. markoto liest dann deinen Namen, deine bestätigte E-Mail-Adresse und deine Konto-ID, sonst nichts aus diesen Konten.
 - **Resend** stellt die wenigen E-Mails zu, die markoto verschickt, zum Beispiel Einladungen und Bestätigungen einer Kontolöschung.
+- **Stripe** wickelt die kostenpflichtigen Tarife ab: Es führt die Abonnement- und Zahlungsunterlagen, und beim Kauf selbst ist Link (ein Unternehmen von Stripe) die Verkäuferin. markoto sieht deine Kartendaten nicht.
 - **Google Ads** erhält die Klick-ID einer Anzeige, wie unten im Abschnitt „Keine Tracking-Cookies“ beschrieben, und nur, wenn die Conversion-Messung für Anzeigen eingeschaltet ist.
 - **Sentry** erhält Fehlerberichte. Gespeichert werden sie in der EU-Region von Sentry (Frankfurt); das US-Unternehmen kann für Support und Betrieb darauf zugreifen.
 
@@ -97,7 +98,7 @@ items:
   - q: Ist markoto DSGVO-konform?
     a: markoto.app wird so betrieben, dass es die DSGVO und das Schweizer DSG einhält; die Datenschutzerklärung erklärt, wie. Eine offizielle DSGVO-Zertifizierung für Produkte gibt es nicht, deshalb beansprucht markoto auch keine. Prüfe die Datenschutzerklärung, den Auftragsverarbeitungsvertrag und die Liste der Unterauftragsverarbeiter anhand deiner eigenen Anforderungen.
   - q: Bekommen US-Unternehmen meine Dokumente?
-    a: Nein. Dokumente werden in der EU gespeichert, und die KI-Anbieter sitzen in der EU. Anbieter aus den USA übernehmen die Anmeldung mit Google oder GitHub (wenn du sie wählst), Transaktions-E-Mails und Fehlerberichte.
+    a: Nein. Dokumente werden in der EU gespeichert, und die KI-Anbieter sitzen in der EU. Anbieter aus den USA übernehmen die Anmeldung mit Google oder GitHub (wenn du sie wählst), Zahlungen und Abonnementunterlagen für kostenpflichtige Tarife (Stripe, mit Link als Verkäuferin), Transaktions-E-Mails und Fehlerberichte.
   - q: Trainiert markoto mit meinen Dokumenten eine KI?
     a: Nein. markoto trainiert keine Modelle und hat dem Training bei den KI-Anbietern widersprochen, die einen solchen Widerspruch anbieten.
   - q: Gibt es einen Auftragsverarbeitungsvertrag?

@@ -10,7 +10,7 @@ keywords:
   - markdown meeting notes template
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Protokollvorlage"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -88,7 +88,7 @@ Für Teams, die ihr Protokoll während der Besprechung in einem gemeinsamen Doku
 - **Gemeinsam schreiben.** Öffne das Dokument auf dem geteilten Bildschirm und lass alle ihre eigenen Aufgaben eintragen.
 - **Aufgaben abhaken.** Ändere `[ ]` in `[x]`, sobald etwas erledigt ist; die Vorschau zeigt den Haken.
 - **Eine Serie führen.** Mit einem Konto duplizierst du das Protokoll der Vorwoche (**Datei › Duplizieren…**) und behältst so die Anwesenden und die festen Agendapunkte.
-- **Sehen, wer was geändert hat.** Das Aktivitätsprotokoll führt jede Änderung auf, und jeder frühere Stand lässt sich wiederherstellen.
+- **Sehen, wer was geändert hat.** Das Aktivitätsprotokoll führt jede Änderung auf, und jeder frühere Stand lässt sich wiederherstellen. Im kostenlosen Tarif von markoto.app reicht der Verlauf 30 Tage zurück; eine selbst gehostete Installation hat keine Begrenzung.
 - **Die KI um eine Zusammenfassung bitten.** Mit einem Konto macht der Schreibassistent aus der Diskussion eine kurze Zusammenfassung für alle, die nicht dabei waren.
 
 ## Fragen

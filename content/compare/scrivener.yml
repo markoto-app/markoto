@@ -63,9 +63,9 @@ rows:
       checked: '2026-11-19'
   - feature: Earlier versions
     markoto:
-      value: Every edit is recorded; restore any earlier state
+      value: Every edit is recorded; restore any earlier state (30 days back on the free plan)
       source: /docs/import-export/restore
-      checked: '2026-11-19'
+      checked: '2026-12-15'
     competitor:
       value: Snapshots of a section, taken before a rewrite, with a compare view
       source: https://www.literatureandlatte.com/scrivener/overview

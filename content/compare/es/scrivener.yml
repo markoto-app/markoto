@@ -41,8 +41,8 @@ strings:
     text: Notas, PDF, imágenes y páginas web junto al borrador, hasta cuatro documentos uno al lado del otro
   - en: Earlier versions
     text: Versiones anteriores
-  - en: Every edit is recorded; restore any earlier state
-    text: Cada edición queda registrada; puedes restaurar cualquier estado anterior
+  - en: Every edit is recorded; restore any earlier state (30 days back on the free plan)
+    text: Cada edición queda registrada; puedes restaurar cualquier estado anterior (hasta 30 días atrás en el plan gratuito)
   - en: Snapshots of a section, taken before a rewrite, with a compare view
     text: Instantáneas de una sección, tomadas antes de reescribirla, con una vista de comparación
   - en: Writing targets

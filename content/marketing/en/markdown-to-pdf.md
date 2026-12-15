@@ -7,7 +7,7 @@ keywords:
   - md to pdf
   - markdown pdf export with page numbers
   - markdown to pdf with table of contents
-updated: '2026-11-08'
+updated: '2026-12-15'
 navGroup: use-cases
 navLabel: Markdown to PDF
 navOrder: 10
@@ -94,7 +94,7 @@ More in the docs: [pick a theme](/docs/themes/pick-a-theme), [edit the cover pag
 
 ## Already have a .md file?
 
-Create a document, then choose **File › Import** and pick the file. Markdown files up to 10 MB load as they are. Word (.docx), PDF, PowerPoint, Excel, HTML and EPUB files (up to 10 MB on markoto.app's free plan, up to 50 MB when you self-host) are converted to Markdown first. Then export with **File › Export › PDF**.
+Create a document, then choose **File › Import** and pick the file. Markdown files up to 10 MB load as they are. Word (.docx), PDF, PowerPoint, Excel, HTML and EPUB files (up to 10 MB on markoto.app's free plan, up to 50 MB on its paid plans and when you self-host) are converted to Markdown first. Then export with **File › Export › PDF**.
 
 ::flow-strip{id="import-existing-document" frames="11" caption="An imported file in the editor, with the paged preview next to it."}
 ::

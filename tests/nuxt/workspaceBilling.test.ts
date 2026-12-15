@@ -362,6 +362,8 @@ describe('invite dialog: paid seats', () => {
     })
     const confirm = document.body.querySelector('[data-testid="workspace-add-seat-confirm"]')!
     expect(confirm.textContent).toContain('All 3 seats are taken')
+    // An added seat is invoiced at once (proration_behavior always_invoice).
+    expect(confirm.textContent).toContain('charged pro rata right away')
     await vi.waitFor(() => {
       if (!confirm.textContent?.includes('€12 per month')) throw new Error('no price yet')
     })

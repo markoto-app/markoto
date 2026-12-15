@@ -11,7 +11,7 @@ keywords:
   - editor collaborativo gdpr
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Ospitato nell'UE"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -40,6 +40,7 @@ In breve: lo spazio di archiviazione e tutti i provider IA si trovano nell'UE. I
 
 - **Google e GitHub** solo se scegli di accedere con uno di loro. markoto legge il tuo nome, l'indirizzo email verificato e l'ID dell'account, e nient'altro da quegli account.
 - **Resend** recapita le poche email che markoto invia (per esempio gli inviti e le conferme di eliminazione dell'account).
+- **Stripe** gestisce i piani a pagamento: conserva le registrazioni degli abbonamenti e dei pagamenti, e per l'acquisto in sé il venditore è Link (una società del gruppo Stripe). markoto non vede i dati della tua carta.
 - **Google Ads** riceve l'identificatore del clic sull'annuncio descritto più sotto, in “Nessun cookie di tracciamento”, solo se la misurazione delle conversioni pubblicitarie è attiva.
 - **Sentry** riceve le segnalazioni di errore. Sono conservate nella regione UE di Sentry (Francoforte); l'azienda statunitense può accedervi per l'assistenza e la gestione del servizio.
 
@@ -93,7 +94,7 @@ items:
   - q: markoto è conforme al GDPR?
     a: markoto.app è gestito in modo da rispettare il GDPR e la LPD svizzera, e l'informativa sulla privacy spiega come. Non esiste una certificazione GDPR ufficiale per i prodotti, quindi markoto non ne dichiara alcuna. Confronta l'informativa sulla privacy, l'accordo sul trattamento dei dati e l'elenco dei sub-responsabili del trattamento con i tuoi requisiti.
   - q: Le aziende statunitensi ricevono i miei documenti?
-    a: No. I documenti sono conservati nell'UE e i provider IA hanno sede nell'UE. I fornitori con sede negli Stati Uniti gestiscono l'accesso con Google o GitHub (se lo scegli), le email di servizio e le segnalazioni di errore.
+    a: No. I documenti sono conservati nell'UE e i provider IA hanno sede nell'UE. I fornitori con sede negli Stati Uniti gestiscono l'accesso con Google o GitHub (se lo scegli), i pagamenti e le registrazioni degli abbonamenti per i piani a pagamento (Stripe, con Link come venditore), le email di servizio e le segnalazioni di errore.
   - q: markoto usa i miei documenti per addestrare l'IA?
     a: No. markoto non addestra modelli e ha disattivato l'addestramento presso i provider IA che offrono questa opzione.
   - q: Esiste un accordo sul trattamento dei dati?

@@ -11,7 +11,7 @@ keywords:
   - éditeur collaboratif rgpd
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Hébergé dans l'UE"
-updated: '2026-12-14'
+updated: '2026-12-15'
 # Legal facts follow the English page and content/legal/privacy/fr.md.
 reviewed: true
 ---
@@ -41,6 +41,7 @@ En résumé : le stockage et tous les fournisseurs d'IA se trouvent dans l'UE. L
 
 - **Google et GitHub**, uniquement si vous choisissez de vous connecter avec eux. markoto lit votre nom, votre adresse e-mail vérifiée et l'identifiant de votre compte, et rien d'autre dans ces comptes.
 - **Resend** achemine les quelques e-mails que markoto envoie (par exemple les invitations et les confirmations de suppression de compte).
+- **Stripe** gère les forfaits payants : il conserve les enregistrements d'abonnement et de paiement, et pour l'achat lui-même, c'est Link (une société du groupe Stripe) qui est le vendeur. markoto ne voit pas les données de votre carte.
 - **Google Ads** reçoit l'identifiant de clic publicitaire décrit plus bas, sous « Pas de cookies de pistage », et uniquement si la mesure des conversions publicitaires est activée.
 - **Sentry** reçoit les rapports d'erreurs. Ils sont stockés dans la région UE de Sentry (Francfort) ; la société américaine peut y accéder pour l'assistance et l'exploitation.
 
@@ -96,7 +97,7 @@ items:
   - q: markoto est-il conforme au RGPD ?
     a: markoto.app est exploité de manière à respecter le RGPD et la LPD suisse, et la politique de confidentialité explique comment. Il n'existe pas de certification RGPD officielle pour les produits, et markoto n'en revendique donc aucune. Confrontez la politique de confidentialité, l'accord de traitement des données et la liste des sous-traitants ultérieurs à vos propres exigences.
   - q: Des entreprises américaines reçoivent-elles mes documents ?
-    a: Non. Les documents sont stockés dans l'UE et les fournisseurs d'IA sont établis dans l'UE. Des prestataires américains interviennent pour la connexion avec Google ou GitHub (si vous la choisissez), pour les e-mails transactionnels et pour les rapports d'erreurs.
+    a: Non. Les documents sont stockés dans l'UE et les fournisseurs d'IA sont établis dans l'UE. Des prestataires américains interviennent pour la connexion avec Google ou GitHub (si vous la choisissez), pour les paiements et les enregistrements d'abonnement des forfaits payants (Stripe, avec Link comme vendeur), pour les e-mails transactionnels et pour les rapports d'erreurs.
   - q: markoto utilise-t-il mes documents pour entraîner une IA ?
     a: Non. markoto n'entraîne pas de modèles, et a refusé l'entraînement auprès des fournisseurs d'IA qui proposent cette option.
   - q: Existe-t-il un accord de traitement des données ?

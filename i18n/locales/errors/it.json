@@ -229,7 +229,7 @@
       "content-type-mismatch": "Il file caricato non è del tipo previsto.",
       "editor-required": "Solo gli amministratori e gli editor possono modificare la base di conoscenza.",
       "empty-upload": "Il file caricato è vuoto.",
-      "file-too-large": "Il file è troppo grande (al massimo {maxMb} MB).",
+      "file-too-large": "Il file è troppo grande (al massimo {limit}).",
       "invalid-key": "La chiave di archiviazione non appartiene alla base di conoscenza di quest'area di lavoro.",
       "key-mismatch": "knowledgeId deve corrispondere a s3Key.",
       "not-found": "File di conoscenza non trovato.",
@@ -238,9 +238,9 @@
       "too-many-pending": "Troppi caricamenti in sospeso. Riprova tra poco.",
       "unsupported-format": "Formato non supportato: .{ext}. Formati consentiti: {allowed}.",
       "upload-not-found": "Caricamento non trovato. Richiedi un nuovo caricamento e riprova.",
-      "user-bytes-cap": "Hai raggiunto il tuo limite di spazio per i file di conoscenza ({maxMb} MB).",
+      "user-bytes-cap": "Hai raggiunto il tuo limite di spazio per i file di conoscenza ({limit}).",
       "user-file-cap": "Hai raggiunto il tuo limite di file di conoscenza caricati ({max} file).",
-      "workspace-bytes-cap": "Quest'area di lavoro ha raggiunto il suo limite di spazio per i file di conoscenza ({maxMb} MB).",
+      "workspace-bytes-cap": "Quest'area di lavoro ha raggiunto il suo limite di spazio per i file di conoscenza ({limit}).",
       "workspace-file-cap": "Quest'area di lavoro ha raggiunto il suo limite di file di conoscenza ({max} file)."
     },
     "legal": {

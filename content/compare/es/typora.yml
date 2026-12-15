@@ -27,8 +27,8 @@ strings:
     text: No figura entre las funciones que anuncia
   - en: Comments and version history
     text: Comentarios e historial de versiones
-  - en: Comment threads; every edit with a diff and restore
-    text: Hilos de comentarios; cada edición con diferencias y restauración
+  - en: Comment threads; every edit with a diff and restore (30 days back on the free plan)
+    text: Hilos de comentarios; cada edición con diferencias y restauración (hasta 30 días atrás en el plan gratuito)
   - en: Editing style
     text: Forma de editar
   - en: Markdown source next to a live paged preview

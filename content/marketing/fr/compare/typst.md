@@ -12,7 +12,7 @@ keywords:
 navGroup: compare
 navLabel: markoto vs Typst
 navOrder: 70
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -45,7 +45,7 @@ Tous deux transforment du texte brut en pages PDF bien composées, et tous deux 
 - **Rien à apprendre.** Si vous connaissez Markdown, vous pouvez écrire dans markoto. Typst a sa propre syntaxe, y compris sa propre notation des formules ; les formules LaTeX ne s'y collent pas telles quelles. markoto utilise la syntaxe LaTeX pour les formules.
 - **Le Markdown reste du Markdown.** Votre texte fonctionne dans GitHub, dans d'autres éditeurs et dans les générateurs de sites statiques. Typst ne lit le Markdown que par des paquets comme cmarker.
 - **Les commentaires dans le forfait gratuit.** Des fils ancrés au texte, pour tous les participants au document. Typst propose les commentaires avec le forfait Pro.
-- **Chaque changement, avec un diff.** markoto enregistre chaque modification, montre ce qui a changé et restaure n'importe quel état antérieur.
+- **Chaque changement, avec un diff.** markoto enregistre chaque modification, montre ce qui a changé et restaure n'importe quel état antérieur : jusqu'à 30 jours en arrière avec le forfait gratuit de markoto.app, sans limite en auto-hébergement.
 - **Diagrammes Mermaid intégrés.** Un bloc de code `mermaid` devient un diagramme sur la page.
 - **Participer sans compte.** Toute personne disposant du lien peut modifier un document, si le propriétaire l'autorise.
 - **Assistant IA.** L'assistant de markoto modifie le document, répond dans les commentaires et peut s'appuyer sur les fichiers téléversés dans un espace de travail.

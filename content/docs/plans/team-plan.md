@@ -35,10 +35,12 @@ VAT and handles refunds.
 ## Seats
 
 Every member and every open invitation takes a seat. When all seats are
-taken, inviting someone asks first: **This adds a seat**, charged pro rata
-on the next invoice. If another admin adds a seat, the billing admin gets
+taken, inviting someone asks first: *"All 5 seats are taken"* (with your
+number of seats), and **Add a seat and invite** adds the seat, charged pro
+rata straight away for the rest of the billing period. If another admin adds a seat, the billing admin gets
 an email. You can also change the number of seats on the Billing
-tab. Fewer seats are credited on the next invoice, but there can never be
+tab. Fewer seats are not credited for the current period (the next invoice
+bills the new number), and there can never be
 fewer seats than people in the workspace: remove someone first.
 
 ## The shared AI budget
@@ -58,7 +60,7 @@ edits an open document of the workspace uses their own budget too.
 ## Extra AI Points
 
 Buying extra AI Points for a workspace on top of the month's budget is not
-available on markoto.app yet.
+available on markoto.app.
 
 ## Storage
 
@@ -70,8 +72,8 @@ uploader's personal storage.
 
 - **Switch to Business / Team** or **to annual / monthly billing** on the
   Billing tab. The change applies straight away, prorated.
-- **Add seats** on the Billing tab (or by confirming "This adds a seat" when
-  you invite someone). Added seats are charged straight away for the rest
+- **Add seats** on the Billing tab (or with **Add a seat and invite** when
+  you invite someone while all seats are taken). Added seats are charged straight away for the rest
   of the billing period, and their AI budget covers the days left in the
   current monthly budget period.
 - **Remove seats** on the Billing tab. There's no credit for the current

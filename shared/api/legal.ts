@@ -89,12 +89,6 @@ export const liftModerationRestrictionBody = z.object({ note: z.unknown().option
 /** GET /api/anon-gate/challenge. */
 export const anonChallengeQuery = z.object({ purpose: z.enum(ANON_GATE_PURPOSES).default('doc-create') })
 
-/** POST /api/consent. The decisions are normalised (one per purpose, essential only, at most ten) by the handler. */
-export const recordConsentBody = z.object({
-  decisions: z.unknown().optional(),
-  locale: z.unknown().optional()
-}).nullish()
-
 /** POST /api/waitlist. */
 export const joinWaitlistBody = z.object({
   email: z.unknown().optional(),

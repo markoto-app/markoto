@@ -11,7 +11,7 @@ keywords:
   - markdown templates
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Tous les modèles"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -19,7 +19,7 @@ reviewed: true
 
 La plupart des modèles Markdown sont un fichier de titres que l'on copie dans son éditeur. Ceux-ci sont livrés avec leur mise en page : chacun s'ouvre comme un document markoto doté d'un thème, si bien que l'aperçu montre ce que donnera l'impression et que le PDF lui est identique.
 
-Chaque modèle figure aussi dans la fenêtre de création de document, sous la forme d'une image de sa première page. Sur chaque page, **Utiliser ce modèle** ouvre cette fenêtre avec le modèle sélectionné, dans son thème ; il ne vous reste qu'à ajouter un titre. Tous les modèles sont rédigés en français, en anglais, en allemand, en espagnol et en italien ; le CV et le rapport existent aussi en japonais et en chinois. La langue se choisit dans la fenêtre.
+Chaque modèle figure aussi dans la fenêtre de création de document, sous la forme d'une image de sa première page. Sur chaque page, **Utiliser ce modèle** ouvre cette fenêtre avec le modèle sélectionné, dans son thème ; il ne vous reste qu'à ajouter un titre. Tous les modèles sont rédigés en français, en anglais, en allemand, en espagnol et en italien ; le CV, le rapport et la démo de markoto existent aussi en japonais et en chinois. La langue se choisit dans la fenêtre.
 
 ::template-cards
 ---

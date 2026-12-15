@@ -20,7 +20,8 @@ exactly that: link-shareable, read-only, no signup, no password.
 
 The document's access mode is now *view only*. Anyone with the link can
 read it and watch edits arrive live, but can't type, comment or change
-the theme. This is enforced by markoto's servers, not just hidden in the
+the theme (unless you turn on **Viewers can suggest**: then signed-in
+visitors may [suggest changes](/docs/collaborate/suggestions)). This is enforced by markoto's servers, not just hidden in the
 page, so nobody can write to the document by tinkering with their
 browser.
 

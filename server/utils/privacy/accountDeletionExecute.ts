@@ -21,6 +21,7 @@ import {
 } from '../../repos/accountDeletionRepo'
 import { listAllJobsForUser } from '../../repos/dataExportJobs'
 import { findUserById } from '../../repos/users'
+import { getUserCheckoutBilling } from '../../repos/userBilling'
 import { deleteAllAiProvidersForUser } from '../../repos/aiProviders'
 import { deleteUserKey } from '../litellm/userKeys'
 import { deleteInvitesForEmail } from '../../repos/workspaceInvites'
@@ -29,6 +30,7 @@ import { deleteDocument } from '../documents/documentLifecycle'
 import { deleteKnowledgeArtifact } from '../knowledge/knowledgeAccess'
 import { useS3Client } from '../storage/s3'
 import { useStripeClient } from '../billing/stripeClient'
+import { cancelProSubscriptionNow } from '../billing/stripePlanChange'
 import { isBillingEnabled } from '../billing/billingMode'
 import { managedPaymentsEnabled } from '../billing/checkoutSession'
 import { AUDIT_ACCOUNT_DELETE_EXECUTED } from '../../legal/auditActions'
@@ -101,6 +103,10 @@ export async function executeAccountDeletion(
   }
   const stripeCustomerId = userRow.stripeCustomerId
   const summary = emptySummary()
+
+  // Pro: cancel FIRST, before anything is deleted. A failure throws here
+  // and the sweep retries the account later, as for workspace plans.
+  await endProSubscription((await getUserCheckoutBilling(user))?.stripeSubscriptionId ?? null)
 
   summary.commentsAnonymised = await anonymiseCommentsByAuthor(user)
   summary.activityAnonymised = await anonymiseActivityByUser(user)
@@ -299,6 +305,15 @@ async function collectExportS3Keys(user: UserScope, summary: AccountDeletionSumm
   return jobs
     .map(j => j.s3Key)
     .filter((k): k is string => k !== null)
+}
+
+/** The account's own Pro subscription, ended now (see `cancelProSubscriptionNow`). */
+async function endProSubscription(stripeSubscriptionId: string | null): Promise<void> {
+  // Billing off: Stripe isn't configured here, so no subscription can be billed.
+  if (!stripeSubscriptionId || !isBillingEnabled()) return
+  const stripe = useStripeClient()
+  if (!stripe) return
+  await cancelProSubscriptionNow(stripe, stripeSubscriptionId)
 }
 
 /**

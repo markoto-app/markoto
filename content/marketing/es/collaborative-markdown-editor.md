@@ -10,7 +10,7 @@ keywords:
   - alternativas a notion
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Edición colaborativa"
-updated: '2026-12-14'
+updated: '2026-12-15'
 reviewed: true
 ---
 
@@ -47,7 +47,7 @@ captions:
 
 ## Cada cambio, con sus diferencias
 
-La pestaña Actividad recoge cada edición: quién la hizo, cuándo y cuántas líneas cambiaron. Abre una entrada para ver las diferencias. Los comentarios, los cambios de título y de tema y las ediciones de la IA están en la misma lista. **Restaurar** devuelve el documento, para todos, a como estaba justo antes de un cambio, y la restauración también queda registrada, así que se puede deshacer.
+La pestaña Actividad recoge cada edición: quién la hizo, cuándo y cuántas líneas cambiaron. Abre una entrada para ver las diferencias. Los comentarios, los cambios de título y de tema y las ediciones de la IA están en la misma lista. **Restaurar** devuelve el documento, para todos, a como estaba justo antes de un cambio, y la restauración también queda registrada, así que se puede deshacer. En el plan gratuito de markoto.app, la pestaña Actividad llega hasta 30 días atrás; los planes de pago y las instancias autoalojadas no tienen límite.
 
 ::flow-strip{id="see-what-changed-in-past-edits" frames="05" caption="Una entrada de la pestaña Actividad, abierta para ver sus diferencias: las líneas añadidas en verde, las eliminadas en rojo."}
 ::
@@ -93,11 +93,11 @@ items:
   - q: ¿La colaboración en tiempo real es gratis?
     a: Sí. La coedición en directo, los comentarios y el historial forman parte del plan gratuito de markoto.app, y los documentos anónimos se pueden editar entre varios sin cuenta.
   - q: ¿Cuántas personas pueden editar un documento a la vez?
-    a: No hay un límite de colaboradores por documento. Puede entrar cualquiera con un enlace de edición o con rol de editor en el espacio de trabajo.
+    a: No hay un límite de colaboradores por documento. Puede entrar cualquiera con un enlace de edición o con rol de editor en el espacio de trabajo. En el plan gratuito de markoto.app, un espacio de trabajo admite hasta 3 personas (miembros más invitaciones pendientes); los planes de pago permiten más, y una instancia autoalojada no tiene ese límite.
   - q: ¿Los colaboradores necesitan una cuenta?
     a: No para un documento compartido con un enlace de edición o de lectura. Para unirse a un espacio de trabajo, la persona necesita una cuenta con la dirección de correo invitada.
   - q: ¿Puedo ver quién ha cambiado qué?
-    a: Sí. La pestaña Actividad recoge cada cambio con su autor y su hora, muestra las diferencias y puede restaurar el documento a como estaba antes de cualquier cambio.
+    a: Sí. La pestaña Actividad recoge cada cambio con su autor y su hora, muestra las diferencias y puede restaurar el documento a como estaba antes de cualquier cambio (hasta 30 días atrás en el plan gratuito de markoto.app).
   - q: ¿Hay un modo de sugerencias o de control de cambios?
     a: Sí. En el modo Sugiriendo, tus cambios aparecen como propuestas, y quienes editan el documento aceptan o rechazan cada una. El propietario también puede exigir que todos sugieran en lugar de editar. Además, el historial conserva cada versión, así que cualquier cambio se puede revisar y deshacer después.
   - q: ¿Podemos alojarlo nosotros?

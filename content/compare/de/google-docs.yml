@@ -23,8 +23,8 @@ strings:
     text: Vorschlagsmodus
   - en: Version history
     text: Versionsverlauf
-  - en: Every edit, with a diff and restore
-    text: Jede Bearbeitung, mit Diff und Wiederherstellen
+  - en: Every edit, with a diff and restore (30 days back on the free plan)
+    text: Jede Bearbeitung, mit Diff und Wiederherstellen (30 Tage zurück im kostenlosen Tarif)
   - en: Restore earlier versions; up to 40 named versions
     text: Frühere Versionen wiederherstellen; bis zu 40 benannte Versionen
   - en: Offline editing

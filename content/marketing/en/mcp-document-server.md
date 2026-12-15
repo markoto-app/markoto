@@ -7,7 +7,7 @@ keywords:
   - claude desktop collaborative document
   - mcp document editing
   - cursor mcp markdown
-updated: '2026-11-25'
+updated: '2026-12-15'
 navGroup: use-cases
 navLabel: MCP server for agents
 navOrder: 70
@@ -50,8 +50,8 @@ markoto offers 49 tools. Which ones a client sees depends on the token's scopes;
 
 | Scope | Tools |
 |---|---|
-| `documents:read` | List your documents, folders and those of a workspace; search across documents; read a document, an outline or one section, with line numbers; read comments, the theme and the activity log; count pages; look at rendered pages and images; export as Markdown or PDF |
-| `documents:write` | Create, duplicate and move documents and create folders; edit documents (insert, replace and edit lines, replace all, and move, swap, delete or renumber sections), set the title, change the theme, save a theme preset; add, reply to, resolve and delete comments; generate an image into a document |
+| `documents:read` | List your documents, folders and those of a workspace; search across documents; read a document, an outline or one section, with line numbers; read comments, the theme, the project context and the activity log, and search the activity log; list a document's open suggestions; count pages; look at rendered pages and images; export as Markdown or PDF |
+| `documents:write` | Create, duplicate and move documents and create folders; edit documents (insert, replace and edit lines, replace all, and move, swap, delete or renumber sections), set the title, change the theme, save a theme preset; add, reply to, resolve and delete comments; propose edits as suggestions and accept or reject suggestions; generate an image into a document |
 | `knowledge:read` | Search and read the knowledge files of workspaces you belong to |
 | `web:fetch` | Search the web and read a web page |
 
@@ -72,7 +72,7 @@ Your agent joins the document as a separate collaborator. The edit appears live 
 - **Tokens are stored as a hash.** Revoke one on the Integrations page and it stops working at once. You can have up to 20.
 - **Rate limits.** 120 tool calls a minute per account, 300 requests a minute per network address and 240 per token. Rendering pages or PDFs shares the editor's PDF allowance (10 a minute); image generation is limited to 20 an hour. Up to 20 open connections per account; opening one more closes the one used least recently, and the client reconnects.
 - **Free plan on markoto.app.** MCP is read-only there: the agent can list, search and read your documents but not change them, and the free plan allows 100 tool calls a day. Write access and the tools that cost us money per call (web search, page reading, rendering, image generation) need a paid plan (Pro and up). A self-hosted instance has no such limits unless its operator sets them.
-- **Web search and page reading** share the in-app assistant's allowance (30 an hour and 100 a day by default). Their results are summarised on markoto's side by your chat provider (your own, or the free monthly allowance). Image generation needs an image provider in your [AI provider settings](/docs/ai/provider).
+- **Web search and page reading** (Pro and up on markoto.app) share the in-app assistant's allowance: by default at most 30 calls an hour and 100 a day per account, which an operator can change. On markoto.app's free plan the in-app assistant has 20 a day. Their results are summarised on markoto's side by your chat provider (your own, or the free monthly allowance). Image generation needs an image provider in your [AI provider settings](/docs/ai/provider).
 - **Your agent's own model.** The thinking happens in your MCP client, with its own model and its own confirmation settings. markoto doesn't ask you to confirm the client's tool calls; your client does that.
 
 ## Also on self-hosted instances

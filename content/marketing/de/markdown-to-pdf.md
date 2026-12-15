@@ -11,7 +11,7 @@ keywords:
   - markdown pdf mit inhaltsverzeichnis
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Markdown to PDF"
-updated: '2026-12-14'
+updated: '2026-12-15'
 howTo:
   name: "Markdown mit markoto in PDF umwandeln"
   steps:
@@ -96,7 +96,7 @@ Mehr dazu in der Dokumentation (auf Englisch): [Design wählen](/docs/themes/pic
 
 ## Du hast schon eine .md-Datei?
 
-Leg ein Dokument an, wähle **Datei › Importieren** und dann die Datei. Markdown-Dateien bis 10 MB werden unverändert geladen. Word- (.docx), PDF-, PowerPoint-, Excel-, HTML- und EPUB-Dateien werden zuerst in Markdown umgewandelt (bis 10 MB im kostenlosen Tarif von markoto.app, bis 50 MB, wenn du selbst hostest). Danach exportierst du mit **Datei › Exportieren › PDF**.
+Leg ein Dokument an, wähle **Datei › Importieren** und dann die Datei. Markdown-Dateien bis 10 MB werden unverändert geladen. Word- (.docx), PDF-, PowerPoint-, Excel-, HTML- und EPUB-Dateien werden zuerst in Markdown umgewandelt (bis 10 MB im kostenlosen Tarif von markoto.app, bis 50 MB in den kostenpflichtigen Tarifen und wenn du selbst hostest). Danach exportierst du mit **Datei › Exportieren › PDF**.
 
 ::flow-strip{id="import-existing-document" frames="11" caption="Eine importierte Datei im Editor, daneben die Seitenvorschau."}
 ::
