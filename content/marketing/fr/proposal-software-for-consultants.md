@@ -49,7 +49,7 @@ captions:
 ---
 ::
 
-> **Disponibilité.** Sur markoto.app, le kit de marque, avec les designs verrouillés et les modèles d'espace de travail, fait partie des forfaits Team et Business, qui arrivent prochainement. Sur une instance auto-hébergée, chaque espace de travail en dispose.
+> **Disponibilité.** Sur markoto.app, le kit de marque, avec les designs verrouillés et les modèles d'espace de travail, fait partie des forfaits Team et Business. Sur une instance auto-hébergée, chaque espace de travail en dispose.
 
 Sans kit de marque, vous pouvez tout de même créer votre propre design : réglez les polices, les couleurs, les marges, l'en-tête, le pied de page et la couverture dans le thème du document, puis enregistrez le tout comme un préréglage, proposé dans chaque nouveau document que vous créez. Un administrateur d'espace de travail peut définir un design enregistré comme design par défaut de l'espace : un document vide créé dans cet espace la reprend alors au départ.
 
@@ -64,7 +64,7 @@ Téléchargez le PDF et envoyez-le, ou partagez le document de la manière qui c
 - **Lien en lecture seule.** Le client lit la proposition dans son navigateur, sans compte. Un mot de passe peut protéger le lien.
 - **Page web publiée.** Un instantané de la proposition, à sa propre adresse, que toute personne disposant du lien peut lire, avec votre design, y compris sur un téléphone. Cliquez sur **Mettre à jour la page** pour publier une nouvelle version à la même adresse. La publication est incluse dans tous les forfaits.
 - **Expiration et téléchargement désactivé.** Si votre forfait comprend les réglages du lien, le lien peut cesser de fonctionner à une date donnée, et vous pouvez désactiver le téléchargement et l'impression pour les personnes qui disposent du lien.
-- **Votre propre domaine.** Une page publiée peut s'afficher sur votre domaine, par exemple `proposals.example.com`, si votre forfait le prévoit (à partir de Pro sur markoto.app, une fois les forfaits payants lancés).
+- **Votre propre domaine.** Une page publiée peut s'afficher sur votre domaine, par exemple `proposals.example.com`, si votre forfait le prévoit (à partir de Pro sur markoto.app).
 
 ::flow-strip{id="publish-a-document-as-a-web-page" frames="05,06"}
 ---
@@ -99,7 +99,7 @@ markoto.app stocke les documents en France et fait appel à des fournisseurs d'I
 ---
 items:
   - q: Puis-je utiliser mes propres polices et mon logo ?
-    a: Oui. Le kit de marque d'un espace de travail contient vos fichiers de polices (TrueType statique, WOFF ou WOFF2, un fichier par graisse et par style) et vos logos. Sur markoto.app, le kit de marque fait partie des forfaits Team et Business, qui arrivent prochainement ; sur une instance auto-hébergée, chaque espace de travail en dispose. Un logo est aussi un fichier que vous pouvez téléverser et placer sur la couverture, avec un compte.
+    a: Oui. Le kit de marque d'un espace de travail contient vos fichiers de polices (TrueType statique, WOFF ou WOFF2, un fichier par graisse et par style) et vos logos. Sur markoto.app, le kit de marque fait partie des forfaits Team et Business ; sur une instance auto-hébergée, chaque espace de travail en dispose. Un logo est aussi un fichier que vous pouvez téléverser et placer sur la couverture, avec un compte.
   - q: Comment donner la même allure à toutes les propositions ?
     a: Définissez un design d'espace de travail et verrouillez-le, pour que chaque document de l'espace l'utilise. Les auteurs ne renseignent que les textes de couverture. Sans kit de marque, vous pouvez enregistrer votre propre thème comme préréglage et en faire le point de départ de chaque document.
   - q: Le client peut-il commenter la proposition ?

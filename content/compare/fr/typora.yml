@@ -11,8 +11,8 @@ strings:
     text: Application de bureau pour macOS, Windows et Linux
   - en: Price
     text: Prix
-  - en: Free on markoto.app; paid plans not launched yet
-    text: Gratuit sur markoto.app ; les forfaits payants ne sont pas encore lancés
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Forfait gratuit ; Pro 9 par mois, Team 12 et Business 20 par place et par mois (EUR ou CHF)
   - en: $14.99 one-time, up to 3 devices; 15-day free trial
     text: 14,99 $ en achat unique, jusqu'à 3 appareils ; essai gratuit de 15 jours
   - en: Where files live
@@ -61,8 +61,8 @@ strings:
     text: Word, OpenOffice, LaTeX, MediaWiki, ePub et d'autres
   - en: Themes
     text: Thèmes
-  - en: Built-in print themes, theme editor, custom CSS per document
-    text: Préréglages d'impression intégrés, éditeur de thème, CSS personnalisé par document
+  - en: Eighteen print presets, theme editor, custom CSS per document
+    text: Dix-huit thèmes d'impression prédéfinis, éditeur de thème, CSS personnalisé par document
   - en: CSS themes, with a community theme gallery
     text: Thèmes CSS, avec une galerie de thèmes de la communauté
   - en: AI assistant

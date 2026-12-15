@@ -40,6 +40,7 @@ HackMD e markoto sono entrambi editor Markdown collaborativi nel browser: più p
 
 - **Anteprima in pagine e PDF in ogni piano.** markoto mostra pagine A4 o Letter mentre scrivi, con temi di stampa, copertina, intestazioni, piè di pagina e numeri di pagina. Il PDF viene generato sul server a partire dallo stesso layout. HackMD elenca l'esportazione in PDF tra le funzioni del piano Prime.
 - **Nessun limite di collaboratori nel piano gratuito.** Chiunque abbia il link può entrare in un documento markoto, senza account. Il piano gratuito di HackMD consente fino a 3 membri del team e 3 invitati.
+- **Modalità Suggerimento.** I collaboratori propongono modifiche che chi modifica il documento accetta o rifiuta, e un proprietario può richiedere i suggerimenti. La modalità “Suggest edit” di HackMD è in beta.
 - **Cronologia modifica per modifica.** markoto registra ogni modifica, mostra che cosa è cambiato e ripristina qualsiasi stato precedente: fino a 30 giorni indietro nel piano gratuito di markoto.app, senza limiti con il self-hosting. Il piano gratuito di HackMD conserva le ultime 10 versioni.
 - **Assistente di scrittura IA.** L'assistente di markoto modifica direttamente il documento, risponde nei commenti e può usare i file che carichi in un'area di lavoro. Funziona con il tuo provider IA, oppure con una piccola quota mensile gratuita su markoto.app.
 - **Self-hosting per tutti.** markoto ha il codice sorgente disponibile (source-available) e si installa con un solo script e Docker Compose. HackMD offre l'installazione on-premise nel suo piano Enterprise.
@@ -62,7 +63,7 @@ Scarica una nota da HackMD come Markdown e aprila in markoto con **File › Impo
 ---
 items:
   - q: markoto è gratuito?
-    a: Sì. markoto.app è gratuito, senza limite di collaboratori e con l'esportazione in PDF inclusa. Sono previsti piani a pagamento con limiti più alti, ma non sono ancora stati lanciati. Anche il self-hosting è gratuito.
+    a: Sì. markoto.app ha un piano gratuito, senza limite di collaboratori e con l'esportazione in PDF inclusa. I piani a pagamento (Pro per una persona, Team e Business per un'area di lavoro, con prezzo per posto) alzano i limiti. Anche il self-hosting è gratuito.
   - q: markoto ha una modalità presentazione come HackMD?
     a: No. markoto produce documenti in pagine e PDF, non presentazioni.
   - q: markoto si può sincronizzare con GitHub?

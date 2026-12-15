@@ -72,7 +72,7 @@ items:
   - q: ¿markoto tiene tablero de corcho o carpeta de proyecto?
     a: No. Un libro se estructura con encabezados, y la IA puede mover o intercambiar capítulos si se lo pides.
   - q: ¿markoto es gratis?
-    a: Sí. markoto.app es gratis, sin registro para empezar, y la exportación a PDF y los comentarios están incluidos. Hay planes de pago con límites más altos previstos, pero aún no se han lanzado.
+    a: Sí. markoto.app tiene un plan gratuito, sin registro para empezar, y la exportación a PDF y los comentarios están incluidos. Los planes de pago (Pro para una persona, Team y Business por puesto para un espacio de trabajo) amplían los límites.
 ---
 ::
 

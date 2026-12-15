@@ -42,6 +42,7 @@ Google Docs y markoto son editores en línea en los que varias personas escriben
 - **Fórmulas y diagramas en el texto.** Fórmulas en sintaxis de LaTeX (KaTeX), diagramas Mermaid, notas al pie, avisos y tabla de contenidos, escritos en Markdown.
 - **Autoalojamiento.** markoto funciona gratis en tu propio servidor. Google Docs solo existe como servicio en la nube de Google.
 - **Datos en la UE en el plan gratuito.** markoto.app guarda los documentos en OVHcloud, en Francia. En Google Workspace, elegir Europa para los datos almacenados (Data Regions) requiere Business Standard o una edición superior.
+- **Modo de sugerencias, en Markdown.** Como en Google Docs, en markoto se pueden proponer cambios que otros aceptan o rechazan, y un propietario puede exigir sugerencias. Además, se conserva cada versión con sus diferencias y un botón para restaurarla.
 - **Sin necesidad de cuenta.** Puedes escribir y compartir un documento de markoto sin iniciar sesión.
 - **IA con tu propio proveedor.** El asistente de markoto funciona con tu propio proveedor de IA (o con un modelo local si lo autoalojas), o con una pequeña asignación gratuita en markoto.app. Gemini en Docs requiere un plan de Google que lo incluya.
 

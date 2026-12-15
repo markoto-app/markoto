@@ -66,6 +66,10 @@ Un espacio de trabajo reúne los documentos de un equipo. Invitas a la gente por
 
 Los documentos que están fuera de un espacio de trabajo se comparten por enlace. El propietario elige uno de cuatro modos: privado, cualquiera con el enlace puede editar, cualquiera con el enlace puede ver, o protegido con contraseña. Consulta la [documentación sobre compartir](/docs/sharing) y la de los [espacios de trabajo](/docs/workspaces) (en inglés).
 
+## Sugerir en lugar de editar
+
+Cambia de **Editando** a **Sugiriendo** y tus cambios aparecen como propuestas: lo añadido, subrayado; lo eliminado, tachado. Quienes editan el documento aceptan o rechazan cada propuesta, y cada sugerencia puede tener un breve hilo de respuestas. El propietario puede exigir que todos sugieran, por ejemplo cuando un cliente o un supervisor revisa un borrador. Consulta [sugerir y revisar cambios](/docs/collaborate/suggestions) (en inglés).
+
 ## La IA es un colaborador al que ves trabajar
 
 Cuando el asistente de IA edita un documento, entra como una persona más: su cursor y sus cambios aparecen en directo para todos, en el rojo de markoto, y sus ediciones quedan en el historial como las de cualquiera. Puedes restaurar lo que haya cambiado. La IA requiere una cuenta; en markoto.app funciona con una pequeña asignación mensual o con [tu propio proveedor de IA](/docs/ai/provider).
@@ -95,7 +99,7 @@ items:
   - q: ¿Puedo ver quién ha cambiado qué?
     a: Sí. La pestaña Actividad recoge cada cambio con su autor y su hora, muestra las diferencias y puede restaurar el documento a como estaba antes de cualquier cambio.
   - q: ¿Hay un modo de sugerencias o de control de cambios?
-    a: Sí. En el modo Sugiriendo, tus cambios aparecen como propuestas, y quienes editan el documento aceptan o rechazan cada una. El propietario también puede exigir que todos sugieran en lugar de editar.
+    a: Sí. En el modo Sugiriendo, tus cambios aparecen como propuestas, y quienes editan el documento aceptan o rechazan cada una. El propietario también puede exigir que todos sugieran en lugar de editar. Además, el historial conserva cada versión, así que cualquier cambio se puede revisar y deshacer después.
   - q: ¿Podemos alojarlo nosotros?
     a: Sí. markoto se instala en un servidor Linux con Docker Compose y un solo script, con inicio de sesión a través de tu propio proveedor OpenID Connect.
 ---

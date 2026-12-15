@@ -60,7 +60,7 @@ Cursor y otros clientes usan la misma URL y la misma cabecera. La [página del s
 
 ## Lo que conviene saber antes
 
-- **Escribir requiere acceso de escritura.** En el plan gratuito de markoto.app, el servidor MCP es de solo lectura (100 llamadas a herramientas al día): un agente puede leer un documento y sus comentarios, pero no crear el plan ni responder. El acceso de escritura por MCP será una función de los planes de pago cuando se lancen. En una instancia autoalojada, el ciclo completo funciona hoy, sin tope diario.
+- **Escribir requiere acceso de escritura.** En el plan gratuito de markoto.app, el servidor MCP es de solo lectura (100 llamadas a herramientas al día): un agente puede leer un documento y sus comentarios, pero no crear el plan ni responder. El acceso de escritura por MCP llega con los planes de pago (Pro y superiores). En una instancia autoalojada, el ciclo completo funciona hoy, sin tope diario.
 - **El agente no recibe avisos.** El servidor MCP responde a llamadas a herramientas y no envía nada por su cuenta. Dile al agente que lea los comentarios cuando la revisión esté hecha.
 - **Los revisores necesitan acceso de edición para comentar.** Comparte el documento con un espacio de trabajo o con un enlace con acceso de edición. Con un enlace de solo lectura se puede leer el plan, pero no comentar.
 - **El modelo del agente es el tuyo.** Razona en tu cliente MCP, con sus propios ajustes de confirmación. markoto no te pide que confirmes cada llamada a herramienta.
@@ -91,7 +91,7 @@ items:
   - q: ¿Mi agente puede leer los comentarios que deja mi equipo?
     a: "Sí. La herramienta read_comments devuelve todos los hilos de un documento con el rango de líneas al que están anclados, el estado de resolución, los textos de los comentarios y las respuestas. Necesita el permiso documents:read."
   - q: ¿El agente puede responder a un comentario y resolverlo?
-    a: "Sí, con reply_to_comment y resolve_comment, que necesitan documents:write. En markoto.app, el plan gratuito tiene MCP de solo lectura, así que escribir requerirá un plan de pago cuando se lancen los planes, o una instancia autoalojada."
+    a: "Sí, con reply_to_comment y resolve_comment, que necesitan documents:write. En markoto.app, el plan gratuito tiene MCP de solo lectura, así que escribir requiere un plan de pago (Pro y superiores) o una instancia autoalojada."
   - q: ¿Qué agentes funcionan?
     a: Cualquier cliente MCP que pueda conectarse a un servidor remoto por HTTP con una cabecera Authorization, por ejemplo Claude Code, Claude Desktop y Cursor, o tus propios scripts.
   - q: ¿El agente recibe un aviso cuando alguien comenta?

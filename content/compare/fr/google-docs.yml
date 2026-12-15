@@ -11,8 +11,8 @@ strings:
     text: Texte enrichi ; import, export et collage de Markdown depuis juillet 2024
   - en: Price
     text: Prix
-  - en: Free on markoto.app; paid plans not launched yet
-    text: Gratuit sur markoto.app ; les forfaits payants ne sont pas encore lancés
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Forfait gratuit ; Pro 9 par mois, Team 12 et Business 20 par place et par mois (EUR ou CHF)
   - en: Free with a Google account; paid Workspace plans on its pricing page
     text: Gratuit avec un compte Google ; forfaits Workspace payants sur sa page de tarifs
   - en: Real-time co-editing

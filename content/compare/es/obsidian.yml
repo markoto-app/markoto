@@ -21,8 +21,8 @@ strings:
     text: markoto conserva las ediciones hechas durante un corte breve de la conexión.
   - en: Price
     text: Precio
-  - en: Free on markoto.app; paid plans not launched yet
-    text: Gratis en markoto.app; los planes de pago aún no se han lanzado
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Plan gratuito; Pro 9 al mes, Team 12 y Business 20 al mes por puesto (EUR o CHF)
   - en: App free, also for work; optional commercial licence $50 per user/year
     text: Aplicación gratuita, también para el trabajo; licencia comercial opcional de 50 $ por usuario al año
   - en: Sync between devices

@@ -61,11 +61,11 @@ Cursor und andere Clients verwenden dieselbe URL und denselben Header. Die Einze
 
 ## Was du vorher wissen solltest
 
-- **Schreiben braucht Schreibzugriff.** Im kostenlosen Tarif von markoto.app ist der MCP-Server nur lesend (100 Werkzeugaufrufe pro Tag): Ein Agent kann ein Dokument und seine Kommentare lesen, aber weder den Plan anlegen noch antworten. Schreibzugriff über MCP gehört zu den Bezahltarifen (ab Pro). Auf einer selbst gehosteten Instanz funktioniert der ganze Ablauf heute, ohne Tageslimit.
-- **Der Agent bekommt keine Benachrichtigung.** Der MCP-Server beantwortet Werkzeugaufrufe und schickt nichts von sich aus. Sag dem Agenten, er solle die Kommentare lesen, wenn die Prüfung fertig ist.
-- **Prüfende brauchen Bearbeitungsrechte zum Kommentieren.** Teile das Dokument mit einem Workspace oder mit einem Link mit Bearbeitungsrechten. Ein Nur-Lesen-Link kann den Plan lesen, aber nicht kommentieren.
-- **Das Modell des Agenten ist deines.** Er denkt in deinem MCP-Client, mit dessen eigenen Bestätigungseinstellungen. markoto verlangt nicht, dass du jeden Werkzeugaufruf bestätigst.
-- **Alles wird festgehalten.** Der Tab Aktivität zeigt, was dein MCP-Client geändert hat, mit einem Diff und einer Schaltfläche Wiederherstellen.
+- **Schreiben setzt Schreibzugriff voraus.** Im kostenlosen Tarif von markoto.app kann der MCP-Server nur lesen (100 Werkzeugaufrufe pro Tag): Ein Agent kann ein Dokument und seine Kommentare lesen, aber weder den Plan anlegen noch antworten. Schreibzugriff über MCP gehört zu den kostenpflichtigen Tarifen (ab Pro). Auf einer selbst gehosteten Instanz funktioniert der ganze Ablauf schon heute, ohne Tageslimit.
+- **Der Agent wird nicht benachrichtigt.** Der MCP-Server beantwortet Werkzeugaufrufe und schickt von sich aus nichts. Sag dem Agenten, er soll die Kommentare lesen, wenn das Review abgeschlossen ist.
+- **Wer kommentieren will, braucht Bearbeitungsrechte.** Teile das Dokument mit einem Workspace oder über einen Link mit Bearbeitungsrechten. Mit einem Link nur zum Lesen lässt sich der Plan lesen, aber nicht kommentieren.
+- **Das Modell des Agenten ist deine Sache.** Der Agent denkt in deinem MCP-Client, mit dessen eigenen Einstellungen für Bestätigungen. markoto fragt nicht bei jedem Werkzeugaufruf nach.
+- **Alles wird festgehalten.** Der Tab „Aktivität“ zeigt, was dein MCP-Client geändert hat, mit Diff und der Schaltfläche „Wiederherstellen“.
 
 ## Warum ein Dokument und keine Datei
 
@@ -89,10 +89,10 @@ Wenn du mit einer festen Struktur anfangen willst: Die Vorlage **[Designdokument
 ::faq{json-ld}
 ---
 items:
-  - q: Kann mein Agent die Kommentare lesen, die mein Team hinterlässt?
-    a: Ja. Das Werkzeug read_comments liefert jeden Thread eines Dokuments mit seinem verankerten Zeilenbereich, dem Status erledigt, den Kommentartexten und den Antworten. Es braucht den Scope documents:read.
-  - q: Kann der Agent auf einen Kommentar antworten und ihn schliessen?
-    a: Ja, mit reply_to_comment und resolve_comment, die documents:write brauchen. Auf markoto.app hat der kostenlose Tarif nur lesendes MCP, Schreiben braucht also einen Bezahltarif (ab Pro) oder eine selbst gehostete Instanz.
+  - q: Kann mein Agent die Kommentare meines Teams lesen?
+    a: Ja. Das Werkzeug read_comments liefert jeden Thread eines Dokuments mit dem Zeilenbereich, an dem er hängt, dem Status (aufgelöst oder nicht), den Kommentartexten und den Antworten. Es braucht den Scope documents:read.
+  - q: Kann der Agent auf einen Kommentar antworten und ihn auflösen?
+    a: Ja, mit reply_to_comment und resolve_comment; beide brauchen documents:write. Auf markoto.app kann MCP im kostenlosen Tarif nur lesen. Zum Schreiben brauchst du also einen kostenpflichtigen Tarif (ab Pro) oder eine selbst gehostete Instanz.
   - q: Welche Agenten funktionieren?
     a: Jeder MCP-Client, der sich über HTTP mit einem Authorization-Header mit einem Remote-Server verbinden kann, zum Beispiel Claude Code, Claude Desktop und Cursor, oder deine eigenen Skripte.
   - q: Erfährt der Agent, wenn jemand kommentiert?

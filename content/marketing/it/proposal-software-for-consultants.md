@@ -51,7 +51,7 @@ captions:
 ---
 ::
 
-> **Disponibilità.** Su markoto.app il kit del brand, con i design bloccati e i modelli dell'area di lavoro, fa parte dei piani Team e Business, che arrivano presto. Su un'istanza self-hosted è incluso in ogni area di lavoro.
+> **Disponibilità.** Su markoto.app il kit del brand, con i design bloccati e i modelli dell'area di lavoro, fa parte dei piani Team e Business. Su un'istanza self-hosted è incluso in ogni area di lavoro.
 
 Anche senza kit del brand puoi creare un tuo design: imposta font, colori, margini, intestazione, piè di pagina e copertina nel tema del documento, e salvalo come preset, che comparirà in ogni nuovo documento che crei. Un amministratore dell'area di lavoro può impostare un design salvato come predefinito dell'area di lavoro, così un documento vuoto in quell'area parte da lì.
 
@@ -66,7 +66,7 @@ Scarica il PDF e invialo, oppure condividi il documento nel modo più adatto al 
 - **Link in sola lettura.** Il cliente lo legge nel browser, senza account. Una password può proteggere il link.
 - **Pagina web pubblicata.** Un'istantanea della proposta a un indirizzo tutto suo, che chiunque abbia il link può leggere, con il tuo design, anche su un telefono. Fai clic su **Aggiorna pagina** per pubblicare una nuova versione allo stesso indirizzo. La pubblicazione è inclusa in tutti i piani.
 - **Scadenza e niente download.** Dove il tuo piano include le impostazioni del link, il link può smettere di funzionare a una certa data, e puoi disattivare il download e la stampa per chi ha il link.
-- **Il tuo dominio.** Una pagina pubblicata può essere mostrata sul tuo dominio, per esempio `proposals.example.com`, se il tuo piano lo include (su markoto.app dal piano Pro in su, quando i piani saranno disponibili).
+- **Il tuo dominio.** Una pagina pubblicata può essere mostrata sul tuo dominio, per esempio `proposals.example.com`, se il tuo piano lo include (su markoto.app dal piano Pro in su).
 
 ::flow-strip{id="publish-a-document-as-a-web-page" frames="05,06"}
 ---
@@ -101,7 +101,7 @@ markoto.app conserva i documenti in Francia e usa provider con sede nell'UE per 
 ---
 items:
   - q: Posso usare i miei font e il mio logo?
-    a: Sì. Il kit del brand di un'area di lavoro contiene i file dei tuoi font (TrueType statici, WOFF o WOFF2, un file per ogni peso e stile) e i loghi. Su markoto.app il kit del brand fa parte dei piani Team e Business, che arrivano presto; su un'istanza self-hosted è incluso in ogni area di lavoro. Un logo è anche un'immagine che, con un account, puoi caricare e mettere in copertina.
+    a: Sì. Il kit del brand di un'area di lavoro contiene i file dei tuoi font (TrueType statici, WOFF o WOFF2, un file per ogni peso e stile) e i loghi. Su markoto.app il kit del brand fa parte dei piani Team e Business; su un'istanza self-hosted è incluso in ogni area di lavoro. Un logo è anche un'immagine che, con un account, puoi caricare e mettere in copertina.
   - q: Come faccio ad avere tutte le proposte con lo stesso aspetto?
     a: Imposta un design dell'area di lavoro e bloccalo, così ogni documento dell'area di lavoro lo usa. Gli autori compilano solo i testi della copertina. Senza kit del brand puoi salvare il tuo tema come preset e far partire ogni documento da lì.
   - q: Il cliente può commentare la proposta?

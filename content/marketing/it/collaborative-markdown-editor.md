@@ -65,6 +65,10 @@ Un'area di lavoro contiene i documenti di un team. Inviti le persone via email, 
 
 I documenti fuori da un'area di lavoro si condividono tramite link. Il proprietario sceglie una di quattro modalità: privato, chiunque abbia il link può modificare, chiunque abbia il link può visualizzare, oppure protetto da password. Vedi la [documentazione sulla condivisione](/docs/sharing) e quella sulle [aree di lavoro](/docs/workspaces) (in inglese).
 
+## Suggerire invece di modificare
+
+Passa da **Modifica** a **Suggerimento** e le tue modifiche compaiono come proposte: le aggiunte sottolineate, le eliminazioni barrate. Chi modifica il documento accetta o rifiuta ciascuna proposta, e ogni suggerimento può avere una breve discussione di risposte. Il proprietario può richiedere i suggerimenti a tutti, per esempio quando un cliente o un relatore rivede una bozza. Vedi [suggerire e rivedere le modifiche](/docs/collaborate/suggestions) (in inglese).
+
 ## L'IA è un collaboratore che puoi vedere
 
 Quando l'assistente IA modifica un documento, entra come un'altra persona: il suo cursore e le sue modifiche compaiono in tempo reale per tutti, nel rosso di markoto, e le sue modifiche sono nella cronologia come quelle di chiunque altro. Puoi ripristinare ciò che ha cambiato. Per l'IA serve un account; su markoto.app funziona con una piccola quota mensile oppure con il [tuo provider IA](/docs/ai/provider) (in inglese).
@@ -94,7 +98,7 @@ items:
   - q: Posso vedere chi ha cambiato che cosa?
     a: Sì. La scheda Attività elenca ogni modifica con autore e ora, mostra le differenze e può ripristinare il documento a com'era prima di qualsiasi modifica.
   - q: C'è una modalità per suggerire o tenere traccia delle modifiche?
-    a: Sì. In modalità Suggerimento le tue modifiche compaiono come proposte, e chi può modificare il documento accetta o rifiuta ciascuna proposta. Il proprietario può anche richiedere che tutti suggeriscano invece di modificare.
+    a: Sì. In modalità Suggerimento le tue modifiche compaiono come proposte, e chi può modificare il documento accetta o rifiuta ciascuna proposta. Il proprietario può anche richiedere che tutti suggeriscano invece di modificare. La cronologia conserva inoltre ogni versione, così ogni modifica si può rivedere e annullare in seguito.
   - q: Possiamo installarlo sui nostri server?
     a: Sì. markoto si installa su un server Linux con Docker Compose e un solo script, con l'accesso tramite il tuo provider OpenID Connect.
 ---

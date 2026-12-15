@@ -40,6 +40,7 @@ Tanto Overleaf como markoto permiten que varias personas escriban un mismo docum
 
 - **Sin LaTeX que aprender.** Encabezados, listas, tablas, notas al pie, fórmulas en sintaxis de LaTeX (dibujadas con KaTeX) y diagramas Mermaid, todo en Markdown.
 - **Colaboradores en el plan gratuito.** Un documento de markoto no tiene límite de colaboradores, y la gente puede unirse con el enlace sin tener cuenta. El plan gratuito de Overleaf admite 1 colaborador por proyecto.
+- **Sugerencias en el plan gratuito.** Los colaboradores pueden proponer cambios que otros aceptan o rechazan, como en un control de cambios. Overleaf tiene control de cambios en sus planes de pago.
 - **Historial edición por edición.** markoto registra cada edición y restaura cualquier estado anterior: hasta 30 días atrás en el plan gratuito de markoto.app, sin límite si lo autoalojas. El plan gratuito de Overleaf muestra las últimas 24 horas.
 - **Vista previa paginada en directo.** Las páginas se actualizan mientras escribes; no hay paso de compilación.
 - **Alojamiento en la UE.** markoto.app guarda los documentos en OVHcloud, en Francia. Overleaf indica que sus proveedores de alojamiento (AWS, Google Cloud, Heroku, MongoDB Atlas) están ubicados en EE. UU.
@@ -66,9 +67,9 @@ items:
   - q: ¿markoto admite fórmulas de LaTeX?
     a: Sí, dentro del Markdown. Las fórmulas en línea y en bloque en sintaxis de LaTeX se dibujan con KaTeX en la vista previa y en el PDF.
   - q: ¿markoto tiene control de cambios?
-    a: Sí. En el modo Sugiriendo, los cambios aparecen como propuestas, y quienes editan el documento aceptan o rechazan cada una. Además, cada edición queda registrada, con sus diferencias y la opción de restaurar.
+    a: Sí, en todos los planes. En el modo Sugiriendo, los cambios aparecen como propuestas que otros aceptan o rechazan, y un propietario puede exigir sugerencias. Además, cada edición queda registrada, con sus diferencias y la opción de restaurar una versión anterior. Overleaf tiene control de cambios en sus planes de pago.
   - q: ¿markoto es gratis?
-    a: Sí. markoto.app es gratis, sin límite de colaboradores y con la exportación a PDF incluida. Hay planes de pago con límites más altos previstos, pero aún no se han lanzado.
+    a: Sí. markoto.app tiene un plan gratuito, sin límite de colaboradores y con la exportación a PDF incluida. Los planes de pago (Pro para una persona, Team y Business por puesto para un espacio de trabajo) amplían los límites.
 ---
 ::
 

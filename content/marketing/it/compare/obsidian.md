@@ -51,7 +51,7 @@ Molti usano entrambi: Obsidian per le proprie note, markoto quando una nota dive
 
 ## Prezzi
 
-Su markoto.app il piano gratuito non ha un prezzo ma ha dei limiti (per esempio 30 giorni di cronologia e 3 membri per area di lavoro); i piani a pagamento sono previsti ma non ancora lanciati ([prezzi](/it/pricing)). Le istanze self-hosted non hanno limiti di piano. L'app di Obsidian è gratuita; Sync costa 4 $ per utente al mese con fatturazione annuale (5 $ con quella mensile), Sync Plus 8 $ (10 $ con quella mensile), e Publish 8 $ per sito al mese con fatturazione annuale (10 $ con quella mensile). Prezzi verificati alla data indicata sotto.
+Su markoto.app il piano gratuito non ha un prezzo ma ha dei limiti (per esempio 30 giorni di cronologia e 3 membri per area di lavoro); Pro alza questi limiti per 9 euro o franchi svizzeri al mese (90 all'anno), e Team e Business costano, per un'area di lavoro, 12 e 20 al mese per posto ([prezzi](/it/pricing)). Le istanze self-hosted non hanno limiti di piano. L'app di Obsidian è gratuita; Sync costa 4 $ per utente al mese con fatturazione annuale (5 $ con quella mensile), Sync Plus 8 $ (10 $ con quella mensile), e Publish 8 $ per sito al mese con fatturazione annuale (10 $ con quella mensile). Prezzi verificati alla data indicata sotto.
 
 ## Quale scegliere
 
@@ -75,7 +75,7 @@ items:
   - q: Posso aprire il mio vault di Obsidian in markoto?
     a: Non come vault. Puoi importare singoli file Markdown o incollarne il testo in un documento.
   - q: markoto è gratuito?
-    a: Sì. markoto.app è gratuito, comprese la collaborazione in tempo reale e l'esportazione in PDF. Sono previsti piani a pagamento con limiti più alti, ma non sono ancora stati lanciati. Anche il self-hosting è gratuito.
+    a: Sì. markoto.app ha un piano gratuito, che comprende la collaborazione in tempo reale e l'esportazione in PDF. I piani a pagamento (Pro per una persona, Team e Business per un'area di lavoro, con prezzo per posto) alzano i limiti. Anche il self-hosting è gratuito.
   - q: markoto ha una licenza open source?
     a: No. markoto ha il codice sorgente disponibile (source-available) con la Functional Source License (FSL-1.1). Ogni versione passa ad Apache-2.0 due anni dopo la pubblicazione. Obsidian è proprietario.
 ---

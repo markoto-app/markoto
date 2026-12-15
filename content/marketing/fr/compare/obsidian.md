@@ -51,7 +51,7 @@ Beaucoup de gens utilisent les deux : Obsidian pour leurs propres notes, markoto
 
 ## Prix
 
-Sur markoto.app, le forfait gratuit ne coûte rien, mais il a des limites (par exemple 30 jours d'historique et 3 membres par espace de travail) ; des forfaits payants sont prévus, mais pas encore lancés ([tarifs](/fr/pricing)). Les instances auto-hébergées n'ont pas de limites de forfait. L'application Obsidian est gratuite ; Sync coûte 4 $ par utilisateur et par mois en facturation annuelle (5 $ en facturation mensuelle), Sync Plus 8 $ (10 $ en facturation mensuelle), et Publish 8 $ par site et par mois en facturation annuelle (10 $ en facturation mensuelle). Prix vérifiés à la date indiquée ci-dessous.
+Sur markoto.app, le forfait gratuit ne coûte rien, mais il a des limites (par exemple 30 jours d'historique et 3 membres par espace de travail) ; Pro les lève pour 9 euros ou francs suisses par mois (90 par an), et Team et Business coûtent 12 et 20 par mois et par place pour un espace de travail ([tarifs](/fr/pricing)). Les instances auto-hébergées n'ont pas de limites de forfait. L'application Obsidian est gratuite ; Sync coûte 4 $ par utilisateur et par mois en facturation annuelle (5 $ en facturation mensuelle), Sync Plus 8 $ (10 $ en facturation mensuelle), et Publish 8 $ par site et par mois en facturation annuelle (10 $ en facturation mensuelle). Prix vérifiés à la date indiquée ci-dessous.
 
 ## Lequel choisir
 
@@ -75,7 +75,7 @@ items:
   - q: Puis-je ouvrir mon coffre Obsidian dans markoto ?
     a: Pas en tant que coffre. Vous pouvez importer des fichiers Markdown un par un ou coller leur texte dans un document.
   - q: markoto est-il gratuit ?
-    a: Oui. markoto.app est gratuit, collaboration en direct et export PDF compris. Des forfaits payants aux limites plus élevées sont prévus, mais pas encore lancés. L'auto-hébergement est gratuit lui aussi.
+    a: Oui. markoto.app propose un forfait gratuit, collaboration en direct et export PDF compris. Les forfaits payants (Pro pour une personne, Team et Business par place pour un espace de travail) relèvent les limites. L'auto-hébergement est gratuit lui aussi.
   - q: markoto est-il open source ?
     a: markoto est source-available sous la Functional Source License (FSL-1.1). Chaque version passe sous Apache-2.0 deux ans après sa publication. Obsidian est propriétaire.
 ---

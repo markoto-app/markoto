@@ -51,7 +51,7 @@ captions:
 ---
 ::
 
-> **Disponibilidad.** En markoto.app, el kit de marca, con diseños bloqueados y plantillas del espacio de trabajo, forma parte de los planes Team y Business, que llegarán próximamente. En una instancia autoalojada lo tienen todos los espacios de trabajo.
+> **Disponibilidad.** En markoto.app, el kit de marca, con diseños bloqueados y plantillas del espacio de trabajo, forma parte de los planes Team y Business. En una instancia autoalojada lo tienen todos los espacios de trabajo.
 
 Sin kit de marca puedes hacer igualmente un diseño propio: define las fuentes, los colores, los márgenes, el encabezado, el pie y la portada en el tema del documento, y guárdalo como un preajuste que aparece en cada documento nuevo que crees. Un administrador del espacio de trabajo puede fijar un diseño guardado como predeterminado del espacio de trabajo, de modo que un documento en blanco de ese espacio de trabajo empiece con él.
 
@@ -66,7 +66,7 @@ Descarga el PDF y envíalo, o comparte el documento de la forma que mejor le ven
 - **Enlace de solo lectura.** El cliente lo lee en el navegador, sin cuenta. El enlace se puede proteger con una contraseña.
 - **Página web publicada.** Una instantánea de la propuesta en su propia dirección que cualquiera con el enlace puede leer, con tu diseño, también en el móvil. Haz clic en **Actualizar página** para publicar una versión nueva en la misma dirección. La publicación está incluida en todos los planes.
 - **Caducidad y sin descarga.** Si tu plan incluye los ajustes del enlace, el enlace puede dejar de funcionar en una fecha, y puedes desactivar la descarga y la impresión para quienes tengan el enlace.
-- **Tu propio dominio.** Una página publicada se puede mostrar en tu dominio, como `proposals.example.com`, si tu plan lo incluye (Pro y superiores en markoto.app, cuando se lancen los planes).
+- **Tu propio dominio.** Una página publicada se puede mostrar en tu dominio, como `proposals.example.com`, si tu plan lo incluye (Pro y superiores en markoto.app).
 
 ::flow-strip{id="publish-a-document-as-a-web-page" frames="05,06"}
 ---
@@ -101,7 +101,7 @@ markoto.app guarda los documentos en Francia y usa proveedores con sede en la UE
 ---
 items:
   - q: ¿Puedo usar mis propias fuentes y mi logotipo?
-    a: Sí. El kit de marca de un espacio de trabajo contiene tus archivos de fuentes (TrueType estáticas, WOFF o WOFF2, un archivo por peso y estilo) y tus logotipos. En markoto.app, el kit de marca forma parte de los planes Team y Business, que llegarán próximamente; en una instancia autoalojada lo tienen todos los espacios de trabajo. Un logotipo es además un archivo que puedes subir y poner en la portada si tienes cuenta.
+    a: Sí. El kit de marca de un espacio de trabajo contiene tus archivos de fuentes (TrueType estáticas, WOFF o WOFF2, un archivo por peso y estilo) y tus logotipos. En markoto.app, el kit de marca forma parte de los planes Team y Business; en una instancia autoalojada lo tienen todos los espacios de trabajo. Un logotipo es además un archivo que puedes subir y poner en la portada si tienes cuenta.
   - q: ¿Cómo hago que todas las propuestas se vean igual?
     a: Define un diseño del espacio de trabajo y bloquéalo, para que todos los documentos del espacio de trabajo lo usen. Los autores solo rellenan el texto de la portada. Sin kit de marca puedes guardar tu propio tema como preajuste y empezar cada documento con él.
   - q: ¿El cliente puede comentar la propuesta?

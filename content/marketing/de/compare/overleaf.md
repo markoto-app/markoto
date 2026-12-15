@@ -39,6 +39,7 @@ Mit Overleaf und mit markoto schreiben mehrere Personen im Browser an einem Doku
 
 - **Du musst kein LaTeX lernen.** Überschriften, Listen, Tabellen, Fussnoten, Formeln in LaTeX-Syntax (mit KaTeX gerendert) und Mermaid-Diagramme, alles in Markdown.
 - **Mitschreibende im kostenlosen Tarif.** Ein markoto-Dokument hat keine Obergrenze für Mitschreibende, und mit dem Link kann man ohne Konto mitschreiben. Der kostenlose Tarif von Overleaf erlaubt 1 mitarbeitende Person pro Projekt.
+- **Vorschläge im kostenlosen Tarif.** Mitschreibende können Änderungen vorschlagen, die andere annehmen oder ablehnen, wie beim Nachverfolgen von Änderungen. Bei Overleaf gibt es das Nachverfolgen von Änderungen in den bezahlten Tarifen.
 - **Verlauf jeder einzelnen Änderung.** markoto zeichnet jede Bearbeitung auf und stellt jeden früheren Stand wieder her: 30 Tage zurück im kostenlosen Tarif auf markoto.app, unbegrenzt, wenn du selbst hostest. Der kostenlose Tarif von Overleaf zeigt die letzten 24 Stunden.
 - **Live-Seitenvorschau.** Die Seiten aktualisieren sich beim Tippen; einen Kompilierschritt gibt es nicht.
 - **Hosting in der EU.** markoto.app speichert Dokumente bei OVHcloud in Frankreich. Overleaf führt seine Hosting-Anbieter (AWS, Google Cloud, Heroku, MongoDB Atlas) mit Standort USA auf.
@@ -65,9 +66,9 @@ items:
   - q: Unterstützt markoto LaTeX-Formeln?
     a: Ja, innerhalb von Markdown. Formeln im Text und abgesetzte Formeln in LaTeX-Syntax werden in der Vorschau und im PDF mit KaTeX gerendert.
   - q: Kann markoto Änderungen nachverfolgen?
-    a: Ja. Im Vorschlagsmodus erscheinen Änderungen als Vorschläge, und wer das Dokument bearbeitet, nimmt jeden einzeln an oder lehnt ihn ab. Ausserdem wird jede Bearbeitung aufgezeichnet, mit Diff und Wiederherstellen.
+    a: Ja, in jedem Tarif. Im Vorschlagsmodus erscheinen deine Änderungen als Vorschläge, die andere annehmen oder ablehnen, und die Eigentümerin oder der Eigentümer kann Vorschläge verlangen. Ausserdem wird jede Bearbeitung aufgezeichnet: Du siehst, was sich geändert hat, und kannst eine frühere Version wiederherstellen. Bei Overleaf gibt es das Nachverfolgen von Änderungen in den bezahlten Tarifen.
   - q: Ist markoto kostenlos?
-    a: Ja. markoto.app ist kostenlos, ohne Obergrenze für Mitschreibende und mit PDF-Export. Kostenpflichtige Tarife mit höheren Limits sind geplant, aber noch nicht verfügbar.
+    a: Ja. markoto.app hat einen kostenlosen Tarif, ohne Obergrenze für Mitschreibende und mit PDF-Export. Kostenpflichtige Tarife (Pro für eine Person, Team und Business pro Platz für einen Workspace) heben die Limits an.
 ---
 ::
 

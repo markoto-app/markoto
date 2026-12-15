@@ -41,7 +41,7 @@ HedgeDoc e markoto sono entrambi editor Markdown collaborativi in tempo reale ch
 
 - **Esportazione in PDF.** markoto genera sul server un PDF in pagine, con temi di stampa, copertina, intestazioni, piè di pagina e numeri di pagina. HedgeDoc ha rimosso la sua esportazione in PDF per motivi di sicurezza e suggerisce la funzione di stampa del browser; le sue FAQ indicano HedgeDoc 2.1 come la prima versione che potrà reintrodurla.
 - **Anteprima in pagine e temi.** markoto mostra pagine A4 o Letter mentre scrivi. I temi impostano font, colori, margini e colonne, e si possono salvare e condividere in un'area di lavoro.
-- **Un'opzione ospitata.** Se non vuoi gestire un server, markoto.app è gratuito e conserva i tuoi dati nell'UE (OVHcloud, Francia).
+- **Un'opzione ospitata.** Se non vuoi gestire un server, markoto.app ha un piano gratuito e conserva i tuoi dati nell'UE (OVHcloud, Francia).
 - **Aree di lavoro e commenti.** I team condividono i documenti in aree di lavoro con i ruoli di amministratore, editor e visualizzatore, e discutono i singoli passaggi nelle discussioni dei commenti.
 - **Assistente di scrittura IA.** L'assistente di markoto modifica il documento, risponde nei commenti e può usare i file caricati in un'area di lavoro. Chi fa self-hosting sceglie il provider IA, compresi i modelli locali.
 - **Importazione.** markoto converte DOCX, PDF, PPTX, XLSX, HTML ed EPUB in Markdown.

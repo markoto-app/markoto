@@ -71,7 +71,7 @@ items:
   - q: Hat markoto eine Pinnwand oder eine Mappe (Binder)?
     a: Nein. Du strukturierst ein Buch mit Überschriften, und die KI kann auf Wunsch Kapitel verschieben oder tauschen.
   - q: Ist markoto kostenlos?
-    a: Ja. markoto.app ist kostenlos, zum Start brauchst du keine Registrierung, und PDF-Export und Kommentare sind dabei. Kostenpflichtige Tarife mit höheren Limits sind geplant, aber noch nicht verfügbar.
+    a: Ja. markoto.app hat einen kostenlosen Tarif, zum Start brauchst du keine Registrierung, und PDF-Export und Kommentare sind dabei. Kostenpflichtige Tarife (Pro für eine Person, Team und Business pro Platz für einen Workspace) heben die Limits an.
 ---
 ::
 

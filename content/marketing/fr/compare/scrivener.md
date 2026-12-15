@@ -72,7 +72,7 @@ items:
   - q: markoto a-t-il un tableau de liège ou un classeur ?
     a: Non. Vous structurez un livre avec des titres, et l'IA peut déplacer ou intervertir des chapitres sur demande.
   - q: markoto est-il gratuit ?
-    a: Oui. markoto.app est gratuit, sans inscription pour commencer, et l'export PDF et les commentaires sont inclus. Des forfaits payants aux limites plus élevées sont prévus, mais pas encore lancés.
+    a: Oui. markoto.app propose un forfait gratuit, sans inscription pour commencer, et l'export PDF et les commentaires sont inclus. Les forfaits payants (Pro pour une personne, Team et Business par place pour un espace de travail) relèvent les limites.
 ---
 ::
 

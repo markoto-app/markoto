@@ -32,7 +32,9 @@
     "linkedTitle": "Account collegati",
     "linkedDescription": "Il tuo accesso con {provider} è ora collegato al tuo account esistente. D'ora in poi puoi accedere con entrambi i provider.",
     "reauthTitle": "Accedi di nuovo",
-    "reauthAction": "Accedi di nuovo"
+    "reauthAction": "Accedi di nuovo",
+    "adoptedTitle": "{n} documento di questo browser ora è tuo | {n} documenti di questo browser ora sono tuoi",
+    "adoptedDescription": "Lo trovi tra i tuoi documenti. La condivisione resta invariata: chiunque abbia il link può ancora aprirlo. | Li trovi tra i tuoi documenti. La condivisione resta invariata: chiunque abbia un link può ancora aprirli."
   },
   "editor": {
     "untitled": "Senza titolo",
@@ -1115,7 +1117,9 @@
     "alt": {
       "anon": "Scrivi senza account",
       "selfHost": "Self-hosting di markoto"
-    }
+    },
+    "signUpTitle": "Registrati per {plan}",
+    "signUpDescription": "Crea il tuo account o accedi. Poi torni qui per completare."
   },
   "topbar": {
     "planBadge": "Piano: {plan}",
@@ -1137,7 +1141,9 @@
       "knowledgeStorage": "Spazio per i file di conoscenza",
       "workspaces": "Aree di lavoro di tua proprietà",
       "unlimited": "illimitato"
-    }
+    },
+    "creditsLeftPct": "{pct}% rimanente",
+    "creditsBadgeLabel": "Punti IA: {left} rimasti su {total} questo mese"
   },
   "theme": {
     "title": "Tema del documento",
@@ -2143,7 +2149,7 @@
         "ovh_postgres": "Database principale dell'applicazione, stato Y.js dei documenti, embedding della base di conoscenza",
         "ovh_object_storage": "Immagini caricate, file originali della base di conoscenza (eliminati dopo l'elaborazione), backup del database",
         "mistral_ai": "Generazione di testo IA per l'assistente di scrittura, compresa la quota IA gratuita: modelli open-weight e modelli Mistral eseguiti ed elaborati da Mistral (attualmente DeepSeek V4.1 Flash, GLM-5.3 Flash e Mistral Large 4; i loro sviluppatori non ricevono alcun dato); trascrizione vocale (Voxtral); generazione di embedding per la base di conoscenza dell'area di lavoro (Mistral Embed). Tutte le richieste vanno all'endpoint UE di Mistral (data center nell'UE e nell'EFTA)",
-        "staan": "Ricerca web per l'assistente di scrittura IA, tramite un indice di ricerca europeo proprietario (instradamento solo nell'UE), e lettura di singole pagine web che l'IA deve aprire (strumento fetch-URL). La query di ricerca o l'URL della pagina vengono inviati per ogni utente, anche per chi usa un proprio provider IA",
+        "staan": "Ricerca web per l'assistente di scrittura IA, tramite un indice di ricerca europeo proprietario (instradamento solo nell'UE), e lettura di singole pagine web che l'IA deve aprire (strumento fetch-URL). La query di ricerca o l'URL della pagina vengono inviati per ogni utente, anche per chi usa un proprio provider IA. Staan conserva in cache le pagine recuperate per un massimo di 4 ore",
         "bfl": "Generazione di immagini tramite FLUX (piano dati vincolato all'UE)",
         "google_ads": "Misurazione delle conversioni pubblicitarie: l'ID del clic sull'annuncio e l'ora della registrazione, nessun altro dato",
         "google_oauth": "Accesso con account Google (nessun altro dato Google consultato)",
@@ -2462,7 +2468,8 @@
       "title": "{markdown}, impaginato con cura.",
       "markdown": "Markdown",
       "cta": "Inizia a scrivere, senza registrarti",
-      "next": "Scopri come funziona"
+      "next": "Scopri come funziona",
+      "watchDemo": "Guarda la demo di {n} minuti"
     },
     "scenes": {
       "write": {
@@ -3133,6 +3140,7 @@
     "tabs": {
       "overview": "Panoramica",
       "users": "Utenti",
+      "funnel": "Funnel",
       "content": "Contenuti",
       "ai": "IA",
       "revenue": "Ricavi",
@@ -3362,6 +3370,32 @@
       "combined": "Totale, in CHF",
       "note": "Stima, al mese. Da EUR a CHF a {eur}, da USD a CHF a {usd}. Le ipotesi si impostano con NUXT_STATS_*.",
       "aiUnavailable": "Impossibile leggere il costo IA: viene conteggiato come 0."
+    },
+    "funnel": {
+      "totals": "Tutte le fonti",
+      "note": "Le visite provengono dalle statistiche dei visitatori; documenti, registrazioni, checkout e account a pagamento dal database, quindi vengono contati anche quando un ad blocker nasconde la visita. Ogni passaggio mostra il suo conteggio e la quota rispetto al passaggio precedente.",
+      "notTracking": "Le fonti vengono registrate solo mentre le statistiche dei visitatori sono attive (NUXT_PUBLIC_ANALYTICS_WEBSITE_ID). Qui tutto viene contato come diretto.",
+      "noVisits": "Visite non disponibili: impossibile leggere il database delle statistiche.",
+      "exceedsPrevious": "Le visite sono sottostimate: ad blocker, impostazioni della privacy e test automatici ne nascondono molte, mentre i primi documenti (anche anonimi) provengono dal database. Se un passaggio conta più del precedente, non mostra alcuna percentuale.",
+      "bySource": "Funnel per fonte",
+      "source": "Fonte",
+      "unavailable": "n/d",
+      "step": {
+        "visits": "Visite",
+        "documents": "Primo documento",
+        "signups": "Registrazioni",
+        "checkouts": "Checkout avviato",
+        "paid": "Paganti ora"
+      },
+      "sources": {
+        "producthunt": "Product Hunt",
+        "hackernews": "Hacker News",
+        "google": "Google",
+        "github": "GitHub",
+        "other": "Altri siti",
+        "direct": "Diretto o sconosciuto",
+        "all": "Tutte le fonti"
+      }
     }
   },
   "admin": {
@@ -3372,6 +3406,7 @@
       "stats": "Statistiche del prodotto",
       "investor": "Riepilogo per investitori",
       "aiSpend": "Costo IA",
+      "billingConsistency": "Verifica fatturazione",
       "abuseReports": "Segnalazioni di abuso"
     },
     "hub": {
@@ -3383,6 +3418,7 @@
         "stats": "Utenti, contenuti, IA, ricavi e operatività, con tendenze e file CSV da scaricare.",
         "investor": "I numeri chiave e 12 mesi di crescita in un'unica pagina stampabile.",
         "aiSpend": "Costo IA per funzione in qualsiasi intervallo di date, dai log del proxy IA.",
+        "billingConsistency": "Gli abbonamenti attivi in Stripe confrontati con i dati di markoto, per individuare scostamenti nella fatturazione.",
         "abuseReports": "Segnalazioni dal modulo di segnalazione: esaminale e decidi."
       }
     },
@@ -3474,6 +3510,38 @@
       "tokens": "Token",
       "loadFailed": "Impossibile caricare il costo IA",
       "empty": "Nessun dato per questo intervallo."
+    },
+    "billingConsistency": {
+      "title": "Verifica fatturazione",
+      "intro": "Confronta gli abbonamenti che Stripe fattura con quelli registrati da markoto: stato, piano, periodo di fatturazione e posti. Sola lettura: correggi a mano una discrepanza in Stripe o nel database. La stessa verifica viene eseguita ogni giorno e invia un rapporto a Sentry e all'indirizzo email della fatturazione.",
+      "refresh": "Verifica di nuovo",
+      "loadFailed": "Impossibile eseguire la verifica della fatturazione",
+      "disabled": "La fatturazione è disattivata o Stripe non è configurato su questa istanza, quindi non c'è nulla da confrontare.",
+      "totals": "Panoramica",
+      "checkedAt": "Verificato {time}",
+      "stripeLive": "Attivi in Stripe",
+      "trackedUsers": "Piani personali registrati",
+      "trackedWorkspaces": "Piani per aree di lavoro registrati",
+      "mismatches": "Discrepanze",
+      "listTitle": "Discrepanze",
+      "none": "Stripe e markoto coincidono.",
+      "column": {
+        "kind": "Discrepanza",
+        "subscription": "Abbonamento",
+        "subject": "Appartiene a",
+        "stripe": "Stripe",
+        "markoto": "markoto"
+      },
+      "kind": {
+        "untracked": "Non registrato da markoto",
+        "not-live-in-stripe": "Non attivo in Stripe",
+        "status": "Stato diverso",
+        "plan": "Piano diverso",
+        "interval": "Periodo di fatturazione diverso",
+        "seats": "Posti diversi",
+        "unknown-price": "Prezzo sconosciuto",
+        "customer": "Cliente diverso"
+      }
     }
   },
   "explorer": {

@@ -51,7 +51,7 @@ captions:
 ---
 ::
 
-> **Verfügbarkeit.** Auf markoto.app gehört das Brand-Kit mit gesperrten Designs und Workspace-Vorlagen zu den Tarifen Team und Business. Auf einer selbst gehosteten Instanz hat jeder Workspace es.
+> **Verfügbarkeit.** Auf markoto.app gehört das Brand-Kit mit gesperrten Designs und Workspace-Vorlagen zu den Tarifen Team und Business. Auf einer selbst gehosteten Instanz hat es jeder Workspace.
 
 Ein eigenes Design geht auch ohne Brand-Kit: Stelle Schriften, Farben, Ränder, Kopfzeile, Fusszeile und Titelseite im Dokumentdesign ein und speichere das Ergebnis als eigenes Design. Es steht dir dann in jedem neuen Dokument zur Wahl. Wer einen Workspace verwaltet, kann ein gespeichertes Design als Standard festlegen. Ein leeres Dokument in diesem Workspace beginnt dann damit.
 
@@ -63,10 +63,10 @@ Aus jedem fertigen Angebot kannst du eine **Workspace-Vorlage** machen: Wähle e
 
 Lade das PDF herunter und verschick es, oder teile das Dokument so, wie es für den Kunden passt:
 
-- **Nur-Lesen-Link.** Der Kunde liest es im Browser, ohne Konto. Ein Passwort kann den Link schützen.
-- **Veröffentlichte Webseite.** Eine Momentaufnahme des Angebots unter einer eigenen Adresse, die alle mit dem Link lesen können, mit deinem Design, auch auf dem Handy. Klicke auf **Seite aktualisieren**, um unter derselben Adresse eine neue Version zu veröffentlichen. Das Veröffentlichen ist in jedem Tarif enthalten.
-- **Ablaufdatum und kein Download.** Wo dein Tarif Link-Einstellungen enthält, kann der Link an einem Datum ablaufen, und du kannst Download und Druck für Personen mit dem Link ausschalten.
-- **Deine eigene Domain.** Eine veröffentlichte Seite kann unter deiner Domain erscheinen, etwa `proposals.example.com`, wo dein Tarif das enthält (Pro und höher auf markoto.app).
+- **Link nur zum Lesen.** Der Kunde liest das Angebot im Browser, ohne Konto. Der Link lässt sich mit einem Passwort schützen.
+- **Veröffentlichte Webseite.** Eine Momentaufnahme des Angebots unter eigener Adresse, in deinem Design und auch auf dem Handy lesbar, für alle mit dem Link. Mit **Seite aktualisieren** veröffentlichst du eine neue Version unter derselben Adresse. Veröffentlichen ist in jedem Tarif enthalten.
+- **Ablaufdatum und Download-Sperre.** Wenn dein Tarif Link-Einstellungen umfasst, kann der Link an einem bestimmten Datum ablaufen, und du kannst Herunterladen und Drucken für Personen mit dem Link abschalten.
+- **Deine eigene Domain.** Eine veröffentlichte Seite kann unter deiner Domain erscheinen, zum Beispiel `angebote.example.com`, wenn dein Tarif das umfasst (auf markoto.app ab Pro).
 
 ::flow-strip{id="publish-a-document-as-a-web-page" frames="05,06"}
 ---
@@ -100,10 +100,10 @@ markoto.app speichert Dokumente in Frankreich und nutzt für die KI Anbieter mit
 ::faq{json-ld}
 ---
 items:
-  - q: Kann ich meine eigenen Schriften und mein Logo verwenden?
-    a: Ja. Das Brand-Kit eines Workspace enthält deine Schriftdateien (statisches TrueType, WOFF oder WOFF2, eine Datei pro Schnitt und Stil) und Logos. Auf markoto.app gehört das Brand-Kit zu den Tarifen Team und Business; auf einer selbst gehosteten Instanz hat jeder Workspace es. Ein Logo ist auch ein Upload, den du mit einem Konto auf das Deckblatt setzen kannst.
-  - q: Wie sieht jedes Angebot gleich aus?
-    a: Lege ein Workspace-Design fest und sperre es, damit jedes Dokument im Workspace es verwendet. Autorinnen und Autoren füllen nur den Text des Deckblatts aus. Ohne Brand-Kit kannst du dein eigenes Theme als Vorlage speichern und jedes Dokument damit beginnen.
+  - q: Kann ich eigene Schriften und mein Logo verwenden?
+    a: Ja. Im Brand-Kit eines Workspace liegen deine Schriftdateien (statisches TrueType, WOFF oder WOFF2, eine Datei pro Schriftschnitt) und deine Logos. Auf markoto.app gehört das Brand-Kit zu den Tarifen Team und Business; auf einer selbst gehosteten Instanz hat es jeder Workspace. Ein Logo ist ausserdem ein Upload, den du mit einem Konto auf die Titelseite setzen kannst.
+  - q: Wie sorge ich dafür, dass jedes Angebot gleich aussieht?
+    a: Lege ein Workspace-Design fest und sperre es, dann verwendet es jedes Dokument im Workspace. Wer schreibt, füllt nur den Text der Titelseite aus. Ohne Brand-Kit kannst du dein eigenes Design speichern und jedes Dokument damit beginnen.
   - q: Kann der Kunde das Angebot kommentieren?
     a: Ja, mit Bearbeitungsrechten für dieses Dokument, also über einen Link mit Bearbeitungsrechten oder als Gast, den du mit „Darf bearbeiten“ in den Workspace einlädst. Ein Link nur zum Lesen erlaubt keine Kommentare.
   - q: Gibt es eine Vorlage, die ich für jeden neuen Kunden kopieren kann?

@@ -47,7 +47,7 @@ Si vous écrivez seul, sur votre propre ordinateur, Typora est difficile à batt
 - **Thèmes d'impression.** Des préréglages intégrés (dont les mises en page arXiv et article IEEE sur deux colonnes) et un éditeur de thème pour les polices, les couleurs, les marges, les colonnes, les en-têtes, les pieds de page et la couverture, sans écrire de CSS.
 - **Import de fichiers Office.** markoto convertit Word, PDF, PowerPoint, Excel, HTML et EPUB en Markdown, sans logiciel supplémentaire.
 - **Assistant IA.** L'assistant de markoto modifie le document, répond dans les commentaires et peut s'appuyer sur les fichiers téléversés dans un espace de travail.
-- **Gratuit, ou sur votre propre serveur.** markoto.app ne coûte rien aujourd'hui, et markoto est source-available (code source consultable) et peut être auto-hébergé.
+- **Gratuit, ou sur votre propre serveur.** markoto.app propose un forfait gratuit, et markoto est source-available (code source consultable) et peut être auto-hébergé.
 
 ## Lequel choisir
 
@@ -71,7 +71,7 @@ items:
   - q: markoto fonctionne-t-il hors ligne ?
     a: Non. markoto a besoin d'une connexion. Il conserve les modifications faites pendant une courte coupure et les envoie quand la connexion revient.
   - q: markoto est-il gratuit ?
-    a: Oui. markoto.app est gratuit, export PDF et collaboration compris. Des forfaits payants aux limites plus élevées sont prévus, mais pas encore lancés. L'auto-hébergement est gratuit lui aussi.
+    a: Oui. markoto.app propose un forfait gratuit, export PDF et collaboration compris. Les forfaits payants (Pro pour une personne, Team et Business par place pour un espace de travail) relèvent les limites. L'auto-hébergement est gratuit lui aussi.
   - q: Faut-il un compte ?
     a: Non. Vous pouvez écrire, partager et télécharger un PDF sans vous connecter. Avec un compte, les documents vous appartiennent, et vous pouvez utiliser les espaces de travail et l'assistant IA.
 ---

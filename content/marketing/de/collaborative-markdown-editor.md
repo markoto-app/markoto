@@ -69,15 +69,15 @@ Dokumente ausserhalb eines Workspace teilst du per Link. Die Eigentümerin oder 
 
 ## Vorschlagen statt bearbeiten
 
-Wechsle von **Bearbeiten** zu **Vorschlagen**, und deine Änderungen erscheinen als Vorschläge: Ergänzungen unterstrichen, Löschungen durchgestrichen. Wer das Dokument bearbeitet, nimmt jeden Vorschlag an oder lehnt ihn ab, und zu jedem Vorschlag gibt es einen kurzen Antwortverlauf. Die Eigentümerin oder der Eigentümer kann von allen Vorschläge verlangen, etwa wenn eine Kundin oder ein Betreuer einen Entwurf prüft. Siehe [Änderungen vorschlagen und prüfen](/docs/collaborate/suggestions) (auf Englisch).
+Wechsle von **Bearbeiten** zu **Vorschlagen**, und deine Änderungen erscheinen als Vorschläge: Ergänzungen unterstrichen, Löschungen durchgestrichen. Wer das Dokument bearbeitet, nimmt jeden Vorschlag an oder lehnt ihn ab, und zu jedem Vorschlag kann es einen kurzen Antwort-Thread geben. Die Eigentümerin oder der Eigentümer kann von allen Vorschläge verlangen, etwa wenn eine Kundin oder ein Betreuer einen Entwurf prüft. Mehr dazu in der Dokumentation (auf Englisch): [Änderungen vorschlagen und prüfen](/docs/collaborate/suggestions).
 
-## Die KI arbeitet sichtbar mit
+## Die KI schreibt sichtbar mit
 
 Wenn der KI-Assistent ein Dokument bearbeitet, kommt er dazu wie eine weitere Person: Sein Cursor und seine Änderungen erscheinen live bei allen, im Rot von markoto, und seine Bearbeitungen stehen im Verlauf wie die aller anderen. Was er geändert hat, kannst du wiederherstellen. Für die KI brauchst du ein Konto. Auf markoto.app läuft sie mit einem kleinen Monatskontingent oder mit [deinem eigenen KI-Anbieter](/docs/ai/provider).
 
 ## Was markoto nicht kann
 
-- **Kein Offline-Modus.** Ein Dokument braucht zum Öffnen eine Verbindung. Bricht sie beim Tippen kurz ab, ist das kein Problem: deine Änderungen werden synchronisiert, sobald du wieder online bist.
+- **Kein Offline-Modus.** Um ein Dokument zu öffnen, brauchst du eine Verbindung. Eine kurze Unterbrechung beim Tippen schadet nicht: Deine Änderungen werden synchronisiert, sobald du wieder online bist.
 - **Markdown, keine Textverarbeitung.** Alle bearbeiten den Markdown-Quelltext; die Seitenvorschau steht daneben.
 
 ## Für dein Team selbst betreiben
@@ -98,9 +98,9 @@ items:
   - q: Brauchen die anderen ein Konto?
     a: Nicht für ein Dokument, das per Link zum Bearbeiten oder Lesen geteilt ist. Wer einem Workspace beitreten will, braucht ein Konto mit der eingeladenen E-Mail-Adresse.
   - q: Sehe ich, wer was geändert hat?
-    a: Ja. Der Tab Aktivität listet jede Änderung mit Person und Zeitpunkt, zeigt den Diff und kann das Dokument auf den Stand vor jeder Änderung zurücksetzen.
-  - q: Gibt es einen Änderungsmodus zum Nachverfolgen?
-    a: Ja. Im Modus Vorschlagen werden deine Änderungen zu Vorschlägen, welche die Personen mit Bearbeitungsrecht annehmen oder ablehnen, und die Eigentümerin oder der Eigentümer kann von allen Vorschläge verlangen. Zudem bewahrt der Verlauf jede Version, sodass sich jede Änderung nachträglich prüfen und rückgängig machen lässt.
+    a: Ja. Der Tab Aktivität führt jede Änderung mit Person und Zeitpunkt auf, zeigt den Diff und kann das Dokument auf den Stand vor einer beliebigen Änderung zurücksetzen.
+  - q: Gibt es einen Vorschlagsmodus oder „Änderungen nachverfolgen“?
+    a: Ja. Im Modus Vorschlagen erscheinen deine Änderungen als Vorschläge, und die Personen, die das Dokument bearbeiten, nehmen jeden einzeln an oder lehnen ihn ab. Die Eigentümerin oder der Eigentümer kann auch verlangen, dass alle Vorschläge machen, statt direkt zu bearbeiten. Zudem bewahrt der Verlauf jede Version auf, sodass sich jede Änderung nachträglich prüfen und rückgängig machen lässt.
   - q: Können wir markoto selbst hosten?
     a: Ja. markoto wird mit Docker Compose und einem einzigen Skript auf einem Linux-Server installiert, mit Anmeldung über deinen eigenen OpenID-Connect-Anbieter.
 ---

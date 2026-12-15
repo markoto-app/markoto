@@ -37,7 +37,7 @@ Overleaf es la herramienta adecuada para LaTeX y las plantillas de revistas; mar
 
 ## Google Docs
 
-Google Docs gana en familiaridad y en uso sin conexión; markoto mantiene el texto como Markdown, lo maqueta con temas de impresión y se puede autoalojar o usar sobre infraestructura en la UE.
+Google Docs gana en familiaridad, en el Workspace que lo rodea y en uso sin conexión; markoto mantiene el texto como Markdown, lo maqueta con temas de impresión y se puede autoalojar o usar sobre infraestructura en la UE.
 
 [markoto vs Google Docs: la comparativa completa](/es/compare/google-docs)
 

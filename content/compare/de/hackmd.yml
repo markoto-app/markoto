@@ -5,8 +5,8 @@
 strings:
   - en: Price
     text: Preis
-  - en: Free on markoto.app; paid plans not launched yet
-    text: Kostenlos auf markoto.app; kostenpflichtige Tarife gibt es noch nicht
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Kostenloser Tarif; Pro 9 pro Monat, Team 12 und Business 20 pro Platz und Monat (EUR oder CHF)
   - en: Free; Prime $5 per seat/month, billed annually
     text: Kostenlos; Prime 5 $ pro Person und Monat bei jährlicher Abrechnung
   - en: People on the free plan

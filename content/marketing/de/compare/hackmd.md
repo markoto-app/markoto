@@ -39,6 +39,7 @@ HackMD und markoto sind beide kollaborative Markdown-Editoren im Browser: Mehrer
 
 - **Seitenvorschau und PDF in jedem Tarif.** markoto zeigt beim Tippen Seiten in A4 oder Letter, mit Designs für den Druck, Titelseite, Kopf- und Fusszeilen und Seitenzahlen. Das PDF wird auf dem Server aus demselben Layout gerendert. Bei HackMD steht der PDF-Export im Prime-Tarif.
 - **Keine Obergrenze für Mitschreibende im kostenlosen Tarif.** Wer den Link hat, kann in einem markoto-Dokument mitschreiben, ohne Konto. Der kostenlose Tarif von HackMD erlaubt bis zu 3 Teammitglieder und 3 Eingeladene.
+- **Vorschlagsmodus.** Mitschreibende schlagen Änderungen vor, und wer das Dokument bearbeitet, nimmt sie an oder lehnt sie ab; die Eigentümerin oder der Eigentümer kann Vorschläge verlangen. Der Modus „Suggest edit“ von HackMD ist in der Beta.
 - **Verlauf jeder einzelnen Änderung.** markoto zeichnet jede Bearbeitung auf, zeigt, was sich geändert hat, und stellt jeden früheren Stand wieder her: 30 Tage zurück im kostenlosen Tarif auf markoto.app, unbegrenzt, wenn du selbst hostest. Der kostenlose Tarif von HackMD bewahrt die letzten 10 Versionen auf.
 - **KI-Schreibassistent.** Der Assistent von markoto bearbeitet das Dokument direkt, antwortet in Kommentaren und kann Dateien nutzen, die du in einen Workspace hochlädst. Er läuft über deinen eigenen KI-Anbieter oder über ein kleines kostenloses Monatskontingent auf markoto.app.
 - **Selbsthosten für alle.** markoto ist source-available und wird mit einem Skript und Docker Compose installiert. HackMD bietet den Betrieb auf eigener Infrastruktur im Enterprise-Tarif an.
@@ -61,7 +62,7 @@ Lade eine Notiz aus HackMD als Markdown herunter und öffne sie in markoto mit *
 ---
 items:
   - q: Ist markoto kostenlos?
-    a: Ja. markoto.app ist kostenlos, ohne Obergrenze für Mitschreibende und mit PDF-Export. Kostenpflichtige Tarife mit höheren Limits sind geplant, aber noch nicht verfügbar. Selbsthosten ist ebenfalls kostenlos.
+    a: Ja. markoto.app hat einen kostenlosen Tarif, ohne Obergrenze für Mitschreibende und mit PDF-Export. Kostenpflichtige Tarife (Pro für eine Person, Team und Business pro Platz für einen Workspace) heben die Limits an. Selbsthosten ist ebenfalls kostenlos.
   - q: Hat markoto einen Folienmodus wie HackMD?
     a: Nein. markoto erzeugt Dokumente mit Seitenlayout und PDFs, keine Foliensätze.
   - q: Kann markoto mit GitHub synchronisieren?

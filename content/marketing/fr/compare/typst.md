@@ -33,7 +33,7 @@ Tous deux transforment du texte brut en pages PDF bien composées, et tous deux 
 
 - **Maîtrise de la mise en page.** Typst est un langage de programmation pour les documents : vous pouvez définir des fonctions, parcourir des données, calculer des valeurs et construire toute mise en page qu'un auteur de modèles peut imaginer. markoto vous donne des thèmes, un éditeur de thème et du CSS personnalisé, mais vous ne pouvez pas programmer le document.
 - **Styles de citation.** Typst lit les fichiers BibLaTeX `.bib` et Hayagriva, et met en forme les citations dans n'importe quel style CSL. markoto lit lui aussi BibTeX et CSL JSON, mais ne met en forme que ses six styles intégrés (APA, Chicago auteur-date, Harvard, IEEE, Vancouver, DIN 1505-2).
-- **Modèles.** Typst Universe, sa collection de paquets, propose des modèles pour les articles de revues et de conférences, les thèses, les rapports, les CV et les posters. markoto a une poignée de modèles et une série de thèmes d'impression intégrés.
+- **Modèles.** Typst Universe, sa collection de paquets, propose des modèles pour les articles de revues et de conférences, les thèses, les rapports, les CV et les posters. markoto a une vingtaine de modèles de documents et dix-huit thèmes d'impression.
 - **Diaporamas.** Typst a des modèles de présentation, et Pro ajoute un mode présentation dans l'application web. markoto produit des documents, pas des diaporamas.
 - **Hors ligne et en local.** Le compilateur Typst s'exécute sur votre propre ordinateur en ligne de commande, et son code source est ouvert. markoto ne fonctionne que dans le navigateur et a besoin d'une connexion.
 - **Davantage de formats de sortie.** PDF, PNG et SVG, et HTML à titre expérimental. markoto exporte en PDF et en Markdown.
@@ -54,7 +54,7 @@ Tous deux transforment du texte brut en pages PDF bien composées, et tous deux 
 
 ## Prix
 
-Sur markoto.app, le forfait gratuit ne coûte rien, mais il a des limites (par exemple 30 jours d'historique et 3 membres par espace de travail) ; des forfaits payants sont prévus, mais pas encore lancés ([tarifs](/fr/pricing)). Les instances auto-hébergées n'ont pas de limites de forfait. L'application web de Typst est gratuite, avec des limites ; Pro coûte 7,99 $ par mois, moins en facturation annuelle. Consultez la [page de tarifs de Typst](https://typst.app/pricing/) pour le prix annuel en vigueur.
+Sur markoto.app, le forfait gratuit ne coûte rien, mais il a des limites (par exemple 30 jours d'historique et 3 membres par espace de travail) ; Pro les lève pour 9 euros ou francs suisses par mois (90 par an), et Team et Business coûtent 12 et 20 par mois et par place pour un espace de travail ([tarifs](/fr/pricing)). Les instances auto-hébergées n'ont pas de limites de forfait. L'application web de Typst est gratuite, avec des limites ; Pro coûte 7,99 $ par mois, moins en facturation annuelle. Consultez la [page de tarifs de Typst](https://typst.app/pricing/) pour le prix annuel en vigueur.
 
 ## Lequel choisir
 
@@ -80,7 +80,7 @@ items:
   - q: Où les deux services stockent-ils les données ?
     a: markoto.app stocke les données chez OVHcloud en France. Typst indique que son application web stocke les données dans un centre de données en Allemagne.
   - q: markoto est-il gratuit ?
-    a: Oui. markoto.app est gratuit, commentaires, historique, collaboration et export PDF compris. Des forfaits payants aux limites plus élevées sont prévus, mais pas encore lancés. L'auto-hébergement est gratuit lui aussi.
+    a: Oui. markoto.app propose un forfait gratuit, commentaires, historique, collaboration et export PDF compris. Les forfaits payants (Pro pour une personne, Team et Business par place pour un espace de travail) relèvent les limites. L'auto-hébergement est gratuit lui aussi.
 ---
 ::
 

@@ -85,9 +85,9 @@ Das Dokument ist reines Markdown, und **Datei › Exportieren › Markdown** lä
 
 ## Grenzen
 
-- **Kein Offline-Modus.** Um ein Dokument zu öffnen, braucht der Editor eine Verbindung. Bricht sie beim Tippen kurz ab, ist das kein Problem: deine Änderungen werden synchronisiert, sobald du wieder online bist.
-- **Du bearbeitest den Quelltext.** Links steht Markdown-Text mit einer Werkzeugleiste, keine Textverarbeitungsansicht. Die Vorschau lässt sich nicht bearbeiten.
-- **Keine Desktop-App.** markoto läuft im Browser, auf dem Computer oder auf dem Handy.
+- **Kein Offline-Modus.** Um ein Dokument zu öffnen, braucht der Editor eine Verbindung. Bricht sie beim Tippen kurz ab, macht das nichts: Deine Änderungen werden synchronisiert, sobald du wieder online bist.
+- **Du bearbeitest den Quelltext.** Links steht Markdown-Text mit einer Werkzeugleiste, keine Ansicht wie in einer Textverarbeitung. Die Vorschau lässt sich nicht bearbeiten.
+- **Keine Desktop-App.** markoto läuft im Browser, auf dem Computer und auf dem Handy.
 
 Du vergleichst Editoren? So schneidet markoto im Vergleich mit [HackMD](/de/compare/hackmd) und [HedgeDoc](/de/compare/hedgedoc) ab.
 

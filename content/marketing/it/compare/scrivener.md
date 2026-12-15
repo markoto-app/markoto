@@ -72,7 +72,7 @@ items:
   - q: markoto ha una bacheca di sughero o un raccoglitore?
     a: No. Strutturi un libro con i titoli, e l'IA può spostare o scambiare i capitoli su richiesta.
   - q: markoto è gratuito?
-    a: Sì. markoto.app è gratuito, senza registrazione per iniziare, e l'esportazione in PDF e i commenti sono inclusi. Sono previsti piani a pagamento con limiti più alti, ma non sono ancora stati lanciati.
+    a: Sì. markoto.app ha un piano gratuito, senza registrazione per iniziare, e l'esportazione in PDF e i commenti sono inclusi. I piani a pagamento (Pro per una persona, Team e Business per un'area di lavoro, con prezzo per posto) alzano i limiti.
 ---
 ::
 

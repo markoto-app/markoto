@@ -40,7 +40,7 @@ HedgeDoc und markoto sind beide Markdown-Editoren für die Zusammenarbeit in Ech
 
 - **PDF-Export.** markoto rendert auf dem Server ein PDF mit Seitenlayout, mit Designs für den Druck, Titelseite, Kopf- und Fusszeilen und Seitenzahlen. HedgeDoc hat seinen PDF-Export aus Sicherheitsgründen entfernt und empfiehlt die Druckfunktion des Browsers; laut FAQ kommt er frühestens mit HedgeDoc 2.1 zurück.
 - **Seitenvorschau und Designs.** markoto zeigt beim Tippen Seiten in A4 oder Letter. Designs legen Schriften, Farben, Ränder und Spalten fest und lassen sich in einem Workspace speichern und teilen.
-- **Ein gehostetes Angebot.** Wenn du keinen Server betreiben willst: markoto.app ist kostenlos und speichert deine Daten in der EU (OVHcloud, Frankreich).
+- **Ein gehostetes Angebot.** Wenn du keinen Server betreiben willst: markoto.app hat einen kostenlosen Tarif und speichert deine Daten in der EU (OVHcloud, Frankreich).
 - **Workspaces und Kommentare.** Teams teilen Dokumente in Workspaces mit den Rollen Admin, Bearbeiter und Betrachter und besprechen Textstellen in Kommentar-Threads.
 - **KI-Schreibassistent.** Der Assistent von markoto bearbeitet das Dokument, antwortet in Kommentaren und kann Dateien nutzen, die in einen Workspace hochgeladen wurden. Wer selbst hostet, wählt den KI-Anbieter, auch lokale Modelle.
 - **Import.** markoto wandelt DOCX, PDF, PPTX, XLSX, HTML und EPUB in Markdown um.

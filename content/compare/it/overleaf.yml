@@ -11,8 +11,8 @@ strings:
     text: LaTeX; Markdown dentro LaTeX tramite il pacchetto markdown
   - en: Price
     text: Prezzo
-  - en: Free on markoto.app; paid plans not launched yet
-    text: Gratis su markoto.app; piani a pagamento non ancora lanciati
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Piano gratuito; Pro 9 al mese, Team 12 e Business 20 per posto al mese (EUR o CHF)
   - en: Free; Student $13, Standard $25, Pro $45 per month (billed monthly)
     text: Gratis; Student 13 $, Standard 25 $, Pro 45 $ al mese (con fatturazione mensile)
   - en: Collaborators per project
@@ -27,6 +27,8 @@ strings:
     text: Commenti
   - en: Track changes
     text: Revisioni (track changes)
+  - en: In markoto, Suggesting mode, on every plan.
+    text: In markoto, la modalità Suggerimento, in ogni piano.
   - en: Paid plans
     text: Piani a pagamento
   - en: Version history

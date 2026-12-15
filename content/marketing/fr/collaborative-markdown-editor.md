@@ -70,7 +70,7 @@ Les documents situés hors d'un espace de travail se partagent par lien. Le prop
 
 Passez du mode **Modification** au mode **Suggestion**, et vos modifications apparaissent comme des propositions : les ajouts soulignés, les suppressions barrées. Les personnes qui modifient le document acceptent ou rejettent chacune d'elles, et chaque suggestion peut recevoir une courte discussion. Le propriétaire peut exiger des suggestions de tout le monde, par exemple quand un client ou un directeur de thèse relit un brouillon. Voir [suggérer et relire des modifications](/docs/collaborate/suggestions) (en anglais).
 
-## L'IA, un collaborateur que vous voyez
+## L'IA, un collaborateur que l'on voit travailler
 
 Quand l'assistant IA modifie un document, il le rejoint comme une personne de plus : son curseur et ses modifications apparaissent en direct chez tout le monde, dans le rouge de markoto, et ses modifications figurent dans l'historique comme celles des autres. Vous pouvez restaurer ce qu'il a changé. L'IA nécessite un compte ; sur markoto.app, elle fonctionne avec un petit quota mensuel ou avec [votre propre fournisseur d'IA](/docs/ai/provider).
 
@@ -98,8 +98,8 @@ items:
     a: Pas pour un document partagé par un lien de modification ou de lecture. Pour rejoindre un espace de travail, il faut un compte associé à l'adresse e-mail invitée.
   - q: Puis-je voir qui a modifié quoi ?
     a: Oui. L'onglet Activité liste chaque modification avec son auteur et sa date, affiche le diff et peut remettre le document dans l'état où il était avant n'importe quelle modification.
-  - q: Existe-t-il un mode suggestion ou de suivi des modifications ?
-    a: Oui. En mode Suggestion, vos modifications deviennent des propositions que les personnes qui modifient le document acceptent ou rejettent, et le propriétaire peut exiger des suggestions de tout le monde. L'historique conserve en plus chaque version, ce qui permet de relire et d'annuler n'importe quelle modification après coup.
+  - q: Existe-t-il un mode suggestion ou un suivi des modifications ?
+    a: Oui. En mode Suggestion, vos modifications apparaissent comme des propositions, et les personnes qui modifient le document acceptent ou rejettent chacune d'elles. Le propriétaire peut aussi demander que tout le monde suggère au lieu de modifier. L'historique conserve en outre chaque version : toute modification peut être relue et annulée après coup.
   - q: Pouvons-nous l'héberger nous-mêmes ?
     a: Oui. markoto s'installe sur un serveur Linux avec Docker Compose et un seul script, avec une connexion par votre propre fournisseur OpenID Connect.
 ---

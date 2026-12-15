@@ -40,6 +40,7 @@ Overleaf e markoto permettono entrambi a più persone di scrivere un documento n
 
 - **Nessun LaTeX da imparare.** Titoli, elenchi, tabelle, note a piè di pagina, formule in sintassi LaTeX (visualizzate con KaTeX) e diagrammi Mermaid, tutto in Markdown.
 - **Collaboratori nel piano gratuito.** Un documento markoto non ha limite di collaboratori, e le persone possono entrare con il link senza un account. Il piano gratuito di Overleaf consente 1 collaboratore per progetto.
+- **Suggerimenti nel piano gratuito.** I collaboratori possono proporre modifiche che altri accettano o rifiutano, come con le revisioni (track changes). Overleaf offre le revisioni nei suoi piani a pagamento.
 - **Cronologia modifica per modifica.** markoto registra ogni modifica e ripristina qualsiasi stato precedente: fino a 30 giorni indietro nel piano gratuito di markoto.app, senza limiti con il self-hosting. Il piano gratuito di Overleaf mostra le ultime 24 ore.
 - **Anteprima in pagine in tempo reale.** Le pagine si aggiornano mentre scrivi; non c'è una fase di compilazione.
 - **Hosting nell'UE.** markoto.app conserva i documenti presso OVHcloud in Francia. Overleaf indica i suoi fornitori di hosting (AWS, Google Cloud, Heroku, MongoDB Atlas) come situati negli Stati Uniti.
@@ -66,9 +67,9 @@ items:
   - q: markoto supporta le formule LaTeX?
     a: Sì, all'interno del Markdown. Le formule in linea e in blocco in sintassi LaTeX vengono visualizzate con KaTeX nell'anteprima e nel PDF.
   - q: markoto ha le revisioni (track changes)?
-    a: Sì. In modalità Suggerimento le modifiche compaiono come proposte, e le persone che modificano il documento le accettano o le rifiutano una per una. Inoltre ogni modifica viene registrata, con le differenze e il ripristino.
+    a: Sì, in ogni piano. In modalità Suggerimento le modifiche compaiono come proposte che le persone che modificano il documento accettano o rifiutano una per una, e un proprietario può richiedere i suggerimenti. Inoltre ogni modifica viene registrata, con le differenze e il ripristino. Overleaf offre le revisioni nei suoi piani a pagamento.
   - q: markoto è gratuito?
-    a: Sì. markoto.app è gratuito, senza limite di collaboratori e con l'esportazione in PDF inclusa. Sono previsti piani a pagamento con limiti più alti, ma non sono ancora stati lanciati.
+    a: Sì. markoto.app ha un piano gratuito, senza limite di collaboratori e con l'esportazione in PDF inclusa. I piani a pagamento (Pro per una persona, Team e Business per un'area di lavoro, con prezzo per posto) alzano i limiti.
 ---
 ::
 

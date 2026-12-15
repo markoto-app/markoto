@@ -60,7 +60,7 @@ Cursor et les autres clients acceptent la même URL et le même en-tête. La [pa
 
 ## À savoir avant de commencer
 
-- **Écrire nécessite un accès en écriture.** Avec le forfait gratuit de markoto.app, le serveur MCP est en lecture seule (100 appels d'outils par jour) : un agent peut lire un document et ses commentaires, mais ni créer le plan ni répondre. L'accès MCP en écriture fera partie des forfaits payants dès leur lancement. Sur une instance auto-hébergée, toute la boucle fonctionne dès aujourd'hui, sans plafond quotidien.
+- **Écrire nécessite un accès en écriture.** Avec le forfait gratuit de markoto.app, le serveur MCP est en lecture seule (100 appels d'outils par jour) : un agent peut lire un document et ses commentaires, mais ni créer le plan ni répondre. L'accès MCP en écriture est inclus dans les forfaits payants (à partir de Pro). Sur une instance auto-hébergée, toute la boucle fonctionne dès aujourd'hui, sans plafond quotidien.
 - **L'agent ne reçoit pas de notification.** Le serveur MCP répond à des appels d'outils et n'envoie rien de lui-même. Demandez à l'agent de lire les commentaires une fois la relecture terminée.
 - **Les relecteurs doivent avoir le droit de modifier pour commenter.** Partagez le document avec un espace de travail, ou par un lien avec droit de modification. Un lien en lecture seule permet de lire le plan, pas de le commenter.
 - **Le modèle de l'agent reste le vôtre.** Il raisonne dans votre client MCP, avec ses propres réglages de confirmation. markoto ne vous demande pas de confirmer chaque appel d'outil.
@@ -91,7 +91,7 @@ items:
   - q: Mon agent peut-il lire les commentaires laissés par mon équipe ?
     a: Oui. L'outil read_comments renvoie chaque fil d'un document avec la plage de lignes à laquelle il est ancré, son état (résolu ou non), le contenu des commentaires et les réponses. Il requiert la portée documents:read.
   - q: L'agent peut-il répondre à un commentaire et le résoudre ?
-    a: Oui, avec reply_to_comment et resolve_comment, qui requièrent la portée documents:write. Sur markoto.app, le forfait gratuit donne un accès MCP en lecture seule. Pour écrire, il faudra donc un forfait payant, une fois ces forfaits lancés, ou une instance auto-hébergée.
+    a: Oui, avec reply_to_comment et resolve_comment, qui requièrent la portée documents:write. Sur markoto.app, le forfait gratuit donne un accès MCP en lecture seule. Pour écrire, il faut donc un forfait payant (à partir de Pro) ou une instance auto-hébergée.
   - q: Quels agents fonctionnent ?
     a: Tout client MCP capable de se connecter en HTTP à un serveur distant avec un en-tête Authorization, par exemple Claude Code, Claude Desktop et Cursor, ou vos propres scripts.
   - q: L'agent est-il averti quand quelqu'un commente ?

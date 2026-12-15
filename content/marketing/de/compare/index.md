@@ -37,7 +37,7 @@ Overleaf ist das richtige Werkzeug für LaTeX und Zeitschriftenvorlagen; markoto
 
 ## Google Docs
 
-Google Docs ist vertrauter und funktioniert offline; markoto behält den Text als Markdown, setzt ihn mit Designs für den Druck und lässt sich selbst hosten oder auf Infrastruktur in der EU nutzen.
+Google Docs ist vertrauter, hat Google Workspace drumherum und funktioniert offline; markoto behält den Text als Markdown, setzt ihn mit Designs für den Druck und lässt sich selbst hosten oder auf Infrastruktur in der EU nutzen.
 
 [markoto vs. Google Docs: der ganze Vergleich](/de/compare/google-docs)
 

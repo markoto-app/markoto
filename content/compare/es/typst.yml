@@ -13,8 +13,8 @@ strings:
     text: Mediante paquetes como cmarker
   - en: Price
     text: Precio
-  - en: Free on markoto.app; paid plans not launched yet
-    text: Gratis en markoto.app; los planes de pago aún no se han lanzado
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Plan gratuito; Pro 9 al mes, Team 12 y Business 20 al mes por puesto (EUR o CHF)
   - en: Free; Pro $7.99 per month (less with annual billing)
     text: Gratis; Pro 7,99 $ al mes (menos con facturación anual)
   - en: Storage on the free plan

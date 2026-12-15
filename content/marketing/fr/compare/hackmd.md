@@ -40,6 +40,7 @@ HackMD et markoto sont tous deux des éditeurs Markdown collaboratifs dans le na
 
 - **Aperçu paginé et PDF dans tous les forfaits.** markoto affiche des pages A4 ou Letter pendant que vous tapez, avec des thèmes d'impression, une page de couverture, des en-têtes, des pieds de page et des numéros de page. Le PDF est rendu sur le serveur à partir de la même mise en page. HackMD fait figurer l'export PDF dans son forfait Prime.
 - **Pas de plafond de collaborateurs dans le forfait gratuit.** Toute personne disposant du lien peut rejoindre un document markoto, sans compte. Le forfait gratuit de HackMD autorise jusqu'à 3 membres d'équipe et 3 invités.
+- **Mode suggestion.** Les collaborateurs proposent des modifications que les éditeurs du document acceptent ou rejettent, et un propriétaire peut imposer les suggestions. Le mode « Suggest edit » de HackMD est en bêta.
 - **Un historique modification par modification.** markoto enregistre chaque modification, montre ce qui a changé et restaure n'importe quel état antérieur : jusqu'à 30 jours en arrière avec le forfait gratuit de markoto.app, sans limite en auto-hébergement. Le forfait gratuit de HackMD conserve les 10 dernières versions.
 - **Assistant d'écriture IA.** L'assistant de markoto modifie directement le document, répond dans les commentaires et peut s'appuyer sur les fichiers que vous téléversez dans un espace de travail. Il fonctionne avec votre propre fournisseur d'IA, ou avec un petit quota mensuel gratuit sur markoto.app.
 - **L'auto-hébergement pour tout le monde.** markoto est source-available (code source consultable) et s'installe avec un seul script et Docker Compose. HackMD propose un déploiement sur site dans son forfait Enterprise.
@@ -62,7 +63,7 @@ Téléchargez une note depuis HackMD en Markdown et ouvrez-la dans markoto avec 
 ---
 items:
   - q: markoto est-il gratuit ?
-    a: Oui. markoto.app est gratuit, sans limite de collaborateurs et avec l'export PDF. Des forfaits payants aux limites plus élevées sont prévus, mais pas encore lancés. L'auto-hébergement est gratuit lui aussi.
+    a: Oui. markoto.app propose un forfait gratuit, sans limite de collaborateurs et avec l'export PDF. Les forfaits payants (Pro pour une personne, Team et Business par place pour un espace de travail) relèvent les limites. L'auto-hébergement est gratuit lui aussi.
   - q: markoto a-t-il un mode diaporama comme HackMD ?
     a: Non. markoto produit des documents paginés et des PDF, pas des diaporamas.
   - q: markoto peut-il se synchroniser avec GitHub ?
