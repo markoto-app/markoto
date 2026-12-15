@@ -385,7 +385,6 @@ Cookieless page analytics through a self-hosted Umami on the same origin, and th
 | `NUXT_ANALYTICS_DB_NAME` | string | `umami` |  | app | hosted | Umami's database name. Not passed by the compose files: the hosted stack uses the default. |
 | `UMAMI_APP_SECRET` | secret, ≥ 32 chars |  |  | compose | hosted | Umami's APP_SECRET (signs its login tokens, salts its visitor hashes). Set = the `analytics` compose profile runs Umami. Secret. |
 | `UMAMI_HOST` | hostname |  |  | compose | hosted | Host name of the Umami dashboard (e.g. stats.markoto.app); needs a DNS record. |
-| `UMAMI_BASIC_AUTH_USERS` | string |  |  | compose | hosted | htpasswd line(s) (`user:<bcrypt>`) of the edge login in front of the Umami dashboard, on top of Umami's own login. Secret. |
 
 ## Error reporting (Sentry)
 

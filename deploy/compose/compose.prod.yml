@@ -739,14 +739,12 @@ services:
   #   - `umami-collect`: ONLY POST /a/api/send on the main domain (the
   #     browser's events, first-party, no third-party host); /a is stripped.
   #     The tracker script is not served: the app sends its own events.
-  #   - `umami`: the dashboard on its own host (UMAMI_HOST), behind an edge
-  #     login (UMAMI_BASIC_AUTH_USERS) on top of Umami's own login.
-  #   - `umami-api`: the dashboard's API calls, without the edge login:
-  #     Umami's client sends its own `Authorization: Bearer` on every call,
-  #     which replaces the browser's Basic credentials, so the edge would
-  #     answer 401 to all of them. Umami's login protects the data. The event
-  #     endpoints (send, batch) need no Umami login and stay behind the edge.
-  #   - `umami-login`: the API's password check, rate-limited per client IP.
+  #   - `umami`: the dashboard on its own host (UMAMI_HOST), behind Umami's
+  #     own login. No Basic login at the edge: Umami's client sends its own
+  #     `Authorization: Bearer` on every API call, which replaces the
+  #     browser's Basic credentials. The event endpoints (send, batch) accept
+  #     anonymous events, so they are not routed here.
+  #   - `umami-login`: the password check, rate-limited per client IP.
   # Visitor IPs come from X-Real-Ip, which Traefik sets from the PROXY
   # header (a client cannot forge it); location headers from clients are
   # ignored. Umami stores no IP: it hashes IP + user agent with a salt that
@@ -817,22 +815,13 @@ services:
       - "traefik.http.routers.umami-collect.service=umami"
       - "traefik.http.routers.umami-collect.middlewares=security-headers,${EDGE_BASIC_AUTH_USERS:+edge-auth,}umami-strip"
       - "traefik.http.middlewares.umami-strip.stripprefix.prefixes=/a"
-      - "traefik.http.routers.umami.rule=Host(`${UMAMI_HOST:-stats.invalid}`)"
+      - "traefik.http.routers.umami.rule=Host(`${UMAMI_HOST:-stats.invalid}`) && !PathPrefix(`/api/send`) && !PathPrefix(`/api/batch`)"
       - "traefik.http.routers.umami.entrypoints=websecure"
       - "traefik.http.routers.umami.tls.certresolver=le"
       - "traefik.http.routers.umami.service=umami"
-      - "traefik.http.routers.umami.middlewares=security-headers,umami-auth"
-      - "traefik.http.middlewares.umami-auth.basicauth.users=${UMAMI_BASIC_AUTH_USERS:-}"
-      - "traefik.http.middlewares.umami-auth.basicauth.realm=markoto stats"
-      - "traefik.http.middlewares.umami-auth.basicauth.removeheader=true"
-      - "traefik.http.routers.umami-api.rule=Host(`${UMAMI_HOST:-stats.invalid}`) && PathPrefix(`/api/`) && !PathPrefix(`/api/send`) && !PathPrefix(`/api/batch`)"
-      - "traefik.http.routers.umami-api.priority=1000"
-      - "traefik.http.routers.umami-api.entrypoints=websecure"
-      - "traefik.http.routers.umami-api.tls.certresolver=le"
-      - "traefik.http.routers.umami-api.service=umami"
-      - "traefik.http.routers.umami-api.middlewares=security-headers"
+      - "traefik.http.routers.umami.middlewares=security-headers"
       - "traefik.http.routers.umami-login.rule=Host(`${UMAMI_HOST:-stats.invalid}`) && PathPrefix(`/api/auth/login`)"
-      - "traefik.http.routers.umami-login.priority=1001"
+      - "traefik.http.routers.umami-login.priority=1000"
       - "traefik.http.routers.umami-login.entrypoints=websecure"
       - "traefik.http.routers.umami-login.tls.certresolver=le"
       - "traefik.http.routers.umami-login.service=umami"

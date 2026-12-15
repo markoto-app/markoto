@@ -153,7 +153,6 @@ jobs:
           # Cookieless analytics (docs/SELF-HOSTING.md#analytics-optional); empty = off.
           POSTGRES_UMAMI_PASSWORD: ${{ secrets.POSTGRES_UMAMI_PASSWORD }}
           UMAMI_APP_SECRET: ${{ secrets.UMAMI_APP_SECRET }}
-          UMAMI_BASIC_AUTH_USERS: ${{ secrets.UMAMI_BASIC_AUTH_USERS }}
           VALKEY_PASSWORD: ${{ secrets.VALKEY_PASSWORD }}
           NUXT_S3_ACCESS_KEY: ${{ secrets.NUXT_S3_ACCESS_KEY }}
           NUXT_S3_SECRET_KEY: ${{ secrets.NUXT_S3_SECRET_KEY }}
