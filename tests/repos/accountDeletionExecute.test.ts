@@ -365,6 +365,7 @@ describe('executeAccountDeletion: full graph', () => {
   // refuse that for a Managed Payments customer: the Pro plan must be
   // cancelled explicitly, before anything is deleted.
   it('cancels the Pro subscription before deleting the account', async () => {
+    vi.stubEnv('NUXT_BILLING_ENABLED', 'true')
     const alice = await createUser()
     await testDb().query(
       `UPDATE users SET stripe_customer_id = 'cus_alice', stripe_subscription_id = 'sub_alice' WHERE id = $1`,
@@ -377,6 +378,7 @@ describe('executeAccountDeletion: full graph', () => {
   })
 
   it('keeps the account when Stripe will not cancel a live Pro subscription (the sweep retries)', async () => {
+    vi.stubEnv('NUXT_BILLING_ENABLED', 'true')
     const alice = await createUser()
     await testDb().query(
       `UPDATE users SET stripe_customer_id = 'cus_alice', stripe_subscription_id = 'sub_alice' WHERE id = $1`,
@@ -389,6 +391,7 @@ describe('executeAccountDeletion: full graph', () => {
   })
 
   it('goes on when the Pro subscription has already ended', async () => {
+    vi.stubEnv('NUXT_BILLING_ENABLED', 'true')
     const alice = await createUser()
     await testDb().query(
       `UPDATE users SET stripe_customer_id = 'cus_alice', stripe_subscription_id = 'sub_alice' WHERE id = $1`,
