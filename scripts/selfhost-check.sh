@@ -279,6 +279,15 @@ out="$(jq -r '
         | "the Umami dashboard router lacks its edge login" ),
       ( select(($u.labels["traefik.http.routers.umami.rule"] // "") != "Host(`stats.docs.example.org`)")
         | "the Umami dashboard must be on UMAMI_HOST only" ),
+      ( select(($u.labels["traefik.http.routers.umami-api.rule"] // "") != "Host(`stats.docs.example.org`) && PathPrefix(`/api/`) && !PathPrefix(`/api/send`) && !PathPrefix(`/api/batch`)")
+        | "umami-api must route only the dashboard API on UMAMI_HOST, without the event endpoints" ),
+      ( select(($u.labels["traefik.http.routers.umami-api.middlewares"] // "") | contains("umami-auth"))
+        | "umami-api must not carry the edge login (it rejects the Bearer header of the Umami client)" ),
+      ( select(($u.labels["traefik.http.routers.umami-login.rule"] // "") != "Host(`stats.docs.example.org`) && PathPrefix(`/api/auth/login`)"
+            or (($u.labels["traefik.http.routers.umami-login.middlewares"] // "") | contains("umami-login-limit") | not)
+            or ($u.labels["traefik.http.middlewares.umami-login-limit.ratelimit.average"] // "0") == "0"
+            or (($u.labels["traefik.http.routers.umami-login.priority"] // "0") | tonumber) <= (($u.labels["traefik.http.routers.umami-api.priority"] // "0") | tonumber))
+        | "the Umami login must be rate-limited and win over umami-api" ),
       ( select($u.environment.SALT_ROTATION != "day") | "Umami must rotate its visitor salt daily" ),
       ( select($u.environment.CLIENT_IP_HEADER != "x-real-ip") | "Umami must take the client IP from X-Real-Ip (set by Traefik)" ),
       ( select($u.environment.DISABLE_TELEMETRY != "1" or $u.environment.DISABLE_UPDATES != "1") | "Umami telemetry / update checks must be off" ),
