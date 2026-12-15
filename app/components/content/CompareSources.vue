@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { compareSources, formatCheckedDate, oldestCheck } from '~~/shared/seo/compare'
-import { fetchCompareData } from '~/utils/marketing/marketingPage'
 
 // Footer of a comparison page: when the facts were checked and where
 // each one comes from (content/compare/<competitor>.yml), plus the
@@ -12,7 +11,7 @@ const props = defineProps<{ competitor: string }>()
 
 const { t, locale } = useI18n()
 
-const { data } = await useAsyncData(`compare:${props.competitor}`, () => fetchCompareData(props.competitor))
+const { data } = await useCompareData(props.competitor)
 
 const sources = computed(() => (data.value ? compareSources(data.value) : null))
 const checked = computed(() => {

@@ -50,6 +50,12 @@ Contents:
   ai/providers.json      your own AI provider settings (provider URL,
                          model, last verification). API keys are never
                          exported.
+  mcp_access.json        personal access tokens you created for AI
+                         clients (name, scopes, created, last used,
+                         expiry, revoked; never the token or its hash)
+                         and the client connections made with them in
+                         the last 90 days (client name, user agent,
+                         start, last activity).
   activity.ndjson        activity-log rows attributed to you.
   audit.ndjson           audit-log rows actioned by you OR scoped to
                          your user id.

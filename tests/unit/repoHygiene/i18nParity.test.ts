@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 // with the same {placeholders}, a compatible plural-form count and no empty
 // values. A missing key silently falls back to English in the UI; a dropped
 // placeholder renders a sentence with a hole in it.
-const LOCALES = ['en', 'de', 'fr', 'es', 'ja', 'zh'] as const
+const LOCALES = ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh'] as const
 const SOURCE = 'en'
 // Languages without grammatical plural may collapse "a | b" into one form.
 const SINGLE_FORM_OK = new Set(['ja', 'zh'])

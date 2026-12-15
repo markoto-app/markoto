@@ -1,0 +1,79 @@
+# French table texts for /fr/compare/hackmd (content/marketing/fr/compare/hackmd.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/hackmd.yml, `text` is what the French page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: Price
+    text: Prix
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Forfait gratuit ; Pro 9 par mois, Team 12 et Business 20 par place et par mois (EUR ou CHF)
+  - en: Free; Prime $5 per seat/month, billed annually
+    text: Gratuit ; Prime à 5 $ par utilisateur et par mois, en facturation annuelle
+  - en: People on the free plan
+    text: Personnes dans le forfait gratuit
+  - en: Up to 3 people per workspace; no limit on people editing by link
+    text: Jusqu'à 3 personnes par espace de travail ; aucune limite pour les personnes qui modifient par lien
+  - en: Up to 3 teammates and 3 invitees
+    text: Jusqu'à 3 membres d'équipe et 3 invités
+  - en: Real-time co-editing
+    text: Coédition en temps réel
+  - en: Comments
+    text: Commentaires
+  - en: Suggested edits
+    text: Suggestions de modification
+  - en: Suggest edit (beta)
+    text: '« Suggest edit » (bêta)'
+  - en: Version history
+    text: Historique des versions
+  - en: Every edit, with a diff and restore (30 days back on the free plan)
+    text: Chaque modification, avec diff et restauration (jusqu'à 30 jours en arrière avec le forfait gratuit)
+  - en: Last 10 versions on Free; unlimited on Prime
+    text: Les 10 dernières versions avec Free ; illimité avec Prime
+  - en: Math and diagrams
+    text: Formules et diagrammes
+  - en: KaTeX math, Mermaid diagrams
+    text: Formules avec KaTeX, diagrammes avec Mermaid
+  - en: MathJax math; Mermaid, Graphviz, PlantUML, Vega-Lite and more
+    text: Formules avec MathJax ; Mermaid, Graphviz, PlantUML, Vega-Lite et d'autres
+  - en: Slide mode
+    text: Mode diaporama
+  - en: GitHub sync
+    text: Synchronisation GitHub
+  - en: 20 pushes/month on Free; unlimited on Prime
+    text: 20 pushs par mois avec Free ; illimité avec Prime
+  - en: PDF export
+    text: Export PDF
+  - en: Paged PDF with print themes, on every plan
+    text: PDF paginé avec thèmes d'impression, dans tous les forfaits
+  - en: Prime plan
+    text: Forfait Prime
+  - en: Other downloads
+    text: Autres téléchargements
+  - en: Markdown
+    text: Markdown
+  - en: Markdown, HTML
+    text: Markdown, HTML
+  - en: Image size
+    text: Taille des images
+  - en: 10 MB per image, 100 MB in total on the free plan
+    text: 10 Mo par image, 100 Mo au total dans le forfait gratuit
+  - en: 1 MB per image on Free, 20 MB on Prime
+    text: 1 Mo par image avec Free, 20 Mo avec Prime
+  - en: API for scripts and agents
+    text: API pour les scripts et les agents
+  - en: MCP server with personal access tokens
+    text: Serveur MCP avec jetons d'accès personnels
+  - en: REST API and CLI
+    text: API REST et CLI
+  - en: Self-hosting
+    text: Auto-hébergement
+  - en: Free, with Docker Compose
+    text: Gratuit, avec Docker Compose
+  - en: Enterprise plan (on-premises)
+    text: Forfait Enterprise (sur site)
+  - en: Where the hosted service stores data
+    text: Où le service hébergé stocke les données
+  - en: EU (OVHcloud, France)
+    text: UE (OVHcloud, France)
+  - en: Not stated on its pricing or Enterprise pages
+    text: Non précisé sur sa page de tarifs ni sur sa page Enterprise

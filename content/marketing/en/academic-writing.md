@@ -7,7 +7,7 @@ keywords:
   - markdown for researchers
   - markdown paper with math
   - collaborative academic writing
-updated: '2026-11-19'
+updated: '2026-12-14'
 navGroup: use-cases
 navLabel: Academic writing
 navOrder: 140
@@ -48,7 +48,7 @@ items:
 ---
 ::
 
-The new-document dialog also has an **IEEE conference paper** in two columns. Every template is in English and German.
+The new-document dialog also has an **IEEE conference paper** in two columns. Every template is in English, German, French, Spanish and Italian.
 
 ## Math, diagrams and tables
 
@@ -90,7 +90,7 @@ The prompt bar works on your text when you ask. Select a paragraph and ask for i
 
 ## What it doesn't do
 
-- **No BibTeX and no reference manager.** You type the bibliography by hand, in the style your department or venue asks for.
+- **Six citation styles, no live reference-manager sync.** Citations and the bibliography come from BibTeX, a Zotero export or a DOI, in APA, Chicago author-date, Harvard, IEEE, Vancouver or DIN 1505-2. Other CSL styles are not available, and when your Zotero library changes you export it again.
 - **No journal or university templates**, apart from the arXiv preprint, IEEE conference and thesis layouts. If your venue requires its own LaTeX or Word template, use that.
 - **No LaTeX beyond math formulas.** If you need packages, macros or fine typesetting control, [Overleaf](/compare/overleaf) or [Typst](/compare/typst) are the better tools.
 
@@ -104,7 +104,7 @@ markoto.app stores documents in France, uses EU-based providers for AI, and is o
 ---
 items:
   - q: Can I write a thesis in Markdown?
-    a: Yes. The thesis template sets a title page, an abstract, a table of contents, one chapter per page, numbered tables and figures, footnotes and an appendix. You type the bibliography by hand, because markoto has no BibTeX.
+    a: Yes. The thesis template sets a title page, an abstract, a table of contents, one chapter per page, numbered tables and figures, footnotes and an appendix. The bibliography is generated from the sources you cite, which you add by DOI, from BibTeX or from a Zotero export.
   - q: Does markoto support LaTeX math?
     a: Yes, inside Markdown. Inline and display formulas in LaTeX syntax are rendered with KaTeX in the preview and in the PDF.
   - q: Can I write a paper with co-authors?
@@ -114,7 +114,7 @@ items:
   - q: Can I upload papers and ask questions about them?
     a: Yes, in a workspace. Upload PDFs and other files to its Knowledge tab and the AI answers from them when you ask. The free plan on markoto.app allows a few files.
   - q: Is it a replacement for Overleaf?
-    a: For documents that don't need LaTeX packages, journal templates or a reference manager, yes. Otherwise use a LaTeX tool; the comparison pages say where each is better.
+    a: For documents that don't need LaTeX packages, journal templates or a live reference-manager connection, yes. Otherwise use a LaTeX tool; the comparison pages say where each is better.
 ---
 ::
 

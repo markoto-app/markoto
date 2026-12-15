@@ -89,10 +89,6 @@ export const PUBLIC_ROUTES: readonly PublicRoute[] = [
   // Article 13(1)(e): readers (incl. regulators) need to be
   // able to inspect this without an account.
   { path: /^\/api\/_internal\/sub-processors$/, methods: ['GET'] },
-  // Cookie-consent banner submission + read. Anonymous users
-  // hit this; we anchor the decision on a first-party
-  // `markoto-anon` cookie set by the handler on first call.
-  { path: /^\/api\/consent$/, methods: ['GET', 'POST'] },
   // Anonymous gate (server/utils/anonGate/): the ALTCHA challenge an
   // anonymous visitor solves before creating a doc or filing a report.
   // IP-rate-limited; issuing one costs one PBKDF2 derivation.

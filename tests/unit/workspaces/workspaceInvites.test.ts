@@ -3,6 +3,7 @@ import en from '../../../i18n/locales/en.json'
 import de from '../../../i18n/locales/de.json'
 import fr from '../../../i18n/locales/fr.json'
 import es from '../../../i18n/locales/es.json'
+import itMessages from '../../../i18n/locales/it.json'
 import ja from '../../../i18n/locales/ja.json'
 import zh from '../../../i18n/locales/zh.json'
 import {
@@ -16,6 +17,7 @@ import {
   parseInviteId,
   parseInviteToken
 } from '../../../server/utils/workspaces/workspaceInvites'
+import { LANGUAGE_PRESETS } from '../../../shared/languages'
 
 describe('workspace invite helpers', () => {
   it('normalises addresses (trim + lower-case) and rejects implausible ones', () => {
@@ -99,12 +101,29 @@ describe('buildWorkspaceInviteEmail', () => {
       expect(body).toContain('/invites/accept?token=')
     }
   })
+
+  it('covers every UI language, so none falls back to English', () => {
+    expect([...INVITE_EMAIL_LOCALES].sort()).toEqual([...LANGUAGE_PRESETS].sort())
+    expect(normaliseInviteLocale('it')).toBe('it')
+  })
+
+  it('is written in Italian for an Italian inviter', () => {
+    const args = { baseUrl: 'https://markoto.example', token: 'tok_abcdefghijklmnopqrstuvwxyz', inviterName: 'Maya', workspaceName: 'Lancio Q3' }
+    const mail = buildWorkspaceInviteEmail({ ...args, locale: 'it', role: 'editor' })
+    expect(mail.subject).toBe('Invito all\'area di lavoro “Lancio Q3” su markoto')
+    expect(mail.body).toContain('Maya ti ha invitato a far parte dell\'area di lavoro “Lancio Q3” su markoto con il ruolo di editor.')
+    expect(mail.body).toContain('L\'invito scade tra 14 giorni.')
+    expect(buildWorkspaceInviteEmail({ ...args, locale: 'it', role: 'guest' }).body).toContain('ospite (vedi solo i documenti condivisi con te)')
+    const english = buildWorkspaceInviteEmail({ ...args, locale: 'en', role: 'editor' })
+    const urlLine = (line: string) => line.startsWith('https://')
+    for (const line of mail.body.split('\n').filter(l => l && !urlLine(l))) expect(english.body.split('\n')).not.toContain(line)
+  })
 })
 
 // Invite / session UI strings: every key used by the members modal, the
 // dashboard invitations, the accept page and the profile "Sessions"
-// section must exist in all six locales.
-const LOCALES: Record<string, unknown> = { en, de, fr, es, ja, zh }
+// section must exist in all seven locales.
+const LOCALES: Record<string, unknown> = { en, de, fr, es, it: itMessages, ja, zh }
 
 function resolve(obj: unknown, path: string): unknown {
   return path.split('.').reduce<unknown>((acc, seg) => {

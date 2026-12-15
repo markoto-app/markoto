@@ -38,11 +38,11 @@ A migration that needs another extension does the same. The `--> statement-break
 
 ### Partial unique index for cross-instance deduplication
 
-Two sync-server instances can report the same edit batch. The activity log absorbs that with a partial unique index (`uq_activity_doc_yjsafter` in `server/db/schema/collab.ts`):
+Two sync-server instances can report the same edit batch. The activity log absorbs that with a partial unique index (`uq_activity_doc_yjsafter` in `server/db/schema/collab.ts`). The action is part of the key: one store posts an `edit`, a `title.changed` and a `theme.changed` row with the same boundary ids, and each must land:
 
 ```ts
 uniqueIndex('uq_activity_doc_yjsafter')
-  .on(table.docId, table.yjsDocIdAfter)
+  .on(table.docId, table.yjsDocIdAfter, table.action)
   .where(sql`yjs_doc_id_after IS NOT NULL AND action IN ('edit', 'title.changed', 'theme.changed')`)
 ```
 

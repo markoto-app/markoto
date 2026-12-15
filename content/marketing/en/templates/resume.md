@@ -112,7 +112,7 @@ items:
   - q: Can I make a two-column resume?
     a: The theme can set the whole document in two columns, but there is no layout with a sidebar next to the main column. The template is one column on purpose; it reads well on paper and in applicant tracking systems.
   - q: Is the template available in other languages?
-    a: Yes. Pick the document language in the new-document dialog. The resume template comes in English, German, French, Spanish, Japanese and Chinese.
+    a: Yes. Pick the document language in the new-document dialog. The resume template comes in English, German, French, Spanish, Italian, Japanese and Chinese.
 ---
 ::
 

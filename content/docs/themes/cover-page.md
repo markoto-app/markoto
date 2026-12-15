@@ -1,6 +1,6 @@
 ---
 title: Edit your cover page
-description: Four cover-page layouts, an optional header image and size knobs. The front-page treatment is its own little design surface.
+description: Four cover-page layouts plus a title block for papers, an optional header image and size knobs. The front-page treatment is its own little design surface.
 category: themes
 order: 4
 updated: '2026-11-08'
@@ -10,7 +10,7 @@ updated: '2026-11-08'
 
 The cover page is the first page of your PDF, the editorial
 front-piece, before any body content. markoto ships four cover layouts
-(editorial, centered, banded, minimal), an optional header image, and
+(Classic, Editorial, Banner, Minimal), an optional header image, and
 size knobs for title / subtitle / author / date so the cover lands at
 the right scale for the doc. A fifth layout, the title block, puts the
 title at the top of page 1 instead, the way a paper starts.

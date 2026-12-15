@@ -24,8 +24,9 @@ the share dialog.
 Choose the date and time the link **stops working**. From then on, only you
 and the members of the workspace can open the document; everyone else sees
 "This link has expired". Remove the date to keep the link working again.
-People who have the document open at that moment can keep reading it for up
-to two hours.
+The expiry also reaches people who have the document open at that moment:
+their access ends when the link expires. Setting an earlier date or turning
+on view only applies to open copies right away.
 
 ## View only: no download or print
 

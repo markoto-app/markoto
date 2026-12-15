@@ -1,4 +1,5 @@
 import {
+  DEFAULT_MARKETING_LOCALE,
   isIndexableVersion,
   MARKETING_LOCALES,
   marketingContentPath,
@@ -9,7 +10,7 @@ import {
   type MarketingLocale,
   type MarketingTarget
 } from '~~/shared/seo/marketing'
-import type { CompareData } from '~~/shared/seo/compare'
+import { localizeCompareData, type CompareData } from '~~/shared/seo/compare'
 import type { Crumb } from '~~/shared/seo/structuredData'
 
 /**
@@ -32,12 +33,20 @@ export async function fetchMarketingPage(path: string) {
 
 /**
  * Claim data of a comparison page (content/compare/<slug>.yml), or null
- * when there is no such file. Shared by `::compare-facts` and
- * `::compare-sources` (same async-data key, one query per page).
+ * when there is no such file. In another language than English the table
+ * texts come from content/compare/<locale>/<slug>.yml; everything else
+ * (rows, yes/no values, sources, check dates) stays the English file's.
  */
-export async function fetchCompareData(slug: string): Promise<CompareData | null> {
-  const item = await queryCollection('compare').where('stem', '=', `compare/${slug}`).first()
-  return item ? { name: item.name, rows: item.rows } : null
+export async function fetchCompareData(slug: string, locale: string = DEFAULT_MARKETING_LOCALE): Promise<CompareData | null> {
+  const [item, translation] = await Promise.all([
+    queryCollection('compare').where('stem', '=', `compare/${slug}`).first(),
+    locale === DEFAULT_MARKETING_LOCALE
+      ? Promise.resolve(null)
+      : queryCollection('compareStrings').where('stem', '=', `compare/${locale}/${slug}`).first()
+  ])
+  if (!item) return null
+  const data: CompareData = { name: item.name, rows: item.rows }
+  return translation ? localizeCompareData(data, translation.strings) : data
 }
 
 /**

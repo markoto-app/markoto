@@ -9,7 +9,7 @@ import type { ModerationAction, ModerationRule } from '~~/shared/config/moderati
 //   statement of reasons → document owner, when content
 //                          is removed or restricted      (DSA Art.17)
 
-export const NOTICE_LOCALES = ['en', 'de', 'fr', 'es', 'ja', 'zh'] as const
+export const NOTICE_LOCALES = ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh'] as const
 export type NoticeLocale = typeof NOTICE_LOCALES[number]
 
 export function normaliseNoticeLocale(raw: unknown): NoticeLocale {
@@ -127,18 +127,18 @@ const DE: NoticeCopy = {
     scope: 'Geltungsbereich',
     objection: 'Widerspruch'
   },
-  basisText: 'Die Entscheidung beruht auf einer Meldung, die wir erhalten haben (Meldung nach Art. 16 des EU-Gesetzes über digitale Dienste). Sie wendet unsere Nutzungsbedingungen und Regeln zur zulässigen Nutzung an; lautet die Regel «Rechtswidrige Inhalte», halten wir den Inhalt zudem für rechtswidrig.',
+  basisText: 'Die Entscheidung beruht auf einer Meldung, die wir erhalten haben (Meldung nach Art. 16 des EU-Gesetzes über digitale Dienste). Sie wendet unsere Nutzungsbedingungen und Regeln zur zulässigen Nutzung an; lautet die Regel „Rechtswidrige Inhalte“, halten wir den Inhalt zudem für rechtswidrig.',
   automationText: 'Keine. Eine Person hat die Meldung geprüft und entschieden.',
   scopeText: 'Das Dokument auf markoto, überall (weltweit).',
-  objectionText: contact => `Wenn du die Entscheidung für falsch hältst, schreibe innert 6 Monaten an ${contact} und nenne die Referenz oben. Du kannst auch eine aussergerichtliche Streitbeilegungsstelle anrufen oder vor Gericht gehen.`,
-  objectionNoContact: 'Wenn du die Entscheidung für falsch hältst, wende dich innert 6 Monaten an den Betreiber dieses Dienstes und nenne die Referenz oben. Du kannst auch eine aussergerichtliche Streitbeilegungsstelle anrufen oder vor Gericht gehen.',
+  objectionText: contact => `Wenn du die Entscheidung für falsch hältst, schreibe innerhalb von 6 Monaten an ${contact} und nenne die Referenz oben. Du kannst auch eine aussergerichtliche Streitbeilegungsstelle anrufen oder vor Gericht gehen.`,
+  objectionNoContact: 'Wenn du die Entscheidung für falsch hältst, wende dich innerhalb von 6 Monaten an den Betreiber dieses Dienstes und nenne die Referenz oben. Du kannst auch eine aussergerichtliche Streitbeilegungsstelle anrufen oder vor Gericht gehen.',
   closing: 'markoto'
 }
 
 const FR: NoticeCopy = {
   rules: {
     illegal_content: 'Contenu illicite',
-    csam: 'Matériel pédopornographique',
+    csam: 'Contenu pédopornographique',
     phishing_or_fraud: 'Hameçonnage, arnaque ou fraude',
     malware: 'Logiciel malveillant ou téléchargement dangereux',
     spam_or_seo: 'Spam ou manipulation des moteurs de recherche',
@@ -181,7 +181,7 @@ const FR: NoticeCopy = {
 
 const ES: NoticeCopy = {
   rules: {
-    illegal_content: 'Contenido ilícito',
+    illegal_content: 'Contenido ilegal',
     csam: 'Material de abuso sexual infantil',
     phishing_or_fraud: 'Phishing, estafa o fraude',
     malware: 'Malware o descargas dañinas',
@@ -189,7 +189,7 @@ const ES: NoticeCopy = {
     copyright: 'Infracción de derechos de autor u otros derechos de propiedad intelectual',
     harassment_or_hate: 'Acoso, amenazas o discurso de odio',
     privacy_violation: 'Publicación de datos personales de otras personas',
-    other_terms: 'Otro incumplimiento de las condiciones de uso'
+    other_terms: 'Otro incumplimiento de las Condiciones de servicio'
   },
   actions: {
     content_removed: 'El documento se ha eliminado.',
@@ -199,9 +199,9 @@ const ES: NoticeCopy = {
   receiptSubject: id => `Hemos recibido tu denuncia (${id})`,
   receiptBody: 'Gracias. Hemos recibido tu denuncia y la revisaremos. Te enviaremos nuestra decisión a esta dirección.',
   decisionSubject: id => `Decisión sobre tu denuncia (${id})`,
-  decisionIntro: 'Hemos revisado el contenido que denunciaste. Esta es nuestra decisión.',
+  decisionIntro: 'Hemos revisado el contenido que has denunciado. Esta es nuestra decisión.',
   statementSubject: 'Hemos eliminado o restringido uno de tus documentos de markoto',
-  statementIntro: 'Recibimos una denuncia sobre uno de tus documentos en markoto y la revisamos. Esta es la exposición de nuestros motivos.',
+  statementIntro: 'Hemos recibido una denuncia sobre uno de tus documentos en markoto y la hemos revisado. Esta es la exposición de nuestros motivos.',
   labels: {
     reference: 'Referencia',
     reported: 'Contenido denunciado',
@@ -215,11 +215,55 @@ const ES: NoticeCopy = {
     scope: 'Alcance',
     objection: 'Cómo reclamar'
   },
-  basisText: 'La decisión se basa en una denuncia que recibimos (notificación según el art. 16 del Reglamento de Servicios Digitales de la UE). Aplica nuestras condiciones de uso y normas de uso aceptable; cuando la norma es «Contenido ilícito», además consideramos ilícito el contenido.',
-  automationText: 'Ninguno. Una persona revisó la denuncia y tomó esta decisión.',
+  basisText: 'La decisión se basa en una denuncia que hemos recibido (notificación según el art. 16 del Reglamento de Servicios Digitales de la UE). Aplica nuestras Condiciones de servicio y normas de uso aceptable; cuando la norma es «Contenido ilegal», además consideramos ilegal el contenido.',
+  automationText: 'Ninguno. Una persona ha revisado la denuncia y ha tomado esta decisión.',
   scopeText: 'El documento en markoto, en todas partes (todo el mundo).',
   objectionText: contact => `Si crees que esta decisión es errónea, escribe a ${contact} en un plazo de 6 meses indicando la referencia de arriba. También puedes acudir a un órgano de resolución extrajudicial de litigios o a los tribunales.`,
   objectionNoContact: 'Si crees que esta decisión es errónea, ponte en contacto con el operador de este servicio en un plazo de 6 meses indicando la referencia de arriba. También puedes acudir a un órgano de resolución extrajudicial de litigios o a los tribunales.',
+  closing: 'markoto'
+}
+
+const IT: NoticeCopy = {
+  rules: {
+    illegal_content: 'Contenuti illegali',
+    csam: 'Materiale pedopornografico',
+    phishing_or_fraud: 'Phishing, truffe o frodi',
+    malware: 'Malware o download dannosi',
+    spam_or_seo: 'Spam o manipolazione dei motori di ricerca',
+    copyright: 'Violazione del diritto d\'autore o di altri diritti di proprietà intellettuale',
+    harassment_or_hate: 'Molestie, minacce o incitamento all\'odio',
+    privacy_violation: 'Pubblicazione di dati personali di altre persone',
+    other_terms: 'Altra violazione dei termini di servizio'
+  },
+  actions: {
+    content_removed: 'Il documento è stato rimosso.',
+    access_restricted: 'L\'accesso al documento è stato limitato: il documento non è più raggiungibile tramite link.',
+    no_action: 'Abbiamo esaminato il documento e non abbiamo adottato alcun provvedimento.'
+  },
+  receiptSubject: id => `Abbiamo ricevuto la tua segnalazione (${id})`,
+  receiptBody: 'Grazie. Abbiamo ricevuto la tua segnalazione e la esamineremo. Ti comunicheremo la nostra decisione a questo indirizzo email.',
+  decisionSubject: id => `Decisione sulla tua segnalazione (${id})`,
+  decisionIntro: 'Abbiamo esaminato il contenuto che hai segnalato. Questa è la nostra decisione.',
+  statementSubject: 'Abbiamo rimosso uno dei tuoi documenti su markoto o ne abbiamo limitato l\'accesso',
+  statementIntro: 'Abbiamo ricevuto una segnalazione relativa a uno dei tuoi documenti su markoto e l\'abbiamo esaminata. Questa è la motivazione della nostra decisione.',
+  labels: {
+    reference: 'Riferimento',
+    reported: 'Contenuto segnalato',
+    document: 'Documento',
+    decision: 'Decisione',
+    rule: 'Regola',
+    reasons: 'Motivi',
+    decidedAt: 'Data della decisione',
+    basis: 'Fondamento',
+    automation: 'Strumenti automatizzati',
+    scope: 'Portata',
+    objection: 'Come contestare la decisione'
+  },
+  basisText: 'La decisione si basa su una segnalazione che abbiamo ricevuto ai sensi dell\'art. 16 del regolamento (UE) 2022/2065 sui servizi digitali. Applica i nostri termini di servizio e le nostre regole sull\'uso accettabile; quando la regola è “Contenuti illegali”, riteniamo inoltre che il contenuto sia illegale.',
+  automationText: 'Nessuno. Una persona ha esaminato la segnalazione e ha preso questa decisione.',
+  scopeText: 'Il documento su markoto, ovunque (in tutto il mondo).',
+  objectionText: contact => `Se ritieni che questa decisione sia sbagliata, scrivi a ${contact} entro 6 mesi indicando il riferimento riportato sopra. Puoi anche rivolgerti a un organismo di risoluzione extragiudiziale delle controversie oppure all'autorità giudiziaria.`,
+  objectionNoContact: 'Se ritieni che questa decisione sia sbagliata, contatta il gestore di questo servizio entro 6 mesi indicando il riferimento riportato sopra. Puoi anche rivolgerti a un organismo di risoluzione extragiudiziale delle controversie oppure all\'autorità giudiziaria.',
   closing: 'markoto'
 }
 
@@ -311,4 +355,4 @@ const ZH: NoticeCopy = {
   closing: 'markoto'
 }
 
-export const NOTICE_COPY: Record<NoticeLocale, NoticeCopy> = { en: EN, de: DE, fr: FR, es: ES, ja: JA, zh: ZH }
+export const NOTICE_COPY: Record<NoticeLocale, NoticeCopy> = { en: EN, de: DE, fr: FR, es: ES, it: IT, ja: JA, zh: ZH }

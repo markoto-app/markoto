@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import {
-  COMPARE_HUB_CRUMB,
   COMPARE_HUB_SLUG,
   contentPageVariants,
   isIndexableVersion,
@@ -8,7 +7,7 @@ import {
   marketingRoutePath
 } from '~~/shared/seo/marketing'
 import { hubBreadcrumbs, pageBreadcrumbs } from '~~/shared/seo/breadcrumbs'
-import { fetchCompareData, fetchCompareHubItems, fetchMarketingPage } from '~/utils/marketing/marketingPage'
+import { fetchCompareHubItems, fetchMarketingPage } from '~/utils/marketing/marketingPage'
 
 // Marketing content pages of the hosted site (content/marketing/<locale>/<slug>.md):
 // `/<slug>` in English, `/de/<slug>`, `/fr/<slug>`, ... for translations.
@@ -58,12 +57,12 @@ useMarketingLanguages(contentPageVariants(target.slug, versions))
 //  - other pages: `about` markoto's SoftwareApplication, and HowTo when
 //    the frontmatter lists steps.
 const hubPath = marketingRoutePath(target.locale, COMPARE_HUB_SLUG)
+// Breadcrumb names and paths in the page's language: a German page's trail is Start › Vergleichen › …, under /de.
+const marketingPath = useMarketingPath()
+const homeCrumb = computed(() => ({ name: t('home.title'), path: marketingPath('/') }))
 const competitor = kind === 'page' ? target.slug.slice(COMPARE_HUB_SLUG.length + 1) : ''
-// Same key as `::compare-facts`, so the page queries the claims once.
-const { data: compareData } = await useAsyncData(
-  `compare:${competitor || '-'}`,
-  () => (competitor ? fetchCompareData(competitor) : Promise.resolve(null))
-)
+// Shared with `::compare-facts`, so the page queries the claims once.
+const { data: compareData } = await useCompareData(competitor)
 const { data: hubItems } = await useAsyncData(
   `marketing:hub:${target.locale}:${kind}`,
   () => (kind === 'hub' ? fetchCompareHubItems(target.locale) : Promise.resolve([]))
@@ -80,7 +79,7 @@ usePageStructuredData(() => {
     return {
       ...base,
       pageType: 'CollectionPage',
-      breadcrumbs: pageBreadcrumbs(route.path, page.title),
+      breadcrumbs: pageBreadcrumbs(route.path, page.title, homeCrumb.value),
       itemList: hubItems.value ?? []
     }
   }
@@ -89,13 +88,13 @@ usePageStructuredData(() => {
     return {
       ...base,
       article: 'Article',
-      breadcrumbs: hubBreadcrumbs({ name: COMPARE_HUB_CRUMB, path: hubPath }, route.path, page.title),
+      breadcrumbs: hubBreadcrumbs({ name: t('marketing.nav.compare'), path: hubPath }, route.path, page.title, homeCrumb.value),
       about: other ? [{ self: true }, { name: other }] : [{ self: true }]
     }
   }
   return {
     ...base,
-    breadcrumbs: pageBreadcrumbs(route.path, page.title),
+    breadcrumbs: pageBreadcrumbs(route.path, page.title, homeCrumb.value),
     about: [{ self: true }],
     howTo: page.howTo ?? undefined
   }

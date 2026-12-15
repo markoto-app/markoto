@@ -37,13 +37,14 @@ What's in the ZIP:
 - `published_pages.json` and `custom_domains.json`: your documents published as web pages, and your custom domains.
 - `imports.json`: the imports you started in the last 30 days (source, outcome, and per file its path and the document it became; file contents are not kept).
 - `ai/`: your AI sessions, prompts and the AI's steps, which AI sessions you started on which document, your large background AI edits (`jobs.ndjson`), plus your AI provider settings (never the key).
+- `mcp_access.json`: the [personal access tokens](/docs/ai/mcp) you created for AI clients (name, scopes, when created, last used, expiry and revoked; never the token itself) and the client connections made with them in the last 90 days.
 - `activity.ndjson` and `audit.ndjson`: your entries in the activity and audit logs.
 - `consent.ndjson`: the consent decisions recorded for your account. markoto has no cookie banner, so in practice this holds only older records from the banner we used to show.
 - `ad_conversions.ndjson`: if you arrived from a Google ad and then signed up, joined the waitlist or created your first document: the ad's click identifier, which step it counted as and when (kept 90 days).
-- `waitlist.ndjson`: your paid-plans waitlist sign-up, if any.
+- `waitlist.ndjson`: your paid-plans waitlist sign-up, only if you joined the waitlist while it was open (otherwise empty).
 - `abuse_reports.ndjson`: reports you sent while signed in, with our decision and the emails we sent you about them.
 - `moderation_notices.ndjson`: the explanations we sent you if we removed or restricted one of your documents.
-- `billing/`: your billing records (customer, invoices, AI credits you bought, subscription history and workspace subscriptions you manage), empty where billing is off.
+- `billing/`: your billing records (customer, invoices, any extra AI Points you bought where an instance sells them, subscription history and workspace subscriptions you manage), empty where billing is off.
 
 Files that would be empty are still included, so the layout is always the
 same.

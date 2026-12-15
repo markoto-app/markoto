@@ -1,6 +1,7 @@
 import type { H3Event } from 'h3'
-import { findSessionUser, markSessionUserActive } from '../../repos/users'
+import { findSessionUser, markSessionUserActive, setSessionUserLocale } from '../../repos/users'
 import { useLogger } from '../platform/logger'
+import { chosenLocale } from '../platform/requestLocale'
 import type { OnboardingState } from '../privacy/onboardingGate'
 import { isRecentLogin, sessionEpochMatches } from './sessionPolicy'
 import { apiError } from '../api/apiError'
@@ -89,6 +90,7 @@ async function resolveValidatedUser(event: H3Event): Promise<ValidatedUser | nul
   }
 
   await recordActiveDay(row.id, row.lastActiveOn)
+  await recordChosenLocale(event, row.id, row.locale)
 
   const user = { id: row.id, name: row.name }
   cache.validatedUser = user
@@ -113,6 +115,21 @@ async function recordActiveDay(userId: number, lastActiveOn: string | null): Pro
     await markSessionUserActive(userId, today)
   } catch (err) {
     useLogger('session').warn('could not record the active day', { err })
+  }
+}
+
+/**
+ * Keep `users.locale` at the language picked in the UI (the language cookie),
+ * so emails sent later, outside any request, use it. Writes only when the pick
+ * changed; a failed write never fails the request it rides on.
+ */
+async function recordChosenLocale(event: H3Event, userId: number, storedLocale: string | null): Promise<void> {
+  const picked = chosenLocale(event)
+  if (!picked || picked === storedLocale) return
+  try {
+    await setSessionUserLocale(userId, picked)
+  } catch (err) {
+    useLogger('session').warn('could not store the chosen language', { err })
   }
 }
 

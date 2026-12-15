@@ -20,6 +20,14 @@ describe('buildWaitlistLaunchEmail', () => {
     const args = { baseUrl: 'https://markoto.app', code: 'LAUNCH40', expiresOn: '2026-12-10' }
     expect(buildWaitlistLaunchEmail({ ...args, locale: 'en' }).body).toContain('December 10, 2026')
     expect(buildWaitlistLaunchEmail({ ...args, locale: 'de' }).body).toContain('10. Dezember 2026')
+    expect(buildWaitlistLaunchEmail({ ...args, locale: 'it' }).body).toContain('fino al 10 dicembre 2026.')
+  })
+
+  it('is written in Italian for an Italian sign-up', () => {
+    const mail = buildWaitlistLaunchEmail({ locale: 'it', baseUrl: 'https://markoto.app', code: 'LAUNCH40', expiresOn: '2026-12-10' })
+    expect(mail.subject).toBe('I piani a pagamento di markoto sono disponibili')
+    expect(mail.body).toContain(`Il codice LAUNCH40 ti dà il ${WAITLIST_LAUNCH_DISCOUNT_PERCENT}% di sconto sul primo anno di Pro con fatturazione annuale.`)
+    expect(mail.body).toContain('Il tuo indirizzo è stato eliminato dalla lista d\'attesa')
   })
 })
 

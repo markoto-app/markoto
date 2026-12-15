@@ -1,8 +1,8 @@
 ---
 slug: dpa
 locale: es
-version: 3
-effectiveDate: 2026-11-03
+version: 4
+effectiveDate: 2026-12-15
 translationStatus: machine-translated
 ---
 
@@ -92,7 +92,7 @@ Estas son las medidas que adopta el Encargado conforme al art. 32 del RGPD y al 
 
 ### 2. Control de acceso
 
-- **Usuarios:** inicio de sesión únicamente a través de proveedores de identidad consolidados (GitHub, Google); las cookies de sesión son HTTP-only, `SameSite=Lax` y revocables («cerrar sesión en todas partes»); las acciones sensibles requieren un inicio de sesión reciente; cada solicitud que modifica el estado se comprueba frente a la falsificación de solicitudes entre sitios.
+- **Usuarios:** inicio de sesión únicamente a través de proveedores de identidad consolidados (GitHub, Google) o, cuando el Responsable configura el inicio de sesión único, a través del propio proveedor de identidad del Responsable (OpenID Connect o SAML); las cookies de sesión son HTTP-only, `SameSite=Lax` y revocables («Cerrar sesión en todas partes»); las acciones sensibles requieren un inicio de sesión reciente; cada solicitud que modifica el estado se comprueba frente a la falsificación de solicitudes entre sitios.
 - **Autorización:** el acceso a cada documento se comprueba en cada solicitud según su modo de acceso y el rol del miembro en el espacio de trabajo; la edición en tiempo real requiere un token de corta duración limitado al documento; los enlaces a archivos caducan a los dos minutos.
 - **Operadores:** el acceso administrativo a los servidores está limitado a personal designado, únicamente mediante clave SSH (sin contraseñas ni inicio de sesión como root), tras un cortafuegos del host con protección contra ataques de fuerza bruta. Las funciones administrativas de la aplicación requieren un indicador explícito de administrador y quedan registradas en el registro de auditoría.
 
@@ -150,6 +150,7 @@ Consulte [/legal/sub-processors](/legal/sub-processors) para la lista vigente, i
 
 Esta es la **versión {{currentVersion}}**, en vigor desde el **{{effectiveDate}}**.
 
+- **v4 (2026-12-15).** Los usuarios también pueden iniciar sesión a través del propio proveedor de identidad del Responsable cuando el espacio de trabajo utiliza el inicio de sesión único (anexo I, control de acceso).
 - **v3 (2026-11-03).** Transferencias descritas desde la posición de un encargado suizo (adecuación de Suiza reconocida por la UE, art. 16 de la LPD para las transferencias ulteriores); referencias a la LPD junto al RGPD; supresión y conservación de las copias de seguridad; procedimiento de auditoría; un anexo I completo de medidas técnicas y organizativas.
 - **v2 (2026-10-26).** Los proveedores de IA propios de los miembros (traiga su propia clave) no son subencargados.
 - **v1 (2026-05-04).** Publicación inicial.

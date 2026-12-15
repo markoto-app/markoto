@@ -3,7 +3,7 @@ import { getTiers } from '../billing/tierConfig'
 import { effectivePlan, isBillingEnabled, limitRecovery, limitUpgradeHint } from '../billing/billingMode'
 import { getPooledWorkspace, workspacePoolCaps } from '../billing/workspaceBilling'
 import type { ImageQuotaScope } from '../../repos/uploads'
-import { MIB } from '~~/shared/config/units'
+import { formatPlanBytes } from '~~/shared/utils/planBytes'
 import { apiError } from '../api/apiError'
 
 // Per-user storage quota for document images (`imageBytesPerUser` in
@@ -56,13 +56,9 @@ export async function resolveImageQuota(userId: number, docId: string | null, ta
   }
 }
 
-function formatMegabytes(bytes: number): string {
-  return `${Math.round(bytes / MIB)} MB`
-}
-
 /** English fallback sentence (tool results, clients without the i18n key). */
 export function imageQuotaMessage(limitBytes: number): string {
-  return `You've reached your image storage limit (${formatMegabytes(limitBytes)}). `
+  return `You've reached your image storage limit (${formatPlanBytes(limitBytes)}). `
     + `Images you remove from your documents (or deleted documents) free up space once they are cleaned up. ${limitUpgradeHint()}`
 }
 

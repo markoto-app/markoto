@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { compareTable, formatCheckedDate, oldestCheck } from '~~/shared/seo/compare'
-import { fetchCompareData } from '~/utils/marketing/marketingPage'
 
 // Feature table of a comparison page, built from its claim data
 // (content/compare/<competitor>.yml):
@@ -9,13 +8,14 @@ import { fetchCompareData } from '~/utils/marketing/marketingPage'
 //   ::
 //
 // markoto in the first column, the competitor in the second; the caption
-// says when the facts were checked. The sources are listed by
+// says when the facts were checked. On a translated page the labels and
+// text values come from content/compare/<locale>/<competitor>.yml. The sources are listed by
 // `::compare-sources` at the end of the page.
 const props = defineProps<{ competitor: string }>()
 
 const { t, locale } = useI18n()
 
-const { data } = await useAsyncData(`compare:${props.competitor}`, () => fetchCompareData(props.competitor))
+const { data } = await useCompareData(props.competitor)
 
 const table = computed(() => (data.value ? compareTable(data.value) : null))
 

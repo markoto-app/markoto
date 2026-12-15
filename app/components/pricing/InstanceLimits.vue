@@ -22,7 +22,7 @@ const { t } = useI18n()
         {{ t('pricing.instance.title') }}
       </h2>
       <p class="text-sm text-muted mt-1">
-        {{ t('pricing.tiers.free') }}
+        {{ t('pricing.instance.tagline') }}
       </p>
       <PricingCapsList
         class="mt-5"

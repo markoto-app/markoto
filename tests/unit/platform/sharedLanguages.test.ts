@@ -10,7 +10,7 @@ import {
 
 describe('shared/languages: LANGUAGE_PRESETS', () => {
   it('contains the 6 curated locales we ship i18n for', () => {
-    expect(LANGUAGE_PRESETS).toEqual(['en', 'de', 'fr', 'es', 'ja', 'zh'])
+    expect(LANGUAGE_PRESETS).toEqual(['en', 'de', 'fr', 'es', 'it', 'ja', 'zh'])
   })
 })
 

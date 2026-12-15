@@ -5,12 +5,13 @@ import en from '../../../i18n/locales/en.json'
 import de from '../../../i18n/locales/de.json'
 import fr from '../../../i18n/locales/fr.json'
 import es from '../../../i18n/locales/es.json'
+import itMessages from '../../../i18n/locales/it.json'
 import ja from '../../../i18n/locales/ja.json'
 import zh from '../../../i18n/locales/zh.json'
 import { ADMIN_SECTIONS, adminSectionOf } from '../../../app/utils/admin/adminSections'
 
 // The admin area: every admin page is in the navigation, a path maps to
-// its section, and every admin text exists in all six languages.
+// its section, and every admin text exists in all seven languages.
 
 type Tree = { [k: string]: string | Tree }
 
@@ -49,7 +50,7 @@ describe('admin navigation', () => {
 
 describe('admin texts', () => {
   const english = { ...flatten((en as unknown as Tree).admin as Tree, 'admin'), ...flatten((en as unknown as Tree).adminStats as Tree, 'adminStats') }
-  const locales = { de, fr, es, ja, zh } as unknown as Record<string, Tree>
+  const locales = { de, fr, es, it: itMessages, ja, zh } as unknown as Record<string, Tree>
 
   it.each(Object.keys(locales))('%s has every admin key, translated', (code) => {
     const tree = locales[code]!
@@ -69,7 +70,7 @@ describe('admin texts', () => {
       expect(text).not.toContain('ß')
       expect(text).not.toMatch(/\b(Sie|Ihre?n?)\b/)
     }
-    for (const tree of [en, de, fr, es, ja, zh] as unknown as Tree[]) {
+    for (const tree of [en, de, fr, es, itMessages, ja, zh] as unknown as Tree[]) {
       for (const text of Object.values(flatten(tree.admin as Tree))) expect(text).not.toContain(String.fromCodePoint(0x2014))
     }
   })

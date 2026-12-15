@@ -11,7 +11,7 @@ import { numberCaptionsByChapter } from '../markdown/captionNumbers'
 import { markDocumentStructure } from './documentMarkers'
 import { headingNumbering, resolveCaptions, resolveSectionToken } from '~~/shared/utils/theme/themeOptions'
 import { showsTitleItself } from '~~/shared/utils/markdown/markdownTitle'
-import { documentTexts } from '~~/shared/utils/documents/documentLocale'
+import { documentTexts, localizeAlertTitles } from '~~/shared/utils/documents/documentLocale'
 import { resolveCitations, resolveCrossrefs, type CitationInputs, type ReferenceProblem } from '../markdown/citationResolve'
 
 /**
@@ -55,7 +55,7 @@ export function composeFinalHtml(opts: {
   // Citations first: a bibliography appended under a new heading takes
   // part in the heading passes below.
   const cites = resolveCitations(opts.bodyHtml, opts.citations ?? null, texts.locale)
-  let bodyHtml = pruneTocDepth(cites.html, theme.toc.maxDepth)
+  let bodyHtml = localizeAlertTitles(pruneTocDepth(cites.html, theme.toc.maxDepth), texts.locale)
   let abstractHtml = ''
   // A title block prints the title: a leading `# <title>` in the text
   // would repeat it (and, as the first heading, hide the abstract below).

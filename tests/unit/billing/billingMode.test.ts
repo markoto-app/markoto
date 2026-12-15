@@ -9,8 +9,10 @@ vi.stubGlobal('createError', (opts: { statusCode: number, message: string, data?
 
 const {
   assertBillingEnabled,
+  budgetExhaustedBreadcrumb,
   budgetExhaustedMessage,
   budgetExhaustedMessageKey,
+  budgetExhaustedRecovery,
   effectivePlan,
   isBillingEnabled,
   limitRecovery,
@@ -89,6 +91,52 @@ describe('server billing-mode helpers', () => {
     vi.stubEnv('NUXT_BILLING_ENABLED', 'true')
     expect(limitRecovery()).toEqual({ kind: 'link', href: '/pricing', labelKey: 'ai.upgradeCta' })
     expect(limitUpgradeHint()).toMatch(/pricing/)
-    expect(budgetExhaustedMessageKey()).toBe('ai.budgetExhaustedDescription')
+    expect(budgetExhaustedMessageKey('free')).toBe('ai.budgetExhaustedDescription')
+  })
+
+  describe('billing on: a used-up budget is worded for the plan', () => {
+    it('Free upgrades', () => {
+      vi.stubEnv('NUXT_BILLING_ENABLED', 'true')
+      expect(budgetExhaustedMessage('free')).toMatch(/Upgrade your plan/)
+      expect(budgetExhaustedBreadcrumb('free')).toMatch(/\[Upgrade your plan\]\(\/pricing\)/)
+      expect(budgetExhaustedRecovery('free')).toEqual({ kind: 'link', href: '/pricing', labelKey: 'ai.upgradeCta' })
+      expect(limitUpgradeHint('free')).toMatch(/Upgrade/)
+    })
+
+    it('Pro never upgrades: it buys AI Points only where they are sold, else waits for the refill', () => {
+      vi.stubEnv('NUXT_BILLING_ENABLED', 'true')
+      vi.stubEnv('NUXT_BILLING_TOPUPS_ENABLED', 'false')
+      for (const text of [budgetExhaustedMessage('pro'), budgetExhaustedBreadcrumb('pro')]) {
+        expect(text).not.toMatch(/upgrade|buy/i)
+        expect(text).toMatch(/refill/)
+      }
+      expect(budgetExhaustedMessageKey('pro')).toBe('ai.budgetExhaustedResetDescription')
+      expect(budgetExhaustedRecovery('pro')).toBeUndefined()
+
+      vi.stubEnv('NUXT_BILLING_TOPUPS_ENABLED', 'true')
+      expect(budgetExhaustedMessage('pro')).toMatch(/Buy extra AI Points/)
+      expect(budgetExhaustedBreadcrumb('pro')).toMatch(/\[Buy extra AI Points\]/)
+      expect(budgetExhaustedMessageKey('pro')).toBe('ai.budgetExhaustedProDescription')
+      expect(budgetExhaustedRecovery('pro')).toEqual({ kind: 'link', href: '/settings/profile#ai-points', labelKey: 'ai.buyPointsCta' })
+    })
+
+    it('a workspace plan asks an admin, never upgrades', () => {
+      vi.stubEnv('NUXT_BILLING_ENABLED', 'true')
+      for (const plan of ['team', 'business'] as const) {
+        for (const text of [budgetExhaustedMessage(plan), budgetExhaustedBreadcrumb(plan), limitUpgradeHint(plan)]) {
+          expect(text).not.toMatch(/upgrade|buy|pricing/i)
+          expect(text).toMatch(/admin/)
+        }
+        expect(budgetExhaustedMessageKey(plan)).toBe('ai.workspaceBudgetExhaustedDescription')
+        expect(budgetExhaustedRecovery(plan)).toBeUndefined()
+      }
+    })
+
+    it('an unknown plan gets wording true for every plan', () => {
+      vi.stubEnv('NUXT_BILLING_ENABLED', 'true')
+      expect(budgetExhaustedMessage()).not.toMatch(/upgrade|buy/i)
+      expect(budgetExhaustedMessage()).toMatch(/\/pricing/)
+      expect(budgetExhaustedMessageKey()).toBe('ai.budgetExhaustedPlansDescription')
+    })
   })
 })

@@ -4,6 +4,7 @@ import { defaultTheme } from '~~/shared/utils/theme/defaultTheme'
 import { isValidTheme } from '~~/shared/utils/theme/themeValidation'
 import { readThemeFromYmeta, canEditTheme as computeCanEditTheme } from '~~/shared/utils/documents/documentHelpers'
 import { clampMetaString } from '~~/shared/utils/documents/ymetaValidation'
+import { untitledTitle } from '~~/shared/utils/documents/duplicateTitle'
 import { isAudienceKind, type AudienceKind } from '~~/shared/audiences'
 import type { DocAccessState } from './docAccessState'
 
@@ -51,7 +52,7 @@ export function useDocumentMeta(docId: string, ymeta: Y.Map<unknown>, access: Do
   })
 
   const title = computed({
-    get: () => ymetaTitle.value || access.initialTitle.value || 'Untitled',
+    get: () => ymetaTitle.value || access.initialTitle.value || untitledTitle(languageRef.value),
     set: (v: string) => {
       // Clamped to the sync server's ymeta bounds; an over-long value would close the connection.
       if (!metaLocked()) ymeta.set('title', clampMetaString('title', v))

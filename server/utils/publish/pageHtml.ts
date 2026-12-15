@@ -1,5 +1,6 @@
 import { KATEX_CSS_SRI, KATEX_CSS_URL } from '~~/shared/utils/vendor/katexAssets'
 import { HLJS_THEMES, HLJS_STYLES_BASE } from '~~/shared/utils/vendor/hljsAssets'
+import { asAppLocale, untitledTitle, type AppLocale } from '~~/shared/utils/documents/duplicateTitle'
 
 // The HTML of a published page. The body is the stored snapshot:
 // markdown rendered and DOMPurify-sanitised by the print page, stripped
@@ -22,12 +23,12 @@ export interface PublishedPageView {
   reportUrl: string | null
 }
 
-const FOOTER_TEXT_EN = { by: 'Published with markoto', report: 'Report' }
-const FOOTER_TEXT: Record<string, { by: string, report: string }> = {
-  en: FOOTER_TEXT_EN,
+const FOOTER_TEXT: Record<AppLocale, { by: string, report: string }> = {
+  en: { by: 'Published with markoto', report: 'Report' },
   de: { by: 'Veröffentlicht mit markoto', report: 'Melden' },
   fr: { by: 'Publié avec markoto', report: 'Signaler' },
   es: { by: 'Publicado con markoto', report: 'Denunciar' },
+  it: { by: 'Pubblicato con markoto', report: 'Segnala' },
   ja: { by: 'markoto で公開', report: '報告' },
   zh: { by: '使用 markoto 发布', report: '举报' }
 }
@@ -69,14 +70,14 @@ body { margin: 0; }
 
 export function buildPublishedPageHtml(page: PublishedPageView): string {
   const lang = langTag(page.language)
-  const text = FOOTER_TEXT[lang.slice(0, 2).toLowerCase()] ?? FOOTER_TEXT_EN
+  const text = FOOTER_TEXT[asAppLocale(lang) ?? 'en']
   const hljs = publishedHljsStylesheet(page.hljsUrl)
   // The theme's paper colour for the whole page, not just the text column.
   const bg = /--doc-bg:\s*(#[0-9a-fA-F]{3,8})\s*;/.exec(page.css)?.[1] ?? '#ffffff'
   const head = [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
-    `<title>${escapeHtml(page.title || 'Untitled')}</title>`,
+    `<title>${escapeHtml(page.title || untitledTitle(lang))}</title>`,
     `<meta name="robots" content="${page.indexable ? 'index, follow' : 'noindex, nofollow'}">`,
     '<meta name="referrer" content="strict-origin-when-cross-origin">',
     page.indexable && page.canonicalUrl ? `<link rel="canonical" href="${escapeHtml(page.canonicalUrl)}">` : '',

@@ -1,4 +1,4 @@
-<!-- Unterlagen zu einer Vorlesungsstunde. Der Titelblock (Dokumentdesign › Titelseite) setzt die Lehrveranstaltung als Untertitel (z. B. „Kursnummer · Semester“), den Titel der Vorlesung, die Dozentin oder den Dozenten und das Datum. Die Abschnittsnummern setzt das Design: Tippe keine Nummern. Nummeriere Definitionen, Sätze und Beispiele nach Vorlesung (3.1, 3.2 …), damit die Studierenden sie zitieren können. -->
+<!-- Unterlagen zu einer einzelnen Vorlesung. Der Titelblock (Dokumentdesign › Titelseite) setzt die Lehrveranstaltung als Untertitel (z. B. „Kursnummer · Semester“), den Titel der Vorlesung, die Dozentin oder den Dozenten und das Datum. Die Abschnittsnummern setzt das Design: Tippe keine Nummern. Nummeriere Definitionen, Sätze und Beispiele nach Vorlesung (3.1, 3.2 …), damit die Studierenden sie zitieren können. -->
 
 # Lernziele {.unnumbered}
 
@@ -16,7 +16,7 @@ Nach dieser Vorlesung können Sie:
 
 ## Definitionen
 
-<!-- Eine Definitionsliste: der Begriff auf einer Zeile, „: seine Definition“ auf der nächsten. Setze das definierte Wort in der Definition **fett**. Für Formeln im Text $…$. -->
+<!-- Eine Definitionsliste: der Begriff in einer Zeile, „: seine Definition“ auf der nächsten. Setze das definierte Wort in der Definition **fett**. Für Formeln im Text $…$. -->
 
 Begriff
 : Definition in ein bis zwei Sätzen.
@@ -27,7 +27,7 @@ Begriff
 > [!TIP]
 > Anschauung: ein bis zwei Sätze.
 
-<!-- Der Tipp sagt die Idee hinter der Definition in einfachen Worten oder gibt ein Bild, das man sich merken kann. -->
+<!-- Der Tipp erklärt die Idee hinter der Definition in einfachen Worten oder gibt ein Bild, das man sich merken kann. -->
 
 **Beispiel 1.1.** Aufgabenstellung.
 

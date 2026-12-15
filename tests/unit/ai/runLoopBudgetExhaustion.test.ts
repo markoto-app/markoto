@@ -111,19 +111,33 @@ describe('runLoop: LiteLLM budget-exceeded catch path', () => {
     await expect(runAgenticLoop(makeOpts())).resolves.toBeUndefined()
   })
 
-  it('writes the upgrade-CTA breadcrumb into the Y.Doc when budget is exhausted (billing on)', async () => {
+  it('writes the plan\'s way forward into the Y.Doc when budget is exhausted (billing on, Pro)', async () => {
     vi.stubEnv('NUXT_BILLING_ENABLED', 'true')
+    vi.stubEnv('NUXT_BILLING_TOPUPS_ENABLED', 'true')
     const aiSession = makeAiSession()
     await runAgenticLoop(makeOpts({ aiSession }))
 
     const ytext = (aiSession as unknown as { ytext: Y.Text }).ytext
     const docContent = ytext.toString()
-    // The exact phrasing isn't load-bearing; assert structure: an
-    // upgrade phrase + the /pricing link. Markdown formatting is
-    // applied client-side by the preview pipeline.
+    // The exact phrasing isn't load-bearing; assert structure. Pro is the
+    // top personal plan: the breadcrumb links buying AI Points, never an
+    // upgrade. Markdown formatting is applied client-side by the preview
+    // pipeline.
     expect(docContent).toMatch(/AI Points exhausted/i)
-    expect(docContent).toContain('/pricing')
+    expect(docContent).toContain('/settings/profile#ai-points')
+    expect(docContent).not.toMatch(/upgrade|\/pricing/i)
     expect(docContent).toContain('pro') // billing context plan name
+  })
+
+  it('without top-ups on sale, a Pro breadcrumb says the points refill', async () => {
+    vi.stubEnv('NUXT_BILLING_ENABLED', 'true')
+    vi.stubEnv('NUXT_BILLING_TOPUPS_ENABLED', 'false')
+    const aiSession = makeAiSession()
+    await runAgenticLoop(makeOpts({ aiSession }))
+
+    const docContent = (aiSession as unknown as { ytext: Y.Text }).ytext.toString()
+    expect(docContent).toMatch(/refill/)
+    expect(docContent).not.toMatch(/upgrade|buy|\/pricing/i)
   })
 
   it('billing off (self-hosted): breadcrumb says the points refill and links nothing', async () => {

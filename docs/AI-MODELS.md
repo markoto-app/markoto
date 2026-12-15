@@ -4,7 +4,7 @@ Which models power markoto's AI features, why, and which models we recommend if 
 
 markoto routes every AI call through one gateway (LiteLLM), so each model below is a configuration choice, not a code dependency.
 
-**Who provides which model.** Chat (the writing agent), image generation and voice transcription are **bring your own key** (see [Bring your own key](#bring-your-own-key)): each user connects their own OpenAI-compatible provider, or uses a default the instance operator configured. The hosted markoto SaaS configures one: a monthly [free AI allowance](#free-ai-allowance-hosted) for chat on DeepSeek V4.1 Flash served by Mistral in the EU (Mistral Large 4 for plans with the strong model); image generation and transcription stay bring-your-own-key there. Embeddings (Mistral), web search and page fetching (both Staan) are always provided by the platform (or, for embeddings on a self-hosted instance, by the operator, see [Embeddings](#embeddings)); they are never per-user.
+**Who provides which model.** Chat (the writing agent), image generation and voice transcription are **bring your own key** (see [Bring your own key](#bring-your-own-key)): each user connects their own OpenAI-compatible provider, or uses a default the instance operator configured. The hosted markoto SaaS configures one: a monthly [free AI allowance](#free-ai-allowance-hosted) for chat on DeepSeek V4.1 Flash served by Mistral in the EU (Mistral Large 4 for plans with the strong model); image generation and transcription run on platform defaults from Pro up and stay bring-your-own-key on the free plan (see [AI by plan](#ai-by-plan)). Embeddings (Mistral), web search and page fetching (both Staan) are always provided by the platform (or, for embeddings on a self-hosted instance, by the operator, see [Embeddings](#embeddings)); they are never per-user.
 
 ## Bundled models (operator defaults)
 
@@ -124,7 +124,7 @@ Each user also keeps a rate limit shared by `web_search`, `fetch_url`, the in-ed
 
 **Page fetch failures** reach the model as a tool result with a fixed sentence, never Staan's own text: the page timed out (Staan allows 20 seconds per page; the app waits at most 30), the site blocks crawlers or needs a sign-in, the page does not exist, the content is not text, or the page has almost no text without JavaScript (`too_short`, the model is told to try another URL or `web_search`). The page Markdown is capped at 50 pages of 8,000 characters (the Staan response body at 4 MB).
 
-The free-tier AI Points budget (`TIER_FREE_LITELLM_BUDGET_USD`) resets monthly with billing off: every virtual key carries LiteLLM's `budget_duration: '30d'`, so no Stripe event is needed.
+The free-tier AI Points budget (`TIER_FREE_LITELLM_BUDGET_USD`) resets monthly with billing off: every virtual key carries LiteLLM's `budget_duration: '30d'` (reset on the 1st of the month, 00:00 UTC), so no Stripe event is needed.
 
 ## Worker model
 
@@ -244,7 +244,7 @@ Under **Settings → AI provider** (`/settings/ai`) each signed-in user can conn
 
 | Capability | Used by | Required? | Without it |
 |---|---|---|---|
-| Chat (+ optional Fast model) | The writing agent (prompt bar, selection rewrite), `@ai` in comments; the Fast model (else the chat model) runs large delegated edits and web-search / page-fetch summaries | Yes, for any AI feature (unless the instance provides a default) | The prompt bar shows "Add your API key in Settings", `@ai` shows the same hint; web search / page fetch hand raw results back instead of a summary |
+| Chat (+ optional Fast model) | The writing agent (prompt bar, selection rewrite), `@markoto` (or `@ai`) in comments; the Fast model (else the chat model) runs large delegated edits and web-search / page-fetch summaries | Yes, for any AI feature (unless the instance provides a default) | The prompt bar shows "Add your API key in Settings", `@markoto` shows the same hint; web search / page fetch hand raw results back instead of a summary |
 | Image | `generate_image` (the provider's OpenAI images API, `/images/generations`) | Optional | The agent is not offered the `generate_image` tool |
 | Transcription | Voice prompt (`/audio/transcriptions`); live dictation if the provider is Mistral | Optional | The microphone buttons are hidden |
 
@@ -343,8 +343,8 @@ decides which of them apply (`shared/config/tiers.ts`):
 - Committed defaults = self-host: every switch on. Hosted: image
   (`flux-3-image-klein`), voice (`voxtral-mini-transcribe`) and the strong model
   (`mistral-large-4`) are configured, and the free tier has all three
-  off (`infra/render-env.sh`), so with billing off nobody gets them on
-  markoto.app without their own key.
+  off (`infra/render-env.sh`). Billing is on there, so Pro, Team and
+  Business get all three; on the free plan they need the user's own key.
 
 ## Recommended models for bring-your-own-key
 

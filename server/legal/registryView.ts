@@ -5,7 +5,8 @@
 // off (self-hosted, or the free-only hosted SaaS) never calls Stripe, so
 // listing Stripe as a recipient there would be a false disclosure; the
 // same holds for page analytics and Google Ads conversions while they are
-// off. These helpers apply those rules in one place; the sub-processor
+// off, and for the paid-plans waitlist once paid plans are sold (it only
+// collects sign-ups while plans are announced as coming soon). These helpers apply those rules in one place; the sub-processor
 // page and the privacy policy's register table both go through them.
 //
 // Pure: takes the flags as an argument so unit tests need no env.
@@ -20,6 +21,8 @@ export interface RegistryFlags {
   analytics: boolean
   /** Google Ads click-id conversions (NUXT_PUBLIC_ANALYTICS_ADS_CONVERSIONS). */
   adsConversions: boolean
+  /** Paid-plans waitlist accepts sign-ups (`isWaitlistOpen()`, NUXT_PLANS_COMING_SOON). */
+  waitlist: boolean
 }
 
 /** Sub-processors / recipients that exist only under a flag. */
@@ -33,7 +36,8 @@ const GATED_PURPOSES: Record<string, keyof RegistryFlags> = {
   billing: 'billing',
   web_analytics: 'analytics',
   acquisition_measurement: 'analytics',
-  ad_conversion_measurement: 'adsConversions'
+  ad_conversion_measurement: 'adsConversions',
+  paid_plans_waitlist: 'waitlist'
 }
 
 function shown(gate: keyof RegistryFlags | undefined, flags: RegistryFlags): boolean {

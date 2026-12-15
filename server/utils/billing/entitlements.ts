@@ -93,7 +93,7 @@ export function assertPlanFeature(plan: PlanName, feature: FeatureField, message
   if (planHasFeature(plan, feature)) return
   throw createError({
     statusCode: 409,
-    message: `${message} ${limitUpgradeHint()}`,
+    message: `${message} ${limitUpgradeHint(plan)}`,
     data: {
       code: PLAN_FEATURE_UNAVAILABLE_CODE,
       feature,
@@ -120,7 +120,7 @@ export function assertPlanLimit(
 export function planLimitError(plan: PlanName, field: keyof TierCaps, limit: number, message: string, messageKey = `plan.limit.${field}`) {
   return createError({
     statusCode: 409,
-    message: `${message} ${limitUpgradeHint()}`,
+    message: `${message} ${limitUpgradeHint(plan)}`,
     data: {
       code: PLAN_LIMIT_REACHED_CODE,
       field,

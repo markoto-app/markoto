@@ -6,7 +6,7 @@ keywords:
   - meeting minutes markdown
   - meeting notes template
   - action items template
-updated: '2026-11-04'
+updated: '2026-12-15'
 navGroup: templates
 navLabel: Meeting notes template
 navOrder: 30
@@ -86,7 +86,7 @@ Teams that keep notes in a shared document during the meeting. Everyone with the
 - **Write together.** Open the document on the shared screen and let each person add their own action items.
 - **Tick off the tasks.** Change `[ ]` to `[x]` when an item is done; the preview shows it checked.
 - **Keep a series.** With an account, duplicate last week's notes (**File › Duplicate…**) to keep the attendees and standing agenda items.
-- **See who changed what.** The activity log lists every edit, and any earlier state can be restored.
+- **See who changed what.** The activity log lists every edit, and any earlier state can be restored. On markoto.app's free plan history reaches back 30 days; a self-hosted instance has no limit.
 - **Ask the AI for a summary.** With an account, the writing assistant can turn the discussion into a short summary for people who missed the meeting.
 
 ## Questions

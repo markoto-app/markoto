@@ -2,7 +2,7 @@
 
 # Kurzfassung
 
-<!-- Ein Absatz, höchstens etwa 200 Wörter: das Problem, dein Ansatz, das wichtigste Ergebnis mit seiner Zahl und warum es zählt. Keine Zitate, keine erst später erklärten Abkürzungen, keine Formeln. Dieser Abschnitt und die Zeile mit den Schlagwörtern eröffnen die erste Spalte. -->
+<!-- Ein Absatz, höchstens etwa 200 Wörter: das Problem, dein Ansatz, das wichtigste Ergebnis mit seiner Zahl und warum es wichtig ist. Keine Zitate, keine erst später erklärten Abkürzungen, keine Formeln. Dieser Abschnitt und die Zeile mit den Schlagwörtern eröffnen die erste Spalte. -->
 
 *Schlagwörter*: Schlagwort, Schlagwort, Schlagwort.
 
@@ -30,7 +30,7 @@ Text des Unterabschnitts.[^1]
 
 # Evaluation
 
-<!-- Zuerst der Versuchsaufbau (Daten, Vergleichsverfahren, Messgrössen, Hardware), dann die Ergebnisse, jede Aussage mit Verweis auf eine Tabelle oder Abbildung („Tabelle I zeigt …“). Die Beschriftung einer Tabelle steht auf einer Zeile „Table:“ direkt darüber; das Design nummeriert sie als TABLE I, II … Eine Abbildung ist ein Bild allein in seinem Absatz; sein Alternativtext wird zur Unterschrift „Fig. 1.“. Halte Tabellen schmal genug für eine Spalte. -->
+<!-- Zuerst der Versuchsaufbau (Daten, Vergleichsverfahren, Messgrössen, Hardware), dann die Ergebnisse, jede Aussage mit Verweis auf eine Tabelle oder Abbildung („Tabelle I zeigt …“). Die Beschriftung einer Tabelle steht in einer Zeile „Table:“ direkt darüber; das Design nummeriert sie als TABLE I, II … Eine Abbildung ist ein Bild allein in seinem Absatz; sein Alternativtext wird zur Unterschrift „Fig. 1.“. Halte Tabellen schmal genug für eine Spalte. -->
 
 Table: Tabellenbeschriftung
 
@@ -49,7 +49,7 @@ Table: Tabellenbeschriftung
 
 # Literatur {.unnumbered}
 
-<!-- Eine nummerierte Liste in der Reihenfolge der ersten Zitierung, im IEEE-Stil: Initialen vor dem Nachnamen, der Titel des Artikels in Anführungszeichen, der Publikationsort kursiv und abgekürzt. Es gibt kein BibTeX: Schreibe die Einträge von Hand. -->
+<!-- Eine nummerierte Liste in der Reihenfolge der ersten Zitierung, im IEEE-Stil: Initialen vor dem Nachnamen, der Titel des Artikels in Anführungszeichen, der Publikationsort kursiv und abgekürzt. Die Einträge unten sind von Hand geschrieben, als Muster. Soll die Liste stattdessen erzeugt werden, füge deine Quellen im Bereich Literatur hinzu (Buchsymbol über der Seitenleiste): per DOI, als eingefügtes BibTeX oder als .bib- oder CSL-JSON-Export aus Zotero. Wähle dort den Stil IEEE, zitiere mit [@schluessel] und ersetze die Einträge durch eine Zeile, in der nur [[bibliography]] steht. -->
 
 1. A. Nachname und B. Nachname, „Titel des Artikels“, in *Proc. Konferenzname*, Jahr, S. 1–10.
 2. C. Nachname, „Titel des Artikels“, *Name der Zeitschrift*, Bd. 1, Nr. 1, S. 1–10, Jahr.

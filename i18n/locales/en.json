@@ -11,6 +11,7 @@
     }
   },
   "landing": {
+    "metaTitle": "markoto · Collaborative Markdown",
     "hero": "Beautifully rendered {markdown}.",
     "heroMarkdown": "Markdown",
     "subtitle": "A collaborative Markdown editor with a live, paginated preview. Write plain text; export a PDF that matches the preview page for page.",
@@ -579,6 +580,7 @@
     "de": "Deutsch",
     "fr": "Français",
     "es": "Español",
+    "it": "Italiano",
     "ja": "日本語",
     "zh": "中文"
   },
@@ -707,7 +709,7 @@
         "reason": "It runs in the background. You can cancel it, and undo it in the Activity Log.",
         "start": "Start",
         "cancel": "Cancel",
-        "share": "about {share} of this month's AI allowance",
+        "share": "about {share} of this month's AI Points",
         "tokens": "about {tokens} tokens on your own key",
         "minutes": "about {minutes} min",
         "modes": {
@@ -773,7 +775,7 @@
     "exhaustedPlaceholderFree": "Out of AI Points: they refill next period",
     "budgetExhaustedResetDescription": "Your AI Points for this period are used up. They refill when the next period starts.",
     "webToolsHourlyLimit": "Hourly limit for web search reached. Try again later or continue without it.",
-    "webToolsDailyLimit": "You've reached the daily limit for web search and page fetching. Try again tomorrow, or continue without web tools.",
+    "webToolsDailyLimit": "You've reached the 24-hour limit for web search and page fetching. Try again later, or continue without web tools.",
     "budgetExhaustedComingSoonDescription": "Your AI Points for this period are used up. They refill next period.",
     "freeAllowanceExhaustedTitle": "Free AI allowance used up",
     "freeAllowanceExhaustedUpgrade": "This month's free AI allowance is used up. Upgrade to Pro or add your own key to keep going.",
@@ -817,7 +819,7 @@
     "workspaceBudgetExhaustedAdminDescription": "This workspace’s AI Points for this month are used up. Add seats or buy AI Points under Billing.",
     "workspaceBudgetExhaustedAdminSeatsDescription": "This workspace’s AI Points for this month are used up. They refill next month, or add seats under Billing for more now.",
     "workspaceBillingCta": "Open billing",
-    "workspaceExhaustedPlaceholderAdmin": "Workspace AI Points used up: add more under Billing",
+    "workspaceExhaustedPlaceholderAdmin": "Workspace AI Points used up: add seats under Billing",
     "step": {
       "thinking": "Thinking…",
       "done": "Done",
@@ -831,7 +833,7 @@
       "pointsExhausted": "AI Points exhausted",
       "aiUnavailable": "The AI is not available right now. Please try again in a moment.",
       "aiRateLimited": "Too many AI requests in a short time. Please wait a minute and try again.",
-      "teamBudgetExhausted": "This workspace's AI Points for this month are used up. Ask a workspace admin to add seats or AI Points.",
+      "teamBudgetExhausted": "This workspace's AI Points for this month are used up. Ask a workspace admin to add seats.",
       "memberLimitReached": "You've reached your AI limit in this workspace for this month. Ask a workspace admin to raise it.",
       "freeAllowanceExhausted": "This month's free AI allowance is used up. Add your own key in Settings → AI provider to keep going.",
       "webSearch": "Searching the web for \"{query}\"",
@@ -914,7 +916,7 @@
       "dismiss": "Dismiss",
       "done": "Done: {done} of {total} parts changed.",
       "cancelled": "Cancelled after {done} of {total} parts.",
-      "paused": "Paused: the AI allowance is used up.",
+      "paused": "Paused: the AI Points are used up.",
       "interrupted": "Interrupted. Resume it to continue.",
       "failed": "The background edit stopped. {reason}",
       "reverted": "Undone.",
@@ -926,7 +928,8 @@
       "keptExpired": "{count} part stays as it is because the undo copy is kept for 7 days only: {headings}. | {count} parts stay as they are because the undo copy is kept for 7 days only: {headings}.",
       "skipped": "{count} parts left as they were.",
       "flagged": "{count} parts need a look."
-    }
+    },
+    "budgetExhaustedPlansDescription": "Your AI Points for this period are used up. They refill when the next period starts; the pricing page shows your plan options."
   },
   "mobileTabBar": {
     "label": "Document panels",
@@ -964,9 +967,9 @@
   },
   "pricing": {
     "title": "Pricing",
-    "subtitle": "Plans set your AI Points, workspaces and storage. AI on your own key is never limited.",
-    "metaDescription": "Compare markoto plans: AI Points, workspaces and storage per plan. AI on your own provider key is never limited by a plan.",
-    "creditsHint": "AI Points pay for the AI markoto runs for you. A short edit uses a few, a long text or an image more. AI on your own key uses no points.",
+    "subtitle": "Plans set your AI Points, limits and features. Chat and edits on your own AI key use no AI Points.",
+    "metaDescription": "Compare markoto plans: AI Points, limits and features per plan. Chat and edits on your own AI key use no AI Points.",
+    "creditsHint": "AI Points pay for the AI markoto runs for you. A short edit uses a few, a long text or an image more. Chat and edits on your own key use none; web search and page reading still do.",
     "currentPlan": "Current plan",
     "manageSubscription": "Manage subscription",
     "upgrade": "Upgrade",
@@ -980,10 +983,10 @@
     "selfHostedTitle": "Limits on this instance",
     "selfHostedSubtitle": "This markoto instance doesn't sell plans. Every account gets the limits below; the operator of this instance can change them.",
     "tiers": {
-      "free": "Every writing feature, plus a starter allowance of AI Points.",
-      "pro": "For solo writers: more AI Points, workspaces and storage.",
+      "free": "Most writing features, plus a starter allowance of AI Points.",
+      "pro": "For solo writers: more AI Points, higher limits and more features.",
       "team": "For teams: per seat, pooled AI Points and storage, admin controls.",
-      "business": "For organisations: Team plus single sign-on, audit export and custom limits."
+      "business": "For organisations: Team plus single sign-on, the audit log and more storage."
     },
     "freeAllowanceNote": "The free allowance runs on a model hosted by Mistral AI in the EU, while this month's shared pool lasts. For more, add your own key.",
     "price": {
@@ -997,7 +1000,7 @@
       "plannedShort": "(planned)"
     },
     "freeAccount": {
-      "byok": "Unlimited AI on your own provider key.",
+      "byok": "Chat and edits on your own provider key, without AI Points.",
       "signIn": "Sign in"
     },
     "paid": {
@@ -1006,7 +1009,8 @@
       "setUpInWorkspaceHint": "Open the workspace, then its Billing tab. Only workspace admins can buy."
     },
     "instance": {
-      "title": "Every account"
+      "title": "Every account",
+      "tagline": "Every writing feature, plus a starter allowance of AI Points."
     },
     "count": {
       "aiPoints": "{n} AI Point per month | {n} AI Points per month",
@@ -1048,17 +1052,19 @@
       "brandKit": "Brand kit and workspace templates",
       "guests": "Workspace guests",
       "sso": "Single sign-on (SSO) and SCIM",
-      "auditLog": "Workspace audit log"
+      "auditLog": "Workspace audit log",
+      "priceMonthlyPerSeat": "{price} per seat per month",
+      "pricePlannedPerSeat": "{price} per seat per month (planned)"
     },
     "faq": {
       "title": "Questions",
       "comingSoonQ": "What does “coming soon” mean?",
       "comingSoonA": "Paid plans are not on sale yet. The prices on this page are what we plan to charge, and they and the limits can still change before launch. Until then every account is on the free plan. Join the waitlist to get one email when paid plans start.",
       "byokQ": "Can I use AI without a paid plan?",
-      "byokA": "Yes. Add a key from an OpenAI-compatible provider under Settings → AI provider. Those requests are billed by your provider, use no AI Points and are not limited by any plan. Free accounts also get a monthly allowance of AI Points.",
+      "byokA": "Yes. Add a key from an OpenAI-compatible provider under Settings → AI provider. Chat and edits then run on your key: your provider bills them and they use no AI Points. Web search, page reading and knowledge search still run on markoto's providers within your plan's limits, and your plan sets how many AI jobs you can start in 24 hours. Free accounts also get a monthly allowance of AI Points.",
       "pointsQ": "What are AI Points?",
       "euQ": "Where is my data processed?",
-      "euA": "Documents, files and backups are stored by OVHcloud in the EU. The AI that markoto.app pays for runs at EU providers: Mistral AI (text, voice, knowledge search), Staan (web search, reading web pages) and Black Forest Labs (images). With your own AI key, requests go to the provider you chose. The privacy policy lists every sub-processor.",
+      "euA": "Documents, files and backups are stored by OVHcloud in the EU. The AI that markoto.app pays for runs at EU providers: Mistral AI (text, voice, knowledge search), Staan (web search, reading web pages) and Black Forest Labs (images). With your own AI key, chat and edits go to the provider you chose; web search, page reading and knowledge search still run at Staan and Mistral AI. The privacy policy lists every sub-processor.",
       "anonQ": "What happens to documents I write without an account?",
       "anonA": "Anyone with the link can read and edit them. They are deleted after {n} day without edits, and only the browser that created one can delete it sooner. Sign in to keep documents, make them private or lock them with a password. | Anyone with the link can read and edit them. They are deleted after {n} days without edits, and only the browser that created one can delete it sooner. Sign in to keep documents, make them private or lock them with a password.",
       "anonKeptA": "Anyone with the link can read and edit them, and only the browser that created one can delete it. Sign in to make documents private or lock them with a password.",
@@ -1732,7 +1738,7 @@
       "revoke": "Revoke invitation",
       "revokeFailed": "Could not revoke the invitation",
       "invitePeople": "Invite people",
-      "guestHint": "A guest sees only the documents you share with them, doesn't take a seat and uses their own AI budget."
+      "guestHint": "A guest sees only the documents you share with them, doesn't take a seat and uses their own AI Points."
     },
     "capReachedFree": "{used} of {limit} workspaces used. Delete one to create another.",
     "capReachedShortFree": "Workspace limit reached",
@@ -1754,7 +1760,7 @@
         "missingToken": "This invitation link is incomplete. Open it again from the email.",
         "home": "Go to the dashboard"
       },
-      "planIncluded": "{name} is on {plan}: inside it, the plan’s features and AI budget apply to you too."
+      "planIncluded": "{name} is on {plan}: inside it, the plan’s features and AI Points apply to you too."
     },
     "actions": "Workspace actions",
     "billing": {
@@ -1764,7 +1770,7 @@
       "paymentProblemTitle": "Payment problem",
       "paymentProblemBody": "The last payment failed. Update the payment method under “Manage billing” to keep your plan.",
       "buyTitle": "Upgrade this workspace",
-      "buyBody": "Team and Business are paid per seat. Everyone in the workspace gets the plan’s features inside it, with a shared monthly AI budget.",
+      "buyBody": "Team and Business are paid per seat. Everyone in the workspace gets the plan’s features inside it, with a shared monthly pool of AI Points.",
       "planLabel": "Plan",
       "seatsLabel": "Seats",
       "seatsHint": "At least {min} (everyone in the workspace, invitations included)",
@@ -1780,7 +1786,7 @@
       "manage": "Manage billing",
       "seatCounter": "{used} of {seats} seats used",
       "updateSeats": "Update seats",
-      "seatsFootnote": "Added seats are charged pro rata now. Removed seats are not refunded and keep their AI budget until the month ends. You need at least one seat per person.",
+      "seatsFootnote": "Added seats are charged pro rata now. Removed seats are not refunded and keep their AI Points until the month ends. You need at least one seat per person.",
       "switchToBusiness": "Switch to Business",
       "switchToTeam": "Switch to Team",
       "switchToAnnual": "Switch to annual billing",
@@ -1807,7 +1813,7 @@
       "checkoutSuccessBody": "The plan is active as soon as Stripe confirms it, usually within a few seconds.",
       "checkoutCancelled": "Payment cancelled",
       "addSeatTitle": "All {seats} seats are taken",
-      "addSeatBody": "Inviting {email} adds a seat to this workspace’s plan, charged pro rata on the next invoice.",
+      "addSeatBody": "Inviting {email} adds a seat to this workspace’s plan, charged pro rata right away.",
       "addSeatConfirm": "Add a seat and invite",
       "pricePerSeatMonth": "One seat costs {price} per month.",
       "pricePerSeatYear": "One seat costs {price} per year.",
@@ -1836,7 +1842,7 @@
     "description": "Upload PDFs, Word files, slides or spreadsheets. The AI can search them in every document of this workspace.",
     "upload": "Upload files",
     "capFilesReached": "This workspace has reached the file limit ({limit}). Delete a file or upgrade to add more.",
-    "capBytesReached": "This workspace has reached its storage limit ({limit} MB). Delete a file or upgrade to add more.",
+    "capBytesReached": "This workspace has reached its storage limit ({limit}). Delete a file or upgrade to add more.",
     "capReachedShort": "At limit: upgrade",
     "empty": "No knowledge files yet.",
     "emptyDescription": "Upload a PDF or Word doc so markoto has context when you write.",
@@ -1856,7 +1862,7 @@
       "failed": "Failed"
     },
     "capFilesReachedFree": "This workspace has reached its file limit ({limit}). Delete a file to add another.",
-    "capBytesReachedFree": "This workspace has reached its storage limit ({limit} MB). Delete a file to free up space.",
+    "capBytesReachedFree": "This workspace has reached its storage limit ({limit}). Delete a file to free up space.",
     "capReachedShortFree": "Limit reached",
     "uploadStorageFailed": "The file could not be uploaded to storage (status {status}).",
     "uploadNetworkError": "Network error during upload."
@@ -1918,7 +1924,7 @@
       "no-vision": "Your AI provider can't read images. Choose a model that can, then try again.",
       "provider-missing": "No AI provider is set up. Add one in the AI settings.",
       "provider-error": "Your AI provider returned an error. Check the AI settings and try again.",
-      "budget": "Your AI budget for this month is used up.",
+      "budget": "Your AI Points for this month are used up.",
       "unreadable": "The file could not be read. Check that it is a PDF or Word document that opens normally.",
       "too-large": "The file is too large. Choose a file of up to 20 MB.",
       "format": "Choose a PDF or Word (.docx) file.",
@@ -2160,7 +2166,7 @@
     "seoDescription": {
       "privacy": "How markoto handles personal data: what is processed, why, for how long, by which sub-processors, and your rights under the GDPR and Swiss law.",
       "terms": "The terms of use for markoto: accounts, documents without an account, acceptable use, AI features, liability and how the terms change.",
-      "paid-terms": "The terms for Pro, Team and Business plans and AI credits: seats, renewal and cancellation, credits, refunds and your right of withdrawal.",
+      "paid-terms": "The terms for Pro, Team and Business plans and extra AI Points: seats, renewal and cancellation, AI Points packs, refunds and your right of withdrawal.",
       "dpa": "The data processing addendum for workspace owners: markoto processes workspace content on your behalf under GDPR Article 28.",
       "abuse-policy": "What is not allowed on markoto, how to report illegal content or abuse, and how reports are handled and decided.",
       "imprint": "Legal notice for markoto: the operating company, its address and how to contact it.",
@@ -2189,7 +2195,7 @@
         "paymentOverdueTitle": "Payment overdue",
         "paymentOverdueBody": "The last payment for Pro failed and will be tried again. Update the payment method under “Manage billing” to keep your plan.",
         "coveringTitle": "Workspaces that cover you",
-        "coveringHint": "In these workspaces their plan and shared AI budget apply. Elsewhere, your own plan.",
+        "coveringHint": "In these workspaces their plan and shared AI Points apply. Elsewhere, your own plan.",
         "pricePerMonth": "{price} per month",
         "pricePerYear": "{price} per year"
       },
@@ -2281,7 +2287,7 @@
     },
     "planUpdated": {
       "title": "Plan updated",
-      "description": "You are now on the {plan} plan. Your new AI budget is available immediately."
+      "description": "You are now on the {plan} plan. Your new AI Points are available immediately."
     },
     "completePayment": "Complete payment",
     "soldThroughLink": {
@@ -2310,12 +2316,12 @@
       "savedThemes": "You've reached the saved-theme limit of your plan. Delete one to save a new theme.",
       "importMaxBytes": "This file is larger than your plan allows for imports.",
       "aiJobUnitsPerJob": "This job is larger than your plan allows. Choose fewer sections.",
-      "aiJobsPerDay": "You've started today's AI jobs included in your plan. Try again tomorrow.",
+      "aiJobsPerDay": "You've reached your plan's limit of AI jobs in the last 24 hours. Try again later.",
       "historyEntry": "This change is older than the history this document's plan includes.",
-      "mcpToolCallsPerDay": "You've used today's MCP tool calls included in your plan. Try again tomorrow.",
+      "mcpToolCallsPerDay": "You've reached your plan's limit of MCP tool calls in the last 24 hours. Try again later.",
       "importFilesPerJob": "This import has more files than your plan allows for one import.",
       "importBytesPerJob": "This import is larger than your plan allows for one import.",
-      "importJobsPerDay": "You've started today's imports included in your plan. Try again tomorrow."
+      "importJobsPerDay": "You've reached your plan's limit of imports in the last 24 hours. Try again later."
     },
     "notice": {
       "historyHidden": "Activity older than {days} days is hidden on this document's plan. It is kept and shows again once the plan includes more history."
@@ -2362,7 +2368,7 @@
     "platformNote": "Knowledge-base search, web search and page fetching always run on markoto's own providers.",
     "allowedProvidersNote": "Providers allowed on this instance: {list}",
     "privateAllowedNote": "This instance also accepts providers on your private network, such as Ollama.",
-    "pointsOwnKeyHint": "Calls made with your own provider key are billed by your provider and don't use AI Points.",
+    "pointsOwnKeyHint": "Chat and edits on your own provider key are billed by your provider and don't use AI Points. Web search, page reading and knowledge search still run on markoto's providers within your plan's limits.",
     "capability": {
       "chat": {
         "title": "Writing assistant",
@@ -2453,9 +2459,9 @@
       "title": "AI model",
       "description": "Which of this instance's models the AI uses for you. Your own chat key, if you add one, always wins.",
       "fast": "Fast",
-      "fastHint": "Quick answers and edits. Uses less of your AI budget.",
+      "fastHint": "Quick answers and edits. Uses fewer AI Points.",
       "strong": "Strong",
-      "strongHint": "Better at long, careful writing and tricky edits. Uses more of your AI budget.",
+      "strongHint": "Better at long, careful writing and tricky edits. Uses more AI Points.",
       "locked": "The strong model is part of the paid plans.",
       "saveFailed": "Could not save the model"
     }
@@ -3284,7 +3290,7 @@
       "publishing": "Publishing",
       "aiSpend": "AI cost",
       "subscriptions": "Live subscriptions",
-      "topups": "AI credit purchases",
+      "topups": "Extra AI Points purchases",
       "planMix": "Plan mix",
       "exports": "Data exports",
       "abuse": "Abuse reports",

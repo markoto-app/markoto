@@ -1,25 +1,24 @@
 ---
-title: Designdokument und RFC Vorlage in Markdown
-description: Design Doc Vorlage in Markdown mit Statuskopf, Zielen, Vorschlag mit Diagramm, Alternativen, Entscheiden und Rollout. Mit Kommentaren prüfen, als PDF.
+title: Design-Doc-Vorlage und RFC-Vorlage in Markdown
+description: Design-Doc-Vorlage in Markdown mit Statuskopf, Zielen, Vorschlag mit Diagramm, Alternativen, Entscheidungen, Rollout. Mit Kommentaren prüfen, PDF exportieren.
 keywords:
   - design doc vorlage
   - rfc vorlage
   - designdokument vorlage
-  - technisches designdokument vorlage
-  - design doc pdf
+  - technisches konzept vorlage
+  - design doc template
+  - rfc template markdown
 # Menu label once reviewed (group + order come from the English page).
-navLabel: "Designdokument Vorlage"
-updated: '2026-11-19'
-# Machine draft, not yet read by a native speaker: noindex, no hreflang,
-# not in the sitemap (shared/seo/marketing.ts). Review status: the operator runbook, kept outside this repository.
-reviewed: false
+navLabel: "Design-Doc-Vorlage"
+updated: '2026-12-15'
+reviewed: true
 ---
 
-# Designdokument und RFC Vorlage in Markdown
+# Design-Doc-Vorlage und RFC-Vorlage in Markdown
 
-Ein Design Doc schlägt eine einzige Änderung vor, und Reviewer können Abschnitt für Abschnitt zustimmen oder widersprechen. Diese Vorlage hat die Abschnitte, die das möglich machen: einen Statuskopf, Motivation, Ziele und Nicht-Ziele, den Vorschlag, die geprüften Alternativen, die Entscheide, um die du bittest, einen Rollout-Plan, Risiken und offene Fragen.
+Ein Design Doc, also ein technisches Konzept, schlägt genau eine Änderung vor. Wer es prüft, kann Abschnitt für Abschnitt zustimmen oder widersprechen. Diese Design-Doc-Vorlage hat die Abschnitte, die dafür nötig sind: Statuskopf, Motivation, Ziele und Nicht-Ziele, den Vorschlag, die geprüften Alternativen, die Entscheidungen, die du brauchst, einen Rollout-Plan, Risiken und offene Fragen.
 
-Unten siehst du ein kurzes Design Doc zu einer erfundenen Änderung. Das Diagramm ist ein Mermaid-Block, der im Quelltext steht.
+Unten siehst du ein kurzes Design Doc für eine erfundene Änderung. Das Diagramm ist ein Mermaid-Block, der im Quelltext getippt ist.
 
 ::try-it{theme="design-doc" height="760"}
 ---
@@ -31,16 +30,16 @@ source: |
   | **Status** | In Review |
   | **Autorin** | Priya |
   | **Reviewer** | Jonas (Plattform) |
-  | **Entscheid bis** | 2026-12-02 |
+  | **Entscheidung bis** | 2. Dezember 2026 |
 
   # Zusammenfassung
 
-  Wer E-Mails direkt im Request versendet, macht den Checkout langsam und verliert E-Mails, wenn der Anbieter in ein Timeout läuft. Wir schlagen vor, E-Mails in eine Queue zu legen und von einem Worker versenden zu lassen.
+  Weil wir E-Mails innerhalb des Requests versenden, ist der Checkout langsam, und bei einem Timeout des Anbieters gehen E-Mails verloren. Wir schlagen vor, E-Mails in eine Queue zu stellen und von einem Worker versenden zu lassen.
 
   # Ziele
 
   - Checkout-Latenz unter 300 ms im 95. Perzentil.
-  - Keine verlorene E-Mail bei einem Ausfall des Anbieters von bis zu einer Stunde.
+  - Keine verlorene E-Mail, wenn der Anbieter bis zu einer Stunde ausfällt.
 
   ## Nicht-Ziele
 
@@ -57,18 +56,18 @@ source: |
 
   # Geprüfte Alternativen
 
-  | | A: Im Request senden | **B: Queue (vorgeschlagen)** | C: Nichts tun |
+  | | A: Im Request senden | **B: Queue (Vorschlag)** | C: Nichts tun |
   |---|---|---|---|
   | Aufwand | Keiner | 2 Wochen | Keiner |
   | Risiko | Verlorene E-Mails | Gering | Verlorene E-Mails |
 
-  # Entscheide
+  # Entscheidungen
 
-  **D1.** Die bestehende Job-Queue verwenden, keinen neuen Dienst.
+  **E1.** Wir nutzen die bestehende Job-Queue, keinen neuen Dienst.
 
   # Offene Fragen
 
-  - [ ] Wiederholen wir 24 Stunden oder 72? (Zuständig: Jonas)
+  - [ ] Versuchen wir es 24 oder 72 Stunden lang erneut? (Zuständig: Jonas)
 ---
 ::
 
@@ -80,29 +79,29 @@ pages:
 ---
 ::
 
-::cta{title="Starte dein Designdokument mit dieser Vorlage." label="Diese Vorlage verwenden" template="design-doc" secondary-label="Alle Vorlagen" secondary-to="/templates"}
-Öffnet den Dialog für neue Dokumente mit ausgewählter Design-Doc-Vorlage: Text und Design Design doc in einem. Jeder Abschnitt beginnt mit einem kurzen Hinweis.
+::cta{title="Starte dein Design Doc mit dieser Vorlage." label="Diese Vorlage verwenden" template="design-doc" secondary-label="Alle Vorlagen" secondary-to="/de/templates"}
+Öffnet den Dialog „Neues Dokument“ mit der Vorlage „Designdokument / RFC“: Text und das Design „Designdokument / RFC“ in einem. Jeder Abschnitt beginnt mit einem kurzen Hinweis.
 ::
 
-## Was drin ist
+## Was die Vorlage enthält
 
-- **Statuskopf.** Eine Tabelle mit Status (Entwurf, In Review, Angenommen, Abgelehnt, Ersetzt), Autorinnen und Autoren, Reviewern, Daten, Tracking-Issue und der Frist für den Entscheid.
-- **Zusammenfassung und Motivation.** Ein Absatz für alle, die sonst nichts lesen, dann der aktuelle Stand, die Belege und die Randbedingungen.
-- **Ziele und Nicht-Ziele.** Ergebnisse, die du nach dem Rollout prüfen kannst, und was du bewusst weglässt.
-- **Vorschlag.** Ein Überblick mit Diagramm, dann ein Abschnitt pro Teil des Designs: Datenmodell, API, Migration, Fehlerbehandlung.
-- **Geprüfte Alternativen.** Eine Vergleichstabelle mit der vorgeschlagenen Option in Fett, inklusive „nichts tun“.
-- **Entscheide.** Die Entscheide, die Reviewer annehmen sollen, nummeriert als D1, D2, damit Kommentare darauf verweisen können.
+- **Statuskopf.** Eine Tabelle mit Status (Entwurf, In Review, Angenommen, Abgelehnt, Ersetzt), Autorinnen und Autoren, Reviewern, Datumsangaben, Tracking-Issue und der Frist für die Entscheidung.
+- **Zusammenfassung und Motivation.** Ein Absatz für alle, die sonst nichts lesen, dann der heutige Stand, die Belege und die Rahmenbedingungen.
+- **Ziele und Nicht-Ziele.** Ergebnisse, die sich nach dem Rollout überprüfen lassen, und was du bewusst weglässt.
+- **Vorschlag.** Ein Überblick mit Diagramm, dann ein Abschnitt pro Teil des Entwurfs: Datenmodell, API, Migration, Fehlerbehandlung.
+- **Geprüfte Alternativen.** Eine Vergleichstabelle mit der vorgeschlagenen Variante in Fettschrift, „nichts tun“ eingeschlossen.
+- **Entscheidungen.** Die Entscheidungen, denen die Reviewer zustimmen sollen, bezeichnet mit E1, E2, damit Kommentare darauf verweisen können.
 - **Rollout, Risiken und offene Fragen.** Phasen mit Abschlusskriterien, eine Risikotabelle und eine Aufgabenliste mit Fragen und Zuständigen.
 
 Die Hinweise unter den Überschriften sind Markdown-Kommentare: im Editor und für den KI-Assistenten sichtbar, nie auf der Seite oder im PDF.
 
-## Dort prüfen, wo es geschrieben wird
+## Das technische Konzept dort prüfen, wo es entsteht
 
-- **Kommentare an einer Stelle.** Reviewer markieren einen Satz und kommentieren, du antwortest oder schliesst den Thread am selben Ort. Threads bleiben am Text haften, auch wenn er sich ändert.
-- **Live bearbeiten.** Mehrere Autorinnen und Autoren schreiben gleichzeitig und sehen die Cursor der anderen.
-- **Verlauf.** Das Aktivitätsprotokoll zeigt, wer was wann geändert hat, und jeder frühere Stand lässt sich wiederherstellen.
-- **Code und Diagramme.** Codeblöcke mit Syntaxhervorhebung, und Mermaid für Flussdiagramme, Sequenzdiagramme und mehr, direkt auf der Seite gezeichnet.
-- **PDF.** Exportiere ein seitenweises PDF für die Review-Sitzung oder das Archiv.
+- **Kommentare zu einer Textstelle.** Reviewer markieren einen Satz und kommentieren ihn; du antwortest oder löst den Kommentar an derselben Stelle auf. Die Kommentare bleiben am Text, auch wenn er sich ändert.
+- **Gleichzeitig bearbeiten.** Mehrere Autorinnen und Autoren schreiben zur selben Zeit und sehen die Cursor der anderen.
+- **Verlauf.** Das Aktivitätsprotokoll zeigt, wer was wann geändert hat, und jeder frühere Stand lässt sich wiederherstellen. Im kostenlosen Tarif von markoto.app reicht der Verlauf 30 Tage zurück; eine selbst gehostete Installation hat keine Begrenzung.
+- **Code und Diagramme.** Codeblöcke mit Syntaxhervorhebung, dazu Mermaid für Flussdiagramme, Sequenzdiagramme und mehr, gezeichnet direkt auf der Seite.
+- **PDF.** Exportiere ein PDF mit Seiten für das Review-Meeting oder fürs Archiv.
 
 ## Fragen
 
@@ -110,16 +109,16 @@ Die Hinweise unter den Überschriften sind Markdown-Kommentare: im Editor und f�
 ---
 items:
   - q: Können Reviewer einzelne Sätze kommentieren?
-    a: Ja. Wer Bearbeitungsrechte hat, kann eine Stelle markieren und kommentieren, antworten und Threads abschliessen. Die Kommentare bleiben am Text haften, wenn sich das Dokument ändert.
+    a: Ja. Wer das Dokument bearbeiten darf, kann eine Textstelle markieren und kommentieren, antworten und Kommentare auflösen. Die Kommentare bleiben am Text, auch wenn sich das Dokument ändert.
   - q: Kann ich Diagramme zeichnen?
-    a: Ja, mit Mermaid in einem Codeblock: Flussdiagramme, Sequenzdiagramme, Zustandsdiagramme, Gantt-Diagramme und mehr werden auf der Seite gezeichnet, in der Vorschau und im PDF.
-  - q: Wird es mit Git oder GitHub synchronisiert?
-    a: Nein. Das Dokument lebt in markoto. Du kannst es als Markdown-Datei herunterladen und diese einchecken.
-  - q: Kann ich Entscheide festhalten?
-    a: Der Abschnitt Entscheide und der Statuskopf sind Teil des Dokuments, und das Aktivitätsprotokoll hält jede Änderung fest. Setze den Status auf Angenommen, wenn der Entscheid gefallen ist, und behalte das Dokument als Nachweis.
+    a: Ja, mit Mermaid in einem Codeblock. Flussdiagramme, Sequenzdiagramme, Zustandsdiagramme, Gantt-Diagramme und mehr werden auf der Seite gezeichnet, in der Vorschau und im PDF.
+  - q: Gibt es eine Synchronisation mit Git oder GitHub?
+    a: Nein. Das Dokument liegt in markoto. Du kannst es als Markdown-Datei herunterladen und diese committen.
+  - q: Kann ich Entscheidungen festhalten?
+    a: Der Abschnitt „Entscheidungen“ und der Statuskopf gehören zum Dokument, und das Aktivitätsprotokoll zeichnet jede Änderung auf. Setze den Status auf „Angenommen“, sobald die Entscheidung gefallen ist, und bewahre das Dokument als Beleg auf.
 ---
 ::
 
-::cta{title="Schlag die Änderung vor, in einem Dokument, das man prüfen kann." label="Diese Vorlage verwenden" template="design-doc"}
+::cta{title="Schlag die Änderung in einem Dokument vor, das sich prüfen lässt." label="Diese Vorlage verwenden" template="design-doc"}
 Kostenlos auf markoto.app, ohne Registrierung.
 ::

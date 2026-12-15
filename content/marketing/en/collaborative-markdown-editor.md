@@ -6,7 +6,7 @@ keywords:
   - real-time markdown collaboration
   - shared markdown editor
   - markdown editor for teams
-updated: '2026-11-25'
+updated: '2026-12-15'
 navGroup: use-cases
 navLabel: Collaborative editing
 navOrder: 30
@@ -45,7 +45,7 @@ captions:
 
 ## Every change, with a diff
 
-The Activity tab lists every edit with who made it, when, and how many lines changed. Open an entry to see the diff. Comments, title and theme changes and the AI's edits are in the same list. **Restore** puts the document back to how it was just before a change, for everyone, and the restore is itself listed, so it can be undone too.
+The Activity tab lists every edit with who made it, when, and how many lines changed. Open an entry to see the diff. Comments, title and theme changes and the AI's edits are in the same list. **Restore** puts the document back to how it was just before a change, for everyone, and the restore is itself listed, so it can be undone too. On markoto.app's free plan the Activity tab reaches back 30 days; paid plans and self-hosted instances have no limit.
 
 ::flow-strip{id="see-what-changed-in-past-edits" frames="05" caption="An entry in the Activity tab, opened to show its diff: added lines in green, removed lines in red."}
 ::
@@ -91,11 +91,11 @@ items:
   - q: Is real-time collaboration free?
     a: Yes. Live co-editing, comments and history are part of the free plan on markoto.app, and anonymous documents can be edited together without an account.
   - q: How many people can edit a document at once?
-    a: There is no per-document limit on collaborators. Anyone with an edit link, or with an editor role in the workspace, can join.
+    a: There is no per-document limit on collaborators. Anyone with an edit link, or with an editor role in the workspace, can join. On markoto.app's free plan a workspace holds up to 3 people (members plus open invitations); paid plans allow more, and a self-hosted instance has no such limit.
   - q: Do collaborators need an account?
     a: Not for a document shared with an edit or view link. To join a workspace, a person needs an account with the invited email address.
   - q: Can I see who changed what?
-    a: Yes. The Activity tab lists every change with the author and time, shows the diff, and can restore the document to how it was before any change.
+    a: Yes. The Activity tab lists every change with the author and time, shows the diff, and can restore the document to how it was before any change (30 days back on markoto.app's free plan).
   - q: Is there a suggestion or track-changes mode?
     a: Yes. In Suggesting mode your changes become proposals that the people who edit the document accept or reject, and the owner can require suggestions from everyone. The history also keeps every version, so any change can be reviewed and undone afterwards.
   - q: Can we host it ourselves?

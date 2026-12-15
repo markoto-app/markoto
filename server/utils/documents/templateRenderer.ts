@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { getTemplate, templateLocale } from '~~/shared/templates'
+import { untitledTitle } from '~~/shared/utils/documents/duplicateTitle'
 
 /**
  * Server-side template body renderer. The body files live as plain
@@ -63,7 +64,9 @@ export function renderTemplate(templateId: string, ctx: TemplateContext): string
   const body = readBody(meta.content, locale) ?? readBody(meta.content, 'en')
   if (!body) return null
 
-  const safeTitle = ctx.title.trim() || (locale === 'de' ? 'Unbenannt' : 'Untitled')
+  // From the document's language, not the body's locale: a language without
+  // a translated body still gets its own word on the English body.
+  const safeTitle = ctx.title.trim() || untitledTitle(ctx.language)
   return body
     .replaceAll('{{title}}', safeTitle)
     .replaceAll('{{description}}', ctx.description)

@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { DEFAULT_TITLE } from '~~/shared/seo/meta'
-
 // `/f/:folderId` opens a folder of the signed-in user's personal documents
 // in the dashboard's explorer (links, back / forward). One page and one key
 // for both addresses: opening a folder keeps the dashboard mounted. A page
@@ -31,7 +29,8 @@ useLeanResourceHints(() => showTour.value)
 // dashboard, which is the app.
 const { noindex } = useUiPageLanguages('/', () => showTour.value)
 useMarketingSeo({
-  title: DEFAULT_TITLE,
+  // In the page's language: each language version ranks for its own searches.
+  title: () => t('landing.metaTitle'),
   description: () => t('landing.subtitle'),
   bareTitle: true,
   noindex: () => noindex.value

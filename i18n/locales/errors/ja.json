@@ -229,7 +229,7 @@
       "content-type-mismatch": "アップロードされたファイルの種類が想定と異なります。",
       "editor-required": "ナレッジベースを変更できるのは、管理者と編集者だけです。",
       "empty-upload": "アップロードされたファイルが空です。",
-      "file-too-large": "ファイルが大きすぎます（最大 {maxMb} MB）。",
+      "file-too-large": "ファイルが大きすぎます（最大 {limit}）。",
       "invalid-key": "このストレージキーは、このワークスペースのナレッジベースのものではありません。",
       "key-mismatch": "knowledgeId は s3Key と一致している必要があります。",
       "not-found": "ナレッジファイルが見つかりません。",
@@ -238,9 +238,9 @@
       "too-many-pending": "保留中のアップロードが多すぎます。しばらくしてからもう一度お試しください。",
       "unsupported-format": "対応していない形式です：.{ext}。使用できる形式：{allowed}。",
       "upload-not-found": "アップロードが見つかりません。新しくアップロードをリクエストして、もう一度お試しください。",
-      "user-bytes-cap": "ナレッジの保存容量の上限（{maxMb} MB）に達しました。",
+      "user-bytes-cap": "ナレッジの保存容量の上限（{limit}）に達しました。",
       "user-file-cap": "ナレッジのアップロード数の上限（{max} 件）に達しました。",
-      "workspace-bytes-cap": "このワークスペースは、ナレッジの保存容量の上限（{maxMb} MB）に達しました。",
+      "workspace-bytes-cap": "このワークスペースは、ナレッジの保存容量の上限（{limit}）に達しました。",
       "workspace-file-cap": "このワークスペースは、ナレッジファイル数の上限（{max} 件）に達しました。"
     },
     "legal": {

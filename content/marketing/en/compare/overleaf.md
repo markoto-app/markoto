@@ -6,7 +6,7 @@ keywords:
   - markoto vs overleaf
   - overleaf alternative without latex
   - overleaf markdown
-updated: '2026-11-25'
+updated: '2026-12-15'
 navGroup: compare
 navLabel: markoto vs Overleaf
 navOrder: 30
@@ -36,7 +36,7 @@ Overleaf and markoto both let several people write one document in the browser a
 ## Where markoto is better
 
 - **No LaTeX to learn.** Headings, lists, tables, footnotes, math in LaTeX syntax (rendered with KaTeX) and Mermaid diagrams, all in Markdown.
-- **Collaborators on the free plan.** A markoto document has no collaborator limit, and people can join with the link without an account. Overleaf's free plan allows 1 collaborator per project.
+- **Collaborators on the free plan.** Any number of people can edit a markoto document through its edit link, without an account, and a free workspace on markoto.app holds up to 3 people. Overleaf's free plan allows 1 collaborator per project.
 - **Suggestions on the free plan.** Collaborators can propose changes that others accept or reject, like track changes. Overleaf has track changes on its paid plans.
 - **Edit-level history.** markoto records every edit and restores any earlier state: 30 days back on the free plan on markoto.app, unlimited when you self-host. Overleaf's free plan shows the last 24 hours.
 - **Live paged preview.** The pages update as you type; there is no compile step.
@@ -66,7 +66,7 @@ items:
   - q: Does markoto have track changes?
     a: Yes, on every plan. In Suggesting mode your changes show up as proposals that others accept or reject, and an owner can require suggestions. Every edit is also recorded, and you can see what changed and restore an earlier version. Overleaf has track changes on its paid plans.
   - q: Is markoto free?
-    a: Yes. markoto.app has a free plan, with no collaborator limit and PDF export included. Paid plans (Pro for one person, Team and Business per seat for a workspace) raise the limits.
+    a: Yes. markoto.app has a free plan, with PDF export included and no limit on how many people edit a document through its link; a free workspace holds up to 3 people. Paid plans (Pro for one person, Team and Business per seat for a workspace) raise the limits.
 ---
 ::
 

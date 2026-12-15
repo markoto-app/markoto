@@ -12,7 +12,7 @@
  * short enough to bound prompt-token cost and keep storage sane.
  */
 
-export const LANGUAGE_PRESETS = ['en', 'de', 'fr', 'es', 'ja', 'zh'] as const
+export const LANGUAGE_PRESETS = ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh'] as const
 
 export const LANGUAGE_MAX_LENGTH = 50
 
@@ -79,7 +79,7 @@ const KNOWN_LANGUAGE_CODES = [
   'ja', 'zh', 'ko', 'ar', 'he', 'hi', 'th', 'vi', 'id', 'ms', 'fa', 'ur', 'bn', 'ta', 'sw', 'tl', 'af'
 ] as const
 
-/** Locales whose language names are recognised (the UI languages plus Italian), besides each language's own name. */
+/** Locales whose language names are recognised (the UI languages), besides each language's own name. */
 const NAME_LOCALES = ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh'] as const
 
 let namesToTags: Map<string, string> | null = null

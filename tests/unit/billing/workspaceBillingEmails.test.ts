@@ -28,6 +28,25 @@ describe('workspace billing emails', () => {
     expect(email.subject.length).toBeLessThan(140)
   })
 
+  it('Italian copy is Italian: glossary terms, curly quotes, no English left', () => {
+    const vars = { workspace: 'Northwind', seats: 5, actor: 'Maya', date: '1 dicembre 2027' }
+    const url = 'https://markoto.app/w/ws1?tab=billing'
+    for (const kind of KINDS) {
+      const mail = buildWorkspaceBillingEmail(kind, 'it', vars, url)
+      const english = buildWorkspaceBillingEmail(kind, 'en', vars, url)
+      expect(mail.subject, kind).not.toBe(english.subject)
+      expect(mail.body, kind).toContain('“Northwind”')
+      expect(mail.body, kind).toContain('area di lavoro')
+      expect(mail.body, kind).toContain('Fatturazione:')
+      expect(mail.subject + mail.body, kind).not.toMatch(/["«»]|workspace|seat/)
+    }
+    expect(buildWorkspaceBillingEmail('seat_added', 'it', vars, null).body).toContain('Maya ha aggiunto un posto')
+    expect(buildWorkspaceBillingEmail('seat_added', 'it', { workspace: 'N', seats: 2 }, null).body).toContain('Un amministratore ha aggiunto un posto')
+    expect(buildWorkspaceBillingEmail('ending', 'it', vars, null).body).toContain('non si rinnova e termina il 1 dicembre 2027.')
+    expect(buildWorkspaceBillingEmail('ending', 'it', { workspace: 'N' }, null).body).toContain('non si rinnova. Dopodiché')
+    expect(buildWorkspaceBillingEmail('budget_100', 'it', { workspace: 'N' }, null).body).toContain('non si ricaricano. Aggiungendo')
+  })
+
   it('German copy uses ss, never ß', () => {
     for (const kind of KINDS) {
       const email = buildWorkspaceBillingEmail(kind, 'de', { workspace: 'W', seats: 3, date: 'x' }, null)

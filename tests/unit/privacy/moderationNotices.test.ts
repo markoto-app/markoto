@@ -12,6 +12,7 @@ import {
 } from '../../../shared/config/moderation'
 import { NOTICE_COPY, NOTICE_LOCALES, normaliseNoticeLocale } from '../../../server/utils/privacy/moderationNoticeCopy'
 import { buildDecisionNotice, buildReceiptNotice, buildStatementOfReasons } from '../../../server/utils/privacy/moderationNotices'
+import { LANGUAGE_PRESETS } from '../../../shared/languages'
 
 // DSA notice-and-action vocabulary + the three notice texts
 // (receipt Art.16(4), decision Art.16(5), statement of reasons Art.17).
@@ -56,8 +57,21 @@ describe('notice copy', () => {
   it('normalises locales (region tags, unknown → en)', () => {
     expect(normaliseNoticeLocale('de-CH')).toBe('de')
     expect(normaliseNoticeLocale('ZH')).toBe('zh')
-    expect(normaliseNoticeLocale('it')).toBe('en')
+    expect(normaliseNoticeLocale('it-CH')).toBe('it')
+    expect(normaliseNoticeLocale('pt')).toBe('en')
     expect(normaliseNoticeLocale(null)).toBe('en')
+  })
+  it('covers every UI language, so no notice falls back to English', () => {
+    expect([...NOTICE_LOCALES].sort()).toEqual([...LANGUAGE_PRESETS].sort())
+  })
+  it('the Italian labels are Italian, not copies of the English ones', () => {
+    const itCopy = NOTICE_COPY.it
+    for (const rule of MODERATION_RULES) expect(itCopy.rules[rule], rule).not.toBe(NOTICE_COPY.en.rules[rule])
+    for (const action of MODERATION_ACTIONS) expect(itCopy.actions[action], action).not.toBe(NOTICE_COPY.en.actions[action])
+    for (const [key, label] of Object.entries(itCopy.labels)) expect(label, key).not.toBe(NOTICE_COPY.en.labels[key as keyof typeof itCopy.labels])
+    expect(itCopy.rules.illegal_content).toBe('Contenuti illegali')
+    // The basis text quotes the rule's label: both must read the same.
+    expect(itCopy.basisText).toContain(`“${itCopy.rules.illegal_content}”`)
   })
 })
 
@@ -67,6 +81,13 @@ describe('buildReceiptNotice', () => {
     expect(n.subject).toContain('rep-1')
     expect(n.body).toContain('rep-1')
     expect(n.body).toContain('https://markoto.app/d/x')
+  })
+  it('is written in Italian for an Italian reporter', () => {
+    const n = buildReceiptNotice('it', { reportId: 'rep-1', contentUrl: 'https://markoto.app/d/x' })
+    expect(n.subject).toBe('Abbiamo ricevuto la tua segnalazione (rep-1)')
+    expect(n.body).toContain('Ti comunicheremo la nostra decisione a questo indirizzo email.')
+    expect(n.body).toContain('Riferimento: rep-1')
+    expect(n.body).toContain('Contenuto segnalato: https://markoto.app/d/x')
   })
 })
 
@@ -87,6 +108,22 @@ describe('buildDecisionNotice', () => {
     const n = buildDecisionNotice('de', { reportId: 'r', contentUrl: null, action: 'no_action', rule: null, explanation: 'Kein Verstoss erkennbar.' })
     expect(n.body).toContain('nichts unternommen')
     expect(n.body).not.toContain('Regel:')
+  })
+  it('states the action, the rule and the reasons in Italian', () => {
+    const n = buildDecisionNotice('it', {
+      reportId: 'rep-2',
+      contentUrl: 'https://markoto.app/d/x',
+      action: 'access_restricted',
+      rule: 'phishing_or_fraud',
+      explanation: 'La pagina imitava il modulo di accesso di una banca.'
+    })
+    expect(n.subject).toBe('Decisione sulla tua segnalazione (rep-2)')
+    expect(n.body).toContain('Decisione: L\'accesso al documento è stato limitato')
+    expect(n.body).toContain('Regola: Phishing, truffe o frodi')
+    expect(n.body).toContain('Motivi: La pagina imitava il modulo di accesso di una banca.')
+    const dismissal = buildDecisionNotice('it', { reportId: 'r', contentUrl: null, action: 'no_action', rule: null, explanation: 'Nessuna violazione.' })
+    expect(dismissal.body).toContain('non abbiamo adottato alcun provvedimento')
+    expect(dismissal.body).not.toContain('Regola:')
   })
 })
 
@@ -119,6 +156,21 @@ describe('buildStatementOfReasons (DSA Art.17(3))', () => {
   it('falls back to a generic redress line without a contact address', () => {
     const { body } = buildStatementOfReasons('en', { ...input, contact: null })
     expect(body).toContain('contact the operator of this service')
+  })
+
+  it('contains every Art.17(3) element in Italian', () => {
+    const { subject, body } = buildStatementOfReasons('it', input)
+    expect(subject).toBe('Abbiamo rimosso uno dei tuoi documenti su markoto o ne abbiamo limitato l\'accesso')
+    expect(body).toContain('L\'accesso al documento è stato limitato') // (a) what was done
+    expect(body).toContain('in tutto il mondo') // (a) territorial scope
+    expect(body).toContain('si basa su una segnalazione') // (b) notice-based
+    expect(body).toContain('Una persona ha esaminato') // (c) no automated means
+    expect(body).toContain('Phishing, truffe o frodi') // (d/e) ground
+    expect(body).toContain('abuse@example.org') // (f) redress: internal complaint
+    expect(body).toContain('entro 6 mesi')
+    expect(body).toContain('risoluzione extragiudiziale delle controversie') // (f) redress: ODS + court
+    expect(body).toContain('autorità giudiziaria')
+    expect(buildStatementOfReasons('it', { ...input, contact: null }).body).toContain('contatta il gestore di questo servizio')
   })
 
   it('is localised for every notice locale', () => {

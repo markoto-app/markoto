@@ -15,7 +15,7 @@ restore, PDF export, workspaces, import and the MCP server. AI works with
 your own AI provider, and on markoto.app with a small monthly allowance.
 
 The limits differ by where markoto runs. **On a self-hosted instance** every
-feature is on and the operator sets any limits. **On markoto.app** the free
+feature is on and the operator sets the limits (see below). **On markoto.app** the free
 plan is narrower:
 
 - up to 3 members per workspace
@@ -23,10 +23,23 @@ plan is narrower:
 - 3 saved themes
 - imports up to 10 MB per file
 - 20 web searches and page reads a day, and 100 MCP tool calls a day (read-only: no write access over MCP)
-- 3 AI jobs a day, each up to 200 AI Points
+- 3 background AI edits (AI jobs) a day, each up to 200 parts ([AI jobs](/docs/ai/document-jobs))
 - no custom CSS, AI image generation, voice input, stronger AI model, single sign-on, workspace audit log, guests, brand kit, share controls or custom domains
 
-Pro (for one person) and Team and Business (for a workspace) lift these limits and turn those features on.
+Pro (for one person) and Team and Business (for a workspace) lift or raise these
+limits. Which features each plan turns on:
+
+| Feature | Free | Pro | Team | Business |
+|---|---|---|---|---|
+| Custom CSS in themes | No | Yes | Yes | Yes |
+| MCP write access | No | Yes | Yes | Yes |
+| AI image generation, voice input and the stronger AI model (paid by markoto) | No | Yes | Yes | Yes |
+| Share controls (link expiry, view-only links) | No | Yes | Yes | Yes |
+| Custom domains for published pages | No | Yes | Yes | Yes |
+| Guests in a workspace | No | No | Yes | Yes |
+| Brand kit | No | No | Yes | Yes |
+| Single sign-on | No | No | No | Yes |
+| Workspace audit log | No | No | No | Yes |
 
 What you see depends on where markoto runs:
 
@@ -41,7 +54,7 @@ What you see depends on where markoto runs:
 ## What limits a plan sets
 
 - **Workspaces you can own.** Workspaces you are invited to never count.
-- **Members per workspace**, **how far back history and restore reach**, **saved themes**, **import size** and the daily caps on web tools, MCP tool calls and AI jobs (on markoto.app: the numbers above; unlimited on a self-hosted instance unless the operator sets them).
+- **Members per workspace**, **how far back history and restore reach**, **saved themes**, **import size** and the daily caps on web tools, MCP tool calls and AI jobs. On markoto.app the free plan has the numbers above. On a self-hosted instance members, history and the daily caps have no limit and saved themes (20) and import size (50 MB per file) have defaults, unless the operator changes them.
 - **Knowledge storage**: files and bytes per workspace and per person ([knowledge](/docs/ai/knowledge-rag)).
 - **Image storage**: the total size of the images you upload or the AI generates for you, across all your documents (100 MB on the free plan).
 - **AI Points**, the monthly allowance for AI that the operator pays for. Calls on your own AI provider are not limited by it ([AI Points](/docs/plans/ai-budget)).
@@ -49,10 +62,8 @@ What you see depends on where markoto runs:
 
 ## What features a plan includes
 
-On markoto.app some features depend on the plan (the free plan has none of them):
-custom CSS in themes, how far back history and restore reach, MCP write
-access, and the AI image generation, voice input and the stronger AI model
-that markoto pays for. Features a plan doesn't include show as locked
+On markoto.app some features depend on the plan (the free plan has none
+of them; the table above shows which plan has which). Features a plan doesn't include show as locked
 controls with a short note. **Your own AI provider is never limited by the
 plan**: image generation, voice and any model work with your own key on
 every plan.
@@ -66,7 +77,7 @@ include; nothing is deleted.
 ## Extra AI Points
 
 Buying extra AI Points on top of a plan's monthly allowance is not
-available on markoto.app yet. When a month's AI Points run out early, the
+available on markoto.app. When a month's AI Points run out early, the
 AI bar says so and offers an Upgrade button that opens the pricing page.
 The AI works again with the next month's allowance, right away on a plan
 with a larger allowance, or right away with

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { uiFontStylesheetUrls } from '~~/shared/utils/theme/themeFonts'
 import { applyTitleTemplate } from '~~/shared/seo/meta'
-import { de, en, es, fr, ja, zh_cn } from '@nuxt/ui/locale'
+import { de, en, es, fr, it, ja, zh_cn } from '@nuxt/ui/locale'
 
 const { t, locales } = useI18n()
 // The UI language; `en` on the docs pages, which are English only
@@ -42,7 +42,7 @@ useHead({
 
 // Nuxt UI's own built-in texts (modal close button, command palette, calendar,
 // pagination, ...) follow the UI language through UApp's `locale` prop.
-const uiLocales: Record<string, typeof en> = { en, de, fr, es, ja, zh: zh_cn }
+const uiLocales: Record<string, typeof en> = { en, de, fr, es, it, ja, zh: zh_cn }
 const uiLocale = computed(() => uiLocales[locale.value] ?? en)
 
 // Fallback description; indexable pages set their own (useMarketingSeo,

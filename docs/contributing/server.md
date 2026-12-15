@@ -96,7 +96,7 @@ Admin access is the `users.is_admin` column (`requireAdminUser`, `utils/auth/adm
 
 ## Errors
 
-A handler refuses with `apiError(code, params)` (`server/utils/api/apiError.ts`). Every code is registered in `shared/api/errors/<namespace>.ts` with its HTTP status and the `data` fields it carries; its text is `apiErrors.<namespace>.<slug>` in the six `i18n/locales/errors/<locale>.json` files. The response keeps the flat shape `data: { code, ...params }` and an English `message` rendered from the same catalog (for API and MCP clients, and logs); the browser shows the translated text by code (`useErrorHandler`). In dev and test runs `server/error.ts` logs `[api-error] unregistered code` for a 4xx whose code is not in the registry. `tests/unit/repoHygiene/apiErrorKeys.test.ts` keeps registry and texts in step and fails on a `code: '…'` literal under `server/` that is not registered.
+A handler refuses with `apiError(code, params)` (`server/utils/api/apiError.ts`). Every code is registered in `shared/api/errors/<namespace>.ts` with its HTTP status and the `data` fields it carries; its text is `apiErrors.<namespace>.<slug>` in the seven `i18n/locales/errors/<locale>.json` files. The response keeps the flat shape `data: { code, ...params }` and an English `message` rendered from the same catalog (for API and MCP clients, and logs); the browser shows the translated text by code (`useErrorHandler`). In dev and test runs `server/error.ts` logs `[api-error] unregistered code` for a 4xx whose code is not in the registry. `tests/unit/repoHygiene/apiErrorKeys.test.ts` keeps registry and texts in step and fails on a `code: '…'` literal under `server/` that is not registered.
 
 ## Audit log and idempotency
 

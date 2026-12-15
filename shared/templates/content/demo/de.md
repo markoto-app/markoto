@@ -1,10 +1,10 @@
 # Willkommen bei markoto
 
-Du tippst Markdown, die Vorschau zeigt die Seite, die daraus wird, und das PDF sieht genauso aus. Auf einem breiten Bildschirm steht die Vorschau rechts, auf dem Handy hinter dem Auge oben. Dieses Demo zeigt zuerst die Markdown-Grundlagen und dann, was markoto noch kann. Ändere ruhig alles.
+Du tippst Markdown, die Vorschau zeigt die Seite, die daraus wird, und das PDF sieht genauso aus. Auf einem breiten Bildschirm steht die Vorschau rechts, auf dem Handy hinter dem Auge oben. Diese Demo zeigt zuerst die Markdown-Grundlagen und dann, was markoto noch kann. Ändere ruhig alles.
 
 ## Überschriften
 
-Eine Zeile mit `#` beginnen für einen Titel, `##` für einen Abschnitt, `###` für einen Unterabschnitt.
+Beginne eine Zeile mit `#` für einen Titel, mit `##` für einen Abschnitt, mit `###` für einen Unterabschnitt.
 
 ### Ein Unterabschnitt
 
@@ -25,13 +25,13 @@ Eine Zeile mit `#` beginnen für einen Titel, `##` für einen Abschnitt, `###` f
 
 Ein `x` zwischen den Klammern hakt ein Kästchen ab.
 
-- [ ] **Teilen.** Das Schloss oben rechts (oder **Freigabe → Freigabeeinstellungen…**) legt fest, was Leute mit dem Link dürfen: «Privat: nur du», «Jeder kann ansehen», «Jeder kann bearbeiten» oder «Passwortgeschützt».
+- [ ] **Teilen.** Das Schloss oben rechts (oder **Freigabe → Freigabeeinstellungen…**) legt fest, was Leute mit dem Link dürfen: „Privat: nur du“, „Jeder kann ansehen“, „Jeder kann bearbeiten“ oder „Passwortgeschützt“.
 - [ ] **Das Aussehen ändern.** Das Paletten-Symbol rechts öffnet das **Dokumentdesign**: Vorlagen, Schriften, Farben, Seitenformat, Kopf- und Fusszeile.
 - [ ] **Die Titelseite bearbeiten.** Dieses Dokument beginnt mit einer. Im Design-Panel legt **Titelseite** Layout, Untertitel, Datum und Autoren fest oder schaltet sie aus.
 - [ ] **Kommentieren.** Text markieren und auf **Kommentar hinzufügen** klicken. Schreib `@markoto` in einen Kommentar, dann antwortet die KI im Verlauf.
-- [ ] **Die KI fragen.** Klick auf die Leiste unten («markoto fragen…») und versuch «Mach aus der Liste oben eine Tabelle». Die KI bearbeitet das Dokument wie eine Mitautorin, und du siehst ihr beim Tippen zu.
+- [ ] **Die KI fragen.** Klick auf die Leiste unten („markoto fragen…“) und versuch „Mach aus der Liste oben eine Tabelle“. Die KI bearbeitet das Dokument wie eine Mitautorin, und du siehst ihr beim Tippen zu.
 - [ ] **Sprechen statt tippen.** Das Mikrofon in der Werkzeugleiste startet das Diktat, das in der KI-Leiste nimmt eine gesprochene Anfrage entgegen.
-- [ ] **Zurück in der Zeit.** Das Panel **Aktivität** rechts listet jede Änderung. Öffne eine, um zu sehen, was sich geändert hat, oder setz das Dokument mit **Wiederherstellen** auf diesen Stand zurück (auch das lässt sich rückgängig machen).
+- [ ] **Zurück in der Zeit.** Das Panel **Aktivität** rechts listet jede Änderung auf. Öffne eine, um zu sehen, was sich geändert hat, oder setz das Dokument mit **Wiederherstellen** auf diesen Stand zurück (auch das lässt sich rückgängig machen).
 - [ ] **Als PDF exportieren.** **Datei → Exportieren → PDF**, oder Cmd/Strg + P zum Drucken.
 - [ ] **Der KI eigenes Material geben.** Lad in einem Workspace PDFs, Word-Dateien oder Folien unter **Wissen** hoch. Die KI in den Dokumenten dieses Workspace schlägt darin nach.
 
@@ -105,7 +105,7 @@ Die Zeile darunter beginnt eine neue Seite.
 
 <!-- Text zwischen diesen Markierungen bleibt im Markdown, erscheint aber nie auf der Seite oder im PDF. -->
 
-Die Zeile über dieser ist eine versteckte Notiz: Sie steht im Markdown, aber nicht auf der Seite. Praktisch für Erinnerungen an sich selbst.
+Die Zeile über dieser ist eine versteckte Notiz: Sie steht im Markdown, aber nicht auf der Seite. Praktisch für Erinnerungen an dich selbst.
 
 ## Jetzt du
 

@@ -43,6 +43,7 @@ import { MAX_WORKSPACE_SEATS, MIN_WORKSPACE_SEATS } from '~~/shared/config/works
 definePageMeta({ layout: 'marketing' })
 
 const { t, locale, localeProperties } = useI18n()
+const marketingPath = useMarketingPath()
 const { loggedIn } = useUserSession()
 const { anonDocTtlDays, marketingSite, siteUrl } = useInstanceConfig()
 const { billingEnabled, plansComingSoon, topupsEnabled } = useBillingMode()
@@ -355,7 +356,7 @@ usePageStructuredData(() => {
     name: pageTitle.value,
     description: metaDescription.value,
     image: imageUrl.value,
-    breadcrumbs: pageBreadcrumbs(pageRoute.path, pageTitle.value),
+    breadcrumbs: pageBreadcrumbs(pageRoute.path, pageTitle.value, { name: t('home.title'), path: marketingPath('/') }),
     about: [{ self: true }],
     extraNodes: [pricingStructuredData({
       siteUrl: siteUrl.value,

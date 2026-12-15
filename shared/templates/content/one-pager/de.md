@@ -1,4 +1,4 @@
-<!-- Ein Produkt- oder Projekt-Onepager. Er muss auf EINE Seite passen: Jeder Abschnitt hat nur wenige Zeilen; kürze lieber, als die Schrift zu verkleinern. Der Titelblock oben zeigt Titel und Untertitel (Dokument-Design › Titelseite). Der fette Absatz darunter ist der Pitch: ein Satz dazu, was es ist, für wen, und was sich für diese Menschen ändert. -->
+<!-- Ein One-Pager für ein Produkt oder Projekt. Er muss auf EINE Seite passen: Jeder Abschnitt hat nur wenige Zeilen; kürze lieber, als die Schrift zu verkleinern. Der Titelblock oben zeigt Titel und Untertitel (Dokumentdesign › Titelseite). Der fette Absatz darunter ist der Pitch: ein Satz dazu, was es ist, für wen, und was sich für diese Menschen ändert. -->
 
 **Der Pitch in einem Satz.**
 
@@ -24,7 +24,7 @@ Wer das Problem hat, wie oft, und was es kostet.
 
 ## Kennzahlen
 
-<!-- Eine kleine Tabelle mit den drei oder vier Zahlen, die belegen, dass es funktioniert (Ergebnisse eines Pilotversuchs, vorher und nachher). Zahlenspalten mit `---:` rechtsbündig. -->
+<!-- Eine kleine Tabelle mit den drei oder vier Zahlen, die belegen, dass es funktioniert (Ergebnisse eines Pilotprojekts, vorher und nachher). Zahlenspalten mit `---:` rechtsbündig. -->
 
 | Kennzahl | Vorher | Nachher |
 |---|---:|---:|
@@ -37,7 +37,7 @@ Wer das Problem hat, wie oft, und was es kostet.
 
 ## Nächste Schritte
 
-<!-- Worum du die Leserschaft bittest, als kurze nummerierte Liste: ein Pilotversuch, ein Termin, eine Vorstellung. Schliesse mit einem Absatz aus fetten Stichworten: Preis, Team, Kontakt. -->
+<!-- Worum du die Leserschaft bittest, als kurze nummerierte Liste: ein Pilotprojekt, ein Termin, eine Vorstellung. Schliesse mit einem Absatz aus fetten Stichworten: Preis, Team, Kontakt. -->
 
 1. Erster Schritt.
 

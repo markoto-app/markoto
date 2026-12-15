@@ -229,7 +229,7 @@
       "content-type-mismatch": "上传的文件类型不符合预期。",
       "editor-required": "只有管理员和编辑者才能更改知识库。",
       "empty-upload": "上传的文件为空。",
-      "file-too-large": "文件过大（最大 {maxMb} MB）。",
+      "file-too-large": "文件过大（最大 {limit}）。",
       "invalid-key": "该存储键不属于此工作区的知识库。",
       "key-mismatch": "knowledgeId 必须与 s3Key 一致。",
       "not-found": "未找到知识库文件。",
@@ -238,9 +238,9 @@
       "too-many-pending": "待处理的上传过多。请稍后再试。",
       "unsupported-format": "不支持的格式：.{ext}。支持：{allowed}。",
       "upload-not-found": "未找到上传。请重新发起上传后再试。",
-      "user-bytes-cap": "你已达到知识库存储上限（{maxMb} MB）。",
+      "user-bytes-cap": "你已达到知识库存储上限（{limit}）。",
       "user-file-cap": "你已达到知识库上传上限（{max} 个文件）。",
-      "workspace-bytes-cap": "此工作区已达到知识库存储上限（{maxMb} MB）。",
+      "workspace-bytes-cap": "此工作区已达到知识库存储上限（{limit}）。",
       "workspace-file-cap": "此工作区已达到知识库文件数上限（{max} 个文件）。"
     },
     "legal": {

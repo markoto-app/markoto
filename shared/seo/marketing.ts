@@ -24,13 +24,13 @@ import { trimChars } from '../utils/trimChars'
  * in nuxt.config.ts, pinned by tests/unit/seo/marketingLocales.test.ts).
  * The first one is the default (x-default, no prefix).
  */
-export const MARKETING_LOCALES = ['en', 'de', 'fr', 'es', 'ja', 'zh'] as const
+export const MARKETING_LOCALES = ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh'] as const
 export type MarketingLocale = typeof MARKETING_LOCALES[number]
 
 export const DEFAULT_MARKETING_LOCALE: MarketingLocale = 'en'
 
 /** Locales whose pages live under `/<locale>/…`. */
-export const PREFIXED_MARKETING_LOCALES = ['de', 'fr', 'es', 'ja', 'zh'] as const
+export const PREFIXED_MARKETING_LOCALES = ['de', 'fr', 'es', 'it', 'ja', 'zh'] as const
 export type PrefixedMarketingLocale = typeof PREFIXED_MARKETING_LOCALES[number]
 
 /**
@@ -40,7 +40,7 @@ export type PrefixedMarketingLocale = typeof PREFIXED_MARKETING_LOCALES[number]
  * sitemap and get no hreflang, like a content page with `reviewed: false`.
  * Add a language here once its review is done.
  */
-export const REVIEWED_UI_LOCALES: readonly MarketingLocale[] = ['en']
+export const REVIEWED_UI_LOCALES: readonly MarketingLocale[] = ['en', 'de', 'fr', 'es', 'it']
 
 /** The UI pages: route paths of their English versions. */
 export const MARKETING_UI_PAGES = ['/', '/pricing', '/demo'] as const
@@ -314,8 +314,6 @@ export function indexableMarketingPages(versions: MarketingVersion[]): Map<strin
 
 /** Slug of the comparison hub (`/compare`); comparison pages live under it. */
 export const COMPARE_HUB_SLUG = 'compare'
-/** Breadcrumb name of the hub (the header menu's label). */
-export const COMPARE_HUB_CRUMB = 'Compare'
 
 /**
  * What kind of marketing page a slug is: the comparison hub, a

@@ -1,6 +1,6 @@
 # Bienvenue dans markoto
 
-Vous tapez du markdown ; l'aperçu montre la page qu'il devient, et le PDF est identique. Sur un grand écran, l'aperçu est à droite ; sur un téléphone, derrière l'œil en haut. Cette démo montre d'abord les bases du markdown, puis ce que markoto ajoute. Modifiez tout ce que vous voulez.
+Vous tapez du Markdown ; l'aperçu montre la page qu'il devient, et le PDF est identique. Sur un grand écran, l'aperçu est à droite ; sur un téléphone, derrière l'œil en haut. Cette démo montre d'abord les bases du Markdown, puis ce que markoto ajoute. Modifiez tout ce que vous voulez.
 
 ## Titres
 
@@ -25,8 +25,8 @@ Commencez une ligne par `#` pour un titre, `##` pour une section, `###` pour une
 
 Tapez un `x` entre les crochets pour cocher une case.
 
-- [ ] **Partager.** Le cadenas en haut à droite (ou **Partage → Paramètres de partage…**) décide de ce que peuvent faire les personnes qui ont le lien : « Privé : vous uniquement », « Tout le monde peut consulter », « Tout le monde peut modifier » ou « Protégé par mot de passe ».
-- [ ] **Changer l'apparence.** L'icône palette à droite ouvre le **Thème du document** : modèles, polices, couleurs, format de page, en-tête et pied de page.
+- [ ] **Partager.** Le cadenas en haut à droite (ou **Partage → Réglages de partage…**) décide de ce que peuvent faire les personnes qui ont le lien : « Privé : vous uniquement », « Tout le monde peut lire », « Tout le monde peut modifier » ou « Protégé par mot de passe ».
+- [ ] **Changer l'apparence.** L'icône palette à droite ouvre le **Thème du document** : préréglages, polices, couleurs, format de page, en-tête et pied de page.
 - [ ] **Modifier la page de couverture.** Ce document en a une. Dans le panneau du thème, **Page de couverture** règle la mise en page, le sous-titre, la date et les auteurs, ou la désactive.
 - [ ] **Laisser un commentaire.** Sélectionnez du texte et cliquez sur **Ajouter un commentaire**. Écrivez `@markoto` dans un commentaire et l'IA répond dans le fil.
 - [ ] **Demander à l'IA.** Cliquez sur la barre en bas (« Demandez à markoto… ») et essayez « Transforme la liste ci-dessus en tableau ». Elle modifie le document comme une collaboratrice, et vous la voyez taper.
@@ -65,11 +65,11 @@ def greet(name):
 
 | Bouton (en haut au centre) | Ce que vous voyez |
 | --- | --- |
-| Édition | Seulement le markdown |
-| Vue partagée | Le markdown et les pages côte à côte |
+| Édition | Seulement le Markdown |
+| Vue scindée | Le Markdown et les pages côte à côte |
 | Aperçu | Seulement les pages |
 
-## Encadrés
+## Encarts
 
 > [!TIP]
 > Également disponibles : `[!IMPORTANT]`, `[!WARNING]` et `[!CAUTION]`.
@@ -103,9 +103,9 @@ La ligne ci-dessous commence une nouvelle page.
 
 ## Notes visibles par vous seul
 
-<!-- Le texte entre ces marques reste dans le markdown mais n'apparaît jamais sur la page ni dans le PDF. -->
+<!-- Le texte entre ces marques reste dans le Markdown mais n'apparaît jamais sur la page ni dans le PDF. -->
 
-La ligne au-dessus est une note cachée : elle est dans le markdown mais pas sur la page. Pratique pour vos pense-bêtes.
+La ligne au-dessus est une note cachée : elle est dans le Markdown mais pas sur la page. Pratique pour vos pense-bêtes.
 
 ## À vous
 

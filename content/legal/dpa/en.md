@@ -1,8 +1,8 @@
 ---
 slug: dpa
 locale: en
-version: 3
-effectiveDate: 2026-11-03
+version: 4
+effectiveDate: 2026-12-15
 translationStatus: authoritative
 ---
 
@@ -92,7 +92,7 @@ These are the measures the Processor takes under Art. 32 GDPR and Art. 8 FADP. T
 
 ### 2. Access control
 
-- **Users:** sign-in only through established identity providers (GitHub, Google); session cookies are HTTP-only, `SameSite=Lax` and revocable ("log out everywhere"); sensitive actions require a recent sign-in; every state-changing request is checked against cross-site request forgery.
+- **Users:** sign-in only through established identity providers (GitHub, Google) or, where the Controller sets up single sign-on, through the Controller's own identity provider (OpenID Connect or SAML); session cookies are HTTP-only, `SameSite=Lax` and revocable ("log out everywhere"); sensitive actions require a recent sign-in; every state-changing request is checked against cross-site request forgery.
 - **Authorisation:** access to each document is checked on every request according to its access mode and the member's workspace role; real-time editing requires a short-lived, document-scoped token; file links expire after two minutes.
 - **Operators:** administrative access to servers is limited to named staff, by SSH key only (no passwords, no root login), behind a host firewall with brute-force protection. Administrative functions in the application require an explicit administrator flag and are recorded in the audit log.
 
@@ -150,6 +150,7 @@ See [/legal/sub-processors](/legal/sub-processors) for the current list, includi
 
 This is **version {{currentVersion}}**, effective **{{effectiveDate}}**.
 
+- **v4 (2026-12-15).** Users can also sign in through the Controller's own identity provider when the workspace uses single sign-on (Annex I, access control).
 - **v3 (2026-11-03).** Transfers described from the position of a Swiss processor (EU adequacy for Switzerland, Art. 16 FADP for onward transfers); FADP references alongside the GDPR; deletion and backup retention; audit procedure; a full Annex I of technical and organisational measures.
 - **v2 (2026-10-26).** Members' own (bring-your-own-key) AI providers are not sub-processors.
 - **v1 (2026-05-04).** Initial publication.

@@ -1,30 +1,31 @@
 ---
 title: 'Markdown Cheat Sheet: die Syntax auf einen Blick'
-description: Markdown-Syntax auf einer Seite, jedes Beispiel neben seinem Ergebnis - Text, Listen, Links, Tabellen, Code, Fussnoten, Formeln und Hinweise.
+description: 'Markdown Cheat Sheet auf Deutsch: die Markdown-Syntax auf einer Seite, jedes Beispiel neben dem Ergebnis. Listen, Links, Tabellen, Code, Fussnoten, Formeln.'
 keywords:
   - markdown cheat sheet
   - markdown spickzettel
   - markdown syntax
   - markdown tabelle
+  - markdown tabelle erstellen
+  - markdown übersicht
   - markdown fussnoten
-  - markdown hinweis github
+  - markdown formeln
+  - markdown hinweisbox github
 # Menu label once reviewed (group + order come from the English page).
-navLabel: "Markdown-Spickzettel"
-updated: '2026-11-04'
-# Machine draft, not yet read by a native speaker: noindex, no hreflang,
-# not in the sitemap (shared/seo/marketing.ts). Review status: the operator runbook, kept outside this repository.
-reviewed: false
+navLabel: "Markdown Cheat Sheet"
+updated: '2026-12-14'
+reviewed: true
 ---
 
-# Markdown-Spickzettel
+# Markdown Cheat Sheet: die Markdown-Syntax auf einen Blick
 
-Das Markdown, das du wirklich brauchst, von den Grundlagen bis zu Tabellen, Fussnoten, Formeln und Diagrammen. Jedes Beispiel zeigt den Quelltext neben seinem Ergebnis, dargestellt mit demselben Code wie die Vorschau von markoto.
+Dieser Spickzettel zeigt die Markdown-Syntax, die du wirklich brauchst: von den Grundlagen bis zu Tabellen, Fussnoten, Formeln und Diagrammen. Jedes Beispiel steht als Quelltext neben seinem Ergebnis, dargestellt mit demselben Code wie die Vorschau von markoto.
 
-Die Beschriftung jedes Beispiels sagt, woher die Syntax stammt:
+Das Label an jedem Beispiel zeigt, woher die Syntax stammt:
 
 - **CommonMark** ist der Markdown-Standard. Fast jeder Markdown-Editor unterstützt ihn.
-- **GitHub Markdown** ist das, was GitHub darstellt: GitHub Flavored Markdown (Tabellen, Aufgabenlisten, Durchstreichen) plus Fussnoten, Hinweise, Formeln und Mermaid-Diagramme. Viele Editoren unterstützen das meiste davon.
-- **markoto-Erweiterung** ist zusätzliche Syntax, die markoto darstellt. Andere Editoren zeigen sie unter Umständen als reinen Text.
+- **GitHub Markdown** ist das, was GitHub darstellt: GitHub Flavored Markdown (Tabellen, Aufgabenlisten, Durchstreichen) plus Fussnoten, Hinweisboxen, Formeln und Mermaid-Diagramme. Viele Editoren unterstützen das meiste davon.
+- **markoto-Erweiterung** ist zusätzliche Syntax, die markoto darstellt. Andere Editoren zeigen sie vielleicht nur als Text.
 
 ## Überschriften
 
@@ -56,31 +57,31 @@ source: |
 ---
 ::
 
-Hervorhebung, eingefügter Text, tief- und hochgestellt sind Erweiterungen:
+Markierter und eingefügter Text sowie Tief- und Hochstellung sind Erweiterungen:
 
 ::sample{kind="markoto"}
 ---
 source: |
-  ==Hervorgehobener== und ++eingefügter++ Text.
+  ==Markierter== und ++eingefügter++ Text.
   H~2~O und E = mc^2^
 ---
 ::
 
 ## Absätze und Zeilenumbrüche
 
-Eine Leerzeile beginnt einen neuen Absatz. In markoto bleibt ein einfacher Zeilenumbruch innerhalb eines Absatzes ein Zeilenumbruch, wie in einer Chatnachricht. Reines CommonMark fügt die beiden Zeilen zu einer zusammen; beende in anderen Editoren eine Zeile deshalb mit zwei Leerzeichen oder einem Backslash, um einen Umbruch zu erzwingen.
+Eine Leerzeile beginnt einen neuen Absatz. In markoto bleibt ein einfacher Zeilenumbruch innerhalb eines Absatzes ein Zeilenumbruch, wie in einer Chatnachricht. Reines CommonMark zieht die beiden Zeilen zu einer zusammen. In anderen Editoren erzwingst du den Umbruch deshalb mit zwei Leerzeichen oder einem Backslash am Zeilenende.
 
 ::sample{kind="markoto"}
 ---
 source: |
   Erste Zeile
-  zweite Zeile, selber Absatz.
+  zweite Zeile, gleicher Absatz.
 
   Ein neuer Absatz.
 ---
 ::
 
-Die Typografie passiert automatisch: `--` wird zum Halbgeviertstrich, `---` zum Geviertstrich, `...` zu einer Ellipse, und gerade Anführungszeichen werden zu typografischen.
+Um die Typografie kümmert sich markoto: `--` wird zum Halbgeviertstrich, `---` zum Geviertstrich, `...` zum Auslassungszeichen, und gerade Anführungszeichen werden zu typografischen.
 
 ## Listen
 
@@ -121,7 +122,7 @@ source: |
 ---
 ::
 
-Blosse Web- und E-Mail-Adressen werden ohne jede Syntax zu Links:
+Web- und E-Mail-Adressen werden auch ohne Syntax zu Links:
 
 ::sample{kind="gfm"}
 ---
@@ -139,9 +140,9 @@ source: |
 ---
 ::
 
-Ziehe in markoto ein Bild in den Editor oder füge es ein, um es hochzuladen (PNG, JPEG, GIF oder WebP, bis 10 MB); das Markdown wird für dich eingefügt.
+In markoto ziehst du ein Bild in den Editor oder fügst es aus der Zwischenablage ein. Es wird hochgeladen (PNG, JPEG, GIF oder WebP, bis 10 MB), und das Markdown steht gleich im Text.
 
-## Zitate und horizontale Linien
+## Zitate und Trennlinien
 
 ::sample{kind="commonmark"}
 ---
@@ -155,7 +156,7 @@ source: |
 ---
 ::
 
-Eine horizontale Linie besteht aus drei oder mehr `-`, `*` oder `_` auf einer eigenen Zeile. Verwende direkt unter einer Textzeile `***` oder `___`: `---` macht dort die Zeile darüber zu einer Überschrift.
+Eine Trennlinie besteht aus drei oder mehr `-`, `*` oder `_` in einer eigenen Zeile. Verwende direkt unter einer Textzeile `***` oder `___`: `---` macht dort die Zeile darüber zu einer Überschrift.
 
 ## Code
 
@@ -173,21 +174,21 @@ source: |
 ---
 ::
 
-## Tabellen
+## Tabellen in Markdown
 
-Senkrechte Striche trennen die Spalten; die zweite Zeile trennt den Tabellenkopf ab. Doppelpunkte in dieser Zeile legen die Ausrichtung fest: links, zentriert oder rechts.
+In einer Markdown-Tabelle trennen senkrechte Striche die Spalten; die zweite Zeile trennt den Tabellenkopf ab. Doppelpunkte in dieser Zeile legen die Ausrichtung fest: links, zentriert oder rechts.
 
 ::sample{kind="gfm"}
 ---
 source: |
   | Artikel | Menge | Preis |
   |:--------|:-----:|------:|
-  | Papier  |   2   |  4.50 |
-  | Stifte  |  12   |  9.00 |
+  | Papier  |   2   |  4,50 |
+  | Stifte  |  12   |  9,00 |
 ---
 ::
 
-Die Spalten müssen im Quelltext nicht bündig sein. Das Menü **Einfügen** von markoto hat eine Auswahl für die Tabellengrösse, sodass du die Trennzeile selten selbst tippst.
+Im Quelltext müssen die Spalten nicht bündig stehen. In markoto wählst du die Tabellengrösse im Menü **Einfügen**, die Trennzeile tippst du also selten selbst.
 
 ## Fussnoten
 
@@ -202,9 +203,9 @@ source: |
 ---
 ::
 
-## Hinweise
+## Hinweisboxen
 
-Ein Zitat, dessen erste Zeile genau `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` oder `[!CAUTION]` lautet. Text nach der Markierung auf dieser ersten Zeile unterstützt markoto nicht.
+Ein Zitat, dessen erste Zeile genau `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` oder `[!CAUTION]` lautet. Text nach der Markierung in dieser ersten Zeile unterstützt markoto nicht.
 
 ::sample{kind="gfm"}
 ---
@@ -219,7 +220,7 @@ source: |
 
 ## Formeln
 
-LaTeX steht im Text zwischen einfachen Dollarzeichen, als Block zwischen `$$`-Zeilen. Für ein echtes Dollarzeichen schreibst du `\$`. In markoto erscheint eine fehlerhafte Formel rot, statt die Seite zu zerstören.
+LaTeX steht im Text zwischen einfachen Dollarzeichen, als Block zwischen `$$`-Zeilen. Für ein echtes Dollarzeichen schreibst du `\$`. Eine fehlerhafte Formel zeigt markoto rot an, der Rest der Seite bleibt intakt.
 
 ::sample{kind="gfm"}
 ---
@@ -252,7 +253,7 @@ In markoto erscheint das Diagramm in der Vorschau und im PDF, in den Schriften u
 
 ## Definitionslisten und Abkürzungen
 
-Ein Begriff auf einer Zeile und `: ` plus die Definition auf der nächsten. Eine Abkürzungszeile gibt jedem Vorkommen des Worts einen Tooltip.
+Ein Begriff in einer Zeile und `: ` plus die Definition auf der nächsten. Eine Abkürzungszeile gibt jedem Vorkommen des Worts einen Tooltip.
 
 ::sample{kind="markoto"}
 ---
@@ -271,7 +272,7 @@ source: |
 
 ## Attribute
 
-Geschweifte Klammern nach einem Element fügen eine ID, Klassen oder einen Stil hinzu. Ein Absatz erhält sie auf der Zeile danach. Erhalten bleibt nur eine sichere Auswahl: `class`, `id`, `style`, `width`, `height`, `title`, `aria-*` und `role`.
+Geschweifte Klammern nach einem Element fügen eine ID, Klassen oder einen Stil hinzu. Ein Absatz erhält sie in der Zeile danach. Erhalten bleibt nur eine sichere Auswahl: `class`, `id`, `style`, `width`, `height`, `title`, `aria-*` und `role`.
 
 ::sample{kind="markoto"}
 ---
@@ -285,8 +286,8 @@ source: |
 
 ## Inhaltsverzeichnis, Seitenumbrüche und private Notizen
 
-- `[[toc]]` auf einer eigenen Zeile fügt ein Inhaltsverzeichnis der Überschriften 1 bis 4 ein. Im PDF hat es Seitenzahlen.
-- `<!-- pagebreak -->` auf einer eigenen Zeile beginnt in der Vorschau und im PDF eine neue Seite.
+- `[[toc]]` in einer eigenen Zeile fügt ein Inhaltsverzeichnis der Überschriften 1 bis 4 ein. Im PDF hat es Seitenzahlen.
+- `<!-- pagebreak -->` in einer eigenen Zeile beginnt in der Vorschau und im PDF eine neue Seite.
 - Alles andere zwischen `<!--` und `-->` ist eine private Notiz: Sie bleibt im Markdown, erscheint aber nicht in der Vorschau, im PDF oder in einer geteilten Ansicht.
 
 ::sample{kind="markoto"}
@@ -304,15 +305,15 @@ source: |
 
 ## Was in markoto nicht funktioniert
 
-- **Rohes HTML** wird aus Sicherheitsgründen entfernt. Verwende stattdessen die Syntax oben.
-- **`:::`-Container** werden nicht unterstützt; nimm einen Hinweis.
+- **Rohes HTML** wird nicht dargestellt: Die Tags erscheinen als Text. Verwende stattdessen die Syntax oben.
+- **`:::`-Container** werden nicht unterstützt; nimm eine Hinweisbox.
 - **Bildgrössen im Alternativtext** wie `![alt =50%](url)` funktionieren nicht; schreibe `![alt](url){width=50%}`.
 
 Jedes Detail, auch zu Bildunterschriften und den vollständigen Regeln für Attribute, steht in der [Markdown-Referenz](/docs/writing/markdown-reference) (auf Englisch).
 
 ## Selbst ausprobieren
 
-Bearbeite das Markdown, und die Seiten folgen beim Tippen, so dargestellt, wie markoto sie darstellt. Solange du tippst, wird nichts gespeichert.
+Ändere das Markdown, und die Seiten ziehen beim Tippen mit, genau so, wie markoto sie darstellt. Solange du nur tippst, wird nichts gespeichert.
 
 ::try-it{theme="modern"}
 ---
@@ -321,7 +322,7 @@ source: |
 
   Ein kurzer Bericht mit der Syntax von dieser Seite.
 
-  ## Befunde
+  ## Ergebnisse
 
   - [x] Überschriften, **fett** und *kursiv*
   - [x] Tabellen und Fussnoten[^1]
@@ -329,11 +330,11 @@ source: |
 
   | Woche | Besuche | Veränderung |
   |:------|--------:|------------:|
-  | 1     |    1240 |           – |
-  | 2     |    1610 |        +30% |
+  | 1     |   1.240 |           – |
+  | 2     |   1.610 |       +30 % |
 
   > [!TIP]
-  > Mit `<!-- pagebreak -->` auf einer eigenen Zeile beginnst du eine neue Seite.
+  > Mit `<!-- pagebreak -->` in einer eigenen Zeile beginnst du eine neue Seite.
 
   Die Fläche eines Kreises ist $A = \pi r^2$.
 
@@ -341,6 +342,6 @@ source: |
 ---
 ::
 
-::cta{title="Probiere es mit deinem eigenen Markdown." secondary-label="Dokumentation lesen" secondary-to="/docs/writing/markdown-reference"}
-markoto zeigt jede Seite beim Tippen und exportiert ein PDF, das ihr entspricht. Kostenlos auf markoto.app, ohne Registrierung.
+::cta{title="Probier es mit deinem eigenen Markdown." secondary-label="Dokumentation lesen" secondary-to="/docs/writing/markdown-reference"}
+markoto zeigt jede Seite beim Tippen und exportiert ein PDF, das genauso aussieht. Kostenlos auf markoto.app, ohne Registrierung.
 ::

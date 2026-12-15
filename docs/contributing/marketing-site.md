@@ -9,7 +9,7 @@ Logged-out visitors on the marketing site see `ProductTour.vue` on `/`; signed-i
 - **CSS first.** On desktops with scroll-driven animation support (and no reduced motion) one sticky stage window travels through the scenes on scroll timelines (keyframes from `shared/tour/manifest.ts#stageSideKeyframes`). Elsewhere a static layout. Videos play only when on screen (`TourVisual.vue`); reduced motion shows the poster.
 - **Scroll settling.** On the pinned layout `app/composables/marketing/useTourScroll.ts` loads Lenis with a dynamic import after load + idle (never on other pages, phones, the static layout or reduced motion). The visitor scrolls freely; when input stops the page settles on the nearest scene rest, or the next one in the direction of travel (`shared/tour/paging.ts#settleTarget`, unit-tested). Paging keys jump to the next rest. It fires `mk-tour:rest` / `mk-tour:depart` on `window`. Native CSS snapping is off while Lenis runs.
 - **Light → dark.** The tour page starts light whatever the OS prefers and turns dark from the scene named by `TOUR_DARK_FROM` (`shared/tour/config.ts`) via `useTourTone()`. Its header toggle fixes the mode for the visit. A colour mode stored earlier never disables the flip.
-- **Copy** is `tour.*` in all six locales: plain and concrete, nothing the product doesn't do, no preset counts.
+- **Copy** is `tour.*` in all seven locales: plain and concrete, nothing the product doesn't do, no preset counts.
 
 ## SEO (`shared/seo/`)
 
@@ -26,7 +26,7 @@ Logged-out visitors on the marketing site see `ProductTour.vue` on `/`; signed-i
 
 ## Marketing pages
 
-- **One URL per language** (rules in `shared/seo/marketing.ts`, marketing site only). English at the root, every other UI language under its prefix (`/de`, `/fr`, `/es`, `/ja`, `/zh`):
+- **One URL per language** (rules in `shared/seo/marketing.ts`, marketing site only). English at the root, every other UI language under its prefix (`/de`, `/fr`, `/es`, `/it`, `/ja`, `/zh`):
   - *UI pages* (`/`, `/pricing`, `/demo`; text from the locale files) exist in every UI language. `nuxt.config.ts` (`pages:extend`, `marketingUiRoutes`) adds `/de`, `/de/pricing`, ... with the same component; `middleware/marketing-locale.global.ts` 404s them off the marketing site and sends a signed-in visitor from `/de` to `/` (their dashboard).
   - *Content pages:* `content/marketing/<locale>/<slug>.md` (collection `marketing` in `content.config.ts`), rendered by `app/pages/[...marketing].vue`. English at `/<slug>`, translations at `/<locale>/<slug>` where a file exists.
 - **UI language follows the URL** on these pages for everyone (`app/plugins/marketing-locale.ts`, `marketingUrlLocale`), never the cookie or Accept-Language: `<html lang>`, canonical (self-referencing, `useCanonical`) and hreflang agree with the address. Everything else (the app, `/` signed in, docs, legal, every route off the marketing site) keeps the visitor's language and its server render sends `Vary: Accept-Language`. No language redirects, for crawlers or people: `MarketingLanguageSuggestion` (client only, skipped for automated browsers) offers the visitor's language (cookie, else browser languages) in a small card. The footer's `MarketingLanguageSwitcher` links the versions of the current page and stores the choice in the locale cookie.
@@ -37,6 +37,12 @@ Logged-out visitors on the marketing site see `ProductTour.vue` on `/`; signed-i
   - `::try-it` shows a live editor + preview, loaded only when near the viewport. Visitor text never touches the trusted renderer; "Open as a document" goes through `useAnonDocCreate()`.
   - `::sub-processors` reads the live registry (`/api/_internal/sub-processors`); never retype the list.
 - **Comparison pages:** competitor facts live in `content/compare/<slug>.yml`, each claim with a source and a `checked` date. `tests/unit/seo/compareClaims.test.ts` fails once a check is older than nine months: re-verify at the source, then bump the date. Every page keeps a "Where <competitor> is better" section.
+  - **Translating one** (German is the model: `content/marketing/de/compare/`, `content/compare/de/`). Facts stay in the English data file; a translation holds table texts only.
+    1. Page: `content/marketing/<locale>/compare/<slug>.md` with the same MDC blocks and the same `##` sections as the English page, `reviewed: false`, plus `navGroup: compare` and the English page's `navOrder` (the translated hub's item list reads them). Internal links point at the `/<locale>/…` version where one exists.
+    2. Table texts: `content/compare/<locale>/<slug>.yml` with a single key, `strings`: one `- en: <English text>` / `text: <translation>` pair for every feature label, note and text value of `content/compare/<slug>.yml`, each once, in table order. No `source`, `checked`, `name` or yes/no values: `fetchCompareData(slug, locale)` (`shared/seo/compare.ts#localizeCompareData`) puts the texts into the English rows, so rows, order, booleans, sources and dates cannot differ between languages.
+    3. Nothing else: column headers, "Yes" / "No", the "checked on" caption and the trademark note are `marketing.compare.*` in `i18n/locales/`, and the `::compare-*` blocks take the language from the page's URL (`useCompareData`).
+    4. Run `bunx vitest run --project=unit tests/unit/seo/`. It fails when a text has no pair, when a pair's `en` is no longer in the English file (an English text changed: translate it again), when a translated page has no texts file, or when a section is missing.
+  - Changing an English label, note or text value therefore means updating its pair in every `content/compare/<locale>/<slug>.yml`; changing a source, a date or a yes/no value needs no translation work.
 - **Template pages:** "Use this template" is `::cta{template="<id>"}`, which opens the new-document dialog with that template. Gallery pictures in `public/templates/` are rendered by `make template-gallery` (`tests/unit/theme/templateGallery.test.ts`).
 - `tests/unit/seo/marketingPages.test.ts` requires an English original with the same MDC blocks for every translation and Swiss German spelling (no `ß`).
 

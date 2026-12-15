@@ -11,7 +11,12 @@ import {
   AUDIT_ACCOUNT_DELETE_REQUESTED
 } from '../../legal/auditActions'
 import { safeSendTransactionalEmail } from '../email/sendEmail'
+import { buildAccountDeletionCancelledEmail, buildAccountDeletionRequestedEmail } from '../email/accountDeletionEmail'
+import { emailLinkBaseUrl } from '../platform/siteUrl'
 import type { UserScope } from '../../repos/proofs'
+import { useEnv } from '~~/shared/env/load'
+import { DAY_MS } from '~~/shared/config/units'
+import { asAppLocale, type AppLocale } from '~~/shared/utils/documents/duplicateTitle'
 
 // GDPR Article 17 orchestrator. Two flows: schedule a deletion (with
 // 30-day grace), or cancel one in flight.
@@ -39,9 +44,16 @@ import type { UserScope } from '../../repos/proofs'
 //
 // **Email.** Best-effort. `safeSendTransactionalEmail` swallows any
 // provider error. The in-product "scheduled for deletion" banner is
-// the load-bearing UX, not the email.
+// the load-bearing UX, not the email. It is written in the language of
+// the request (`requestLocale`: the UI language cookie, else
+// `Accept-Language`), because both flows start from a click in the UI;
+// the account's stored locale is the fallback, then English.
 
 const DEFAULT_DELETION_GRACE_DAYS = 30
+
+function emailLocale(requestLocale: AppLocale | null | undefined, accountLocale: string | null | undefined): AppLocale {
+  return requestLocale ?? asAppLocale(accountLocale) ?? 'en'
+}
 
 export interface RequestAccountDeletionArgs {
   /** The account holder, deleting their own account. */
@@ -53,6 +65,8 @@ export interface RequestAccountDeletionArgs {
   // boundary (1..365). Used by tests + the eventual "request faster
   // deletion" admin tool.
   graceDays?: number
+  /** UI language of the request (`requestLocale(event)`), for the email. */
+  locale?: AppLocale | null
 }
 
 export interface RequestAccountDeletionResult {
@@ -94,21 +108,23 @@ export async function requestAccountDeletionByUser(args: RequestAccountDeletionA
     }
   })
 
-  // Best-effort email. Pull email + locale from the user row; if
-  // either is missing we still scheduled the deletion (the in-product
-  // banner is the primary surface).
+  // Best-effort email. Without an address on the user row we still
+  // scheduled the deletion (the in-product banner is the primary surface).
   const user = await findUserById(args.self)
   const userEmail = user?.email
   const emailAttempted = !!userEmail
   if (userEmail) {
+    const locale = emailLocale(args.locale, user.locale)
+    // The repo sets the grace end to now + graceDays; the same sum stands in
+    // should the returned row ever lack it, so the email always names a day.
+    const graceUntil = status.deletionGraceUntil ?? new Date(Date.now() + graceDays * DAY_MS)
+    const content = buildAccountDeletionRequestedEmail(locale, emailLinkBaseUrl(useEnv().core.siteUrl), graceUntil)
     void safeSendTransactionalEmail({
       kind: 'account.delete_requested',
       to: userEmail,
-      locale: null, // user.locale not on the projection, read separately if needed
-      subject: 'Your markoto account is scheduled for deletion',
-      body: 'Your account will be permanently deleted on '
-        + (status.deletionGraceUntil?.toISOString().slice(0, 10) ?? 'the scheduled date')
-        + '. If you did not request this, sign in and cancel from /settings/profile.',
+      locale,
+      subject: content.subject,
+      body: content.body,
       metadata: {
         userId: userId,
         graceUntil: status.deletionGraceUntil?.toISOString() ?? ''
@@ -122,6 +138,8 @@ export async function requestAccountDeletionByUser(args: RequestAccountDeletionA
 export interface CancelAccountDeletionArgs {
   self: UserScope
   actorIp: string | null
+  /** UI language of the request (`requestLocale(event)`), for the email. */
+  locale?: AppLocale | null
 }
 
 export interface CancelAccountDeletionResult {
@@ -163,12 +181,14 @@ export async function cancelAccountDeletionByUser(args: CancelAccountDeletionArg
   const userEmail = user?.email
   const emailAttempted = !!userEmail
   if (userEmail) {
+    const locale = emailLocale(args.locale, user.locale)
+    const content = buildAccountDeletionCancelledEmail(locale)
     void safeSendTransactionalEmail({
       kind: 'account.delete_cancelled',
       to: userEmail,
-      locale: null,
-      subject: 'Your markoto account deletion was cancelled',
-      body: 'Your scheduled account deletion has been cancelled. Your account is active again.',
+      locale,
+      subject: content.subject,
+      body: content.body,
       metadata: { userId: userId }
     })
   }

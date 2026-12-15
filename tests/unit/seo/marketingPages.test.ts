@@ -48,7 +48,7 @@ describe('content ↔ route paths', () => {
     expect(marketingRoutePath('fr', 'markdown-cheat-sheet')).toBe('/fr/markdown-cheat-sheet')
     expect(parseMarketingContentPath('/marketing/fr/x-y')).toEqual({ locale: 'fr', slug: 'x-y' })
     expect(parseMarketingContentPath('/marketing/es/x')).toEqual({ locale: 'es', slug: 'x' })
-    expect(parseMarketingContentPath('/marketing/it/x')).toBeNull()
+    expect(parseMarketingContentPath('/marketing/pt/x')).toBeNull()
     expect(parseMarketingContentPath('/docs/en/x')).toBeNull()
   })
 

@@ -12,7 +12,7 @@ import { resolveUserPlan, resolveWorkspacePlan } from '../billing/entitlements'
 import { isBillingEnabled } from '../billing/billingMode'
 import { getPooledWorkspace, workspacePoolCaps } from '../billing/workspaceBilling'
 import { apiError } from '../api/apiError'
-import { MIB } from '~~/shared/config/units'
+import { formatPlanBytes } from '~~/shared/utils/planBytes'
 import type { UserScope, WorkspaceAccess } from '../../repos/proofs'
 
 /**
@@ -217,11 +217,6 @@ export async function assertCapsOnConfirm(args: KnowledgeUploadArgs): Promise<vo
   await assertWithinCaps(caps, args)
 }
 
-/** Whole megabytes, for the limit an error names. */
-function megabytes(bytes: number): number {
-  return Math.round(bytes / MIB)
-}
-
 /** One knowledge upload: the uploader's workspace proof, the uploader, the size. */
 interface KnowledgeUploadArgs {
   ws: WorkspaceAccess<'member'>
@@ -237,7 +232,7 @@ interface KnowledgeUploadArgs {
  */
 async function assertWithinCaps(caps: KnowledgeCaps, args: KnowledgeUploadArgs): Promise<{ wsCount: number, userCount: number }> {
   if (args.size > caps.maxFileBytes) {
-    throw apiError('knowledge/file-too-large', { maxMb: megabytes(caps.maxFileBytes) })
+    throw apiError('knowledge/file-too-large', { limit: formatPlanBytes(caps.maxFileBytes) })
   }
   const [wsCount, wsBytes, userCount, userBytes] = await Promise.all([
     countWorkspaceKnowledge(args.ws),
@@ -249,13 +244,13 @@ async function assertWithinCaps(caps: KnowledgeCaps, args: KnowledgeUploadArgs):
     throw apiError('knowledge/workspace-file-cap', { max: caps.maxFilesPerWorkspace, recovery: limitRecovery() })
   }
   if (wsBytes + args.size > caps.maxTotalBytesPerWorkspace) {
-    throw apiError('knowledge/workspace-bytes-cap', { maxMb: megabytes(caps.maxTotalBytesPerWorkspace), recovery: limitRecovery() })
+    throw apiError('knowledge/workspace-bytes-cap', { limit: formatPlanBytes(caps.maxTotalBytesPerWorkspace), recovery: limitRecovery() })
   }
   if (userCount >= caps.maxFilesPerUser) {
     throw apiError('knowledge/user-file-cap', { max: caps.maxFilesPerUser, recovery: limitRecovery() })
   }
   if (userBytes + args.size > caps.maxTotalBytesPerUser) {
-    throw apiError('knowledge/user-bytes-cap', { maxMb: megabytes(caps.maxTotalBytesPerUser), recovery: limitRecovery() })
+    throw apiError('knowledge/user-bytes-cap', { limit: formatPlanBytes(caps.maxTotalBytesPerUser), recovery: limitRecovery() })
   }
   return { wsCount, userCount }
 }

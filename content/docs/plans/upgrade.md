@@ -25,7 +25,7 @@ effect as they are reported back; if a subscription lapses, you fall back
 to the free tier and nothing is deleted.
 
 Extra AI Points on top of the monthly allowance can't be bought on
-markoto.app yet.
+markoto.app.
 
 On an instance where billing is off, the checkout and portal links answer
 "billing is disabled".

@@ -49,7 +49,7 @@ Table: Table Caption
 
 # References {.unnumbered}
 
-<!-- A numbered list in order of first citation, IEEE style: initials before surname, the article title in quotation marks, the venue in italics, abbreviated. There is no BibTeX: type the entries by hand. -->
+<!-- A numbered list in order of first citation, IEEE style: initials before surname, the article title in quotation marks, the venue in italics, abbreviated. The entries below are typed by hand, as a pattern. To have the list generated instead, add your sources in the References panel (book icon above the sidebar) by DOI, by pasting BibTeX, or by importing a .bib or CSL JSON export from Zotero, pick IEEE as the style there, cite with [@key], and replace the entries with a line that reads only [[bibliography]]. -->
 
 1. A. Author and B. Author, "Title of the paper," in *Proc. Conf. Name*, Year, pp. 1–10.
 2. C. Author, "Title of the article," *Journal Name*, vol. 1, no. 1, pp. 1–10, Year.

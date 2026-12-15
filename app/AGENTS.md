@@ -16,7 +16,7 @@ Contributor docs: [design system](../docs/contributing/design-system.md), [marke
 
 ## Common Vue conventions
 
-- **No hard-coded user-facing strings.** Everything goes through vue-i18n in all six locales (`i18n/locales/`). A literal `@` in a locale string must be written `{'@'}` (`@:` starts a linked message). Counts use plurals: `t(key, { n }, n)`.
+- **No hard-coded user-facing strings.** Everything goes through vue-i18n in all seven locales (`i18n/locales/`). A literal `@` in a locale string must be written `{'@'}` (`@:` starts a linked message). Counts use plurals: `t(key, { n }, n)`.
 - **Mobile breakpoint is 639px** (`useMediaQuery('(max-width: 639px)')`, Tailwind `sm:`). Don't introduce 768px. On narrow screens the editor forces `viewMode = 'edit'` instead of split; keep the CodeMirror font at 16px on mobile (iOS zooms below that).
 - **Hide the preview with CSS (`hidden xl:block`), not `v-if`**, so resizing past `xl` restores it without remounting.
 - **`EditorLayout.vue` composes; it doesn't render details.** Top bar, banners, sidebar panels, status bar … are `components/editor/layout/*` (props down, events up); shared state stays in the layout (`useDocument`, the open sidebar panel, view mode, modals) and the wiring in `composables/editor/`. The theme panel follows the same split (`components/document/theme/`, one component per section on `v-model:theme`).
@@ -47,5 +47,5 @@ Contributor docs: [design system](../docs/contributing/design-system.md), [marke
 - **Marketing copy:** markoto is "source-available", never "open source". German uses "du" and "ss" (never `ß`), French "vous". Don't state counts that change (presets, templates). Header links stay short; use-case, comparison and template pages are linked from the footer only.
 - **`::sample` / `renderTrustedMarkdown` skip DOMPurify on the server: committed content only, never visitor input.**
 - **`::sub-processors` renders the live registry; never retype the sub-processor list in a page.**
-- **Comparison facts** live in `content/compare/<slug>.yml` with a source and `checked` date; re-verify at the source before bumping a date.
+- **Comparison facts** live in `content/compare/<slug>.yml` with a source and `checked` date; re-verify at the source before bumping a date. Translations (`content/compare/<locale>/<slug>.yml`) hold table texts only, one pair per English text: change an English text and its pairs together.
 - **On `/de/…` and `/fr/…` set the vue-i18n locale directly, never `setLocale()`** (it writes the language cookie).

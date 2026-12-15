@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { ApiResponse } from '~/utils/api/client'
-import { MIB } from '~~/shared/config/units'
+import { formatPlanBytes } from '~/utils/billing/pricing'
 import { formatBytes } from '~/utils/billing/usageMeter'
 
 // Knowledge base panel for the workspace page. Uploads go through the
@@ -80,7 +80,7 @@ const uploadCapReached = computed(() => filesCapReached.value || bytesCapReached
 // just "limit reached" and a toast, never a dead purchase link.
 const { billingEnabled, plansComingSoon, pricingVisible } = useBillingMode()
 const uploadCapTooltip = computed(() => {
-  const limitMb = Math.round((usage.value?.maxBytes ?? 0) / MIB)
+  const limit = formatPlanBytes(usage.value?.maxBytes ?? 0)
   let msg = ''
   if (filesCapReached.value) {
     msg = billingEnabled.value
@@ -88,8 +88,8 @@ const uploadCapTooltip = computed(() => {
       : t('knowledge.capFilesReachedFree', { limit: usage.value?.maxFiles ?? 0 })
   } else if (bytesCapReached.value) {
     msg = billingEnabled.value
-      ? t('knowledge.capBytesReached', { limit: limitMb })
-      : t('knowledge.capBytesReachedFree', { limit: limitMb })
+      ? t('knowledge.capBytesReached', { limit })
+      : t('knowledge.capBytesReachedFree', { limit })
   }
   if (msg && plansComingSoon.value) msg = `${msg} ${t('billing.comingSoonHint')}`
   return msg

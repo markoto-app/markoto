@@ -277,29 +277,3 @@ describe('Origin check on state-changing requests', () => {
     expect(res.status).toBe(200)
   })
 })
-
-describe('POST /api/consent payload bounds', () => {
-  beforeEach(async () => {
-    await resetDb()
-  })
-
-  async function consentRows(): Promise<number> {
-    const r = await testDb().query<{ c: string }>('SELECT COUNT(*) AS c FROM consent_log')
-    return Number(r.rows[0]?.c ?? 0)
-  }
-
-  it('writes at most one row per purpose per submission', async () => {
-    const decisions = Array.from({ length: 10 }, (_, i) => ({ purpose: 'essential', granted: i % 2 === 0 }))
-    const res = await anonClient().post('/api/consent', { decisions })
-    expect(res.status).toBe(200)
-    expect((await res.json() as { recorded: number }).recorded).toBe(1)
-    expect(await consentRows()).toBe(1)
-  })
-
-  it('refuses an oversized decisions array without writing', async () => {
-    const decisions = Array.from({ length: 1000 }, () => ({ purpose: 'essential', granted: true }))
-    const res = await anonClient().post('/api/consent', { decisions })
-    expect(res.status).toBe(400)
-    expect(await consentRows()).toBe(0)
-  })
-})

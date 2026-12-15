@@ -171,7 +171,7 @@ describe('tour alt text', () => {
       ...m.scenes.flatMap(s => s.beats?.map(b => b.id) ?? [])
     ]
     expect(keys.length).toBeGreaterThan(0)
-    for (const locale of ['en', 'de', 'fr', 'es', 'ja', 'zh']) {
+    for (const locale of ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh']) {
       const messages: unknown = JSON.parse(readFileSync(`${root}i18n/locales/${locale}.json`, 'utf8'))
       const tour: unknown = typeof messages === 'object' && messages !== null ? Reflect.get(messages, 'tour') : null
       const alt: unknown = typeof tour === 'object' && tour !== null ? Reflect.get(tour, 'alt') : null

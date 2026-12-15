@@ -3,15 +3,16 @@ import en from '../../../i18n/locales/en.json'
 import de from '../../../i18n/locales/de.json'
 import fr from '../../../i18n/locales/fr.json'
 import es from '../../../i18n/locales/es.json'
+import itMessages from '../../../i18n/locales/it.json'
 import ja from '../../../i18n/locales/ja.json'
 import zh from '../../../i18n/locales/zh.json'
 
 // The pricing page (SEO-3): every string it renders must exist in all
-// six locales, be translated (not an English copy), keep the plural
+// seven locales, be translated (not an English copy), keep the plural
 // forms the counts rely on, and follow the wording rules (German "ss",
 // never "ß"; "source-available", never "open source").
 
-const LOCALES: Record<string, unknown> = { en, de, fr, es, ja, zh }
+const LOCALES: Record<string, unknown> = { en, de, fr, es, it: itMessages, ja, zh }
 
 function resolve(obj: unknown, path: string): unknown {
   return path.split('.').reduce<unknown>((acc, seg) => {
@@ -63,7 +64,7 @@ describe('pricing i18n keys', () => {
     })
   }
 
-  for (const locale of ['de', 'fr', 'es', 'ja', 'zh']) {
+  for (const locale of ['de', 'fr', 'es', 'it', 'ja', 'zh']) {
     it(`${locale}: values are translated, not English copies`, () => {
       for (const key of KEYS) {
         if (MAY_MATCH_ENGLISH.has(key)) continue
@@ -72,7 +73,7 @@ describe('pricing i18n keys', () => {
     })
   }
 
-  for (const locale of ['en', 'de', 'fr', 'es']) {
+  for (const locale of ['en', 'de', 'fr', 'es', 'it']) {
     it(`${locale}: plural messages have a singular and a plural form`, () => {
       for (const key of PLURAL_KEYS) {
         const forms = String(resolve(LOCALES[locale], key)).split('|')

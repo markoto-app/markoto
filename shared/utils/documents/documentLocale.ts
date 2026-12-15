@@ -108,6 +108,41 @@ export function tocTitleFor(locale: string): string {
   return TOC_TITLES[primary(locale)] ?? 'Contents'
 }
 
+/** GitHub alert kinds (`> [!NOTE]` …), in the order of their titles below. */
+export const ALERT_KINDS = ['note', 'tip', 'important', 'warning', 'caution'] as const
+export type AlertKind = typeof ALERT_KINDS[number]
+
+/** Alert titles per language, in ALERT_KINDS order. Missing languages fall back to English. */
+const ALERT_TITLES: Record<string, readonly [string, string, string, string, string]> = {
+  en: ['Note', 'Tip', 'Important', 'Warning', 'Caution'],
+  de: ['Hinweis', 'Tipp', 'Wichtig', 'Warnung', 'Vorsicht'],
+  fr: ['Remarque', 'Astuce', 'Important', 'Avertissement', 'Attention'],
+  es: ['Nota', 'Consejo', 'Importante', 'Advertencia', 'Precaución'],
+  it: ['Nota', 'Suggerimento', 'Importante', 'Avviso', 'Attenzione'],
+  pt: ['Nota', 'Dica', 'Importante', 'Aviso', 'Cuidado'],
+  nl: ['Opmerking', 'Tip', 'Belangrijk', 'Waarschuwing', 'Let op'],
+  ja: ['注記', 'ヒント', '重要', '警告', '注意'],
+  zh: ['注意', '提示', '重要', '警告', '小心']
+}
+
+/** The title of an alert kind in a document language ("Warning" → "Warnung" in German). */
+export function alertTitleFor(kind: AlertKind, locale: string): string {
+  const titles = ALERT_TITLES[primary(locale)] ?? ALERT_TITLES.en
+  return titles?.[ALERT_KINDS.indexOf(kind)] ?? kind
+}
+
+const ALERT_TITLE_RE = /(<div class="markdown-alert markdown-alert-(note|tip|important|warning|caution)(?: [^"]*)?">\s*<p class="markdown-alert-title">)[^<]*(<\/p>)/g
+
+/**
+ * Rendered HTML with every alert title in the document language. The
+ * Markdown renderer writes the English kind name; this swaps it, so the
+ * preview, the PDF and the published page all read in the document's language.
+ */
+export function localizeAlertTitles(html: string, locale: string): string {
+  if (!html.includes('markdown-alert-title')) return html
+  return html.replace(ALERT_TITLE_RE, (_m, open: string, kind: AlertKind, close: string) => `${open}${alertTitleFor(kind, locale)}${close}`)
+}
+
 /** Caption label words per language: [table, figure]. */
 const CAPTION_LABELS: Record<string, readonly [string, string]> = {
   en: ['Table', 'Figure'],

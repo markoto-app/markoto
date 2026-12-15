@@ -48,8 +48,8 @@ title block, the template fills in placeholders: replace them under
 **Cover page** in the document theme.
 
 Each template is written in the document language you pick under
-**Details**: English or German, and Demo, Resume and Report also in
-French, Spanish, Japanese and Chinese.
+**Details**: English, German, French, Spanish or Italian, and Demo,
+Resume and Report also in Japanese and Chinese.
 
 You can change any of it afterwards: the text is yours to edit, and the
 design switches in the theme panel without touching the text.

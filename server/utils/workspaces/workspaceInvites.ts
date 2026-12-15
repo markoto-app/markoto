@@ -75,7 +75,7 @@ export function parseInviteId(raw: unknown): string | null {
   return /^[\w-]{8,32}$/.test(raw) ? raw : null
 }
 
-export const INVITE_EMAIL_LOCALES = ['en', 'de', 'fr', 'es', 'ja', 'zh'] as const
+export const INVITE_EMAIL_LOCALES = ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh'] as const
 export type InviteEmailLocale = (typeof INVITE_EMAIL_LOCALES)[number]
 
 export function normaliseInviteLocale(raw: unknown): InviteEmailLocale {
@@ -105,9 +105,9 @@ const INVITE_EMAIL_COPY: Record<InviteEmailLocale, InviteEmailCopy> = {
     ignore: 'If you weren\'t expecting this, ignore this email, nothing happens unless you accept.'
   },
   de: {
-    subject: w => `Einladung in den Workspace «${w}» auf markoto`,
-    intro: (i, w, r) => `${i} hat dich in den Workspace «${w}» auf markoto eingeladen, als ${r}.`,
-    roles: { admin: 'Admin', editor: 'Bearbeiter:in', viewer: 'Betrachter:in', guest: 'Gast (du siehst nur die Dokumente, die mit dir geteilt werden)' },
+    subject: w => `Einladung in den Workspace „${w}“ auf markoto`,
+    intro: (i, w, r) => `${i} hat dich in den Workspace „${w}“ auf markoto eingeladen, als ${r}.`,
+    roles: { admin: 'Admin', editor: 'Bearbeiter', viewer: 'Betrachter', guest: 'Gast (du siehst nur die Dokumente, die mit dir geteilt werden)' },
     acceptLabel: 'Einladung annehmen:',
     account: 'Du wirst zuerst gebeten, dich anzumelden (oder ein Konto zu erstellen). Mit dieser E-Mail-Adresse angemeldet, kannst du die Einladung auch im markoto-Dashboard annehmen oder ablehnen.',
     expiry: 'Die Einladung läuft in 14 Tagen ab.',
@@ -115,7 +115,7 @@ const INVITE_EMAIL_COPY: Record<InviteEmailLocale, InviteEmailCopy> = {
   },
   fr: {
     subject: w => `Invitation à l'espace de travail « ${w} » sur markoto`,
-    intro: (i, w, r) => `${i} vous invite à rejoindre l'espace de travail « ${w} » sur markoto en tant que ${r}.`,
+    intro: (i, w, r) => `${i} vous invite à rejoindre l'espace de travail « ${w} » sur markoto avec le rôle ${r}.`,
     roles: { admin: 'administrateur', editor: 'éditeur', viewer: 'lecteur', guest: 'invité (vous ne voyez que les documents partagés avec vous)' },
     acceptLabel: 'Accepter l\'invitation :',
     account: 'Vous devrez d\'abord vous connecter (ou créer un compte). Connecté avec cette adresse e-mail, vous pouvez aussi accepter ou refuser depuis votre tableau de bord markoto.',
@@ -130,6 +130,15 @@ const INVITE_EMAIL_COPY: Record<InviteEmailLocale, InviteEmailCopy> = {
     account: 'Primero tendrás que iniciar sesión (o crear una cuenta). Con la sesión iniciada con esta dirección de correo, también puedes aceptar o rechazar desde tu panel de markoto.',
     expiry: 'La invitación caduca en 14 días.',
     ignore: 'Si no esperabas esta invitación, ignora este correo: no pasará nada si no la aceptas.'
+  },
+  it: {
+    subject: w => `Invito all'area di lavoro “${w}” su markoto`,
+    intro: (i, w, r) => `${i} ti ha invitato a far parte dell'area di lavoro “${w}” su markoto con il ruolo di ${r}.`,
+    roles: { admin: 'amministratore', editor: 'editor', viewer: 'visualizzatore', guest: 'ospite (vedi solo i documenti condivisi con te)' },
+    acceptLabel: 'Accetta l\'invito:',
+    account: 'Prima ti verrà chiesto di accedere (o di creare un account). Se hai effettuato l\'accesso con questo indirizzo email, puoi accettare o rifiutare l\'invito anche dalla tua dashboard di markoto.',
+    expiry: 'L\'invito scade tra 14 giorni.',
+    ignore: 'Se non ti aspettavi questo invito, ignora questa email: non succede nulla finché non lo accetti.'
   },
   ja: {
     subject: w => `markoto のワークスペース「${w}」への招待`,

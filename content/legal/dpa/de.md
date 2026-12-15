@@ -1,20 +1,20 @@
 ---
 slug: dpa
 locale: de
-version: 3
-effectiveDate: 2026-11-03
+version: 4
+effectiveDate: 2026-12-15
 translationStatus: machine-translated
 ---
 
 # Auftragsverarbeitungsvertrag
 
-Dieser Auftragsverarbeitungsvertrag («**AVV**») ist Bestandteil der Nutzungsbedingungen zwischen **{{controllerName}}** («**Auftragsverarbeiterin**» oder «**markoto**») und dir, der Workspace-Eigentümerin bzw. dem Workspace-Eigentümer («**Verantwortlicher**»). Er regelt die Verarbeitung personenbezogener Daten durch markoto im Auftrag des Verantwortlichen im Zusammenhang mit markoto.app und seinen Funktionen (der «**Dienst**»).
+Dieser Auftragsverarbeitungsvertrag („**AVV**“) ist Bestandteil der Nutzungsbedingungen zwischen **{{controllerName}}** („**Auftragsverarbeiterin**“ oder „**markoto**“) und dir, der Workspace-Eigentümerin bzw. dem Workspace-Eigentümer („**Verantwortlicher**“). Er regelt die Verarbeitung personenbezogener Daten durch markoto im Auftrag des Verantwortlichen im Zusammenhang mit markoto.app und seinen Funktionen (der „**Dienst**“).
 
 Dieser AVV ist nur für Workspace-Kundinnen und -Kunden erforderlich. Wenn du markoto ausschliesslich für persönliche Dokumente nutzt, gilt dieser AVV nicht für dich.
 
 ## 1. Begriffe und anwendbares Recht
 
-Grossgeschriebene Begriffe, die hier nicht definiert sind, haben die Bedeutung gemäss der Datenschutz-Grundverordnung der EU (Verordnung (EU) 2016/679, «**DSGVO**») oder, wo Schweizer Recht anwendbar ist, gemäss dem Bundesgesetz über den Datenschutz («**DSG**»). Dieser AVV soll die Anforderungen von Art. 28 DSGVO und Art. 9 DSG erfüllen. Verweise auf die DSGVO schliessen die entsprechenden Bestimmungen des DSG ein, soweit das DSG anwendbar ist.
+Grossgeschriebene Begriffe, die hier nicht definiert sind, haben die Bedeutung gemäss der Datenschutz-Grundverordnung der EU (Verordnung (EU) 2016/679, „**DSGVO**“) oder, wo Schweizer Recht anwendbar ist, gemäss dem Bundesgesetz über den Datenschutz („**DSG**“). Dieser AVV soll die Anforderungen von Art. 28 DSGVO und Art. 9 DSG erfüllen. Verweise auf die DSGVO schliessen die entsprechenden Bestimmungen des DSG ein, soweit das DSG anwendbar ist.
 
 ## 2. Rollen
 
@@ -92,7 +92,7 @@ Dies sind die Massnahmen, die die Auftragsverarbeiterin nach Art. 32 DSGVO und A
 
 ### 2. Zugriffskontrolle
 
-- **Nutzende:** Anmeldung nur über etablierte Identitätsanbieter (GitHub, Google); Sitzungs-Cookies sind HTTP-only, `SameSite=Lax` und widerrufbar («Überall abmelden»); sensible Aktionen erfordern eine kürzlich erfolgte Anmeldung; jede zustandsändernde Anfrage wird auf Cross-Site Request Forgery geprüft.
+- **Nutzende:** Anmeldung nur über etablierte Identitätsanbieter (GitHub, Google) oder, wenn der Verantwortliche Single Sign-on einrichtet, über den eigenen Identitätsanbieter des Verantwortlichen (OpenID Connect oder SAML); Sitzungs-Cookies sind HTTP-only, `SameSite=Lax` und widerrufbar („Überall abmelden“); sensible Aktionen erfordern eine kürzlich erfolgte Anmeldung; jede zustandsändernde Anfrage wird auf Cross-Site Request Forgery geprüft.
 - **Berechtigungen:** Der Zugriff auf jedes Dokument wird bei jeder Anfrage anhand seines Zugriffsmodus und der Workspace-Rolle des Mitglieds geprüft; die Bearbeitung in Echtzeit erfordert ein kurzlebiges, auf das Dokument beschränktes Token; Dateilinks verfallen nach zwei Minuten.
 - **Betrieb:** Der administrative Zugang zu den Servern ist auf namentlich bestimmte Mitarbeitende beschränkt, erfolgt nur per SSH-Schlüssel (keine Passwörter, keine Root-Anmeldung) und liegt hinter einer Host-Firewall mit Schutz gegen Brute-Force-Angriffe. Administrative Funktionen in der Anwendung erfordern eine ausdrückliche Administratorkennzeichnung und werden im Audit-Protokoll erfasst.
 
@@ -150,6 +150,7 @@ Die aktuelle Liste, einschliesslich Standort und Übermittlungsmechanismus jedes
 
 Dies ist **Version {{currentVersion}}**, gültig ab **{{effectiveDate}}**.
 
+- **v4 (2026-12-15).** Nutzende können sich auch über den eigenen Identitätsanbieter des Verantwortlichen anmelden, wenn der Workspace Single Sign-on verwendet (Anhang I, Zugriffskontrolle).
 - **v3 (2026-11-03).** Übermittlungen aus der Sicht einer Auftragsverarbeiterin in der Schweiz beschrieben (Angemessenheit der Schweiz aus Sicht der EU, Art. 16 DSG für Weiterübermittlungen); Verweise auf das DSG neben der DSGVO; Löschung und Aufbewahrung von Sicherungskopien; Verfahren für Überprüfungen; ein vollständiger Anhang I mit technischen und organisatorischen Massnahmen.
 - **v2 (2026-10-26).** Eigene KI-Anbieter von Mitgliedern (Bring your own key) sind keine Unterauftragsverarbeiter.
 - **v1 (2026-05-04).** Erstveröffentlichung.

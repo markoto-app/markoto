@@ -16,7 +16,7 @@ import { MARKETING_LOCALES } from '../../../shared/seo/marketing'
 // the i18n strings they pass to useMarketingSeo, in every locale.
 
 const ROOT = join(__dirname, '..', '..', '..')
-const LOCALES = ['en', 'de', 'fr', 'es', 'ja', 'zh'] as const
+const LOCALES = ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh'] as const
 
 function markdownFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -79,6 +79,9 @@ describe('marketing pages (/, /pricing, /demo, /docs), every locale', () => {
   for (const locale of LOCALES) {
     const messages: unknown = JSON.parse(readFileSync(join(ROOT, 'i18n', 'locales', `${locale}.json`), 'utf8'))
     it(`${locale}: titles and descriptions fit`, () => {
+      // The home title is untemplated: it carries the brand itself.
+      expect(lookup(messages, 'landing.metaTitle').length, 'landing.metaTitle').toBeLessThanOrEqual(MAX_TITLE_LENGTH)
+      expect(lookup(messages, 'landing.metaTitle'), 'landing.metaTitle').toContain('markoto')
       for (const key of ['pricing.title', 'pricing.selfHostedTitle', 'demo.title', 'docs.landing.metaTitle']) {
         expect(applyTitleTemplate(lookup(messages, key)).length, key).toBeLessThanOrEqual(MAX_TITLE_LENGTH)
       }

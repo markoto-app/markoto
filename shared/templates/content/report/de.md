@@ -6,7 +6,7 @@
 
 <!-- Eine halbe Seite für alle, die nichts anderes lesen: was im Zeitraum passiert ist, die drei wichtigsten Zahlen und was die Leserin oder der Leser entscheiden oder wissen soll. Unterschreiben, wenn es ein Brief an Aufsichtsrat oder Gesellschafter ist. -->
 
-# Das Wichtigste
+# Das Wichtigste in Kürze
 
 <!-- Vier bis sechs Punkte. Jeder beginnt mit einer fetten Aussage und nennt die Zahl, die sie belegt. -->
 - **Aussage.** Die Zahl dahinter.

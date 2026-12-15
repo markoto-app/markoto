@@ -10,7 +10,7 @@ import { API_ERRORS, apiErrorMessageKey } from '../../../shared/api/errors'
 // registry doesn't know.
 
 const ROOT = join(__dirname, '..', '..', '..')
-const LOCALES = ['en', 'de', 'fr', 'es', 'ja', 'zh'] as const
+const LOCALES = ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh'] as const
 /** Client-side texts that are not codes: `fields[].issue` of a validation failure. */
 const VALIDATION_PREFIX = 'apiErrors.validation.'
 

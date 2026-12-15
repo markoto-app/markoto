@@ -45,7 +45,7 @@ export const FREE_TIER_BUDGET_DURATION = '30d'
 /** Stable machine code for "the shared monthly free pool is used up". */
 export const FREE_ALLOWANCE_EXHAUSTED_CODE = 'ai/free-allowance-exhausted'
 
-/** i18n key the client renders for the error (all 6 locales). */
+/** i18n key the client renders for the error (all 7 locales). */
 export const FREE_ALLOWANCE_EXHAUSTED_MESSAGE_KEY = 'ai.freeAllowanceExhausted'
 
 /** English fallback; the client prefers the i18n key. */

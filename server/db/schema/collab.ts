@@ -84,12 +84,14 @@ export const activityLog = pgTable('activity_log', {
   // post identical `edit` rows with the same boundary ids; this makes the
   // second INSERT a no-op (`ON CONFLICT DO NOTHING` in `appendActivity`).
   //
-  // Limited to the three sync-server actions, whose `(docId,
-  // yjsDocIdAfter)` is unique per flush. Comment rows legitimately share
-  // a `yjsDocIdAfter` within one snapshot batch, and restore rows are
-  // user-originated, so both insert unconditionally.
+  // Limited to the three sync-server actions. One flush posts up to one row
+  // of each (an edit, a rename and a theme change in the same debounce window
+  // share the boundary ids), so `action` is part of the key: without it the
+  // first of those concurrent posts to commit swallowed the others. Comment
+  // rows legitimately share a `yjsDocIdAfter` within one snapshot batch, and
+  // restore rows are user-originated, so both insert unconditionally.
   uniqueIndex('uq_activity_doc_yjsafter')
-    .on(table.docId, table.yjsDocIdAfter)
+    .on(table.docId, table.yjsDocIdAfter, table.action)
     .where(sql`yjs_doc_id_after IS NOT NULL AND action IN ('edit', 'title.changed', 'theme.changed')`)
 ])
 

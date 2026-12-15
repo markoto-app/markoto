@@ -6,7 +6,7 @@ keywords:
   - google docs alternative
   - google docs markdown
   - markdown alternative to google docs
-updated: '2026-11-25'
+updated: '2026-12-15'
 navGroup: compare
 navLabel: markoto vs Google Docs
 navOrder: 40
@@ -40,7 +40,7 @@ Google Docs and markoto are both online editors where several people write the s
 - **Math and diagrams in the text.** LaTeX-syntax math (KaTeX), Mermaid diagrams, footnotes, alerts and a table of contents, written in Markdown.
 - **Self-hosting.** markoto runs on your own server for free. Google Docs is only available as Google's cloud service.
 - **EU data location on the free plan.** markoto.app stores documents with OVHcloud in France. In Google Workspace, choosing Europe for stored data (Data Regions) needs Business Standard or a higher edition.
-- **Suggesting mode, in Markdown.** Like Google Docs, markoto lets people propose changes that others accept or reject, and an owner can require suggestions. Every version is also kept with a diff and a restore button.
+- **Suggesting mode, in Markdown.** Like Google Docs, markoto lets people propose changes that others accept or reject, and an owner can require suggestions. Every version is also kept with a diff and a restore button (30 days back on markoto.app's free plan).
 - **No account needed.** You can write and share a markoto document without signing in.
 - **AI with your own provider.** markoto's assistant runs on your own AI provider (or a local model when self-hosted), or on a small free allowance on markoto.app. Gemini in Docs needs an eligible Google plan.
 

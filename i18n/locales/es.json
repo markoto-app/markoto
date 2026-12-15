@@ -17,7 +17,8 @@
     "newDocument": "Nuevo documento",
     "openDocument": "Abrir documento",
     "recentDocuments": "Documentos recientes",
-    "sharedWithYou": "Compartido contigo"
+    "sharedWithYou": "Compartido contigo",
+    "metaTitle": "markoto · Editor de Markdown colaborativo"
   },
   "auth": {
     "login": "Iniciar sesión",
@@ -39,7 +40,7 @@
     "untitled": "Sin título",
     "titleInputAria": "Título del documento",
     "placeholder": "Empieza a escribir...",
-    "syncAuthFailedTitle": "El servidor de sincronización rechazó la conexión",
+    "syncAuthFailedTitle": "El servidor de sincronización ha rechazado la conexión",
     "syncAuthFailedDescription": "No se pudo conectar para editar. Recarga para intentarlo de nuevo.",
     "syncAuthFailedReload": "Recargar",
     "syncBusy": {
@@ -50,9 +51,9 @@
       "title": "Tus últimos cambios no se han guardado",
       "updateTooLarge": "Este cambio es demasiado grande para sincronizarlo de una vez. Recarga y añade el contenido en partes más pequeñas.",
       "documentTooLarge": "Este documento ha alcanzado su tamaño máximo. Recarga y elimina contenido o divídelo en varios documentos.",
-      "invalidMeta": "Un ajuste del documento (título, tema o detalles) tenía un valor que el servidor no puede aceptar. Recarga para continuar.",
-      "invalidUpdate": "El servidor no pudo procesar un cambio de esta pestaña. Recarga para continuar.",
-      "invalidSuggestion": "Esta pestaña intentó cambiar algo en lo que solo puedes sugerir cambios (por ejemplo, después de que el propietario activara el modo de sugerencias). Recarga para continuar en modo de sugerencias."
+      "invalidMeta": "Un ajuste del documento (título, tema o detalles) tenía un valor que el servidor no ha podido aceptar. Recarga para continuar.",
+      "invalidUpdate": "El servidor no ha podido procesar un cambio de esta pestaña. Recarga para continuar.",
+      "invalidSuggestion": "Esta pestaña ha intentado cambiar algo en lo que solo puedes sugerir cambios (por ejemplo, después de que el propietario activara el modo de sugerencias). Recarga para continuar en el modo de sugerencias."
     },
     "bold": "Negrita",
     "italic": "Cursiva",
@@ -72,7 +73,7 @@
     "insert": "Insertar (subrayado)",
     "subscript": "Subíndice",
     "superscript": "Superíndice",
-    "horizontalRule": "Regla horizontal",
+    "horizontalRule": "Línea horizontal",
     "pageBreak": "Salto de página",
     "table": "Tabla",
     "hideFromPreview": "Hacer invisible (ocultar de la vista previa)",
@@ -137,24 +138,24 @@
     "controls": {
       "title": "Ajustes del enlace",
       "expires": "El enlace deja de funcionar el",
-      "expiresHelp": "Después, solo usted y los miembros del espacio de trabajo podrán abrir el documento. Déjelo vacío para que el enlace siga funcionando.",
+      "expiresHelp": "Después, solo tú y los miembros del espacio de trabajo podréis abrir el documento. Déjalo vacío para que el enlace siga funcionando.",
       "clearExpiry": "Quitar la fecha de finalización",
       "noDownload": "Solo lectura: sin descarga ni impresión",
       "noDownloadHelp": "Las personas con el enlace pueden leer el documento, pero no descargarlo como PDF o Markdown ni imprimirlo. El texto en pantalla aún se puede copiar.",
       "views": "No se ha abierto en los últimos 30 días | Se abrió una vez en los últimos 30 días | Se abrió {n} veces en los últimos 30 días",
       "lastViewed": "última vez el {date}",
       "saveFailed": "No se pudieron cambiar los ajustes del enlace",
-      "downloadDisabled": "El propietario desactivó la descarga y la impresión de este documento.",
+      "downloadDisabled": "El propietario ha desactivado la descarga y la impresión de este documento.",
       "expiredTitle": "Este enlace ha caducado",
-      "expiredBody": "El propietario configuró este enlace para que dejara de funcionar. Pídale acceso si aún necesita el documento."
+      "expiredBody": "El propietario ha configurado este enlace para que deje de funcionar. Pídele acceso si aún necesitas el documento."
     }
   },
   "access": {
     "privateTitle": "Este documento es privado",
-    "privateDescLoggedIn": "Solo el propietario puede abrir este documento. Si crees que deberías tener acceso, pídele que cambie la configuración de uso compartido.",
+    "privateDescLoggedIn": "Solo el propietario puede abrir este documento. Si crees que deberías tener acceso, pídele que cambie los ajustes de uso compartido.",
     "privateDescAnon": "Solo el propietario puede abrir este documento. Si tienes acceso, inicia sesión para continuar.",
     "notFoundTitle": "Documento no encontrado",
-    "notFoundDesc": "Este documento no existe o fue eliminado. Comprueba el enlace o vuelve al inicio para crear uno nuevo.",
+    "notFoundDesc": "Este documento no existe o se ha eliminado. Comprueba el enlace o vuelve al inicio para crear uno nuevo.",
     "backHome": "Volver al inicio"
   },
   "presence": {
@@ -200,7 +201,7 @@
       "restore": "restauró el documento",
       "aiTool": {
         "web_search": "buscó en la web",
-        "fetch_url": "obtuvo una URL",
+        "fetch_url": "abrió una página web",
         "generate_image": "generó una imagen",
         "view_image": "miró una imagen",
         "search_knowledge": "buscó en la base de conocimiento",
@@ -214,8 +215,8 @@
     },
     "detail": {
       "titleChanged": "{from} → {to}",
-      "replacedAll": "{count}× “{from}” → “{to}”",
-      "restoredFrom": "Desde {ago}",
+      "replacedAll": "{count}× «{from}» → «{to}»",
+      "restoredFrom": "De {ago}",
       "jobProgress": "{done} de {total} partes cambiadas",
       "jobReverted": "{reverted} partes restauradas, {skipped} dejadas tal como se editaron",
       "suggestions": "{preview} ({authors}) | {preview} ({authors}) | {count} de {authors}, p. ej. {preview}"
@@ -236,7 +237,7 @@
         "unauthorized": "No tienes acceso de edición a este documento.",
         "unavailable": "No se puede restaurar desde esta fila: es anterior a la función de restauración.",
         "notFound": "Esa fila de actividad no existe para este documento.",
-        "generic": "La restauración falló. El documento no se ha modificado."
+        "generic": "La restauración ha fallado. El documento no se ha modificado."
       }
     },
     "filter": {
@@ -251,10 +252,10 @@
       "viewChange": "Ver cambio",
       "hideChange": "Ocultar cambio",
       "empty": "Sin cambios en el texto.",
-      "unavailable": "Diferencia no disponible para esta fila.",
-      "error": "No se pudo cargar la diferencia.",
+      "unavailable": "Diferencias no disponibles para esta fila.",
+      "error": "No se pudieron cargar las diferencias.",
       "retry": "Reintentar",
-      "truncated": "Mostrando {shown} de {total} fragmentos: diferencia truncada."
+      "truncated": "Mostrando {shown} de {total} fragmentos: diferencias truncadas."
     },
     "commentContext": {
       "view": "Ver hilo",
@@ -300,11 +301,11 @@
     "deleteThreadConfirm": "¿Eliminar este hilo de comentarios?",
     "deleteReplyConfirm": "¿Eliminar esta respuesta?",
     "showResolved": "Mostrar resueltos",
-    "activeSection": "Activo",
-    "orphanedSection": "Eliminado del documento",
-    "orphanedHint": "El texto al que estaba adjunto este comentario fue eliminado.",
+    "activeSection": "Activos",
+    "orphanedSection": "Eliminados del documento",
+    "orphanedHint": "Se ha eliminado el texto al que estaba asociado este comentario.",
     "showInDocument": "Mostrar en el documento",
-    "resolvedSection": "Resuelto",
+    "resolvedSection": "Resueltos",
     "composerPlaceholder": "Añade un comentario…",
     "replyPlaceholder": "Responder…",
     "selectTextFirst": "Selecciona texto en el editor para iniciar un comentario.",
@@ -335,17 +336,17 @@
     "selectFile": "Haz clic para seleccionar un archivo",
     "dropHere": "Suelta el archivo aquí",
     "removeFile": "Quitar archivo",
-    "changeFile": "Elegir un archivo diferente",
+    "changeFile": "Elegir otro archivo",
     "formats": "Compatibles: Markdown, DOCX, PDF, PPTX, XLSX, XLS, HTML, EPUB",
     "import": "Importar",
     "error": "Error al importar. Prueba con otro archivo.",
-    "conflictTitle": "El documento tiene contenido existente",
-    "conflictDesc": "¿Cómo te gustaría gestionar el contenido importado?",
+    "conflictTitle": "El documento ya tiene contenido",
+    "conflictDesc": "¿Qué quieres hacer con el contenido importado?",
     "replace": "Reemplazar todo",
     "append": "Añadir al final",
-    "applyProperties": "Aplicar también el tema y la configuración del documento del archivo",
-    "applyPropertiesHelp": "El archivo se guardó desde markoto: título, descripción, público, idioma y tema (con CSS propio).",
-    "propertiesApplied": "Tema y configuración del documento aplicados",
+    "applyProperties": "Aplicar también el tema y los ajustes del documento que contiene el archivo",
+    "applyPropertiesHelp": "El archivo se guardó desde markoto: título, descripción, público, idioma y tema (con CSS personalizado).",
+    "propertiesApplied": "Tema y ajustes del documento aplicados",
     "propertiesPartlyApplied": "Algunos ajustes del archivo no eran válidos y se omitieron."
   },
   "export": {
@@ -391,7 +392,7 @@
     },
     "blank": {
       "label": "En blanco",
-      "description": "Una página vacía. Tú pones todo."
+      "description": "Una página vacía. Tú lo pones todo."
     },
     "resume": {
       "label": "Currículum",
@@ -474,14 +475,14 @@
     "title": "Documento",
     "description": {
       "label": "Descripción",
-      "help": "Una línea sobre este documento. La IA la lee con cada solicitud.",
+      "help": "Una línea sobre este documento. La IA la lee en cada solicitud.",
       "placeholder": "p. ej. Plan de lanzamiento del T3 para la nueva app móvil"
     },
     "language": {
       "label": "Idioma",
-      "help": "Define el idioma en el que escribe markoto. Elige un preajuste o escribe cualquier nombre de idioma.",
+      "help": "Define el idioma en el que escribe markoto. Elige uno de la lista o escribe el nombre de cualquier idioma.",
       "placeholder": "Elige o escribe un idioma (p. ej. romanche, suizo alemán)",
-      "customActive": "Usando el idioma que escribiste. Elige un preajuste para volver."
+      "customActive": "Se usa el idioma que has escrito. Elige uno de la lista para volver."
     },
     "audience": {
       "label": "Público",
@@ -537,7 +538,7 @@
     "addedCount": "No se añadió ninguna referencia. | Se añadió 1 referencia. | Se añadieron {n} referencias.",
     "replacedCount": "Se actualizó 1 entrada existente. | Se actualizaron {n} entradas existentes.",
     "skippedCount": "Se omitió 1 entrada ilegible. | Se omitieron {n} entradas ilegibles.",
-    "nothingFound": "No se encontraron referencias. Pega BibTeX (de Zotero, Google Scholar o la página de una editorial) o CSL JSON.",
+    "nothingFound": "No se han encontrado referencias. Pega BibTeX (de Zotero, Google Scholar o la página de una editorial) o CSL JSON.",
     "fileTooLarge": "Este archivo es demasiado grande (máximo 4 MB).",
     "doiFailed": "No se pudo añadir el DOI",
     "entries": "Sin entradas | 1 entrada | {n} entradas",
@@ -555,7 +556,7 @@
     },
     "marketing": {
       "label": "Marketing / SEO",
-      "description": "Clientes, prospectos, motores de búsqueda. Fácil de escanear, orientado a beneficios, consciente de las palabras clave."
+      "description": "Clientes actuales y potenciales, motores de búsqueda. Fácil de leer en diagonal, centrado en los beneficios, atento a las palabras clave."
     },
     "academic": {
       "label": "Académico",
@@ -566,7 +567,7 @@
       "description": "Lectores generales. Conversacional, en segunda persona, con ejemplos concretos."
     },
     "business": {
-      "label": "Negocios",
+      "label": "Empresa",
       "description": "Ejecutivos, directivos. Resultados primero, cuantificado, orientado a la acción."
     },
     "creative": {
@@ -580,7 +581,8 @@
     "fr": "Français",
     "es": "Español",
     "ja": "日本語",
-    "zh": "中文"
+    "zh": "中文",
+    "it": "Italiano"
   },
   "common": {
     "save": "Guardar",
@@ -658,7 +660,7 @@
     },
     "sharing": {
       "title": "Compartir",
-      "access": "Configuración de uso compartido…",
+      "access": "Ajustes de uso compartido…",
       "password": "Establecer o cambiar contraseña…",
       "copyLink": "Copiar enlace"
     },
@@ -685,14 +687,14 @@
       "noteLabel": "Nota para markoto al usar {action}",
       "tools": {
         "view_other_document": "markoto quiere leer «{target}».",
-        "list_my_documents": "markoto quiere listar tus documentos.",
-        "list_workspace_documents": "markoto quiere listar los documentos de este espacio de trabajo.",
+        "list_my_documents": "markoto quiere ver la lista de tus documentos.",
+        "list_workspace_documents": "markoto quiere ver la lista de documentos de este espacio de trabajo.",
         "search_knowledge": "markoto quiere buscar «{target}» en el conocimiento del espacio de trabajo.",
         "get_knowledge_file": "markoto quiere leer el archivo de conocimiento «{target}».",
         "create_document": "markoto quiere crear un documento nuevo, «{target}».",
         "duplicate_document": "markoto quiere copiar «{target}».",
         "search_documents": "markoto quiere buscar «{target}» en tus documentos.",
-        "list_folders": "markoto quiere listar tus carpetas.",
+        "list_folders": "markoto quiere ver la lista de tus carpetas.",
         "move_document": "markoto quiere mover «{target}» a otra carpeta.",
         "create_folder": "markoto quiere crear la carpeta «{target}».",
         "web_search": "markoto quiere buscar «{target}» en la web.",
@@ -707,7 +709,7 @@
         "reason": "Se ejecuta en segundo plano. Puedes cancelarla y deshacerla en el registro de actividad.",
         "start": "Iniciar",
         "cancel": "Cancelar",
-        "share": "aproximadamente {share} de tu asignación de IA de este mes",
+        "share": "aproximadamente {share} de tus puntos de IA de este mes",
         "tokens": "unos {tokens} tokens con tu propia clave",
         "minutes": "unos {minutes} min",
         "modes": {
@@ -741,12 +743,12 @@
     "rateLimited": "Demasiadas solicitudes. Inténtalo de nuevo en un minuto.",
     "failed": "No se pudo contactar con markoto",
     "micStart": "Iniciar entrada de voz",
-    "micBlocked": "Micrófono bloqueado: actívalo en la configuración de tu navegador",
+    "micBlocked": "Micrófono bloqueado: actívalo en los ajustes de tu navegador",
     "micStop": "Detener y enviar",
     "micCancel": "Cancelar entrada de voz",
     "micRequestingPermission": "Esperando el micrófono…",
     "micTranscribing": "Transcribiendo…",
-    "micInaudibleTitle": "No se entendió",
+    "micInaudibleTitle": "No se ha entendido",
     "micInaudibleDescription": "La grabación estaba en silencio o era ininteligible. Inténtalo de nuevo.",
     "micErrorTitle": "Error en la entrada de voz",
     "dictateStart": "Iniciar dictado",
@@ -757,37 +759,37 @@
     "dictateSessionCapTitle": "Sesión de dictado finalizada",
     "dictateSessionCapDescription": "Las sesiones tienen un límite de 10 minutos. Inicia una nueva para continuar.",
     "dictateIdleTitle": "Dictado en pausa",
-    "dictateIdleDescription": "Sin audio durante 30 segundos: el dictado se detuvo.",
+    "dictateIdleDescription": "Sin audio durante 30 segundos: el dictado se ha detenido.",
     "dictateErrorTitle": "Error en el dictado",
     "budgetExhaustedTitle": "Sin puntos de IA",
-    "budgetExhaustedDescription": "Has usado todos tus puntos de IA de este período. Mejora tu plan para seguir.",
+    "budgetExhaustedDescription": "Has usado todos tus puntos de IA de este periodo. Mejora tu plan para seguir.",
     "exhaustedPlaceholder": "Sin puntos de IA: mejora tu plan para continuar",
-    "workspaceBudgetExhaustedTitle": "Puntos de IA del espacio agotados",
-    "workspaceBudgetExhaustedDescription": "Los puntos de IA de este espacio se han agotado este mes. Pide más a un administrador del espacio.",
-    "workspaceExhaustedPlaceholder": "Puntos de IA del espacio agotados: pregunta a un administrador",
+    "workspaceBudgetExhaustedTitle": "Puntos de IA del espacio de trabajo agotados",
+    "workspaceBudgetExhaustedDescription": "Los puntos de IA de este espacio de trabajo se han agotado este mes. Pide más a un administrador.",
+    "workspaceExhaustedPlaceholder": "Puntos de IA del espacio de trabajo agotados: consulta a un administrador",
     "upgradeCta": "Mejorar plan",
     "responseLabel": "markoto dice",
     "responseQuestionLabel": "markoto está preguntando",
     "responseDismiss": "Descartar",
     "responseShowLast": "Última respuesta de markoto",
-    "exhaustedPlaceholderFree": "Sin puntos de IA: se recargan en el próximo período",
-    "budgetExhaustedResetDescription": "Has usado todos tus puntos de IA de este período. Se recargan cuando empiece el siguiente.",
+    "exhaustedPlaceholderFree": "Sin puntos de IA: se recargan en el próximo periodo",
+    "budgetExhaustedResetDescription": "Has usado todos tus puntos de IA de este periodo. Se recargan cuando empiece el siguiente.",
     "webToolsHourlyLimit": "Has alcanzado el límite por hora de búsqueda web. Inténtalo más tarde o continúa sin ella.",
-    "webToolsDailyLimit": "Has alcanzado el límite diario de búsqueda web y obtención de páginas. Inténtalo de nuevo mañana o continúa sin herramientas web.",
-    "budgetExhaustedComingSoonDescription": "Se agotaron tus puntos de IA de este período. Se recargan el próximo período.",
+    "webToolsDailyLimit": "Has alcanzado el límite de 24 horas de búsqueda web y lectura de páginas. Inténtalo de nuevo más tarde o continúa sin herramientas web.",
+    "budgetExhaustedComingSoonDescription": "Has usado todos tus puntos de IA de este periodo. Se recargan en el siguiente.",
     "freeAllowanceExhaustedTitle": "Asignación gratuita de IA agotada",
     "freeAllowanceExhaustedUpgrade": "La asignación gratuita de IA de este mes se ha agotado. Pasa a Pro o añade tu propia clave para continuar.",
     "freeAllowanceExhausted": "La asignación gratuita de IA de este mes se ha agotado. Añade tu propia clave en Ajustes → Proveedor de IA para continuar.",
     "freeAllowanceCta": "Añadir tu clave",
     "freeAllowanceExhaustedPlaceholder": "La asignación gratuita de IA de este mes se ha agotado: añade tu propia clave para continuar",
     "memberLimitReachedTitle": "Has alcanzado tu límite de IA",
-    "memberLimitReachedDescription": "Has usado tu límite de IA en este espacio este mes. Pide a un admin del espacio que lo aumente.",
-    "memberLimitPlaceholder": "Tu límite de IA aquí está agotado; pide a un admin",
-    "memberLimitReached": "Has alcanzado tu límite de IA en este espacio este mes. Pide a un admin que lo aumente.",
+    "memberLimitReachedDescription": "Has usado tu límite de IA de este mes en este espacio de trabajo. Pide a un administrador que lo aumente.",
+    "memberLimitPlaceholder": "Has agotado tu límite de IA aquí: consulta a un administrador",
+    "memberLimitReached": "Has alcanzado tu límite de IA de este mes en este espacio de trabajo. Pide a un administrador que lo aumente.",
     "locked": {
-      "aiVoice": "La entrada por voz no está incluida en este plan",
+      "aiVoice": "La entrada de voz no está incluida en este plan",
       "aiImage": "La generación de imágenes no está incluida en este plan",
-      "askAdmin": "Pregunta a un admin del espacio de trabajo por su plan, o usa tu propia clave de proveedor.",
+      "askAdmin": "Pregunta a un administrador del espacio de trabajo por el plan, o usa tu propia clave de proveedor.",
       "upgrade": "Pasa a Pro para usarla, o usa tu propia clave de proveedor.",
       "comingSoon": "Llega con los planes de pago, que estarán disponibles pronto. Con tu propia clave de proveedor funciona ya.",
       "operator": "Esta instancia no la ofrece para tu cuenta. Puedes usar tu propia clave de proveedor.",
@@ -797,42 +799,42 @@
       "transcription": "Error de transcripción.",
       "dictationConnection": "Error de conexión del dictado.",
       "micDenied": "Permiso de micrófono denegado.",
-      "micNotFound": "No se encontró ningún micrófono.",
+      "micNotFound": "No se ha encontrado ningún micrófono.",
       "micAccess": "No se pudo acceder al micrófono.",
       "streamUnavailable": "La transmisión del micrófono no está disponible.",
       "pipeline": "No se pudo iniciar el procesamiento de audio.",
-      "sampleRate": "Tu navegador forzó audio a {rate} Hz; el dictado necesita 16000 Hz.",
+      "sampleRate": "Tu navegador ha forzado el audio a {rate} Hz; el dictado necesita 16000 Hz.",
       "unsupportedVoice": "La entrada de voz no es compatible con este navegador.",
       "unsupportedRecording": "La grabación de audio no es compatible con este navegador.",
       "recorderStart": "No se pudo iniciar la grabadora.",
       "recordingFailed": "Error en la grabación.",
       "stopFailed": "No se pudo detener la grabación.",
-      "noAudio": "No se capturó ningún audio.",
-      "tooShort": "La grabación fue demasiado corta.",
+      "noAudio": "No se ha grabado ningún audio.",
+      "tooShort": "La grabación ha sido demasiado corta.",
       "encodeFailed": "No se pudo codificar el audio."
     },
-    "budgetExhaustedProDescription": "Has usado todos tus puntos de IA de este período. Compra puntos de IA adicionales para seguir.",
+    "budgetExhaustedProDescription": "Has usado todos tus puntos de IA de este periodo. Compra puntos de IA adicionales para seguir.",
     "buyPointsCta": "Comprar puntos de IA",
     "exhaustedPlaceholderPro": "Sin puntos de IA: compra más para continuar",
-    "workspaceBudgetExhaustedAdminDescription": "Los puntos de IA de este espacio se han agotado este mes. Añade puestos o compra puntos de IA en Facturación.",
-    "workspaceBudgetExhaustedAdminSeatsDescription": "Los puntos de IA de este espacio se han agotado este mes. Se recargan el mes que viene, o añade puestos en Facturación para tener más ahora.",
+    "workspaceBudgetExhaustedAdminDescription": "Los puntos de IA de este espacio de trabajo se han agotado este mes. Añade puestos o compra puntos de IA en Facturación.",
+    "workspaceBudgetExhaustedAdminSeatsDescription": "Los puntos de IA de este espacio de trabajo se han agotado este mes. Se recargan el mes que viene; si necesitas más ahora, añade puestos en Facturación.",
     "workspaceBillingCta": "Abrir facturación",
-    "workspaceExhaustedPlaceholderAdmin": "Puntos de IA del espacio agotados: añade más en Facturación",
+    "workspaceExhaustedPlaceholderAdmin": "Puntos de IA del espacio de trabajo agotados: añade puestos en Facturación",
     "step": {
       "thinking": "Pensando…",
       "done": "Hecho",
       "stopped": "Detenido",
       "stoppedReason": "Detenido: {reason}",
-      "turnLimit": "Detenido tras demasiados pasos. Prueba con una petición más concreta.",
+      "turnLimit": "Detenido tras demasiados pasos. Prueba con un prompt más concreto.",
       "stoppedEarly": "Detenido antes de terminar la tarea (límite de pasos o de tiempo). La nota indica lo que está hecho.",
       "doneNoAnswer": "Listo. Los cambios están en el documento.",
-      "sessionCap": "Detenido tras {cap} pasos. Prueba con una petición más concreta.",
+      "sessionCap": "Detenido tras {cap} pasos. Prueba con un prompt más concreto.",
       "waitingConfirmation": "Esperando tu confirmación…",
       "pointsExhausted": "Puntos de IA agotados",
       "aiUnavailable": "La IA no está disponible ahora mismo. Inténtalo de nuevo en un momento.",
       "aiRateLimited": "Demasiadas solicitudes de IA en poco tiempo. Espera un minuto y vuelve a intentarlo.",
-      "teamBudgetExhausted": "Los puntos de IA de este espacio se han agotado este mes. Pide a un admin que añada puestos o puntos de IA.",
-      "memberLimitReached": "Has alcanzado tu límite de IA en este espacio este mes. Pide a un admin que lo aumente.",
+      "teamBudgetExhausted": "Los puntos de IA de este espacio de trabajo se han agotado este mes. Pide a un administrador que añada puestos.",
+      "memberLimitReached": "Has alcanzado tu límite de IA de este mes en este espacio de trabajo. Pide a un administrador que lo aumente.",
       "freeAllowanceExhausted": "La asignación gratuita de IA de este mes se ha agotado. Añade tu propia clave en Ajustes → Proveedor de IA para continuar.",
       "webSearch": "Buscando «{query}» en la web",
       "webSearchAny": "Buscando en la web…",
@@ -851,7 +853,7 @@
       "setTitle": "Cambiando el título a «{title}»",
       "setTitleAny": "Cambiando el título…",
       "readTheme": "Leyendo el tema actual…",
-      "listThemes": "Listando tus temas guardados…",
+      "listThemes": "Consultando tus temas guardados…",
       "applyPreset": "Aplicando el tema «{preset}»…",
       "applySavedTheme": "Aplicando un tema guardado…",
       "applyWorkspaceTheme": "Aplicando el tema predeterminado del espacio de trabajo…",
@@ -914,19 +916,20 @@
       "dismiss": "Cerrar",
       "done": "Listo: {done} de {total} partes cambiadas.",
       "cancelled": "Cancelada tras {done} de {total} partes.",
-      "paused": "En pausa: la asignación de IA está agotada.",
+      "paused": "En pausa: los puntos de IA se han agotado.",
       "interrupted": "Interrumpida. Reanúdala para continuar.",
-      "failed": "La edición en segundo plano se detuvo. {reason}",
+      "failed": "La edición en segundo plano se ha detenido. {reason}",
       "reverted": "Deshecha.",
       "undone": "Deshecha: {count} parte restaurada. | Deshecha: {count} partes restauradas.",
-      "undoneNothing": "No se restauró nada.",
+      "undoneNothing": "No se ha restaurado nada.",
       "undoneFollowUps": "Incluye las correcciones posteriores de markoto en {count} parte. | Incluye las correcciones posteriores de markoto en {count} partes.",
-      "keptEdited": "{count} parte se modificó después del trabajo y se queda como está, para no perder ese cambio: {headings}. | {count} partes se modificaron después del trabajo y se quedan como están, para no perder esos cambios: {headings}.",
+      "keptEdited": "{count} parte se modificó después de la edición y se queda como está, para no perder ese cambio: {headings}. | {count} partes se modificaron después de la edición y se quedan como están, para no perder esos cambios: {headings}.",
       "keptDeleted": "{count} parte ya no existe: {headings}. | {count} partes ya no existen: {headings}.",
       "keptExpired": "{count} parte se queda como está porque la copia para deshacer solo se guarda 7 días: {headings}. | {count} partes se quedan como están porque la copia para deshacer solo se guarda 7 días: {headings}.",
       "skipped": "{count} partes se dejaron como estaban.",
       "flagged": "{count} partes necesitan una revisión."
-    }
+    },
+    "budgetExhaustedPlansDescription": "Has usado todos tus puntos de IA de este periodo. Se recargan cuando empiece el siguiente; en la página de precios verás las opciones de planes."
   },
   "mobileTabBar": {
     "label": "Paneles del documento",
@@ -964,9 +967,9 @@
   },
   "pricing": {
     "title": "Precios",
-    "subtitle": "Los planes fijan tus puntos de IA, espacios de trabajo y almacenamiento. La IA con tu propia clave nunca tiene límite.",
-    "metaDescription": "Compara los planes de markoto: puntos de IA, espacios de trabajo y almacenamiento. La IA con tu propia clave nunca está limitada.",
-    "creditsHint": "Los puntos de IA pagan la IA que markoto ejecuta por ti. Una edición corta usa unos pocos, un texto largo o una imagen más. La IA con tu propia clave no consume puntos.",
+    "subtitle": "Los planes fijan tus puntos de IA, límites y funciones. El chat y las ediciones con tu propia clave de IA no gastan puntos de IA.",
+    "metaDescription": "Compara los planes de markoto: puntos de IA, límites y funciones. El chat y las ediciones con tu propia clave de IA no gastan puntos de IA.",
+    "creditsHint": "Los puntos de IA pagan la IA que markoto ejecuta por ti. Una edición corta usa unos pocos, un texto largo o una imagen más. El chat y las ediciones con tu propia clave no consumen ninguno; la búsqueda web y la lectura de páginas web, sí.",
     "currentPlan": "Plan actual",
     "manageSubscription": "Gestionar suscripción",
     "upgrade": "Mejorar plan",
@@ -980,12 +983,12 @@
     "selfHostedTitle": "Límites de esta instancia",
     "selfHostedSubtitle": "Esta instancia de markoto no vende planes. Cada cuenta recibe los límites que se indican abajo; el operador de esta instancia puede cambiarlos.",
     "tiers": {
-      "free": "Todas las funciones de escritura y una asignación inicial de puntos de IA.",
-      "pro": "Para quien escribe en solitario: más puntos de IA, espacios de trabajo y almacenamiento.",
+      "free": "La mayoría de las funciones de escritura y una asignación inicial de puntos de IA.",
+      "pro": "Para quien escribe en solitario: más puntos de IA, límites más altos y más funciones.",
       "team": "Para equipos: por puesto, puntos de IA y almacenamiento compartidos, controles de administración.",
-      "business": "Para organizaciones: Team con inicio de sesión único, exportación de auditoría y límites a medida."
+      "business": "Para organizaciones: Team con inicio de sesión único, registro de auditoría y más almacenamiento."
     },
-    "freeAllowanceNote": "La asignación gratuita funciona con un modelo alojado por Mistral AI en la UE, mientras dure la reserva compartida de este mes. Para más, añade tu propia clave.",
+    "freeAllowanceNote": "La asignación gratuita funciona con un modelo alojado por Mistral AI en la UE, mientras dure la reserva compartida de este mes. Si necesitas más, añade tu propia clave.",
     "price": {
       "free": "Gratis",
       "perMonth": "al mes",
@@ -997,16 +1000,17 @@
       "plannedShort": "(previsto)"
     },
     "freeAccount": {
-      "byok": "IA ilimitada con tu propia clave de proveedor.",
+      "byok": "Chat y ediciones con tu propia clave de proveedor, sin puntos de IA.",
       "signIn": "Iniciar sesión"
     },
     "paid": {
       "joinWaitlist": "Unirse a la lista de espera",
       "setUpInWorkspace": "Configurar en un espacio de trabajo",
-      "setUpInWorkspaceHint": "Abre el espacio de trabajo y luego su pestaña Facturación. Solo los admins del espacio pueden comprar."
+      "setUpInWorkspaceHint": "Abre el espacio de trabajo y luego su pestaña Facturación. Solo los administradores del espacio de trabajo pueden comprar."
     },
     "instance": {
-      "title": "Cada cuenta"
+      "title": "Cada cuenta",
+      "tagline": "Todas las funciones de escritura y una asignación inicial de puntos de IA."
     },
     "count": {
       "aiPoints": "{n} punto de IA al mes | {n} puntos de IA al mes",
@@ -1040,31 +1044,33 @@
       "notIncluded": "No incluido",
       "perSeat": "{value} por puesto",
       "aiImage": "Generación de imágenes con IA",
-      "aiVoice": "Entrada por voz y dictado en directo",
+      "aiVoice": "Entrada de voz y dictado en directo",
       "aiStrongModel": "Elegir un modelo de IA más potente",
       "ownKeyOnly": "Con tu propia clave",
       "shareControls": "Caducidad y solo lectura en enlaces compartidos",
-      "customDomains": "Dominios propios para páginas publicadas",
+      "customDomains": "Dominios personalizados para páginas publicadas",
       "brandKit": "Kit de marca y plantillas del espacio de trabajo",
       "guests": "Invitados del espacio de trabajo",
       "sso": "Inicio de sesión único (SSO) y SCIM",
-      "auditLog": "Registro de auditoría del espacio de trabajo"
+      "auditLog": "Registro de auditoría del espacio de trabajo",
+      "priceMonthlyPerSeat": "{price} por puesto al mes",
+      "pricePlannedPerSeat": "{price} por puesto al mes (previsto)"
     },
     "faq": {
       "title": "Preguntas",
       "comingSoonQ": "¿Qué significa «Muy pronto»?",
-      "comingSoonA": "Los planes de pago aún no están a la venta. Los precios de esta página son los que tenemos previstos; ellos y los límites pueden cambiar antes del lanzamiento. Hasta entonces, todas las cuentas están en el plan gratuito. Únete a la lista de espera para recibir un correo cuando empiecen los planes de pago.",
+      "comingSoonA": "Los planes de pago aún no están a la venta. Los precios de esta página son los que tenemos previstos; tanto los precios como los límites pueden cambiar antes del lanzamiento. Hasta entonces, todas las cuentas están en el plan gratuito. Únete a la lista de espera y recibirás un único correo cuando empiecen los planes de pago.",
       "byokQ": "¿Puedo usar la IA sin un plan de pago?",
-      "byokA": "Sí. Añade la clave de un proveedor compatible con OpenAI en Ajustes → Proveedor de IA. Esas solicitudes las factura tu proveedor, no gastan puntos de IA y ningún plan las limita. Las cuentas gratuitas reciben además una asignación mensual de puntos de IA.",
+      "byokA": "Sí. Añade la clave de un proveedor compatible con OpenAI en Ajustes → Proveedor de IA. El chat y las ediciones pasan entonces por tu clave: los factura tu proveedor y no gastan puntos de IA. La búsqueda web, la lectura de páginas web y la búsqueda en el conocimiento siguen usando los proveedores de markoto, dentro de los límites de tu plan, y tu plan fija cuántas tareas de IA puedes iniciar en 24 horas. Las cuentas gratuitas reciben además una asignación mensual de puntos de IA.",
       "pointsQ": "¿Qué son los puntos de IA?",
       "euQ": "¿Dónde se tratan mis datos?",
-      "euA": "OVHcloud almacena los documentos, archivos y copias de seguridad en la UE. La IA que paga markoto.app funciona con proveedores de la UE: Mistral AI (texto, voz, búsqueda en el conocimiento), Staan (búsqueda web, lectura de páginas web) y Black Forest Labs (imágenes). Con tu propia clave de IA, las solicitudes van al proveedor que elegiste. La política de privacidad enumera todos los encargados del tratamiento.",
+      "euA": "OVHcloud almacena los documentos, archivos y copias de seguridad en la UE. La IA que paga markoto.app funciona con proveedores de la UE: Mistral AI (texto, voz, búsqueda en el conocimiento), Staan (búsqueda web, lectura de páginas web) y Black Forest Labs (imágenes). Con tu propia clave de IA, el chat y las ediciones van al proveedor que hayas elegido; la búsqueda web, la lectura de páginas web y la búsqueda en el conocimiento siguen usando Staan y Mistral AI. La política de privacidad enumera todos los subencargados.",
       "anonQ": "¿Qué pasa con los documentos que escribo sin cuenta?",
       "anonA": "Cualquiera con el enlace puede leerlos y editarlos. Se borran tras {n} día sin cambios, y solo el navegador que creó un documento puede borrarlo antes. Inicia sesión para conservar tus documentos, hacerlos privados o protegerlos con contraseña. | Cualquiera con el enlace puede leerlos y editarlos. Se borran tras {n} días sin cambios, y solo el navegador que creó un documento puede borrarlo antes. Inicia sesión para conservar tus documentos, hacerlos privados o protegerlos con contraseña.",
       "anonKeptA": "Cualquiera con el enlace puede leerlos y editarlos, y solo el navegador que creó un documento puede borrarlo. Inicia sesión para hacer tus documentos privados o protegerlos con contraseña.",
       "selfHostQ": "¿Puedo ejecutar markoto en mi propio servidor?",
-      "selfHostA": "Sí. El código es source-available con la licencia FSL-1.1, que pasa a Apache-2.0 a los dos años. Una instancia autoalojada tiene todas las funciones y ningún plan: tú fijas los límites y conectas tu propio proveedor de IA o un modelo local. La guía de autoalojamiento de la documentación explica la instalación.",
-      "pointsPacks": "Los puntos de IA extra se venden en paquetes: {packs}."
+      "selfHostA": "Sí. El código fuente está disponible (source-available) bajo la licencia FSL-1.1, que pasa a ser Apache-2.0 a los dos años. Una instancia autoalojada tiene todas las funciones y ningún plan: tú fijas los límites y conectas tu propio proveedor de IA o un modelo local. La guía de autoalojamiento de la documentación explica la instalación.",
+      "pointsPacks": "Los puntos de IA adicionales se venden en paquetes: {packs}."
     },
     "interval": {
       "label": "Periodo de facturación",
@@ -1105,7 +1111,7 @@
         "auditLog": "Registro de auditoría exportable",
         "brandKit": "Kit de marca: fuentes, logotipos, plantillas",
         "guests": "Invitados que solo ven los documentos compartidos",
-        "customDomains": "Dominios propios para páginas publicadas",
+        "customDomains": "Dominios personalizados para páginas publicadas",
         "shareControls": "Enlaces que caducan o son de solo lectura",
         "customCss": "CSS personalizado para documentos",
         "mcpWrite": "Los clientes MCP pueden editar documentos"
@@ -1114,7 +1120,7 @@
     "creditsLine": "Más puntos de IA: paquetes de {packs}, válidos {months} meses.",
     "alt": {
       "anon": "Escribir sin cuenta",
-      "selfHost": "Alojar markoto tú mismo"
+      "selfHost": "Autoalojar markoto"
     },
     "signUpTitle": "Regístrate en {plan}",
     "signUpDescription": "Crea tu cuenta o inicia sesión. Después vuelves aquí para terminar."
@@ -1126,10 +1132,10 @@
     "creditsPercent": "{pct}% restante",
     "creditsResetOn": "Se recargan el {date}",
     "creditsExtra": "+ {points} puntos de IA adicionales",
-    "creditsWorkspace": "En este espacio de trabajo, la IA usa el presupuesto del espacio de trabajo.",
+    "creditsWorkspace": "En este espacio de trabajo, la IA usa su presupuesto compartido.",
     "creditsHint": "Los puntos de IA pagan la IA que este servicio ejecuta por ti.",
-    "upgradeToPlan": "Mejorar a {plan}",
-    "topPlan": "Tienes el plan superior.",
+    "upgradeToPlan": "Pasar a {plan}",
+    "topPlan": "Ya tienes el plan más alto.",
     "viewAllPlans": "Ver todos los planes",
     "ownProviderSettings": "Gestionar tu proveedor de IA",
     "limits": {
@@ -1145,7 +1151,7 @@
   },
   "theme": {
     "title": "Tema del documento",
-    "description": "Personaliza el aspecto de este documento. Los cambios se aplican en vivo para todos los que tengan acceso.",
+    "description": "Personaliza el aspecto de este documento. Los cambios se aplican al instante para todos los que tengan acceso.",
     "readOnly": "No tienes permiso para editar el tema de este documento.",
     "reset": "Restablecer valores predeterminados",
     "portrait": "Vertical",
@@ -1157,7 +1163,7 @@
       "body": "Texto del cuerpo",
       "headings": "Encabezados",
       "color": "Colores",
-      "layout": "Diseño",
+      "layout": "Maquetación",
       "header": "Encabezado de página",
       "footer": "Pie de página",
       "code": "Bloques de código",
@@ -1165,8 +1171,8 @@
       "blocks": "Imágenes y citas",
       "toc": "Tabla de contenidos",
       "mermaid": "Diagramas",
-      "alerts": "Advertencias",
-      "meta": "Voz meta",
+      "alerts": "Avisos",
+      "meta": "Textos auxiliares",
       "cover": "Portada",
       "customCss": "CSS personalizado"
     },
@@ -1194,14 +1200,14 @@
       "color": "Color del texto",
       "background": "Fondo de página",
       "dropCap": "Capitular en el primer párrafo",
-      "dropCapHelp": "Muestra la primera letra a ~3,4× del tamaño del cuerpo, en la fuente de encabezado.",
+      "dropCapHelp": "Muestra la primera letra a ~3,4× el tamaño del cuerpo, con la fuente de los encabezados.",
       "firstLineIndent": "Sangría de primera línea del párrafo",
       "firstLineIndentHelp": "Sangra la primera línea de cada párrafo excepto el primero de una secuencia (tipografía de novela).",
       "paragraphSpacing": "Espaciado de párrafos (em)",
       "hyphenate": "Separar sílabas automáticamente en el cuerpo",
       "hyphenateHelp": "Divide palabras largas en los saltos de línea. Recomendado para texto justificado.",
       "dropCapEveryChapter": "En cada capítulo",
-      "dropCapEveryChapterHelp": "Pone una letra capital en el primer párrafo después de cada encabezado de primer nivel, no solo en el primer párrafo."
+      "dropCapEveryChapterHelp": "Pone una capitular en el primer párrafo después de cada encabezado de primer nivel, no solo en el primer párrafo."
     },
     "headings": {
       "font": "Fuente",
@@ -1212,16 +1218,16 @@
       "underline": "Subrayado (con color de marca)",
       "letterSpacing": "Espaciado entre letras (em)",
       "lineHeight": "Altura de línea",
-      "spacingScale": "Espacio sobre los títulos",
-      "spacingScaleHelp": "Multiplicador del espacio sobre los títulos. 1,0 = estándar de impresión, 1,5 = holgado.",
-      "scaleOption": "{ratio} (título 1 = {h1}× el texto)",
+      "spacingScale": "Espacio sobre los encabezados",
+      "spacingScaleHelp": "Multiplicador del espacio sobre los encabezados. 1,0 = estándar de impresión, 1,5 = holgado.",
+      "scaleOption": "{ratio} (encabezado 1 = {h1}× el texto)",
       "numbering": "Numeración",
-      "numberingHelp": "Numera los títulos 1 a 4 (1, 1.1, 1.1.1) y sus entradas en el índice. Una sección «Resumen» al principio no se numera; marca cualquier otro título con {code}, por ejemplo «# Referencias {code}».",
+      "numberingHelp": "Numera los encabezados 1 a 4 (1, 1.1, 1.1.1) y sus entradas en la tabla de contenidos. Una sección «Resumen» al principio no se numera; marca cualquier otro encabezado con {code}, por ejemplo «# Referencias {code}».",
       "numberingNone": "Ninguna",
       "numberingDecimal": "1, 1.1, 1.1.1",
       "levels": "Por nivel",
-      "levelsHelp": "Define el tamaño, el grosor, la cursiva o las versalitas de un nivel de título. Lo que no cambies sigue la escala y el grosor de arriba.",
-      "levelTitle": "Título {level}",
+      "levelsHelp": "Define el tamaño, el grosor, la cursiva o las versalitas de un nivel de encabezado. Lo que no cambies sigue la escala y el grosor de arriba.",
+      "levelTitle": "Encabezado {level}",
       "levelSize": "Tamaño (× cuerpo)",
       "levelItalic": "Cursiva",
       "levelSmallCaps": "Versalitas",
@@ -1252,7 +1258,7 @@
     },
     "color": {
       "brand": "Color de marca",
-      "brandHelp": "Se usa para enlaces, acentos, encabezados de tabla (cuando se elige) y subrayados de encabezados.",
+      "brandHelp": "Se usa para enlaces, acentos, cabeceras de tabla (cuando se elige) y subrayados de encabezados.",
       "secondary": "Color secundario",
       "secondaryHelp": "Filetes, divisores, bordes de tabla, pies de figura y guías de la tabla de contenidos."
     },
@@ -1271,8 +1277,8 @@
       "imagePosition": "Posición de la imagen",
       "imageHeight": "Altura de la imagen",
       "uploadImage": "Subir imagen",
-      "ruleHeader": "Filete bajo el encabezado",
-      "ruleFooter": "Filete sobre el pie de página",
+      "ruleHeader": "Línea bajo el encabezado",
+      "ruleFooter": "Línea sobre el pie de página",
       "ruleHelp": "Una línea fina a todo el ancho del texto. El texto se acerca a ella.",
       "sectionNumber": "Número de sección en {token}",
       "sectionNumberHelp": "Muestra «3 Procedimientos» en lugar de «Procedimientos» cuando los encabezados están numerados.",
@@ -1302,18 +1308,18 @@
       "lineNumbers": "Números de línea"
     },
     "tables": {
-      "headerBackground": "Fondo del encabezado",
+      "headerBackground": "Fondo de la cabecera",
       "headerBgBrand": "Color de marca",
       "headerBgMuted": "Tinte sutil",
       "headerBgNone": "Ninguno",
-      "headerTextColor": "Color del texto del encabezado",
-      "headerTextColorHelp": "Elige blanco automáticamente cuando el encabezado tiene el color de marca.",
+      "headerTextColor": "Color del texto de la cabecera",
+      "headerTextColorHelp": "Elige blanco automáticamente cuando la cabecera tiene el color de marca.",
       "headerColorAuto": "Automático",
       "headerColorInherit": "Heredar (color del cuerpo)",
       "borders": "Estilo de borde",
       "bordersAll": "Alrededor de cada celda",
       "bordersHorizontal": "Solo entre filas",
-      "bordersMinimal": "Superior + inferior + debajo del encabezado",
+      "bordersMinimal": "Superior + inferior + debajo de la cabecera",
       "bordersNone": "Sin bordes",
       "zebra": "Colores de fila alternos",
       "zebraHelp": "Franjas sutiles en filas alternas.",
@@ -1329,9 +1335,9 @@
       "imageRadius": "Radio de imagen (px)",
       "imageMaxWidth": "Ancho máximo de imagen (%)",
       "blockquoteStyle": "Estilo de cita en bloque",
-      "hrStyle": "Estilo de regla horizontal",
-      "hrStyleHelp": "Cómo se muestra `---` (regla horizontal de Markdown).",
-      "hrThickness": "Grosor de la regla (px)",
+      "hrStyle": "Estilo de línea horizontal",
+      "hrStyleHelp": "Cómo se muestra `---` (línea horizontal de Markdown).",
+      "hrThickness": "Grosor de la línea (px)",
       "figureLabel": "Numerar las figuras",
       "figureLabelHelp": "Añade «Figura 1:» en el idioma del documento delante de cada pie de imagen.",
       "referenceStyle": "Lista de referencias",
@@ -1339,12 +1345,12 @@
       "referencePlain": "Como otras listas",
       "referenceHanging": "Sangría francesa",
       "referenceBrackets": "Numerada [1], [2]",
-      "captionNumbering": "Números de los pies",
+      "captionNumbering": "Numeración de figuras y tablas",
       "captionNumberingHelp": "Numera figuras y tablas a lo largo del documento o dentro de cada sección de primer nivel (Figura 3.1).",
       "captionNumberingDocument": "En todo el documento (1, 2, 3)",
       "captionNumberingChapter": "Por capítulo (3.1, 3.2)",
-      "captionLabelStyle": "Etiqueta del pie",
-      "captionLabelInline": "En la línea del pie (Tabla 1: Título)",
+      "captionLabelStyle": "Etiqueta de figuras y tablas",
+      "captionLabelInline": "En la misma línea (Tabla 1: Título)",
       "captionLabelStacked": "En su propia línea, en negrita (APA)"
     },
     "blockquote": {
@@ -1370,7 +1376,7 @@
       "themeBase": "Base (con tinte de marca)"
     },
     "alerts": {
-      "help": "Colores para advertencias al estilo de GitHub ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION]).",
+      "help": "Colores de los avisos al estilo de GitHub ([!NOTE], [!TIP], [!IMPORTANT], [!WARNING], [!CAUTION]).",
       "note": "Nota",
       "tip": "Consejo",
       "important": "Importante",
@@ -1378,17 +1384,17 @@
       "caution": "Precaución"
     },
     "meta": {
-      "font": "Fuente meta",
-      "fontHelp": "Se usa para el texto de encabezado / pie de página, pies de figura y notas al pie: la voz «sobre el documento»."
+      "font": "Fuente auxiliar",
+      "fontHelp": "Se usa para el texto del encabezado y el pie de página, los pies de figura y las notas al pie: la voz que habla «sobre el documento»."
     },
     "cover": {
       "enabled": "Mostrar portada",
       "enabledHelp": "Antepone una hoja de título como página 1 (suprime los números de página y el encabezado).",
-      "layout": "Diseño",
+      "layout": "Maquetación",
       "layoutClassic": "Clásico: todo centrado",
-      "layoutEditorial": "Editorial: logotipo arriba, título a ⅓, meta a ⅔",
+      "layoutEditorial": "Editorial: logotipo arriba, título a ⅓, datos a ⅔",
       "layoutBanner": "Banner: logotipo + título en una banda superior con tinte de marca",
-      "layoutMinimal": "Minimalista: solo el título, centrado (logotipo y meta ocultos)",
+      "layoutMinimal": "Minimalista: solo el título, centrado (logotipo y datos ocultos)",
       "align": "Alineación del texto",
       "titleSize": "Tamaño del título",
       "subtitleSize": "Tamaño del subtítulo",
@@ -1405,7 +1411,7 @@
       "authorsHelp": "Cada autor se muestra en su propia línea. Hasta 10.",
       "authorPlaceholder": "Nombre del autor",
       "addAuthor": "Añadir autor",
-      "removeAuthor": "Eliminar autor",
+      "removeAuthor": "Quitar autor",
       "layoutTitleBlock": "Bloque de título en la página 1 (artículo)",
       "titleBlockHelp": "Sin portada aparte: el título, los autores, la fecha y el resumen abren la página 1. Empieza el documento con una sección titulada «Resumen» (o «Abstract») para colocarla en el bloque de título.",
       "rules": "Líneas sobre y bajo el título",
@@ -1413,7 +1419,7 @@
       "smallCaps": "Título en versalitas",
       "affiliationPlaceholder": "Afiliación (departamento, institución, correo; una por línea)",
       "titleWeight": "Grosor del título",
-      "titleWeightInherit": "Igual que los títulos ({weight})",
+      "titleWeightInherit": "Igual que los encabezados ({weight})",
       "dateFormat": "Formato de fecha",
       "dateFormatLocale": "Idioma del documento (2 de noviembre de 2026)",
       "dateFormatUs": "EE. UU. (November 2, 2026)",
@@ -1426,7 +1432,7 @@
       "logoHelp": "PNG, JPEG, WebP o GIF (máx. 10 MB). Se muestra sobre el título en la portada.",
       "uploadLogo": "Subir logotipo",
       "replaceLogo": "Reemplazar logotipo",
-      "clearLogo": "Eliminar",
+      "clearLogo": "Quitar",
       "logoHeight": "Altura del logotipo (px)",
       "logoPreview": "Vista previa del logotipo"
     },
@@ -1454,8 +1460,8 @@
       "deleteFailedTitle": "No se pudo eliminar",
       "saveDialogTitle": "Guardar tema",
       "editDialogTitle": "Editar tema",
-      "saveDialogIntro": "Guarda la configuración actual, incluido el CSS propio, como uno de tus temas. Puedes aplicarlo a cualquiera de tus documentos.",
-      "editDialogIntro": "Cambia el nombre o la descripción. La configuración del tema no cambia.",
+      "saveDialogIntro": "Guarda los ajustes actuales, incluido el CSS personalizado, como uno de tus temas. Puedes aplicarlo a cualquiera de tus documentos.",
+      "editDialogIntro": "Cambia el nombre o la descripción. Los ajustes del tema no cambian.",
       "nameLabel": "Nombre",
       "namePlaceholder": "p. ej. Informe trimestral",
       "nameRequired": "Escribe un nombre.",
@@ -1473,7 +1479,7 @@
       "deleteWarning": "Los documentos que ya lo usan conservan su aspecto. No se puede deshacer.",
       "deleteConfirmButton": "Eliminar tema",
       "deleted": "Tema eliminado",
-      "fallbackDescription": "Títulos en {heading}, texto en {body}"
+      "fallbackDescription": "Encabezados en {heading}, texto en {body}"
     },
     "presets": {
       "title": "Plantillas",
@@ -1484,7 +1490,7 @@
       },
       "modern": {
         "name": "Moderno",
-        "description": "Limpia Inter sans-serif con acento azul. El punto de partida neutro."
+        "description": "Inter, una fuente sin serifa de líneas limpias, con acento azul. El punto de partida neutro."
       },
       "arxiv": {
         "name": "Preprint de arXiv",
@@ -1504,11 +1510,11 @@
       },
       "tech-docs": {
         "name": "Documentación técnica",
-        "description": "Documentación para desarrolladores impresa: texto con serifa y títulos sin serifa, secciones numeradas con el número en el margen, bloques de código claros y enmarcados a todo el ancho, tablas de referencia con filetes finos, avisos discretos, bloque de título con índice en la página 1."
+        "description": "Documentación para desarrolladores impresa: texto con serifa y encabezados sin serifa, secciones numeradas con el número en el margen, bloques de código claros y enmarcados a todo el ancho, tablas de referencia con filetes finos, avisos discretos, bloque de título con tabla de contenidos en la página 1."
       },
       "api-reference": {
         "name": "Referencia de API",
-        "description": "Referencia impresa de una API HTTP: texto sin serifa con identificadores en monoespaciada, método y ruta de cada endpoint en una banda de color (escríbalos como bloque de código http), tablas de parámetros densas, ejemplos JSON compactos, códigos de estado marcados por clase, el recurso actual en el encabezado."
+        "description": "Referencia impresa de una API HTTP: texto sin serifa con identificadores en monoespaciada, método y ruta de cada endpoint en una banda de color (escríbelos como bloque de código http), tablas de parámetros densas, ejemplos JSON compactos, códigos de estado marcados por clase, el recurso actual en el encabezado."
       },
       "design-doc": {
         "name": "Documento de diseño / RFC",
@@ -1516,19 +1522,19 @@
       },
       "business-report": {
         "name": "Informe corporativo",
-        "description": "Informes trimestrales y anuales, actualizaciones para el consejo, entregables para clientes: títulos en Source Serif sobre Inter, un acento azul petróleo profundo, tablas financieras con cifras tabulares y totales destacados, citas resaltadas, pie de página discreto sobre una línea fina."
+        "description": "Informes trimestrales y anuales, actualizaciones para el consejo, entregables para clientes: encabezados en Source Serif sobre Inter, un acento azul petróleo profundo, tablas financieras con cifras tabulares y totales destacados, citas resaltadas, pie de página discreto sobre una línea fina."
       },
       "one-pager": {
-        "name": "Ficha de una página",
-        "description": "Una ficha de producto o proyecto en una sola página A4: bloque de título bajo una barra de acento gruesa, la propuesta como entradilla en negrita, títulos de sección en una columna izquierda, una tabla compacta de datos clave y un recuadro relleno. DM Sans con un único acento naranja."
+        "name": "One-pager",
+        "description": "Una ficha de producto o proyecto en una sola página A4: bloque de título bajo una barra de acento gruesa, la propuesta como entradilla en negrita, etiquetas de sección en una columna izquierda, una tabla compacta de datos clave y un recuadro relleno. DM Sans con un único acento naranja."
       },
       "proposal": {
         "name": "Propuesta comercial",
-        "description": "Propuestas y presupuestos de agencias, consultoras y autónomos: títulos en Lora sobre Work Sans, un acento cálido color óxido, un panel de portada alto, tablas de precios como en una factura con el total en doble línea, secciones numeradas y un bloque de firmas (una fila de tabla con celdas vacías se convierte en una línea para firmar)."
+        "description": "Propuestas y presupuestos de agencias, consultoras y autónomos: encabezados en Lora sobre Work Sans, un acento cálido color óxido, un panel de portada alto, tablas de precios como en una factura con el total en doble línea, secciones numeradas y un bloque de firmas (una fila de tabla con celdas vacías se convierte en una línea para firmar)."
       },
       "memo": {
-        "name": "Memorándum / carta",
-        "description": "Memorandos internos y cartas comerciales de una o dos páginas para imprimir, firmar o adjuntar: retícula de carta suiza con Para / De / Fecha / Asunto y títulos laterales en una columna de margen, texto en Inter, tablas sobrias con líneas finas, espacio para la firma, números de página desde la página 2."
+        "name": "Memorando / carta",
+        "description": "Memorandos internos y cartas comerciales de una o dos páginas para imprimir, firmar o adjuntar: retícula de carta suiza con Para / De / Fecha / Asunto y encabezados laterales en una columna de margen, texto en Inter, tablas sobrias con líneas finas, espacio para la firma, números de página desde la página 2."
       },
       "manuscript": {
         "name": "Libro de ficción",
@@ -1536,7 +1542,7 @@
       },
       "essay": {
         "name": "Ensayo académico (APA)",
-        "description": "El trabajo estudiantil según APA 7: US Letter, Times 12 pt a doble espacio y alineado a la izquierda, sangría de párrafo de 0,5 pulgadas, portada con autor, curso, docente y fecha, número de página arriba a la derecha, títulos en negrita centrados, citas en bloque con sangría y referencias en una página nueva con sangría francesa."
+        "description": "El trabajo estudiantil según APA 7: US Letter, Times 12 pt a doble espacio y alineado a la izquierda, sangría de párrafo de 0,5 pulgadas, portada con autor, curso, docente y fecha, número de página arriba a la derecha, encabezados en negrita centrados, citas en bloque con sangría y referencias en una página nueva con sangría francesa."
       },
       "newsletter": {
         "name": "Boletín",
@@ -1544,11 +1550,11 @@
       },
       "resume": {
         "name": "Currículum",
-        "description": "Una página A4 densa: Inter a 10 pt, títulos pequeños con línea, sin encabezado, pie ni portada."
+        "description": "Una página A4 densa: Inter a 10 pt, encabezados pequeños con línea, sin encabezado de página, pie ni portada."
       },
       "runbook": {
         "name": "Runbook de guardia",
-        "description": "Para la persona de guardia, en pantalla o impreso: sans serif y monoespaciada robustas, secciones numeradas con la sección en el encabezado, pasos numerados en blanco sobre negro, comandos enmarcados y fáciles de copiar, listas de control con casillas reales, tablas con cabecera negra, avisos que se distinguen también en escala de grises."
+        "description": "Para la persona de guardia, en pantalla o impreso: sin serifa y monoespaciada robustas, secciones numeradas con la sección en el encabezado, pasos numerados en blanco sobre negro, comandos enmarcados y fáciles de copiar, listas de control con casillas reales, tablas con cabecera negra, avisos que se distinguen también en escala de grises."
       }
     },
     "customCss": {
@@ -1558,7 +1564,7 @@
       "examplesTitle": "Ejemplos",
       "example": {
         "pageNumber": "Números de página en el pie",
-        "h1": "Títulos principales más grandes",
+        "h1": "Encabezados principales más grandes",
         "blockquote": "Citas sombreadas"
       },
       "insert": "Insertar",
@@ -1578,9 +1584,9 @@
         "svg-data-url": "No se permiten URL data de SVG. Usa PNG, JPEG, GIF o WebP.",
         "other-doc-file": "Esta imagen pertenece a otro documento. Súbela a este documento y usa su dirección.",
         "script-url": "No se permiten URL javascript: ni vbscript:.",
-        "value": "Este valor no se pudo leer de forma segura."
+        "value": "Este valor no se ha podido leer de forma segura."
       },
-      "docsLink": "Cómo escribir CSS propio"
+      "docsLink": "Cómo escribir CSS personalizado"
     },
     "fontWeight": {
       "thin": "Fina",
@@ -1601,7 +1607,7 @@
   },
   "duplicate": {
     "title": "Duplicar documento",
-    "description": "Crea una copia independiente con el mismo contenido, tema y configuración de acceso. Las imágenes también se copian.",
+    "description": "Crea una copia independiente con el mismo contenido, tema y ajustes de acceso. Las imágenes también se copian.",
     "titleLabel": "Título del nuevo documento",
     "titlePlaceholder": "Copia de …",
     "confirm": "Duplicar",
@@ -1612,32 +1618,32 @@
   },
   "move": {
     "title": "Mover documento",
-    "description": "Elige dónde debe alojarse este documento. Los miembros del espacio de trabajo de destino obtendrán acceso según su rol.",
+    "description": "Elige dónde quieres guardar este documento. Los miembros del espacio de trabajo de destino tendrán acceso según su rol.",
     "document": "Documento",
     "personal": "Personal (sin espacio de trabajo)",
-    "noWorkspaces": "No tienes ningún espacio de trabajo donde puedas archivar documentos.",
+    "noWorkspaces": "No tienes ningún espacio de trabajo en el que puedas guardar documentos.",
     "confirm": "Mover",
     "success": "Documento movido",
     "successToPersonal": "«{title}» ahora es un documento personal.",
     "successToWorkspace": "«{title}» ahora está en {workspace}.",
     "failed": "No se pudo mover el documento",
-    "leavesPlan": "Este documento sale de un espacio de trabajo {plan}. Las funciones que falten en el nuevo lugar, como CSS propio o el historial antiguo, quedan en pausa. No se borra nada."
+    "leavesPlan": "Este documento sale de un espacio de trabajo {plan}. Las funciones que falten en el nuevo lugar, como CSS personalizado o el historial antiguo, quedan en pausa. No se borra nada."
   },
   "delete": {
     "title": "Eliminar documento",
-    "warning": "Esto eliminará permanentemente el documento y todo su contenido. Esta acción no se puede deshacer.",
+    "warning": "Se eliminarán de forma permanente el documento y todo su contenido. Esta acción no se puede deshacer.",
     "document": "Documento",
     "confirmPrompt": "Escribe «{title}» para confirmar:",
     "confirm": "Eliminar documento",
     "dangerZone": "Zona de peligro",
-    "dangerZoneDesc": "Eliminar un documento es permanente. Todos los colaboradores perderán el acceso.",
+    "dangerZoneDesc": "La eliminación de un documento es definitiva. Todos los colaboradores perderán el acceso.",
     "deleteButton": "Eliminar este documento",
     "success": "Documento eliminado",
-    "successDesc": "«{title}» ha sido eliminado permanentemente.",
+    "successDesc": "«{title}» se ha eliminado definitivamente.",
     "failed": "Error al eliminar",
     "remoteTitle": "Documento eliminado",
-    "remoteDesc": "Este documento fue eliminado. Descarga una copia de tu texto antes de cerrarlo.",
-    "remoteBanner": "Este documento fue eliminado. Tus cambios ya no se guardan.",
+    "remoteDesc": "Este documento se ha eliminado. Descarga una copia de tu texto antes de cerrarlo.",
+    "remoteBanner": "Este documento se ha eliminado. Tus cambios ya no se guardan.",
     "keepReading": "Seguir leyendo",
     "downloadCopy": "Descargar Markdown"
   },
@@ -1645,7 +1651,7 @@
     "tabs": {
       "documents": "Documentos",
       "knowledge": "Conocimiento",
-      "settings": "Configuración",
+      "settings": "Ajustes",
       "billing": "Facturación",
       "sso": "Inicio de sesión único",
       "audit": "Registro de auditoría",
@@ -1653,13 +1659,13 @@
       "brand": "Kit de marca"
     },
     "settings": {
-      "title": "Configuración del espacio de trabajo",
+      "title": "Ajustes del espacio de trabajo",
       "subtitle": "Valores predeterminados para los nuevos documentos creados en este espacio de trabajo.",
       "defaultTheme": {
         "title": "Tema predeterminado",
         "help": "Se aplica a los nuevos documentos creados aquí. Los documentos existentes no se ven afectados: conservan el tema que tengan.",
         "useGlobal": "Sin predeterminado: usar markoto",
-        "useGlobalHelp": "Los nuevos documentos empiezan con el preajuste de markoto hasta que alguien elija uno diferente.",
+        "useGlobalHelp": "Los nuevos documentos empiezan con el preajuste de markoto hasta que alguien elija otro.",
         "savedTitle": "Tema predeterminado actualizado",
         "appliedToast": "Los nuevos documentos de este espacio de trabajo usarán este tema",
         "clearedToast": "Los nuevos documentos de este espacio de trabajo usarán el preajuste de markoto",
@@ -1671,12 +1677,12 @@
     "sectionTitle": "Mis espacios de trabajo",
     "newWorkspace": "Nuevo espacio de trabajo",
     "createTitle": "Crear un espacio de trabajo",
-    "createDescription": "Los espacios de trabajo son carpetas para tus documentos. Dale un nombre y, si quieres, una breve descripción de para qué es.",
+    "createDescription": "Los espacios de trabajo son carpetas para tus documentos. Dale un nombre y, si quieres, una breve descripción de para qué sirve.",
     "nameLabel": "Nombre",
     "namePlaceholder": "p. ej. Marketing, Investigación, Planificación del T4",
     "descriptionLabel": "Descripción",
     "descriptionOptional": "Descripción (opcional)",
-    "descriptionPlaceholder": "¿Para qué es este espacio de trabajo?",
+    "descriptionPlaceholder": "¿Para qué sirve este espacio de trabajo?",
     "create": "Crear espacio de trabajo",
     "docCount": "sin documentos | {count} documento | {count} documentos",
     "backToHome": "Atrás",
@@ -1685,8 +1691,8 @@
     "editTitle": "Editar espacio de trabajo",
     "delete": "Eliminar espacio de trabajo",
     "deleteTitle": "Eliminar espacio de trabajo",
-    "deleteWarning": "Esto elimina permanentemente el espacio de trabajo y su {count} documento. No se puede deshacer. | Esto elimina permanentemente el espacio de trabajo y sus {count} documentos. No se puede deshacer.",
-    "deleteWarningEmpty": "Esto eliminará permanentemente este espacio de trabajo. Esto no se puede deshacer.",
+    "deleteWarning": "El espacio de trabajo y su {count} documento se eliminarán de forma permanente. No se puede deshacer. | El espacio de trabajo y sus {count} documentos se eliminarán de forma permanente. No se puede deshacer.",
+    "deleteWarningEmpty": "Este espacio de trabajo se eliminará de forma permanente. No se puede deshacer.",
     "deleteConfirmPrompt": "Escribe «{name}» para confirmar:",
     "deleteConfirm": "Eliminar espacio de trabajo",
     "deleteSuccess": "Espacio de trabajo eliminado",
@@ -1707,24 +1713,24 @@
       "title": "Miembros de {name}",
       "manage": "Gestionar",
       "manageTitle": "Gestionar miembros",
-      "adminDescription": "Invita a colaboradores por correo, cambia roles o elimina miembros.",
+      "adminDescription": "Invita a colaboradores por correo, cambia roles o quita miembros.",
       "memberDescription": "Personas que tienen acceso a este espacio de trabajo.",
       "addTitle": "Invitar a un miembro",
       "addHint": "Se unen cuando aceptan, en markoto o desde el correo de invitación.",
       "emailPlaceholder": "Introduce una dirección de correo electrónico",
       "add": "Invitar",
       "addFailed": "No se pudo enviar la invitación",
-      "remove": "Eliminar del espacio de trabajo",
-      "removeFailed": "No se pudo eliminar el miembro",
+      "remove": "Quitar del espacio de trabajo",
+      "removeFailed": "No se pudo quitar al miembro",
       "removeConfirmTitle": "¿Quitar a {name}?",
       "removeConfirmBody": "Esta persona pierde el acceso a este espacio de trabajo y a sus documentos.",
       "removeSsoNote": "Con el inicio de sesión único puede volver a unirse a través de vuestro proveedor de identidad. Quítala también allí.",
       "removeConfirm": "Quitar",
       "roleChangeFailed": "No se pudo cambiar el rol",
       "you": "(tú)",
-      "leave": "Abandonar espacio de trabajo",
-      "leaveFailed": "No se pudo abandonar el espacio de trabajo",
-      "leftToast": "Has abandonado el espacio de trabajo",
+      "leave": "Salir del espacio de trabajo",
+      "leaveFailed": "No se pudo salir del espacio de trabajo",
+      "leftToast": "Has salido del espacio de trabajo",
       "invitedToast": "Invitación enviada",
       "invitedToastDescription": "{email} puede aceptarla en un plazo de 14 días.",
       "pendingTitle": "Invitaciones pendientes",
@@ -1732,14 +1738,14 @@
       "revoke": "Retirar invitación",
       "revokeFailed": "No se pudo retirar la invitación",
       "invitePeople": "Invitar a personas",
-      "guestHint": "Un invitado solo ve los documentos que compartes con él, no ocupa un puesto y usa su propio presupuesto de IA."
+      "guestHint": "Un invitado solo ve los documentos que compartes con él, no ocupa un puesto y usa sus propios puntos de IA."
     },
     "capReachedFree": "{used} de {limit} espacios de trabajo usados. Elimina uno para crear otro.",
     "capReachedShortFree": "Límite de espacios de trabajo alcanzado",
     "invites": {
       "sectionTitle": "Invitaciones",
       "invitedBy": "{name} te ha invitado como {role}",
-      "invitedAs": "Estás invitado como {role}",
+      "invitedAs": "Te han invitado como {role}",
       "accept": "Aceptar",
       "decline": "Rechazar",
       "accepted": "Te has unido a {name}",
@@ -1754,7 +1760,7 @@
         "missingToken": "Este enlace de invitación está incompleto. Ábrelo de nuevo desde el correo.",
         "home": "Ir al panel"
       },
-      "planIncluded": "{name} está en {plan}: dentro, las funciones y el presupuesto de IA del plan también se aplican a ti."
+      "planIncluded": "{name} tiene el plan {plan}: dentro de este espacio de trabajo, las funciones y los puntos de IA del plan también se aplican a ti."
     },
     "actions": "Acciones del espacio de trabajo",
     "billing": {
@@ -1762,16 +1768,16 @@
       "loading": "Cargando la facturación…",
       "loadFailed": "No se pudo cargar la facturación",
       "paymentProblemTitle": "Problema con el pago",
-      "paymentProblemBody": "El último pago falló. Actualiza el método de pago en «Gestionar facturación» para conservar tu plan.",
+      "paymentProblemBody": "El último pago ha fallado. Actualiza el método de pago en «Gestionar facturación» para conservar tu plan.",
       "buyTitle": "Mejorar este espacio de trabajo",
-      "buyBody": "Team y Business se pagan por puesto. Todas las personas del espacio tienen dentro de él las funciones del plan, con un presupuesto mensual de IA compartido.",
+      "buyBody": "Team y Business se pagan por puesto. Todas las personas del espacio de trabajo disfrutan en él de las funciones del plan, con puntos de IA mensuales compartidos.",
       "planLabel": "Plan",
       "seatsLabel": "Puestos",
-      "seatsHint": "Al menos {min} (todas las personas del espacio, invitaciones incluidas)",
+      "seatsHint": "Al menos {min} (todas las personas del espacio de trabajo, invitaciones incluidas)",
       "totalPerMonth": "{total} al mes ({seats} puestos × {price})",
       "totalPerYear": "{total} al año ({seats} puestos × {price})",
       "continueToPayment": "Continuar al pago",
-      "buyFootnote": "Pagas con Stripe. Pasas a ser admin de facturación de este espacio y puedes cambiar los puestos o cancelar en cualquier momento.",
+      "buyFootnote": "Pagas con Stripe. Pasas a ser el administrador de facturación de este espacio de trabajo y puedes cambiar los puestos o cancelar en cualquier momento.",
       "currentPlan": "Plan actual",
       "annual": "anual",
       "monthly": "mensual",
@@ -1780,7 +1786,7 @@
       "manage": "Gestionar facturación",
       "seatCounter": "{used} de {seats} puestos ocupados",
       "updateSeats": "Cambiar puestos",
-      "seatsFootnote": "Los puestos añadidos se cobran de forma proporcional ahora. Los puestos quitados no se reembolsan y conservan su presupuesto de IA hasta que termina el mes. Necesitas al menos un puesto por persona.",
+      "seatsFootnote": "Los puestos añadidos se cobran de forma proporcional ahora. Los puestos quitados no se reembolsan y conservan sus puntos de IA hasta que termina el mes. Necesitas al menos un puesto por persona.",
       "switchToBusiness": "Cambiar a Business",
       "switchToTeam": "Cambiar a Team",
       "switchToAnnual": "Cambiar a facturación anual",
@@ -1791,12 +1797,12 @@
       "storage": "Almacenamiento compartido: {knowledge} para archivos de conocimiento, {images} para imágenes.",
       "memberSpend": "{spent} usados · límite {limit}",
       "noLimitShort": "ninguno",
-      "limitDefault": "Límite por defecto",
-      "limitCustom": "Límite propio",
+      "limitDefault": "Límite predeterminado",
+      "limitCustom": "Límite personalizado",
       "limitNone": "Sin límite",
       "limitSaved": "Límite guardado",
       "limitSaveFailed": "No se pudo guardar el límite",
-      "limitFootnote": "Por defecto, cada miembro puede usar hasta {points} puntos de IA al mes. «Sin límite» se detiene igualmente en el presupuesto del espacio.",
+      "limitFootnote": "De forma predeterminada, cada miembro puede usar hasta {points} puntos de IA al mes. «Sin límite» se detiene igualmente al agotarse el presupuesto del espacio de trabajo.",
       "checkoutFailed": "No se pudo iniciar el pago",
       "planChanged": "Plan cambiado",
       "planChangeFailed": "No se pudo cambiar el plan",
@@ -1807,28 +1813,28 @@
       "checkoutSuccessBody": "El plan se activa en cuanto Stripe lo confirma, normalmente en pocos segundos.",
       "checkoutCancelled": "Pago cancelado",
       "addSeatTitle": "Los {seats} puestos están ocupados",
-      "addSeatBody": "Invitar a {email} añade un puesto al plan de este espacio, cobrado de forma proporcional en la próxima factura.",
+      "addSeatBody": "Al invitar a {email} se añade un puesto al plan de este espacio de trabajo, que se cobra de forma proporcional en el momento.",
       "addSeatConfirm": "Añadir un puesto e invitar",
       "pricePerSeatMonth": "Un puesto cuesta {price} al mes.",
       "pricePerSeatYear": "Un puesto cuesta {price} al año.",
       "errors": {
-        "seatsFull": "Todos los puestos pagados están ocupados. Añade un puesto para invitar a alguien más.",
-        "seatsBelowMembers": "Hay más personas que puestos en este espacio. Quita a alguien o mantén más puestos.",
-        "cancelFailed": "No se pudo cancelar la suscripción del espacio, así que no se eliminó nada. Inténtalo de nuevo.",
-        "subscriptionActive": "Este espacio todavía tiene una suscripción activa. Contacta con soporte para eliminarlo.",
+        "seatsFull": "Todos los puestos de pago están ocupados. Añade un puesto para invitar a alguien más.",
+        "seatsBelowMembers": "En este espacio de trabajo hay más personas que puestos. Quita a alguien o mantén más puestos.",
+        "cancelFailed": "No se pudo cancelar la suscripción del espacio de trabajo, así que no se ha eliminado nada. Inténtalo de nuevo.",
+        "subscriptionActive": "Este espacio de trabajo todavía tiene una suscripción activa. Contacta con soporte para eliminarlo.",
         "seatsBusy": "Hay otro cambio de puestos o invitación en curso. Inténtalo de nuevo en un momento."
       },
       "limitPointsLabel": "Límite en puntos de IA",
       "resume": "Anular la cancelación",
       "resumed": "Cancelación anulada. El plan vuelve a renovarse.",
       "resumeFailed": "No se pudo anular la cancelación",
-      "resumeBillingAdminOnly": "Solo quien paga puede anularla.",
+      "resumeBillingAdminOnly": "Solo el administrador de facturación puede anularla.",
       "endingSeatsHint": "Anula la cancelación para cambiar los puestos."
     },
     "dpa": {
-      "staleTitle": "Anexo de Tratamiento de Datos actualizado: revísalo de nuevo",
+      "staleTitle": "Adenda de tratamiento de datos actualizada: revísala de nuevo",
       "heading": "Aceptación única",
-      "body": "Al crear un espacio de trabajo te conviertes en responsable del tratamiento de los datos personales que tus miembros introduzcan en él, y LatentSpace Labs GmbH pasa a ser tu encargado del tratamiento. Nuestro Anexo de Tratamiento de Datos es el contrato que lo regula."
+      "body": "Al crear un espacio de trabajo te conviertes en responsable del tratamiento de los datos personales que tus miembros introduzcan en él, y LatentSpace Labs GmbH pasa a ser tu encargado del tratamiento. Nuestra Adenda de tratamiento de datos es el contrato que lo regula."
     }
   },
   "knowledge": {
@@ -1836,7 +1842,7 @@
     "description": "Sube PDF, archivos de Word, presentaciones u hojas de cálculo. La IA puede buscar en ellos en cada documento de este espacio de trabajo.",
     "upload": "Subir archivos",
     "capFilesReached": "Este espacio de trabajo ha alcanzado el límite de archivos ({limit}). Elimina un archivo o mejora el plan para añadir más.",
-    "capBytesReached": "Este espacio de trabajo ha alcanzado su límite de almacenamiento ({limit} MB). Elimina un archivo o mejora el plan para añadir más.",
+    "capBytesReached": "Este espacio de trabajo ha alcanzado su límite de almacenamiento ({limit}). Elimina un archivo o mejora el plan para añadir más.",
     "capReachedShort": "En el límite: mejora el plan",
     "empty": "Aún no hay archivos de conocimiento.",
     "emptyDescription": "Sube un PDF o documento de Word para que markoto tenga contexto cuando escribas.",
@@ -1847,16 +1853,16 @@
     "deleteFailed": "No se pudo eliminar el archivo",
     "loadFailed": "No se pudo cargar la base de conocimiento",
     "deleteTitle": "Eliminar de la base de conocimiento",
-    "deleteWarning": "La IA ya no podrá usar este archivo. El texto ya escrito con él se queda.",
+    "deleteWarning": "La IA ya no podrá usar este archivo. El texto que ya se haya escrito con él se conserva.",
     "deleteConfirm": "Eliminar archivo",
     "chunks": "{n} fragmento | {n} fragmentos",
     "status": {
       "processing": "Procesando",
       "ready": "Listo",
-      "failed": "Fallido"
+      "failed": "Error"
     },
     "capFilesReachedFree": "Este espacio de trabajo ha alcanzado su límite de archivos ({limit}). Elimina un archivo para añadir otro.",
-    "capBytesReachedFree": "Este espacio de trabajo ha alcanzado su límite de almacenamiento ({limit} MB). Elimina un archivo para liberar espacio.",
+    "capBytesReachedFree": "Este espacio de trabajo ha alcanzado su límite de almacenamiento ({limit}). Elimina un archivo para liberar espacio.",
     "capReachedShortFree": "Límite alcanzado",
     "uploadStorageFailed": "No se pudo subir el archivo al almacenamiento (estado {status}).",
     "uploadNetworkError": "Error de red durante la subida."
@@ -1871,8 +1877,8 @@
       "workspace": "Documentos"
     },
     "outline": {
-      "emptyTitle": "Aún no hay títulos",
-      "emptyHint": "Empieza una línea con # para un título y con ## para una sección debajo. Tus títulos aparecen aquí mientras escribes."
+      "emptyTitle": "Aún no hay encabezados",
+      "emptyHint": "Empieza una línea con # para un encabezado y con ## para una sección debajo. Tus encabezados aparecen aquí mientras escribes."
     },
     "workspace": {
       "myDocuments": "Mis documentos",
@@ -1906,7 +1912,7 @@
     "originalAlt": "Primera página del documento subido",
     "oursAlt": "Página de ejemplo con el nuevo diseño",
     "noPagePictures": "Los archivos Word se leen a partir de sus estilos, así que no hay imagen de página. Colores encontrados:",
-    "noPreview": "No se pudo crear una vista previa. Aun así puedes guardar el diseño y verlo en un documento.",
+    "noPreview": "No se ha podido crear una vista previa. Aun así, puedes guardar el diseño y verlo en un documento.",
     "fontsTitle": "Fuentes",
     "fontSubstituted": "{from} → {to}",
     "save": "Guardar como mi diseño",
@@ -1917,21 +1923,21 @@
     "errors": {
       "no-vision": "Tu proveedor de IA no puede leer imágenes. Elige un modelo que pueda hacerlo y vuelve a intentarlo.",
       "provider-missing": "No hay ningún proveedor de IA configurado. Añade uno en los ajustes de IA.",
-      "provider-error": "Tu proveedor de IA devolvió un error. Revisa los ajustes de IA y vuelve a intentarlo.",
-      "budget": "Tu presupuesto de IA de este mes se ha agotado.",
+      "provider-error": "Tu proveedor de IA ha devuelto un error. Revisa los ajustes de IA y vuelve a intentarlo.",
+      "budget": "Tus puntos de IA de este mes se han agotado.",
       "unreadable": "No se pudo leer el archivo. Comprueba que sea un documento PDF o Word que se abra con normalidad.",
       "too-large": "El archivo es demasiado grande. Elige un archivo de hasta 20 MB.",
       "format": "Elige un archivo PDF o Word (.docx).",
-      "invalid-design": "La IA no pudo convertir este documento en un diseño. Vuelve a intentarlo o usa otro archivo.",
+      "invalid-design": "La IA no ha podido convertir este documento en un diseño. Vuelve a intentarlo o usa otro archivo.",
       "rate-limited": "Has creado muchos diseños en la última hora. Vuelve a intentarlo más tarde.",
       "busy": "Ya se está creando un diseño. Espera a que termine.",
-      "upload-failed": "La subida no funcionó. Vuelve a intentarlo.",
-      "internal": "Algo salió mal. Vuelve a intentarlo."
+      "upload-failed": "La subida no ha funcionado. Vuelve a intentarlo.",
+      "internal": "Algo ha salido mal. Vuelve a intentarlo."
     },
     "pageAria": "Página {n}",
     "thinking": {
       "uploading": "Recibiendo tu documento…",
-      "reading": "Leyendo las fuentes, los colores y el diseño de tu documento…",
+      "reading": "Leyendo las fuentes, los colores y la maquetación de tu documento…",
       "designing": "Preparando un diseño a partir de tus páginas…",
       "rendering": "Componiendo una página de prueba con el nuevo diseño…",
       "comparing": "Comparando mi diseño con tus páginas, ronda {round} de {max}…"
@@ -1939,7 +1945,7 @@
     "durationNote": "Suele tardar entre dos y cinco minutos. Mantén esta ventana abierta; el resultado aparecerá aquí."
   },
   "error": {
-    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "generic": "Algo ha salido mal. Inténtalo de nuevo.",
     "network": "Error de red. Comprueba tu conexión e inténtalo de nuevo.",
     "unauthorized": "Inicia sesión para continuar.",
     "forbidden": "No tienes permiso para hacer eso.",
@@ -1948,20 +1954,20 @@
     "conflict": "Eso entra en conflicto con el estado actual. Recarga la página e inténtalo de nuevo.",
     "payloadTooLarge": "Es demasiado grande.",
     "rateLimited": "Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.",
-    "serverError": "Algo se rompió de nuestro lado. Ya hemos sido notificados.",
+    "serverError": "Algo ha fallado por nuestra parte. Ya nos ha llegado el aviso.",
     "documentCreateFailed": "No se pudo crear el documento",
-    "documentCreateFailedDescription": "El servidor rechazó la solicitud.",
+    "documentCreateFailedDescription": "El servidor ha rechazado la solicitud.",
     "pdfExportFailedTitle": "Error al exportar el PDF",
     "pdfExportFailedDescription": "Error desconocido",
-    "shareAccessModeFailed": "No se pudo actualizar la configuración de uso compartido",
+    "shareAccessModeFailed": "No se pudieron actualizar los ajustes de uso compartido",
     "sharePasswordFailed": "No se pudo establecer la contraseña del documento",
     "activityLoadFailed": "No se pudo cargar la actividad",
     "retry": "Reintentar",
     "page": {
       "notFoundTitle": "Página no encontrada",
       "notFoundMessage": "Esta página no existe o se ha movido. Revisa la dirección o vuelve al inicio.",
-      "genericTitle": "Algo salió mal",
-      "genericMessage": "Se produjo un error inesperado por nuestra parte. Inténtalo de nuevo en un momento.",
+      "genericTitle": "Algo ha salido mal",
+      "genericMessage": "Se ha producido un error inesperado por nuestra parte. Inténtalo de nuevo en un momento.",
       "backHome": "Volver al inicio"
     }
   },
@@ -1975,19 +1981,19 @@
       "underageNotice": "Lo sentimos, markoto solo está disponible para personas de 16 años o más. No almacenamos ningún dato sobre ti."
     },
     "policyAcceptance": {
-      "newVersionTitle": "Nuestros términos de privacidad han cambiado",
+      "newVersionTitle": "Nuestras condiciones de privacidad han cambiado",
       "newVersionBody": "Hemos actualizado {document}. Revisa y acepta la nueva versión para seguir usando markoto.",
       "review": "Revisar cambios",
       "accept": "He leído y acepto",
       "documents": {
-        "privacy": "la Política de Privacidad",
-        "tos": "los Términos del Servicio",
-        "dpa": "el Anexo de Tratamiento de Datos"
+        "privacy": "la Política de privacidad",
+        "tos": "las Condiciones de servicio",
+        "dpa": "la Adenda de tratamiento de datos"
       },
       "documentNames": {
         "privacy": "Política de privacidad",
-        "tos": "Términos del servicio",
-        "dpa": "Acuerdo de tratamiento de datos"
+        "tos": "Condiciones de servicio",
+        "dpa": "Adenda de tratamiento de datos"
       }
     },
     "delete": {
@@ -1996,28 +2002,28 @@
       "confirmTypeIn": "Escribe {phrase} para confirmar",
       "confirmCta": "Programar eliminación",
       "confirmCancel": "Cancelar",
-      "graceBannerTitle": "Cuenta programada para eliminación",
-      "graceBannerBody": "Tu cuenta se eliminará permanentemente el {date}. Puedes cancelarlo en cualquier momento antes de esa fecha.",
+      "graceBannerTitle": "Eliminación de la cuenta programada",
+      "graceBannerBody": "Tu cuenta se eliminará definitivamente el {date}. Puedes cancelarlo en cualquier momento antes de esa fecha.",
       "graceBannerCancel": "Cancelar eliminación",
-      "emailConfirmSubject": "Tu cuenta de markoto está programada para eliminación",
-      "emailExecutedSubject": "Tu cuenta de markoto ha sido eliminada",
+      "emailConfirmSubject": "Se ha programado la eliminación de tu cuenta de markoto",
+      "emailExecutedSubject": "Tu cuenta de markoto se ha eliminado",
       "consequences": {
         "title": "Esto es exactamente lo que pasará",
         "intro": "Esto es lo que pasa al terminar los 30 días.",
         "deleted": {
-          "heading": "Eliminado permanentemente",
-          "ownedDocs": "Ningún documento tuyo. | {count} documento tuyo. Las personas con quienes lo compartiste pierden el acceso. | {count} documentos tuyos. Las personas con quienes los compartiste pierden el acceso.",
+          "heading": "Se elimina definitivamente",
+          "ownedDocs": "Ningún documento tuyo. | {count} documento tuyo. Las personas con las que lo has compartido pierden el acceso. | {count} documentos tuyos. Las personas con las que los has compartido pierden el acceso.",
           "themes": "Tus temas guardados y preferencias personales.",
-          "ai": "Tus sesiones de IA, historial de consultas y contadores de uso.",
+          "ai": "Tus sesiones de IA, historial de prompts y contadores de uso.",
           "exports": "{count} exportación de datos anterior y su archivo ZIP. | {count} exportaciones de datos anteriores y sus archivos ZIP.",
-          "stripe": "Tu registro de cliente de Stripe (Stripe conserva las facturas subyacentes durante el período que exige la ley fiscal)."
+          "stripe": "Tu registro de cliente de Stripe (Stripe conserva las facturas subyacentes durante el periodo que exige la normativa fiscal)."
         },
         "anonymised": {
           "heading": "Se conserva en la plataforma con tu nombre eliminado",
           "comments": "{count} comentario en documentos ajenos. El texto se queda, tu nombre pasa a «[usuario eliminado]». | {count} comentarios en documentos ajenos. El texto se queda, tu nombre pasa a «[usuario eliminado]».",
           "activity": "{count} entrada de actividad en documentos ajenos, mostrada como «Anónimo». | {count} entradas de actividad en documentos ajenos, mostradas como «Anónimo».",
           "audit": "{count} entrada en nuestro registro interno de seguridad; se elimina tu identificador. | {count} entradas en nuestro registro interno de seguridad; se elimina tu identificador.",
-          "consent": "{count} decisión de consentimiento, anonimizada pero conservada como prueba legal según el artículo 7(1) del RGPD. | {count} decisiones de consentimiento, anonimizadas pero conservadas como prueba legal según el artículo 7(1) del RGPD."
+          "consent": "{count} decisión de consentimiento, anonimizada pero conservada como prueba legal según el artículo 7.1 del RGPD. | {count} decisiones de consentimiento, anonimizadas pero conservadas como prueba legal según el artículo 7.1 del RGPD."
         },
         "workspaces": {
           "heading": "Espacios de trabajo",
@@ -2035,7 +2041,7 @@
             "rowAlreadyAdmin": "{name}: {newAdminName} sigue como administrador y toma el relevo"
           },
           "removeMember": {
-            "title": "Simplemente serás eliminado",
+            "title": "Solo dejarás de ser miembro",
             "body": "Los espacios de trabajo donde eres editor o lector continúan sin ti.",
             "row": "{name}: actualmente {currentRole}"
           }
@@ -2044,11 +2050,11 @@
           "heading": "Pasos que quizá quieras dar primero",
           "exportFirst": "Si quieres una copia, descarga antes tus datos como ZIP.",
           "transferDocs": "Para cualquier documento que quieras que un colaborador conserve, muévelo a un espacio de trabajo que le pertenezca o pídele que lo duplique.",
-          "inviteWorkspaceMember": "Para cualquier espacio de trabajo que quieras preservar, invita al menos a un colaborador con rol de administrador antes de eliminar.",
-          "downloadKnowledge": "Para los archivos de la base de conocimiento que quieras conservar, descárgalos fuera de markoto primero."
+          "inviteWorkspaceMember": "Para cualquier espacio de trabajo que quieras conservar, invita antes al menos a un colaborador con rol de administrador.",
+          "downloadKnowledge": "Si quieres conservar archivos de la base de conocimiento, descárgalos antes."
         },
-        "timing": "Tus datos desaparecen en aproximadamente una hora tras los 30 días.",
-        "noRecovery": "Una vez que se ejecuta la cascada, tu cuenta y contenido desaparecen permanentemente: no hay forma de recuperarlos.",
+        "timing": "Tus datos desaparecen aproximadamente una hora después de que terminen los 30 días.",
+        "noRecovery": "Una vez ejecutada la eliminación en cascada, tu cuenta y tu contenido desaparecen para siempre: no hay forma de recuperarlos.",
         "loading": "Leyendo tu cuenta…"
       },
       "cancelledToast": "Eliminación cancelada. Tu cuenta sigue igual.",
@@ -2060,7 +2066,7 @@
     },
     "abuse": {
       "title": "Denunciar contenido ilegal",
-      "intro": "Si crees que un documento en markoto contiene contenido ilegal, dínoslo. Acusamos recibo de cada denuncia y actuamos sobre las que cumplen nuestra política.",
+      "intro": "Si crees que un documento de markoto incluye contenido ilegal, dínoslo. Acusamos recibo de todas las denuncias y actuamos ante las que se ajustan a nuestra política.",
       "docIdLabel": "URL o ID del documento (opcional)",
       "categoryLabel": "¿Qué estás denunciando?",
       "category": {
@@ -2072,19 +2078,19 @@
         "other": "Otra cosa"
       },
       "bodyLabel": "¿Qué debemos saber?",
-      "bodyPlaceholder": "Describe lo que viste y por qué debería eliminarse.",
+      "bodyPlaceholder": "Describe lo que has visto y por qué debería eliminarse.",
       "emailLabel": "Correo electrónico",
       "submit": "Enviar denuncia",
-      "submittedTitle": "Gracias, se recibió tu denuncia",
-      "submittedBody": "Acusamos recibo de cada denuncia. Si proporcionaste un correo electrónico, te informaremos de lo que decidimos.",
+      "submittedTitle": "Gracias, hemos recibido tu denuncia",
+      "submittedBody": "Acusamos recibo de todas las denuncias. Si has indicado un correo electrónico, te comunicaremos nuestra decisión.",
       "reportThisDoc": "Denunciar este documento",
       "policyHint": "Lee la {policy} para saber contra qué actuamos y cómo decidimos.",
-      "policyLink": "política sobre abusos y contenido ilícito",
+      "policyLink": "política sobre abusos y contenido ilegal",
       "urlLabel": "Dirección (URL) del contenido",
       "urlHelp": "El enlace completo al documento, por ejemplo https://markoto.app/d/…",
-      "bodyHelp": "Explica por qué el contenido es ilícito o incumple nuestras normas. Sé concreto: qué parte y qué problema tiene.",
+      "bodyHelp": "Explica por qué el contenido es ilegal o incumple nuestras normas. Sé concreto: qué parte y qué problema tiene.",
       "contactLegend": "Tu nombre y tu correo electrónico",
-      "contactHelp": "Los necesitamos para confirmarte que recibimos la denuncia y comunicarte nuestra decisión.",
+      "contactHelp": "Los necesitamos para confirmarte que hemos recibido la denuncia y comunicarte nuestra decisión.",
       "contactOptionalCsam": "Opcional en denuncias de material de abuso sexual infantil. Sin correo electrónico no podremos comunicarte nuestra decisión.",
       "nameLabel": "Nombre",
       "goodFaith": "Confirmo de buena fe que la información de esta denuncia es exacta y completa.",
@@ -2104,8 +2110,8 @@
     },
     "footer": {
       "privacy": "Privacidad",
-      "terms": "Términos",
-      "dpa": "Anexo de Tratamiento de Datos",
+      "terms": "Condiciones",
+      "dpa": "Adenda de tratamiento de datos",
       "subProcessors": "Subencargados",
       "abuse": "Denunciar abuso",
       "imprint": "Aviso legal",
@@ -2118,12 +2124,12 @@
       "paidTerms": "Condiciones de los planes de pago"
     },
     "documentPage": {
-      "translationNoticeTitle": "Traducción proporcionada por comodidad",
-      "translationNoticeBody": "Esta página es una traducción de la versión inglesa autorizada. Si los textos difieren, prevalece la versión inglesa.",
-      "viewAuthoritative": "Ver en inglés (autorizado)",
+      "translationNoticeTitle": "Traducción a título informativo",
+      "translationNoticeBody": "Esta página es una traducción de la versión original en inglés, que es la que tiene validez. Si los textos difieren, prevalece la versión en inglés.",
+      "viewAuthoritative": "Ver en inglés (versión válida)",
       "lastUpdated": "Última actualización: {date}",
       "version": "Versión {version}",
-      "missingLocale": "Aún no hemos traducido esta página a tu idioma. Mostrando la versión inglesa autorizada.",
+      "missingLocale": "Aún no hemos traducido esta página a tu idioma. Se muestra la versión original en inglés.",
       "notFoundTitle": "Documento no encontrado",
       "notFoundBody": "El documento legal en {path} no existe."
     },
@@ -2131,7 +2137,7 @@
       "title": "Te damos la bienvenida a markoto",
       "intro": "Dos cosas antes de empezar. Solo te lo volvemos a pedir si cambia un documento.",
       "documentsTitle": "Documentos que debes aceptar",
-      "documentsIntro": "Cada uno se abre en una pestaña nueva. Registramos qué versión aceptaste.",
+      "documentsIntro": "Cada uno se abre en una pestaña nueva. Registramos qué versión has aceptado.",
       "acceptDocument": "He leído y acepto {document}",
       "continue": "Continuar a markoto",
       "welcomeToast": "Te damos la bienvenida a markoto",
@@ -2139,7 +2145,7 @@
       "failedTitle": "No se pudo registrar tu aceptación"
     },
     "subProcessors": {
-      "intro": "Los terceros a los que markoto encarga tratar datos personales en nuestro nombre, con la ubicación, el mecanismo de transferencia y los enlaces públicos de cada uno. Información exigida por el artículo 13(1)(e) del RGPD. Avisamos a los clientes propietarios de espacios de trabajo con al menos 30 días de antelación de cualquier nuevo encargado del tratamiento.",
+      "intro": "Los terceros a los que markoto encarga tratar datos personales en nuestro nombre, con la ubicación, el mecanismo de transferencia y los enlaces públicos de cada uno. Información exigida por el artículo 13.1.e) del RGPD. Avisamos a los clientes propietarios de espacios de trabajo con al menos 30 días de antelación de cualquier nuevo subencargado.",
       "dpfCertified": "Certificado en el Marco de Privacidad de Datos UE-EE. UU.",
       "dpf": "DPF",
       "transfer": "Transferencia",
@@ -2158,10 +2164,10 @@
       }
     },
     "seoDescription": {
-      "privacy": "Cómo trata markoto los datos personales: qué se trata, por qué, durante cuánto tiempo, con qué encargados y tus derechos según el RGPD y la ley suiza.",
+      "privacy": "Cómo trata markoto los datos personales: qué se trata, por qué, durante cuánto tiempo, con qué subencargados y tus derechos según el RGPD y la ley suiza.",
       "terms": "Las condiciones de uso de markoto: cuentas, documentos sin cuenta, uso aceptable, funciones de IA, responsabilidad y cómo cambian las condiciones.",
-      "paid-terms": "Las condiciones de los planes Pro, Team y Business y de los créditos de IA: plazas, renovación y cancelación, créditos, reembolsos y desistimiento.",
-      "dpa": "El acuerdo de tratamiento de datos para propietarios de espacios de trabajo: markoto trata su contenido por encargo según el artículo 28 del RGPD.",
+      "paid-terms": "Las condiciones de los planes Pro, Team y Business y de los puntos de IA adicionales: puestos, renovación y cancelación, paquetes, reembolsos y desistimiento.",
+      "dpa": "La adenda de tratamiento de datos para propietarios de espacios de trabajo: markoto trata su contenido por encargo según el artículo 28 del RGPD.",
       "abuse-policy": "Qué no está permitido en markoto, cómo denunciar contenido ilegal o abusos y cómo se tramitan y resuelven las denuncias.",
       "imprint": "Aviso legal de markoto: la empresa que lo gestiona, su dirección y cómo contactar con ella.",
       "sub-processors": "Todas las empresas que tratan datos para markoto: qué hacen, dónde se guardan los datos y cómo se cubren las transferencias."
@@ -2187,9 +2193,9 @@
         "manage": "Gestionar facturación",
         "portalFailed": "No se pudo abrir la facturación",
         "paymentOverdueTitle": "Pago pendiente",
-        "paymentOverdueBody": "El último pago de Pro falló y se volverá a intentar. Actualiza el método de pago en «Gestionar facturación» para conservar tu plan.",
+        "paymentOverdueBody": "El último pago de Pro ha fallado y se volverá a intentar. Actualiza el método de pago en «Gestionar facturación» para conservar tu plan.",
         "coveringTitle": "Espacios de trabajo que te cubren",
-        "coveringHint": "En estos espacios se aplican su plan y el presupuesto de IA compartido. En el resto, tu propio plan.",
+        "coveringHint": "En estos espacios de trabajo se aplican su plan y sus puntos de IA compartidos. En el resto, tu propio plan.",
         "pricePerMonth": "{price} al mes",
         "pricePerYear": "{price} al año"
       },
@@ -2198,7 +2204,7 @@
         "exportTitle": "Descarga una copia de tus datos",
         "exportDescription": "Un ZIP con todo lo que tenemos sobre ti: perfil, tus documentos en Markdown, comentarios, facturación, uso de IA y registros de consentimiento. Listo en aproximadamente un minuto; el enlace funciona 7 días.",
         "exportButton": "Solicitar exportación",
-        "exportInProgress": "Exportación en curso: esta página se actualiza cuando esté lista.",
+        "exportInProgress": "Exportación en curso: esta página se actualizará cuando esté lista.",
         "exportHistoryHeading": "Exportaciones recientes",
         "exportHistoryEmpty": "No hay exportaciones anteriores.",
         "exportExpiresAt": "Disponible hasta el {date}",
@@ -2209,26 +2215,26 @@
         "exportAvailableUntil": "disponible hasta",
         "exportStatus_queued": "En cola",
         "exportStatus_running": "En curso",
-        "exportStatus_ready": "Listo",
-        "exportStatus_expired": "Caducado",
+        "exportStatus_ready": "Lista",
+        "exportStatus_expired": "Caducada",
         "exportStatus_failed": "Error"
       },
       "delete": {
         "heading": "Eliminar tu cuenta",
         "description": "Tus datos se conservan 30 días y luego se eliminan para siempre. Antes de confirmar ves exactamente qué se verá afectado.",
         "button": "Solicitar eliminación de la cuenta",
-        "scheduled": "Programada para eliminación el {date}",
+        "scheduled": "Se eliminará el {date}",
         "cancel": "Cancelar eliminación",
         "cancelFailed": "No se pudo cancelar la eliminación"
       },
       "legal": {
         "heading": "Legal",
-        "subheading": "Las versiones que aceptaste. Te lo volvemos a pedir si cambia un documento.",
+        "subheading": "Las versiones que has aceptado. Te lo volvemos a pedir si cambia un documento.",
         "notAccepted": "No aceptado",
         "accepted": "Versión {version}, aceptada el {date}",
         "acceptedVersion": "Versión {version}",
         "needsReacceptance": "requiere nueva aceptación (actual v{version})",
-        "dpaNotApplicable": "Requerido cuando creas un espacio de trabajo",
+        "dpaNotApplicable": "Necesaria al crear un espacio de trabajo",
         "cookieNote": "Solo cookies esenciales: inicio de sesión, idioma y una clave para eliminar documentos creados sin cuenta. Sin analítica, seguimiento ni publicidad. La política de privacidad enumera cada una.",
         "cookieNoteWithStats": "Solo cookies esenciales: inicio de sesión, idioma y una clave para eliminar documentos creados sin cuenta. Las visitas a nuestras páginas públicas se cuentan con nuestra propia herramienta de estadísticas, sin cookies y sin guardar nada en tu dispositivo. Sin seguimiento entre sitios ni publicidad. La política de privacidad enumera cada cookie y explica las estadísticas."
       },
@@ -2259,9 +2265,9 @@
       "createdBody": "Copia el token ahora. Solo se muestra una vez; si lo pierdes, crea uno nuevo.",
       "copy": "Copiar",
       "generateTitle": "Generar token",
-      "namePlaceholder": "p. ej., Claude Desktop en el portátil",
+      "namePlaceholder": "p. ej. Claude Desktop en el portátil",
       "generate": "Generar",
-      "scopesNote": "Los tokens conceden el mismo acceso que tu cuenta, limitado a lectura, escritura, base de conocimiento y obtención de contenido web.",
+      "scopesNote": "Los tokens conceden el mismo acceso que tu cuenta, limitado a lectura, escritura, base de conocimiento y lectura de páginas web.",
       "activeTitle": "Tokens activos",
       "empty": "Aún no hay tokens.",
       "createdLastUsed": "creado {created} · último uso {lastUsed}",
@@ -2277,11 +2283,11 @@
       "consentPlan": "Acepto las {terms} y pido que mi plan empiece de inmediato. Si desisto en un plazo de 14 días como consumidor de la UE, pago el tiempo utilizado.",
       "consentTopup": "Acepto las {terms} y pido los puntos de IA de inmediato. Mi derecho de desistimiento termina en cuanto los uso.",
       "link": "Condiciones de los planes de pago",
-      "required": "Acepte las Condiciones de los planes de pago para continuar."
+      "required": "Acepta las Condiciones de los planes de pago para continuar."
     },
     "planUpdated": {
       "title": "Plan actualizado",
-      "description": "Ahora estás en el plan {plan}. Tu nuevo presupuesto de IA está disponible de inmediato."
+      "description": "Ahora tienes el plan {plan}. Tus nuevos puntos de IA están disponibles de inmediato."
     },
     "completePayment": "Completar el pago",
     "soldThroughLink": {
@@ -2296,7 +2302,7 @@
       "customCssPaused": "El CSS personalizado de este documento está en pausa: su plan no incluye CSS personalizado. El CSS se conserva y vuelve a aplicarse cuando el plan lo incluya.",
       "mcpWrite": "Tu plan incluye acceso de solo lectura para clientes de IA mediante MCP. Editar, renderizar y las herramientas web requieren un plan que las incluya.",
       "aiImage": "La generación de imágenes con la IA de markoto no está incluida en este plan.",
-      "aiVoice": "La entrada por voz con la IA de markoto no está incluida en este plan.",
+      "aiVoice": "La entrada de voz con la IA de markoto no está incluida en este plan.",
       "aiStrongModel": "El modelo de IA potente no está incluido en este plan.",
       "sso": "El inicio de sesión único no está incluido en el plan de este espacio de trabajo.",
       "auditLog": "El registro de auditoría no está incluido en el plan de este espacio de trabajo.",
@@ -2310,12 +2316,12 @@
       "savedThemes": "Has alcanzado el límite de temas guardados de tu plan. Elimina uno para guardar uno nuevo.",
       "importMaxBytes": "Este archivo supera el tamaño que tu plan permite para importaciones.",
       "aiJobUnitsPerJob": "Esta tarea es mayor de lo que permite tu plan. Elige menos secciones.",
-      "aiJobsPerDay": "Has usado las tareas de IA de hoy incluidas en tu plan. Inténtalo de nuevo mañana.",
+      "aiJobsPerDay": "Has alcanzado el límite de tareas de IA de tu plan en las últimas 24 horas. Inténtalo de nuevo más tarde.",
       "historyEntry": "Este cambio es más antiguo que el historial incluido en el plan de este documento.",
-      "mcpToolCallsPerDay": "Has usado las llamadas a herramientas MCP de hoy incluidas en tu plan. Inténtalo de nuevo mañana.",
+      "mcpToolCallsPerDay": "Has alcanzado el límite de llamadas a herramientas MCP de tu plan en las últimas 24 horas. Inténtalo de nuevo más tarde.",
       "importFilesPerJob": "Esta importación tiene más archivos de los que tu plan permite en una sola importación.",
       "importBytesPerJob": "Esta importación es mayor de lo que tu plan permite en una sola importación.",
-      "importJobsPerDay": "Has usado las importaciones de hoy incluidas en tu plan. Inténtalo de nuevo mañana."
+      "importJobsPerDay": "Has alcanzado el límite de importaciones de tu plan en las últimas 24 horas. Inténtalo de nuevo más tarde."
     },
     "notice": {
       "historyHidden": "La actividad de hace más de {days} días está oculta con el plan de este documento. Se conserva y vuelve a mostrarse cuando el plan incluya más historial."
@@ -2359,10 +2365,10 @@
     "loading": "Cargando tus ajustes de IA…",
     "intro": "Conecta tu propio proveedor compatible con OpenAI para cada función. Tu proveedor te factura. La clave se guarda cifrada y nunca vuelve a mostrarse.",
     "privacyNote": "Para estas funciones, tus prompts, el contexto relevante del documento y tus grabaciones se envían al proveedor que elijas, bajo tu propio acuerdo con ese proveedor.",
-    "platformNote": "La búsqueda en la base de conocimiento, la búsqueda web y la descarga de páginas siempre usan los proveedores propios de markoto.",
+    "platformNote": "La búsqueda en la base de conocimiento, la búsqueda web y la lectura de páginas web siempre usan los proveedores propios de markoto.",
     "allowedProvidersNote": "Proveedores permitidos en esta instancia: {list}",
     "privateAllowedNote": "Esta instancia también acepta proveedores de tu red privada, como Ollama.",
-    "pointsOwnKeyHint": "Las llamadas con tu propia clave las factura tu proveedor y no consumen puntos de IA.",
+    "pointsOwnKeyHint": "El chat y las ediciones con tu propia clave los factura tu proveedor y no consumen puntos de IA. La búsqueda web, la lectura de páginas web y la búsqueda en el conocimiento siguen usando los proveedores de markoto, dentro de los límites de tu plan.",
     "capability": {
       "chat": {
         "title": "Asistente de escritura",
@@ -2374,7 +2380,7 @@
       },
       "transcription": {
         "title": "Transcripción de voz",
-        "description": "Opcional. Activa la entrada por voz. Una clave de Mistral también activa el dictado en directo."
+        "description": "Opcional. Activa la entrada de voz. Una clave de Mistral también activa el dictado en directo."
       }
     },
     "status": {
@@ -2384,7 +2390,7 @@
       "never": "Aún sin verificar",
       "lastVerified": "Última verificación: {date}",
       "keyEnding": "termina en {last4}",
-      "noToolSupport": "Este modelo no llamó a la herramienta de prueba, así que el asistente de escritura podría no funcionar. Elige un modelo con llamadas a herramientas.",
+      "noToolSupport": "Este modelo no ha llamado a la herramienta de prueba, así que el asistente de escritura podría no funcionar con él. Elige un modelo con llamadas a herramientas.",
       "liveDictation": "El dictado en directo está disponible.",
       "locked": "No está en tu plan; tu propia clave funciona"
     },
@@ -2417,12 +2423,12 @@
     },
     "verify": {
       "ok": "Conectado. Todo funciona.",
-      "authFailed": "El proveedor rechazó la clave de API.",
+      "authFailed": "El proveedor ha rechazado la clave de API.",
       "modelNotFound": "El proveedor no conoce este identificador de modelo.",
-      "noToolSupport": "Conectado, pero el modelo no llamó a la herramienta de prueba. El asistente de escritura necesita llamadas a herramientas.",
+      "noToolSupport": "Conectado, pero el modelo no ha llamado a la herramienta de prueba. El asistente de escritura necesita llamadas a herramientas.",
       "urlRefused": "Esta URL no está permitida.",
       "unreachable": "No se pudo contactar con el proveedor.",
-      "unexpectedResponse": "El proveedor devolvió una respuesta inesperada."
+      "unexpectedResponse": "El proveedor ha devuelto una respuesta inesperada."
     },
     "urlRefused": {
       "invalid": "Introduce una URL completa, por ejemplo https://api.mistral.ai/v1.",
@@ -2432,19 +2438,19 @@
       "notAllowlisted": "Este proveedor no está permitido en esta instancia. Elige uno de la lista.",
       "httpsRequired": "Usa https. El http sin cifrar solo se permite para proveedores de red privada en instancias autoalojadas.",
       "privateAddress": "Esta URL apunta a una dirección privada, de bucle local o de metadatos, lo que no está permitido.",
-      "unresolvable": "No se encontró este nombre de host."
+      "unresolvable": "No se ha encontrado este nombre de host."
     },
     "errors": {
       "loadFailed": "No se pudieron cargar tus ajustes de IA."
     },
     "missing": {
-      "chat": "No hay ningún proveedor de IA configurado. Añade tu clave de API en los ajustes para usar el asistente.",
-      "image": "No hay ningún proveedor de imágenes configurado. Añade uno en los ajustes.",
-      "transcription": "No hay ningún proveedor de transcripción configurado. Añade uno en los ajustes.",
+      "chat": "No hay ningún proveedor de IA configurado. Añade tu clave de API en Ajustes para usar el asistente de IA.",
+      "image": "No hay ningún proveedor de imágenes configurado. Añade uno en Ajustes.",
+      "transcription": "No hay ningún proveedor de transcripción configurado. Añade uno en Ajustes.",
       "cta": "Abrir ajustes de IA"
     },
     "cta": {
-      "promptBar": "Añade tu clave de API en los ajustes para usar el asistente de IA",
+      "promptBar": "Añade tu clave de API en Ajustes para usar el asistente de IA",
       "openSettings": "Abrir ajustes del proveedor de IA"
     },
     "ownProviderBadge": "Tu propio proveedor de IA",
@@ -2453,9 +2459,9 @@
       "title": "Modelo de IA",
       "description": "Qué modelo de esta instancia usa la IA para ti. Tu propia clave de chat, si añades una, siempre tiene prioridad.",
       "fast": "Rápido",
-      "fastHint": "Respuestas y cambios rápidos. Usa menos de tu presupuesto de IA.",
+      "fastHint": "Respuestas y cambios rápidos. Usa menos puntos de IA.",
       "strong": "Potente",
-      "strongHint": "Mejor para textos largos y cuidados y cambios difíciles. Usa más de tu presupuesto de IA.",
+      "strongHint": "Mejor para textos largos y cuidados y cambios difíciles. Usa más puntos de IA.",
       "locked": "El modelo potente forma parte de los planes de pago.",
       "saveFailed": "No se pudo guardar el modelo"
     }
@@ -2502,7 +2508,7 @@
       },
       "history": {
         "label": "Historial",
-        "title": "Cada cambio, con su diff.",
+        "title": "Cada cambio, con sus diferencias.",
         "body": "Mira quién cambió qué, tanto personas como la IA, y restaura una versión anterior con un clic."
       },
       "share": {
@@ -2513,7 +2519,7 @@
       "yours": {
         "label": "Autoalojamiento",
         "title": "Código fuente disponible y autoalojable.",
-        "body": "Instálalo en tu propio servidor con un solo script o usa markoto.app, alojado en la UE. Con tu propia clave de IA."
+        "body": "Instálalo en tu propio servidor con un solo script o usa markoto.app, alojado en la UE. Usa tu propia clave de IA."
       }
     },
     "chips": {
@@ -2531,12 +2537,12 @@
       "hero": "El editor de markoto con un informe trimestral: Markdown a la izquierda y todas sus páginas maquetadas una junto a otra a la derecha.",
       "write": "El resumen ejecutivo de un informe trimestral se escribe en Markdown mientras su página se maqueta en directo; luego la vista previa se aleja y muestra el informe completo.",
       "rich": "En el panel de temas se añaden un encabezado y un pie de página con la fecha y los números de página, que aparecen en cada página.",
-      "themes": "Otro estilo predefinido rediseña el informe; después, un nuevo color de acento, una nueva fuente para los títulos y una portada diseñada.",
+      "themes": "Otro preajuste cambia el aspecto del informe; después, un nuevo color de acento, una nueva fuente para los encabezados y una portada diseñada.",
       "collab": "Tres personas en un mismo informe: dos compañeras escriben en secciones distintas, el autor comenta y menciona a una de ellas, que responde.",
-      "ai": "A partir de solo el título, la IA escribe en el informe un resumen ejecutivo con una tabla de cifras clave.",
+      "ai": "Solo con el título, la IA escribe en el informe un resumen ejecutivo con una tabla de cifras clave.",
       "knowledge": "Se sube un memorando al panel de conocimiento y se procesa; después la IA responde a partir de él citando sus cifras.",
-      "history": "El registro de actividad con cambios de varias personas y de la IA; un cambio abierto como comparación y luego restaurado.",
-      "share": "El diálogo de compartir con el enlace del documento, su código QR y quién puede abrirlo.",
+      "history": "El registro de actividad con cambios de varias personas y de la IA; un cambio abierto para ver sus diferencias y luego restaurado.",
+      "share": "El cuadro de compartir con el enlace del documento, su código QR y quién puede abrirlo.",
       "sharePdf": "Páginas del PDF exportado en abanico: la portada, el resumen y una página con un gráfico.",
       "yours": "Ajustes del proveedor de IA: el asistente de escritura conectado al proveedor propio del usuario y verificado."
     },
@@ -2551,19 +2557,19 @@
     "title": "Escribir sin cuenta",
     "pointPublic": "Cualquiera que tenga el enlace puede abrirlo y editarlo hasta que cambies cómo se comparte. No incluyas texto confidencial.",
     "pointRetention": "Se elimina tras {days} días sin actividad. Inicia sesión para conservar tus documentos.",
-    "pointRules": "markoto no revisa los documentos. El contenido ilícito, las estafas y el spam no están permitidos y se eliminan cuando se denuncian.",
+    "pointRules": "markoto no revisa los documentos. El contenido ilegal, las estafas y el spam no están permitidos y se eliminan cuando se denuncian.",
     "accept": "Acepto las {terms}, incluidas las normas de uso aceptable, y tengo al menos {age} años.",
-    "termsLink": "condiciones de uso",
+    "termsLink": "Condiciones de servicio",
     "privacyNote": "Cómo tratamos tus datos: {privacy}.",
-    "privacyLink": "política de privacidad",
+    "privacyLink": "Política de privacidad",
     "botCheckRunning": "comprobando en tu navegador que no eres un bot…",
     "botCheckReady": "comprobación lista · se ejecuta en tu navegador, sin rastreo",
-    "signInInstead": "Mejor inicio sesión",
+    "signInInstead": "Prefiero iniciar sesión",
     "cancel": "Cancelar",
     "continue": "Aceptar y crear",
     "errors": {
       "botCheck": "La comprobación automática contra bots ha fallado. Inténtalo de nuevo.",
-      "termsRequired": "Primero acepta las condiciones de uso.",
+      "termsRequired": "Primero acepta las Condiciones de servicio.",
       "unavailable": "La comprobación contra bots no está disponible ahora mismo. Inténtalo de nuevo en un momento.",
       "rateLimited": "Demasiados documentos nuevos desde tu red. Inicia sesión o inténtalo más tarde."
     }
@@ -2703,7 +2709,7 @@
         "intra_eu": "sin transferencia",
         "dpf": "Data Privacy Framework",
         "sccs": "cláusulas contractuales tipo",
-        "dpf_with_sccs_fallback": "Data Privacy Framework, CCT como respaldo"
+        "dpf_with_sccs_fallback": "Data Privacy Framework, CCT como alternativa"
       },
       "caption": "La lista actual de markoto.app, leída del mismo registro que la página legal.",
       "link": "Subencargados, con políticas de privacidad y DPA"
@@ -2739,7 +2745,7 @@
   "sso": {
     "title": "Inicio de sesión único (SSO)",
     "loading": "Cargando el inicio de sesión único…",
-    "loadFailed": "No se pudo cargar la configuración del inicio de sesión único.",
+    "loadFailed": "No se pudieron cargar los ajustes del inicio de sesión único.",
     "planNotice": "El inicio de sesión único con tu propio proveedor de identidad forma parte del plan Business.",
     "intro": "Los miembros abren este espacio de trabajo con tu proveedor de identidad (OpenID Connect o SAML). Los administradores siempre pueden acceder a estos ajustes.",
     "enforcedNotice": "Los miembros inician sesión a través de tu proveedor de identidad y de nuevo cada 12 horas.",
@@ -2766,8 +2772,8 @@
     "defaultRole": "Rol para los nuevos miembros",
     "defaultRoleHint": "Para las personas que se unen al iniciar sesión o mediante aprovisionamiento.",
     "save": "Guardar",
-    "saved": "Configuración del inicio de sesión único guardada",
-    "saveFailed": "No se pudo guardar la configuración del inicio de sesión único.",
+    "saved": "Ajustes del inicio de sesión único guardados",
+    "saveFailed": "No se pudieron guardar los ajustes del inicio de sesión único.",
     "testAndActivate": "Probar el inicio de sesión y activar",
     "testAgain": "Probar el inicio de sesión",
     "draftHint": "Aún no está activado. Prueba el inicio de sesión con tu propia cuenta; cuando funcione, se activa.",
@@ -2804,7 +2810,7 @@
     "domainRemoveFailed": "No se pudo quitar el dominio.",
     "scim": {
       "title": "Aprovisionamiento (SCIM)",
-      "body": "Tu proveedor de identidad añade y quita miembros. Introduce la URL base y el token en su configuración de SCIM; las bajas se aplican al instante.",
+      "body": "Tu proveedor de identidad añade y quita miembros. Introduce la URL base y el token en sus ajustes de SCIM; las bajas se aplican al instante.",
       "baseUrl": "URL base de SCIM",
       "tokenOnce": "Copia este token ahora: no se volverá a mostrar.",
       "create": "Crear token",
@@ -2822,16 +2828,16 @@
     "signIn": "Iniciar sesión con tu organización",
     "error": {
       "title": "No se pudo iniciar sesión",
-      "not-provisioned": "Tu cuenta no está configurada para este espacio de trabajo. Pide a un admin del espacio de trabajo que te añada.",
+      "not-provisioned": "Tu cuenta no está configurada para este espacio de trabajo. Pide a un administrador del espacio de trabajo que te añada.",
       "deactivated": "Tu organización ha retirado tu acceso a este espacio de trabajo.",
       "not-active": "El inicio de sesión único de este espacio de trabajo todavía no está activado.",
-      "test-not-admin": "Solo un admin del espacio de trabajo puede probar el inicio de sesión.",
+      "test-not-admin": "Solo un administrador del espacio de trabajo puede probar el inicio de sesión.",
       "test-mismatch": "Esta cuenta del proveedor de identidad está vinculada a otra cuenta de markoto. Prueba con tu propia cuenta.",
-      "no-seat": "Todos los puestos pagados de este espacio de trabajo están ocupados. Pide a un admin que añada un puesto.",
+      "no-seat": "Todos los puestos de pago de este espacio de trabajo están ocupados. Pide a un administrador que añada un puesto.",
       "member-limit": "Este espacio de trabajo ha alcanzado el límite de miembros de su plan.",
       "idp-unavailable": "No se pudo contactar con el proveedor de identidad. Inténtalo de nuevo en un momento.",
       "failed": "No se pudo completar el inicio de sesión. Inténtalo de nuevo.",
-      "expired": "El inicio de sesión tardó demasiado. Empieza de nuevo.",
+      "expired": "El inicio de sesión ha tardado demasiado. Empieza de nuevo.",
       "unknown": "Este enlace de inicio de sesión no existe.",
       "toWorkspace": "Volver al espacio de trabajo",
       "retry": "Reintentar"
@@ -2841,7 +2847,7 @@
       "placeholder": "Correo electrónico del trabajo",
       "continue": "Continuar",
       "notFound": "El inicio de sesión único no está configurado para esta dirección de correo electrónico.",
-      "failed": "Algo salió mal. Inténtalo de nuevo."
+      "failed": "Algo ha salido mal. Inténtalo de nuevo."
     }
   },
   "audit": {
@@ -2868,7 +2874,7 @@
       "sso": "Inicio de sesión único"
     },
     "actions": {
-      "workspace_member_removed": "Miembro eliminado",
+      "workspace_member_removed": "Miembro quitado",
       "workspace_member_role_changed": "Rol cambiado",
       "workspace_invite_created": "Invitación enviada",
       "workspace_invite_revoked": "Invitación retirada",
@@ -2888,7 +2894,7 @@
       "doc_workspace_moved": "Documento movido a otro lugar",
       "doc_deleted": "Documento eliminado",
       "policy_accepted": "Condiciones aceptadas",
-      "sso_connection_saved": "Configuración del inicio de sesión único cambiada",
+      "sso_connection_saved": "Ajustes del inicio de sesión único modificados",
       "sso_connection_activated": "Inicio de sesión único activado",
       "sso_connection_deleted": "Inicio de sesión único quitado",
       "sso_domain_added": "Dominio añadido",
@@ -2901,7 +2907,7 @@
       "sso_scim_user_created": "Miembro aprovisionado",
       "sso_scim_user_deactivated": "Miembro desaprovisionado",
       "doc_shared": "Documento compartido con un invitado",
-      "doc_unshared": "Documento que ya no se comparte con un invitado",
+      "doc_unshared": "Documento dejado de compartir con un invitado",
       "workspace_brand_asset_added": "Archivo del kit de marca añadido",
       "workspace_brand_asset_removed": "Archivo del kit de marca eliminado",
       "workspace_brand_lock_changed": "Bloqueo del diseño del espacio de trabajo modificado",
@@ -2920,7 +2926,7 @@
   },
   "usage": {
     "title": "Uso",
-    "intro": "Lo que guarda cada persona aquí: documentos, archivos de conocimiento, imágenes y puntos de IA usados en este período. Sin horas de actividad.",
+    "intro": "Lo que guarda cada persona aquí: documentos, archivos de conocimiento, imágenes y puntos de IA usados en este periodo. Sin horas de actividad.",
     "person": "Persona",
     "documents": "Documentos",
     "knowledge": "Conocimiento",
@@ -2958,11 +2964,11 @@
     "workspaceFonts": "Este espacio de trabajo",
     "design": "Diseño del espacio de trabajo",
     "designHint": "El diseño con el que empiezan los documentos nuevos de este espacio de trabajo. Bloquéalo para usarlo en todos los documentos: los autores solo rellenan el texto de la portada.",
-    "noDesign": "Aún no hay diseño del espacio de trabajo. Tómalo de un documento o elige un diseño predeterminado en Configuración.",
+    "noDesign": "Aún no hay diseño del espacio de trabajo. Tómalo de un documento o elige un diseño predeterminado en Ajustes.",
     "pickDocument": "Elegir un documento",
     "useDesign": "Usar el diseño de este documento",
     "designSet": "Diseño del espacio de trabajo actualizado",
-    "designImagesDropped": "Las imágenes subidas a ese documento se omitieron: elige un logotipo del espacio de trabajo para el diseño compartido.",
+    "designImagesDropped": "Las imágenes subidas a ese documento se han omitido: elige un logotipo del espacio de trabajo para el diseño compartido.",
     "designFailed": "No se pudo establecer el diseño del espacio de trabajo",
     "lockLabel": "Bloquear el diseño para todos los documentos",
     "lockDescription": "Cada documento usa el diseño del espacio de trabajo y solo conserva el texto de su portada. Desbloquea para devolver a los documentos su propio diseño.",
@@ -2980,7 +2986,7 @@
     "fontRefused": {
       "not-a-font": "Este no es un archivo de fuente. Sube un archivo WOFF2, WOFF o TTF.",
       "collection": "Este archivo contiene varias fuentes. Sube cada estilo como un archivo independiente.",
-      "variable": "Las fuentes variables se imprimen mal en los PDF. Sube en su lugar los cortes estáticos (un archivo por grosor y estilo).",
+      "variable": "Las fuentes variables se imprimen mal en los PDF. Sube en su lugar las versiones estáticas (un archivo por grosor y estilo).",
       "cff": "Las fuentes con contornos PostScript (CFF) se imprimen mal en los PDF. Sube en su lugar la versión TrueType (TTF o WOFF2).",
       "no-embedding": "La licencia de esta fuente no permite incrustarla en documentos.",
       "damaged": "Este archivo de fuente está dañado o incompleto."
@@ -3031,10 +3037,10 @@
       "txt-missing": "Todavía no existe el registro TXT. Los cambios de DNS pueden tardar unos minutos, a veces más.",
       "txt-mismatch": "Hay un registro TXT, pero con otro valor. Copia exactamente el valor de abajo.",
       "not-pointing": "El dominio aún no apunta a nosotros. Configura el registro CNAME de abajo.",
-      "lookup-failed": "No pudimos consultar los registros DNS del dominio. Lo intentaremos de nuevo en unos minutos.",
-      "in-use": "Este dominio ya está conectado a otra cuenta. Si es suyo, elimínelo primero de esa cuenta."
+      "lookup-failed": "No hemos podido consultar los registros DNS del dominio. Lo intentaremos de nuevo en unos minutos.",
+      "in-use": "Este dominio ya está conectado a otra cuenta. Si es tuyo, quítalo primero de esa cuenta."
     },
-    "problemWhileLive": "La última comprobación falló. El dominio sigue activo durante tres días; si los registros siguen mal pasado ese plazo, se detiene.",
+    "problemWhileLive": "La última comprobación ha fallado. El dominio sigue activo durante tres días; si los registros siguen mal pasado ese plazo, se detiene.",
     "dnsIntro": "Añade estos dos registros en tu proveedor de DNS. Los comprobamos cada pocos minutos durante una semana, o ahora mismo con «Comprobar ahora».",
     "dns": {
       "type": "Tipo",
@@ -3070,7 +3076,7 @@
     "landing": {
       "eyebrow": "guía práctica · vol. 01",
       "title": "Todo lo que puedes hacer en {product}.",
-      "lede": "Un editor de Markdown colaborativo con cuentas opcionales. Escribe sin cuenta, comparte por enlace, dale estilo, exporta a PDF. Cada captura de pantalla de aquí viene de la aplicación en funcionamiento.",
+      "lede": "Un editor de Markdown colaborativo con cuentas opcionales. Escribe sin cuenta, comparte por enlace, dale estilo, exporta a PDF. Todas las capturas de pantalla proceden de la aplicación en funcionamiento.",
       "begin": "empezar el recorrido",
       "search": "buscar",
       "startHere": "Empieza aquí",
@@ -3119,7 +3125,7 @@
   "adminStats": {
     "title": "Estadísticas del producto",
     "intro": "Recuentos y totales de esta instancia. Ninguna lista nombra a una persona.",
-    "pageTitle": "Estadísticas del producto · Admin",
+    "pageTitle": "Estadísticas del producto · Administración",
     "investorTitle": "Resumen para inversores",
     "investorLink": "Resumen para inversores",
     "back": "Volver a las estadísticas",
@@ -3155,7 +3161,7 @@
       "wau": "Activos, 7 días",
       "mau": "Activos, 30 días",
       "activeInWindow": "Activos en el periodo",
-      "stickiness": "Stickiness (hoy / 30 días)",
+      "stickiness": "Recurrencia (hoy / 30 días)",
       "editors": "Personas que editaron",
       "pendingDeletion": "Eliminación pendiente",
       "documents": "Documentos",
@@ -3226,10 +3232,10 @@
       "freePoolOff": "Sin límite compartido en esta instancia.",
       "spendFrom": "El historial de costes de IA empieza el {day}.",
       "spendUnavailable": "No se pudieron leer los registros de coste de IA.",
-      "listPrice": "Bruto, a precio de lista: antes de comisiones de pago, descuentos e impuestos.",
+      "listPrice": "Bruto, a precio de tarifa: antes de comisiones de pago, descuentos e impuestos.",
       "plannedPrices": "Valorado a los precios previstos; los planes de pago no están a la venta.",
       "billingOff": "La facturación está desactivada en esta instancia.",
-      "comingSoon": "Los planes de pago se muestran como «próximamente»; la lista de espera está abierta.",
+      "comingSoon": "Los planes de pago se muestran como «muy pronto»; la lista de espera está abierta.",
       "aiUsersFrom": "Las personas que usan IA se cuentan desde el {day} (los registros por persona se conservan 90 días).",
       "churnHistory": "El historial de suscripciones se registra a partir de esta versión; los planes de espacio de trabajo anteriores se añadieron a partir de sus registros.",
       "aiUsersDefinition": "Solo cuentas existentes; las cuentas eliminadas no se cuentan."
@@ -3284,7 +3290,7 @@
       "publishing": "Publicación",
       "aiSpend": "Coste de IA",
       "subscriptions": "Suscripciones activas",
-      "topups": "Compras de crédito de IA",
+      "topups": "Compras de puntos de IA adicionales",
       "planMix": "Distribución de planes",
       "exports": "Exportaciones de datos",
       "abuse": "Denuncias de abuso",
@@ -3339,7 +3345,7 @@
       "transcribe": "Entrada de voz",
       "dictate-tick": "Dictado en directo",
       "web-search": "Búsqueda web",
-      "web-fetch": "Obtención de páginas",
+      "web-fetch": "Lectura de páginas",
       "image-gen": "Generación de imágenes",
       "embeddings": "Embeddings de conocimiento",
       "design-import": "Diseño a partir de un documento",
@@ -3353,13 +3359,13 @@
       "revenue": "Ingresos",
       "content": "Contenido",
       "ai": "IA",
-      "footnote": "Cuentas y documentos de la base de datos de la aplicación, coste de IA de los registros del proxy de IA (90 días). Ingresos a precio de lista, brutos. Definiciones: docs/contributing/admin-metrics.md.",
+      "footnote": "Cuentas y documentos de la base de datos de la aplicación, coste de IA de los registros del proxy de IA (90 días). Ingresos a precio de tarifa, brutos. Definiciones: docs/contributing/admin-metrics.md.",
       "last12Months": "Últimos 12 meses",
       "growth": "Crecimiento, 12 meses"
     },
     "estimate": {
       "estimated": "Estimación",
-      "gross": "Bruto a precio de lista",
+      "gross": "Bruto a precio de tarifa",
       "tax": "Impuestos incluidos ({pct} %)",
       "fees": "Comisiones de pago ({pct} % + {fixed})",
       "net": "Ingresos netos",
@@ -3397,7 +3403,7 @@
     }
   },
   "admin": {
-    "title": "Admin",
+    "title": "Administración",
     "navLabel": "Páginas de administración",
     "nav": {
       "overview": "Resumen",
@@ -3408,7 +3414,7 @@
       "abuseReports": "Denuncias de abuso"
     },
     "hub": {
-      "title": "Admin",
+      "title": "Administración",
       "intro": "Gestiona esta instancia: cifras, coste de IA y la cola de moderación.",
       "aiSpend30": "Coste de IA, 30 días",
       "abuseActive": "abiertas o en revisión",
@@ -3498,7 +3504,7 @@
     },
     "aiSpend": {
       "title": "Coste de IA",
-      "intro": "Coste de IA por función en un rango de fechas, una fila por llamada en los registros del proxy de IA. Un \"Otros\" grande significa que algún punto de llamada no envía etiqueta de función.",
+      "intro": "Coste de IA por función en un rango de fechas, una fila por llamada en los registros del proxy de IA. Un «Otros» grande significa que algún punto de llamada no envía etiqueta de función.",
       "from": "Desde",
       "to": "Hasta",
       "refresh": "Mostrar",
@@ -3544,8 +3550,8 @@
   },
   "explorer": {
     "personalRoot": "Mis documentos",
-    "stale": "Otra persona movió o eliminó este elemento. Se ha actualizado la lista.",
-    "folderGone": "Otra persona movió o eliminó esta carpeta.",
+    "stale": "Otra persona ha movido o eliminado este elemento. Se ha actualizado la lista.",
+    "folderGone": "Otra persona ha movido o eliminado esta carpeta.",
     "someFailed": "No se pudo modificar {n} elemento. | No se pudieron modificar {n} elementos.",
     "movedTo": "Movido a {name} | {n} elementos movidos a {name}",
     "undo": "Deshacer",
@@ -3623,10 +3629,10 @@
     "new": "Nuevo",
     "selected": "{n} seleccionados",
     "actions": "Acciones",
-    "clearSelection": "Borrar selección",
+    "clearSelection": "Quitar selección",
     "you": "Tú",
     "items": "vacía | {n} documento | {n} documentos",
-    "noResults": "No se encontró nada",
+    "noResults": "Sin resultados",
     "emptyFolder": "Esta carpeta está vacía",
     "emptyHint": "Crea un documento o una carpeta, o suelta archivos aquí para importarlos.",
     "dropToImport": "Suelta para importar en esta carpeta",
@@ -3679,13 +3685,13 @@
       "jobError": {
         "access-lost": "Ya no puedes añadir documentos a este espacio de trabajo.",
         "github-url-invalid": "Esto no es un enlace a un repositorio de GitHub.",
-        "github-not-found": "No se encontró el repositorio. Los repositorios privados no se pueden importar desde un enlace.",
+        "github-not-found": "No se ha encontrado el repositorio. Los repositorios privados no se pueden importar desde un enlace.",
         "github-unavailable": "No se pudo conectar con GitHub. Inténtalo de nuevo más tarde.",
         "archive-too-large": "El repositorio es mayor de lo que admite una importación.",
         "too-many-bytes": "Los archivos superan el tamaño que una importación puede tener en tu plan.",
         "archive-unreadable": "No se pudo leer el archivo comprimido.",
         "too-many-files": "Hay más archivos de los que una importación puede traer en tu plan.",
-        "internal": "Algo salió mal por nuestra parte."
+        "internal": "Algo ha fallado por nuestra parte."
       },
       "reason": {
         "not-uploaded": "No subido",
@@ -3702,7 +3708,7 @@
     "quickSearch": {
       "open": "Buscar documentos",
       "placeholder": "Buscar en todos tus documentos",
-      "empty": "No se encontraron documentos",
+      "empty": "No se han encontrado documentos",
       "personal": "Mis documentos",
       "hint": "Busca en los títulos y el texto de tus documentos, tus espacios de trabajo y los documentos compartidos contigo."
     },
@@ -3720,7 +3726,7 @@
   },
   "suggestions": {
     "title": "Sugerencias",
-    "aiAuthor": "markoto AI",
+    "aiAuthor": "IA de markoto",
     "kind": {
       "insert": "Añadir",
       "delete": "Eliminar",
@@ -3731,8 +3737,8 @@
     "accept": "Aceptar",
     "reject": "Rechazar",
     "withdraw": "Retirar tu sugerencia",
-    "obsoleteHint": "Alguien eliminó este texto entretanto. Rechaza la sugerencia para quitarla.",
-    "changedHint": "El texto cambió desde que se hizo esta sugerencia. Al aceptarla se aplica al texto tal como está ahora.",
+    "obsoleteHint": "Alguien ha eliminado este texto entretanto. Rechaza la sugerencia para quitarla.",
+    "changedHint": "El texto ha cambiado desde que se hizo esta sugerencia. Al aceptarla se aplica al texto tal como está ahora.",
     "replyPlaceholder": "Responder a esta sugerencia…",
     "allAuthors": "Todos",
     "filterAuthor": "Mostrar sugerencias de",
@@ -3743,12 +3749,12 @@
     "acceptedN": "Ninguna sugerencia aceptada | {n} sugerencia aceptada | {n} sugerencias aceptadas",
     "rejectedN": "Ninguna sugerencia rechazada | {n} sugerencia rechazada | {n} sugerencias rechazadas",
     "failed": "No se pudieron actualizar las sugerencias. Inténtalo de nuevo.",
-    "empty": "Aún no hay sugerencias. Cambia a Sugiriendo para proponer cambios que otros puedan aceptar o rechazar.",
+    "empty": "Aún no hay sugerencias. Cambia al modo Sugiriendo para proponer cambios que otros puedan aceptar o rechazar.",
     "emptyReadOnly": "No hay sugerencias en este documento.",
     "mode": {
       "editing": "Editando",
       "suggesting": "Sugiriendo",
-      "editingHint": "Editas el texto directamente. Cambia a Sugiriendo para proponer cambios en su lugar.",
+      "editingHint": "Editas el texto directamente. Cambia al modo Sugiriendo para proponer cambios en su lugar.",
       "suggestingHint": "Tus cambios se convierten en sugerencias que otros pueden aceptar o rechazar.",
       "requiredHint": "El propietario de este documento pide sugerencias: tus cambios se convierten en sugerencias que otros aceptan o rechazan.",
       "viewerHint": "Puedes sugerir cambios en este documento. Quienes lo editan los aceptan o rechazan.",
@@ -3761,7 +3767,7 @@
       "forced": "Este documento pide sugerencias, así que la IA también propone sus cambios como sugerencias.",
       "settingTitle": "Sugerencias",
       "settingLabel": "La IA sugiere en lugar de editar",
-      "settingDescription": "Los cambios que la IA hace en un documento, también en las ediciones grandes que se ejecutan en segundo plano, llegan como sugerencias que tú o tu equipo aceptáis o rechazáis. Puedes cambiarlo por petición en la barra de IA.",
+      "settingDescription": "Los cambios que la IA hace en un documento, también en las ediciones grandes que se ejecutan en segundo plano, llegan como sugerencias que tú o tu equipo aceptáis o rechazáis. Puedes cambiarlo en cada prompt desde la barra de IA.",
       "saveFailed": "No se pudo guardar el ajuste. Inténtalo de nuevo."
     },
     "settings": {
@@ -3773,7 +3779,7 @@
       "exemptEditors": "Editores del espacio de trabajo",
       "viewers": "Los lectores pueden sugerir",
       "viewersHelp": "Las personas con sesión iniciada que solo pueden ver este documento pueden sugerir cambios y responder a las sugerencias.",
-      "saveFailed": "No se pudo guardar la configuración de sugerencias"
+      "saveFailed": "No se pudieron guardar los ajustes de sugerencias"
     },
     "exportCritic": "Descargar Markdown con sugerencias (CriticMarkup)"
   },

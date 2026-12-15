@@ -1,0 +1,85 @@
+# French table texts for /fr/compare/typst (content/marketing/fr/compare/typst.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/typst.yml, `text` is what the French page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: What you write
+    text: Ce que vous écrivez
+  - en: Markdown
+    text: Markdown
+  - en: Typst markup, its own language with scripting
+    text: Balisage Typst, un langage propre, avec des scripts
+  - en: Via packages such as cmarker
+    text: Par des paquets comme cmarker
+  - en: Price
+    text: Prix
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Forfait gratuit ; Pro 9 par mois, Team 12 et Business 20 par place et par mois (EUR ou CHF)
+  - en: Free; Pro $7.99 per month (less with annual billing)
+    text: Gratuit ; Pro 7,99 $ par mois (moins en facturation annuelle)
+  - en: Storage on the free plan
+    text: Stockage dans le forfait gratuit
+  - en: 100 MB of images; 5 knowledge files
+    text: 100 Mo d'images ; 5 fichiers de connaissances
+  - en: 200 MB, up to 100 files per project
+    text: 200 Mo, jusqu'à 100 fichiers par projet
+  - en: Real-time co-editing
+    text: Coédition en temps réel
+  - en: Comments
+    text: Commentaires
+  - en: On every plan
+    text: Dans tous les forfaits
+  - en: Pro plan
+    text: Forfait Pro
+  - en: Bibliography and citations
+    text: Bibliographie et citations
+  - en: BibTeX, CSL JSON or a DOI; APA, Chicago, Harvard, IEEE, Vancouver, DIN 1505-2
+    text: BibTeX, CSL JSON ou un DOI ; APA, Chicago, Harvard, IEEE, Vancouver, DIN 1505-2
+  - en: BibLaTeX .bib or Hayagriva files, CSL styles
+    text: Fichiers BibLaTeX .bib ou Hayagriva, styles CSL
+  - en: Math
+    text: Formules
+  - en: LaTeX math syntax (KaTeX)
+    text: Syntaxe LaTeX des formules (KaTeX)
+  - en: Own math syntax, not LaTeX
+    text: Sa propre syntaxe de formules, pas celle de LaTeX
+  - en: Layout control
+    text: Maîtrise de la mise en page
+  - en: Themes and custom CSS
+    text: Thèmes et CSS personnalisé
+  - en: Full typesetting language with functions, loops and conditionals
+    text: Langage de composition complet, avec fonctions, boucles et conditions
+  - en: Output
+    text: Sortie
+  - en: PDF and Markdown
+    text: PDF et Markdown
+  - en: PDF, PNG, SVG; HTML (experimental)
+    text: PDF, PNG, SVG ; HTML (expérimental)
+  - en: Git sync
+    text: Synchronisation Git
+  - en: GitHub and GitLab on Pro (experimental)
+    text: GitHub et GitLab avec Pro (expérimental)
+  - en: Offline
+    text: Hors ligne
+  - en: markoto keeps edits made during a short connection drop.
+    text: markoto conserve les modifications faites pendant une courte coupure de connexion.
+  - en: Open-source compiler and CLI run locally
+    text: Compilateur open source et CLI utilisables en local
+  - en: Self-hosting
+    text: Auto-hébergement
+  - en: Free, with Docker Compose
+    text: Gratuit, avec Docker Compose
+  - en: On-premises web app from 5 members (custom price)
+    text: Application web sur site à partir de 5 membres (prix sur demande)
+  - en: Where the hosted service stores data
+    text: Où le service hébergé stocke les données
+  - en: EU (OVHcloud, France)
+    text: UE (OVHcloud, France)
+  - en: Germany
+    text: Allemagne
+  - en: Licence
+    text: Licence
+  - en: Source-available (FSL-1.1, Apache-2.0 after two years)
+    text: Source-available (FSL-1.1, Apache-2.0 au bout de deux ans)
+  - en: Compiler Apache-2.0; web app proprietary
+    text: Compilateur sous Apache-2.0 ; application web propriétaire

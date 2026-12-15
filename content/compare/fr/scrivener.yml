@@ -1,0 +1,71 @@
+# French table texts for /fr/compare/scrivener (content/marketing/fr/compare/scrivener.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/scrivener.yml, `text` is what the French page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: Where you write
+    text: Où vous écrivez
+  - en: In the browser, on any device; no install
+    text: Dans le navigateur, sur n'importe quel appareil ; sans installation
+  - en: Apps for macOS, Windows and iOS; a licence covers one platform
+    text: Applications pour macOS, Windows et iOS ; une licence vaut pour une plateforme
+  - en: Price
+    text: Prix
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Forfait gratuit ; Pro 9 par mois, Team 12 et Business 20 par place et par mois (EUR ou CHF)
+  - en: Paid licence per platform, listed in its store; the iOS app is US$23.99
+    text: Licence payante par plateforme, prix indiqués dans sa boutique ; l'application iOS coûte 23,99 $ US
+  - en: Free trial
+    text: Essai gratuit
+  - en: The free plan has no time limit
+    text: Le forfait gratuit n'a pas de limite de durée
+  - en: 30 days of use, with all features
+    text: 30 jours d'utilisation, avec toutes les fonctionnalités
+  - en: What you write
+    text: Ce que vous écrivez
+  - en: Markdown; the layout comes from a theme
+    text: Markdown ; la mise en page vient d'un thème
+  - en: Text in sections of any size, which you reorder freely
+    text: Du texte en sections de toute taille, que vous réorganisez librement
+  - en: Planning
+    text: Planification
+  - en: Headings; no corkboard or index cards
+    text: Titres ; ni tableau de liège ni fiches
+  - en: Corkboard with index cards and an outliner
+    text: Tableau de liège avec fiches, et mode plan
+  - en: Research next to the draft
+    text: Recherches à côté du brouillon
+  - en: Upload files to a workspace's Knowledge tab and ask the AI about them
+    text: Téléversez des fichiers dans l'onglet Connaissances d'un espace de travail et interrogez l'IA à leur sujet
+  - en: Notes, PDFs, images and web pages beside the draft, up to four documents side by side
+    text: Notes, PDF, images et pages web à côté du brouillon, jusqu'à quatre documents côte à côte
+  - en: Earlier versions
+    text: Versions antérieures
+  - en: Every edit is recorded; restore any earlier state (30 days back on the free plan)
+    text: Chaque modification est enregistrée ; n'importe quel état antérieur peut être restauré (jusqu'à 30 jours en arrière avec le forfait gratuit)
+  - en: Snapshots of a section, taken before a rewrite, with a compare view
+    text: Instantanés d'une section, pris avant une réécriture, avec une vue de comparaison
+  - en: Writing targets
+    text: Objectifs d'écriture
+  - en: Word and page count in the status bar; no targets
+    text: Nombre de mots et de pages dans la barre d'état ; pas d'objectifs
+  - en: Word or character targets for the manuscript, a section or a session
+    text: Objectifs en mots ou en caractères pour le manuscrit, une section ou une séance
+  - en: Output
+    text: Sortie
+  - en: PDF, Markdown file, published web page
+    text: PDF, fichier Markdown, page web publiée
+  - en: Compiles to Word, RTF, OpenOffice, PDF, Final Draft, ePub and Kindle, plain text
+    text: Compile vers Word, RTF, OpenOffice, PDF, Final Draft, ePub et Kindle, et en texte brut
+  - en: Several people on one draft
+    text: Plusieurs personnes sur un même brouillon
+  - en: Live co-editing with comments on single passages
+    text: Coédition en direct, avec des commentaires sur des passages précis
+  - en: Not live; two authors merge copies of a project with Import and Merge
+    text: Pas en direct ; deux auteurs fusionnent des copies d'un projet avec « Import and Merge »
+  - en: AI assistant
+    text: Assistant IA
+  - en: Built in; rewrites a selection and answers in comments
+    text: Intégré ; réécrit une sélection et répond dans les commentaires
+  - en: Not among the features on its overview page
+    text: Ne figure pas parmi les fonctionnalités de sa page de présentation

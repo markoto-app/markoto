@@ -17,6 +17,8 @@ import { first } from '../helpers/assert'
 const deleteDocumentMock = vi.fn<(doc: { docId: string }) => Promise<void>>(async () => {})
 const deleteKnowledgeArtifactMock = vi.fn(async () => {})
 const stripeCustomersDelMock = vi.fn(async () => ({ id: 'cus_x', deleted: true }))
+const stripeSubscriptionsCancelMock = vi.fn(async (_id: string, _opts?: unknown) => ({ id: 'sub_x', status: 'canceled' }))
+const stripeSubscriptionsRetrieveMock = vi.fn(async (_id: string) => ({ id: 'sub_x', status: 'active' }))
 
 vi.mock('../../server/utils/documents/documentLifecycle', () => ({
   deleteDocument: deleteDocumentMock
@@ -28,7 +30,8 @@ vi.mock('../../server/utils/knowledge/knowledgeAccess', () => ({
 
 vi.mock('../../server/utils/billing/stripeClient', () => ({
   useStripeClient: () => ({
-    customers: { del: stripeCustomersDelMock }
+    customers: { del: stripeCustomersDelMock },
+    subscriptions: { cancel: stripeSubscriptionsCancelMock, retrieve: stripeSubscriptionsRetrieveMock }
   })
 }))
 
@@ -64,6 +67,8 @@ describe('executeAccountDeletion: full graph', () => {
     deleteDocumentMock.mockClear()
     deleteKnowledgeArtifactMock.mockClear()
     stripeCustomersDelMock.mockClear()
+    stripeSubscriptionsCancelMock.mockClear()
+    stripeSubscriptionsRetrieveMock.mockClear()
     // Make `deleteDocument` actually drop the documents row in the DB
     // so the user-row FK can succeed. The other side-effects (S3 + sync
     // notify) are fine to no-op in tests.
@@ -354,6 +359,49 @@ describe('executeAccountDeletion: full graph', () => {
       `SELECT invite_id, invited_by_user_id FROM workspace_invites ORDER BY invite_id`
     )
     expect(rows.rows).toEqual([{ invite_id: 'by-alice-1', invited_by_user_id: null }])
+  })
+
+  // Deleting the Stripe customer would end a subscription too, but Stripe can
+  // refuse that for a Managed Payments customer: the Pro plan must be
+  // cancelled explicitly, before anything is deleted.
+  it('cancels the Pro subscription before deleting the account', async () => {
+    vi.stubEnv('NUXT_BILLING_ENABLED', 'true')
+    const alice = await createUser()
+    await testDb().query(
+      `UPDATE users SET stripe_customer_id = 'cus_alice', stripe_subscription_id = 'sub_alice' WHERE id = $1`,
+      [alice.id]
+    )
+    await executeAccountDeletion({ userId: alice.id })
+    expect(stripeSubscriptionsCancelMock).toHaveBeenCalledWith('sub_alice', { prorate: false, invoice_now: false })
+    const userRow = await testDb().query(`SELECT id FROM users WHERE id = $1`, [alice.id])
+    expect(userRow.rows).toHaveLength(0)
+  })
+
+  it('keeps the account when Stripe will not cancel a live Pro subscription (the sweep retries)', async () => {
+    vi.stubEnv('NUXT_BILLING_ENABLED', 'true')
+    const alice = await createUser()
+    await testDb().query(
+      `UPDATE users SET stripe_customer_id = 'cus_alice', stripe_subscription_id = 'sub_alice' WHERE id = $1`,
+      [alice.id]
+    )
+    stripeSubscriptionsCancelMock.mockRejectedValueOnce(Object.assign(new Error('stripe down'), { code: 'api_error' }))
+    await expect(executeAccountDeletion({ userId: alice.id })).rejects.toThrow('stripe down')
+    const userRow = await testDb().query(`SELECT id FROM users WHERE id = $1`, [alice.id])
+    expect(userRow.rows).toHaveLength(1)
+  })
+
+  it('goes on when the Pro subscription has already ended', async () => {
+    vi.stubEnv('NUXT_BILLING_ENABLED', 'true')
+    const alice = await createUser()
+    await testDb().query(
+      `UPDATE users SET stripe_customer_id = 'cus_alice', stripe_subscription_id = 'sub_alice' WHERE id = $1`,
+      [alice.id]
+    )
+    stripeSubscriptionsCancelMock.mockRejectedValueOnce(Object.assign(new Error('already canceled'), { code: 'subscription_canceled' }))
+    stripeSubscriptionsRetrieveMock.mockResolvedValueOnce({ id: 'sub_alice', status: 'canceled' })
+    await executeAccountDeletion({ userId: alice.id })
+    const userRow = await testDb().query(`SELECT id FROM users WHERE id = $1`, [alice.id])
+    expect(userRow.rows).toHaveLength(0)
   })
 
   it('skips Stripe del when no customer id is set', async () => {

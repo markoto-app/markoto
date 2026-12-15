@@ -7,7 +7,7 @@ keywords:
   - technical design document template
   - engineering design doc
   - design doc pdf
-updated: '2026-11-19'
+updated: '2026-12-15'
 navGroup: templates
 navLabel: Design doc template
 navOrder: 120
@@ -98,7 +98,7 @@ The briefs under the headings are Markdown comments: visible in the editor and t
 
 - **Comments on a passage.** Reviewers select a sentence, comment, and you reply or resolve in the same place. Threads stay attached to the text as it changes.
 - **Live editing.** Several authors write at the same time and see each other's cursors.
-- **History.** The activity log shows who changed what and when, and any earlier state can be restored.
+- **History.** The activity log shows who changed what and when, and any earlier state can be restored. On markoto.app's free plan history reaches back 30 days; a self-hosted instance has no limit.
 - **Code and diagrams.** Fenced code with syntax highlighting, and Mermaid for flowcharts, sequence diagrams and more, drawn on the page.
 - **PDF.** Export a paged PDF for the review meeting or the archive.
 

@@ -1,4 +1,4 @@
-<!-- Ein Projekt-README, gesetzt als technische Dokumentation. Der Titelblock zeigt den Projektnamen, eine einzeilige Kurzbeschreibung (Untertitel), die Maintainer und das Datum. Darunter ein, zwei Sätze: Was ist dieses Projekt? Die lesende Person muss in 5 Sekunden entscheiden können, ob es sich lohnt weiterzulesen. {{description}} -->
+<!-- Ein Projekt-README, gesetzt als technische Dokumentation. Der Titelblock zeigt den Projektnamen, eine einzeilige Kurzbeschreibung (Untertitel), die Maintainer und das Datum. Darunter ein, zwei Sätze: Was ist dieses Projekt? Wer das liest, muss nach 5 Sekunden wissen, ob sich das Weiterlesen lohnt. {{description}} -->
 
 > [!NOTE]
 > Status: frühe Entwicklung. Dieses Dokument beschreibt Version 0.1.
@@ -38,7 +38,7 @@
 
 # Dokumentation
 
-<!-- Links zu tieferen Dokumenten. Falls noch nicht vorhanden, hier die Abschnitte auflisten, die als nächstes geschrieben werden. -->
+<!-- Links zu tieferen Dokumenten. Falls noch nicht vorhanden, hier die Abschnitte auflisten, die als Nächstes geschrieben werden. -->
 
 # Wie es funktioniert
 
@@ -46,7 +46,7 @@
 
 # Mitwirken
 
-<!-- Wie das Entwicklungs-Setup läuft. Wie Tests ausgeführt werden. PR-Konventionen, falls vorhanden. Link zum Verhaltenskodex. -->
+<!-- Wie man die Entwicklungsumgebung einrichtet. Wie Tests ausgeführt werden. PR-Konventionen, falls vorhanden. Link zum Verhaltenskodex. -->
 
 ```bash
 # einrichten

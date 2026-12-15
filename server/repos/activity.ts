@@ -126,7 +126,7 @@ export async function appendActivity(doc: DocAccess<'write'>, input: AppendInput
     // index `uq_activity_doc_yjsafter` as arbiter; without it ON CONFLICT
     // errors because no full unique index exists.
     .onConflictDoNothing({
-      target: [activityLog.docId, activityLog.yjsDocIdAfter],
+      target: [activityLog.docId, activityLog.yjsDocIdAfter, activityLog.action],
       where: sql`yjs_doc_id_after IS NOT NULL AND action IN ('edit', 'title.changed', 'theme.changed')`
     })
     .returning({ id: activityLog.id })
@@ -169,7 +169,7 @@ export async function recordActivity(doc: DocAccess<'write'>, input: AppendInput
         ${v.wordCount}::integer, ${v.linesAdded}::integer, ${v.linesRemoved}::integer, ${v.metadata}::jsonb,
         ${v.yjsDocIdBefore}::bigint, ${v.yjsDocIdAfter}::bigint
       FROM doc
-      ON CONFLICT (doc_id, yjs_doc_id_after)
+      ON CONFLICT (doc_id, yjs_doc_id_after, action)
         WHERE yjs_doc_id_after IS NOT NULL AND action IN ('edit', 'title.changed', 'theme.changed')
         DO NOTHING
       RETURNING id

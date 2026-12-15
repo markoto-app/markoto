@@ -41,11 +41,11 @@
 
 # Grundlagen
 
-<!-- Die Begriffe, die Notation und die früheren Arbeiten, die man zum Verständnis braucht, und nicht mehr. Ordne die Literatur nach Themen und schliesse jedes Thema mit dem, was noch fehlt. Erkläre Abkürzungen bei der ersten Verwendung; eine Zeile wie *[ABC]: Ausgeschriebener Name irgendwo im Text erklärt ABC beim Darüberfahren. -->
+<!-- Die Begriffe, die Notation und die früheren Arbeiten, die man zum Verständnis braucht, und nicht mehr. Ordne die Literatur nach Themen und schliesse jedes Thema mit dem, was noch fehlt. Erkläre Abkürzungen bei der ersten Verwendung; eine Zeile wie *[ABC]: Ausgeschriebener Name irgendwo im Text erklärt ABC, wenn man mit der Maus darüberfährt. -->
 
 ## Begriffe und Notation
 
-<!-- Definitionen, auf die du dich später stützt. Eine Definitionsliste (der Begriff auf einer Zeile, „: seine Definition“ auf der nächsten) hält sie auffindbar. -->
+<!-- Definitionen, auf die du dich später stützt. Eine Definitionsliste (der Begriff in einer Zeile, „: seine Definition“ auf der nächsten) hält sie auffindbar. -->
 
 ## Stand der Forschung
 
@@ -71,7 +71,7 @@ Erster Schritt.[^1]
 
 # Ergebnisse
 
-<!-- Was du gefunden hast, nach Forschungsfrage geordnet und ohne Deutung. Jede Aussage verweist auf eine Tabelle oder Abbildung. Die Beschriftung einer Tabelle steht auf einer Zeile „Table:“ direkt darüber, eine Abbildung ist ein Bild allein in seinem Absatz mit dem Alternativtext als Bildunterschrift; gib beiden eine Marke ({#tbl:name} am Ende der Beschriftung, {#fig:name} nach dem Bild) und schreibe im Text @tbl:name, das ergibt „Tabelle 4.1“. -->
+<!-- Was du gefunden hast, nach Forschungsfrage geordnet und ohne Deutung. Jede Aussage verweist auf eine Tabelle oder Abbildung. Die Beschriftung einer Tabelle steht in einer Zeile „Table:“ direkt darüber, eine Abbildung ist ein Bild allein in seinem Absatz mit dem Alternativtext als Bildunterschrift; gib beiden eine Marke ({#tbl:name} am Ende der Beschriftung, {#fig:name} nach dem Bild) und schreibe im Text @tbl:name, das ergibt „Tabelle 4.1“. -->
 
 ## Erstes Ergebnis
 

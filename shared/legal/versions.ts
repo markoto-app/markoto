@@ -65,8 +65,16 @@
 // (`acquisition_measurement`): the kind of site that brought a person, one
 // category of a fixed list, on an anonymous document or a new account, and
 // when an account first started a paid checkout; counted per category.
-export const PRIVACY_VERSION = 16
-export const PRIVACY_EFFECTIVE_DATE = '2026-11-25'
+// v17 (2026-12-15): paid plans are sold on markoto.app (present tense,
+// payment data with Link / Stripe); the paid-plans waitlist only while it
+// is open (register row gated); extra AI Points packs only where offered;
+// personal access tokens and MCP client sessions (new purposes
+// `mcp_personal_tokens`, `mcp_sessions`, in the data export); workspace
+// single sign-on named for sign-in; SSO is a Business feature on
+// markoto.app; the aggregate published-page view count; web-tool limits
+// per plan; the leftover `markoto-anon` cookie is no longer set.
+export const PRIVACY_VERSION = 17
+export const PRIVACY_EFFECTIVE_DATE = '2026-12-15'
 
 // v2 (2026-10-26): free-only service, BYOK responsibilities, as-is/discontinuation clauses.
 // v3 (2026-11-03): anonymous documents, acceptable-use section, DSA
@@ -74,14 +82,20 @@ export const PRIVACY_EFFECTIVE_DATE = '2026-11-25'
 // change notice, boilerplate.
 // v4 (2026-11-17): paid plans and AI credits are sold through Link (Stripe)
 // as reseller / merchant of record, under Link's buyer terms.
-export const TOS_VERSION = 4
-export const TOS_EFFECTIVE_DATE = '2026-11-17'
+// v5 (2026-12-15): paid plans are offered (free plan + paid plans, no
+// longer "a free service"); liability cap for paid plans = fees paid in
+// the 12 months before the claim, at least CHF 100; no uptime / support
+// promise on any plan unless the Paid Plans Terms say otherwise.
+export const TOS_VERSION = 5
+export const TOS_EFFECTIVE_DATE = '2026-12-15'
 
 // v2 (2026-10-26): members' own (BYOK) AI providers are not sub-processors.
 // v3 (2026-11-03): Swiss-processor transfer section (FADP), backups,
 // a full Annex I of technical and organisational measures.
-export const DPA_VERSION = 3
-export const DPA_EFFECTIVE_DATE = '2026-11-03'
+// v4 (2026-12-15): users also sign in through the workspace's own
+// identity provider (single sign-on), not only GitHub or Google.
+export const DPA_VERSION = 4
+export const DPA_EFFECTIVE_DATE = '2026-12-15'
 
 // v2 (2026-11-03): DSA Art.16(2) notice elements, Art.16(5) receipt +
 // decision notices, Art.17 statement of reasons, Art.20-style internal
@@ -97,8 +111,12 @@ export const ABUSE_POLICY_EFFECTIVE_DATE = '2026-11-03'
 // v2 (2026-11-17): sold through Link (Stripe Managed Payments) as reseller /
 // merchant of record; Link handles VAT, invoices, refunds and withdrawals;
 // renewal authorisation; paid changes wait for their payment.
-export const PAID_TERMS_VERSION = 2
-export const PAID_TERMS_EFFECTIVE_DATE = '2026-11-17'
+// v3 (2026-12-15): refund on a material plan reduction (§7) listed among
+// the refund exceptions and issued by Link on our instruction; account
+// deletion ends a Pro plan when the deletion runs after the 30-day grace
+// period; extra AI Points packs only where offered.
+export const PAID_TERMS_VERSION = 3
+export const PAID_TERMS_EFFECTIVE_DATE = '2026-12-15'
 
 // The Impressum / provider-identification page (Swiss UWG Art. 3(1)(s),
 // EU/DSA contact-point requirement). Facts come from shared/legal/entity.ts.
@@ -125,6 +143,6 @@ export const AUTHORITATIVE_LOCALE = 'en'
 
 // Locales for which we publish a translated legal document. Other
 // locales (ja, zh) fall back to English with a "translation pending"
-// banner. UI strings are translated for all 6 locales independently
+// banner. UI strings are translated for all 7 locales independently
 // in i18n/locales/.
-export const LEGAL_DOCUMENT_LOCALES = ['en', 'fr', 'de', 'es'] as const
+export const LEGAL_DOCUMENT_LOCALES = ['en', 'fr', 'de', 'es', 'it'] as const

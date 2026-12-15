@@ -25,15 +25,15 @@ Empieza una línea con `#` para un título, `##` para una sección y `###` para 
 
 Escribe una `x` entre los corchetes para marcar una casilla.
 
-- [ ] **Compártelo.** El candado de arriba a la derecha (o **Compartir → Configuración de uso compartido…**) decide qué puede hacer quien tenga el enlace: «Privado: solo tú», «Cualquiera puede ver», «Cualquiera puede editar» o «Protegido con contraseña».
+- [ ] **Compártelo.** El candado de arriba a la derecha (o **Compartir → Ajustes de uso compartido…**) decide qué puede hacer quien tenga el enlace: «Privado: solo tú», «Cualquiera puede ver», «Cualquiera puede editar» o «Protegido con contraseña».
 - [ ] **Cambia el aspecto.** El icono de la paleta, a la derecha, abre el **Tema del documento**: plantillas, fuentes, colores, tamaño de página, encabezado y pie.
-- [ ] **Edita la portada.** Este documento empieza con una. En el panel del tema, **Portada** define el diseño, el subtítulo, la fecha y los autores, o la desactiva.
+- [ ] **Edita la portada.** Este documento empieza con una. En el panel del tema, **Portada** define la maquetación, el subtítulo, la fecha y los autores, o la desactiva.
 - [ ] **Deja un comentario.** Selecciona texto y haz clic en **Añadir comentario**. Escribe `@markoto` en un comentario y la IA responde en el hilo.
 - [ ] **Pregunta a la IA.** Haz clic en la barra de abajo («Pregúntale a markoto…») y prueba «Convierte la lista de arriba en una tabla». Edita el documento como una colaboradora más, y la ves escribir.
-- [ ] **Habla en vez de escribir.** El micrófono de la barra de herramientas inicia el dictado; el de la barra de la IA recoge una petición hablada.
+- [ ] **Habla en vez de escribir.** El micrófono de la barra de herramientas inicia el dictado; el de la barra de la IA recoge un prompt hablado.
 - [ ] **Vuelve atrás en el tiempo.** El panel **Actividad**, a la derecha, lista cada cambio. Abre uno para ver qué cambió, o pulsa **Restaurar** para volver a ese punto (una restauración también se puede deshacer).
 - [ ] **Exporta un PDF.** **Archivo → Exportar → PDF**, o pulsa Cmd/Ctrl + P para imprimir.
-- [ ] **Dale tu material a la IA.** En un espacio de trabajo, sube PDF, archivos de Word o presentaciones en **Conocimiento**. La IA de los documentos de ese espacio los consulta.
+- [ ] **Dale tu material a la IA.** En un espacio de trabajo, sube PDF, archivos de Word o presentaciones en **Conocimiento**. La IA de los documentos de ese espacio de trabajo los consulta.
 
 > [!NOTE]
 > La IA, `@markoto` y los espacios de trabajo necesitan una cuenta. **Iniciar sesión** arriba a la derecha.

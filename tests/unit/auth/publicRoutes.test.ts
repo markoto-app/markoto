@@ -35,7 +35,6 @@ const PREVIOUS = [
   { path: /^\/api\/_internal\/docs-search$/, methods: ['GET'] },
   { path: /^\/api\/_internal\/legal\/[^/]+$/, methods: ['GET'] },
   { path: /^\/api\/_internal\/sub-processors$/, methods: ['GET'] },
-  { path: /^\/api\/consent$/, methods: ['GET', 'POST'] },
   { path: /^\/api\/anon-gate\/challenge$/, methods: ['GET'] },
   { path: /^\/api\/abuse-reports$/, methods: ['POST'] },
   { path: /^\/api\/waitlist$/, methods: ['POST'] },
@@ -63,7 +62,7 @@ const PATHS = [
   '/api/files/abc/f.png/x', '/api/published/s/files/f.png', '/api/published/s/brand/f.woff2', '/api/published/s/other/f',
   '/api/import', '/api/internal/traefik/custom-domains', '/api/internal/activity', '/api/_internal/render-bootstrap',
   '/api/_internal/flows-index', '/api/_internal/docs-search', '/api/_internal/legal/privacy', '/api/_internal/sub-processors',
-  '/api/consent', '/api/anon-gate/challenge', '/api/abuse-reports', '/api/waitlist', '/api/waitlist/confirm',
+  '/api/anon-gate/challenge', '/api/abuse-reports', '/api/waitlist', '/api/waitlist/confirm',
   '/api/waitlist/unsubscribe', '/api/waitlist/other', '/api/auth/sso/discover', '/api/webhooks/stripe', '/api/webhooks/other',
   '/api/ai/dictate', '/api/ai/dictate/token', '/api/mcp/tokens', '/api/admin/users', '/api/user/delete', '/api/workspaces',
   '/apix/health', '/health'

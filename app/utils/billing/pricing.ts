@@ -1,17 +1,9 @@
-import { GIB, MIB } from '~~/shared/config/units'
 import { BILLING_INTERVALS, CURRENCIES, type BillingInterval, type Currency } from '~~/shared/config/pricing'
 import { MAX_WORKSPACE_SEATS, MIN_WORKSPACE_SEATS } from '~~/shared/config/workspaceSeats'
 
 // Formatting for the pricing page (cards + comparison table).
 
-/** Plan-cap byte size: whole MB, or GB with at most one decimal. */
-export function formatPlanBytes(bytes: number): string {
-  if (bytes >= GIB) {
-    const gb = bytes / GIB
-    return `${Number.isInteger(gb) ? gb.toFixed(0) : gb.toFixed(1)} GB`
-  }
-  return `${Math.round(bytes / MIB)} MB`
-}
+export { formatPlanBytes } from '~~/shared/utils/planBytes'
 
 /** A monthly price in the page's currency, no decimals for whole amounts. */
 export function formatPrice(amount: number, currency: string, locale: string): string {

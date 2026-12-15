@@ -55,7 +55,7 @@ typical requests) on a model hosted by Mistral AI in the EU. It covers the
 prompt bar, selection rewrite, `@markoto` in comments and the summaries of web
 search and fetched pages.
 
-- The allowance refills at the start of each month. The points meter in the top bar shows what is left.
+- The allowance refills on the 1st of each month (midnight UTC). The points meter in the top bar shows what is left.
 - It is shared: all free accounts together have a monthly pool, and the allowance is available while that pool lasts. If it runs out before the month ends, the AI bar says *"This month's free AI allowance is used up"* and links to **Settings → AI provider**.
 - Connect your own provider at any time and it is used instead; your own key is never limited by the allowance or the pool.
 

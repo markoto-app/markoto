@@ -1,5 +1,6 @@
 import { cancelAccountDeletionByUser } from '../../utils/privacy/accountDeletion'
 import { isRepoError } from '../../repos/errors'
+import { requestLocale } from '../../utils/platform/requestLocale'
 import { HOUR_MS } from '~~/shared/config/units'
 
 // GDPR Article 17: cancel an in-flight account deletion request.
@@ -29,7 +30,8 @@ export default defineApiHandler({
     try {
       const result = await cancelAccountDeletionByUser({
         self,
-        actorIp: ip
+        actorIp: ip,
+        locale: requestLocale(event)
       })
 
       return {

@@ -68,7 +68,7 @@ export const documents = pgTable('documents', {
   audience: text('audience', {
     enum: ['technical', 'marketing', 'academic', 'casual', 'business', 'creative']
   }).notNull().default('casual'),
-  // Free-form: an ISO 639-1 preset code (en/de/fr/es/ja/zh) or any
+  // Free-form: an ISO 639-1 preset code (en/de/fr/es/it/ja/zh) or any
   // user-typed name ("Deutsch", "Romantsch"). Passed verbatim into the
   // system prompt. ≤50 chars.
   language: text('language').notNull().default('en'),

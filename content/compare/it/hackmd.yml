@@ -1,0 +1,79 @@
+# Italian table texts for /it/compare/hackmd (content/marketing/it/compare/hackmd.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/hackmd.yml, `text` is what the Italian page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: Price
+    text: Prezzo
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Piano gratuito; Pro 9 al mese, Team 12 e Business 20 per posto al mese (EUR o CHF)
+  - en: Free; Prime $5 per seat/month, billed annually
+    text: Gratis; Prime a 5 $ per posto al mese, con fatturazione annuale
+  - en: People on the free plan
+    text: Persone nel piano gratuito
+  - en: Up to 3 people per workspace; no limit on people editing by link
+    text: Fino a 3 persone per area di lavoro; nessun limite alle persone che modificano tramite link
+  - en: Up to 3 teammates and 3 invitees
+    text: Fino a 3 membri del team e 3 invitati
+  - en: Real-time co-editing
+    text: Scrittura a più mani in tempo reale
+  - en: Comments
+    text: Commenti
+  - en: Suggested edits
+    text: Suggerimenti di modifica
+  - en: Suggest edit (beta)
+    text: '“Suggest edit” (beta)'
+  - en: Version history
+    text: Cronologia delle versioni
+  - en: Every edit, with a diff and restore (30 days back on the free plan)
+    text: Ogni modifica, con differenze e ripristino (fino a 30 giorni indietro nel piano gratuito)
+  - en: Last 10 versions on Free; unlimited on Prime
+    text: Ultime 10 versioni in Free; illimitate in Prime
+  - en: Math and diagrams
+    text: Formule e diagrammi
+  - en: KaTeX math, Mermaid diagrams
+    text: Formule KaTeX, diagrammi Mermaid
+  - en: MathJax math; Mermaid, Graphviz, PlantUML, Vega-Lite and more
+    text: Formule MathJax; Mermaid, Graphviz, PlantUML, Vega-Lite e altro
+  - en: Slide mode
+    text: Modalità presentazione
+  - en: GitHub sync
+    text: Sincronizzazione con GitHub
+  - en: 20 pushes/month on Free; unlimited on Prime
+    text: 20 push al mese in Free; illimitati in Prime
+  - en: PDF export
+    text: Esportazione in PDF
+  - en: Paged PDF with print themes, on every plan
+    text: PDF in pagine con temi di stampa, in ogni piano
+  - en: Prime plan
+    text: Piano Prime
+  - en: Other downloads
+    text: Altri download
+  - en: Markdown
+    text: Markdown
+  - en: Markdown, HTML
+    text: Markdown, HTML
+  - en: Image size
+    text: Dimensione delle immagini
+  - en: 10 MB per image, 100 MB in total on the free plan
+    text: 10 MB per immagine, 100 MB in totale nel piano gratuito
+  - en: 1 MB per image on Free, 20 MB on Prime
+    text: 1 MB per immagine in Free, 20 MB in Prime
+  - en: API for scripts and agents
+    text: API per script e agenti
+  - en: MCP server with personal access tokens
+    text: Server MCP con token di accesso personali
+  - en: REST API and CLI
+    text: API REST e CLI
+  - en: Self-hosting
+    text: Self-hosting
+  - en: Free, with Docker Compose
+    text: Gratis, con Docker Compose
+  - en: Enterprise plan (on-premises)
+    text: Piano Enterprise (on-premise)
+  - en: Where the hosted service stores data
+    text: Dove il servizio ospitato conserva i dati
+  - en: EU (OVHcloud, France)
+    text: UE (OVHcloud, Francia)
+  - en: Not stated on its pricing or Enterprise pages
+    text: Non indicato nella pagina dei prezzi né in quella di Enterprise

@@ -15,9 +15,9 @@ rows:
       checked: '2026-11-04'
   - feature: Price
     markoto:
-      value: Free, hosted or self-hosted
+      value: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
       source: /docs/plans/limits
-      checked: '2026-11-04'
+      checked: '2026-12-15'
     competitor:
       value: Free
       source: https://hedgedoc.org/
@@ -78,9 +78,9 @@ rows:
       checked: '2026-11-04'
   - feature: Version history
     markoto:
-      value: Every edit, with a diff and restore
+      value: Every edit, with a diff and restore (30 days back on the free plan)
       source: /docs/import-export
-      checked: '2026-11-04'
+      checked: '2026-12-15'
     competitor:
       value: Revisions you can compare, download or revert to
       source: https://github.com/hedgedoc/hedgedoc/blob/master/public/docs/features.md

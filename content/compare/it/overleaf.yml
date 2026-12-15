@@ -1,0 +1,85 @@
+# Italian table texts for /it/compare/overleaf (content/marketing/it/compare/overleaf.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/overleaf.yml, `text` is what the Italian page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: What you write
+    text: Che cosa scrivi
+  - en: Markdown
+    text: Markdown
+  - en: LaTeX; Markdown inside LaTeX via the markdown package
+    text: LaTeX; Markdown dentro LaTeX tramite il pacchetto markdown
+  - en: Price
+    text: Prezzo
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Piano gratuito; Pro 9 al mese, Team 12 e Business 20 per posto al mese (EUR o CHF)
+  - en: Free; Student $13, Standard $25, Pro $45 per month (billed monthly)
+    text: Gratis; Student 13 $, Standard 25 $, Pro 45 $ al mese (con fatturazione mensile)
+  - en: Collaborators per project
+    text: Collaboratori per progetto
+  - en: No limit by link; up to 3 people per workspace on the free plan
+    text: Nessun limite tramite link; fino a 3 persone per area di lavoro nel piano gratuito
+  - en: 1 on Free, 10 on Student and Standard, unlimited on Pro
+    text: 1 in Free, 10 in Student e Standard, illimitati in Pro
+  - en: Real-time co-editing
+    text: Scrittura a più mani in tempo reale
+  - en: Comments
+    text: Commenti
+  - en: Track changes
+    text: Revisioni (track changes)
+  - en: In markoto, Suggesting mode, on every plan.
+    text: In markoto, la modalità Suggerimento, in ogni piano.
+  - en: Paid plans
+    text: Piani a pagamento
+  - en: Version history
+    text: Cronologia delle versioni
+  - en: Every edit, with a diff and restore (30 days back on the free plan)
+    text: Ogni modifica, con differenze e ripristino (fino a 30 giorni indietro nel piano gratuito)
+  - en: Last 24 hours on Free; full history on paid plans
+    text: Ultime 24 ore in Free; cronologia completa nei piani a pagamento
+  - en: Citations and bibliography
+    text: Citazioni e bibliografia
+  - en: Six built-in styles; no custom CSL style files.
+    text: Sei stili inclusi; nessun file di stile CSL personalizzato.
+  - en: BibTeX, CSL JSON or a DOI; APA, Chicago, Harvard, IEEE, Vancouver, DIN 1505-2
+    text: BibTeX, CSL JSON o un DOI; APA, Chicago, Harvard, IEEE, Vancouver, DIN 1505-2
+  - en: BibTeX, natbib, biblatex
+    text: BibTeX, natbib, biblatex
+  - en: Reference managers
+    text: Gestori di riferimenti
+  - en: Import of a Zotero (or other) BibTeX / CSL JSON export, no live sync
+    text: Importazione di un'esportazione BibTeX / CSL JSON di Zotero (o di un altro gestore), senza sincronizzazione in tempo reale
+  - en: Zotero, Mendeley, ReadCube on paid plans
+    text: Zotero, Mendeley, ReadCube nei piani a pagamento
+  - en: Git and GitHub
+    text: Git e GitHub
+  - en: Math
+    text: Formule
+  - en: KaTeX (LaTeX math syntax)
+    text: KaTeX (sintassi matematica di LaTeX)
+  - en: Full LaTeX
+    text: LaTeX completo
+  - en: PDF output
+    text: Output in PDF
+  - en: Paged preview and PDF from print themes (CSS)
+    text: Anteprima in pagine e PDF a partire dai temi di stampa (CSS)
+  - en: Compiled with LaTeX; longer compile timeout on paid plans
+    text: Compilato con LaTeX; tempo massimo di compilazione più lungo nei piani a pagamento
+  - en: AI assistance
+    text: Aiuto dell'IA
+  - en: Built in; your own AI key or a small free monthly allowance
+    text: Integrato; con la tua chiave IA o una piccola quota mensile gratuita
+  - en: 5 uses per day on Free; more on paid plans
+    text: 5 utilizzi al giorno in Free; di più nei piani a pagamento
+  - en: Self-hosting
+    text: Self-hosting
+  - en: Free, with Docker Compose
+    text: Gratis, con Docker Compose
+  - en: Community Edition (AGPL-3.0); Server Pro for organisations
+    text: Community Edition (AGPL-3.0); Server Pro per le organizzazioni
+  - en: Hosting providers of the hosted service
+    text: Fornitori di hosting del servizio ospitato
+  - en: OVHcloud, EU (France)
+    text: OVHcloud, UE (Francia)
+  - en: AWS, Google Cloud, Heroku, MongoDB Atlas, listed as US
+    text: AWS, Google Cloud, Heroku, MongoDB Atlas, indicati come situati negli Stati Uniti

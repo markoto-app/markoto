@@ -7,7 +7,7 @@ keywords:
   - bachelor thesis template
   - master thesis template pdf
   - write a thesis in markdown
-updated: '2026-11-19'
+updated: '2026-12-14'
 navGroup: templates
 navLabel: Thesis template
 navOrder: 60
@@ -82,7 +82,7 @@ Opens the new-document dialog with the thesis template selected: the text and th
 - **Abstract and acknowledgements.** The abstract brief asks for one page at most, written last. Headings marked `{.unnumbered}` stay out of the chapter numbering.
 - **Table of contents.** `[[toc]]` lists the chapters and sections with page numbers.
 - **Chapters.** Introduction with research questions, contributions and outline; background and related work; method; results; discussion with limitations; conclusion. Each top-level heading is a chapter and starts a new page.
-- **Bibliography and appendix.** Entries with a hanging indent, then supporting material after the bibliography.
+- **Bibliography and appendix.** `[[bibliography]]` lists the sources you cite, in the style you pick; supporting material follows after it.
 
 The briefs under the headings are Markdown comments: visible in the editor and to the AI assistant, never on the page or in the PDF.
 
@@ -97,7 +97,7 @@ The briefs under the headings are Markdown comments: visible in the editor and t
 
 ## What it doesn't do
 
-markoto has no BibTeX and no reference manager: you type the bibliography by hand, in the style your department asks for. There is no university-specific template either, only this general thesis layout, which you can adjust in the theme (fonts, margins, header, footer, cover). If your university requires its own LaTeX or Word class, use that. See [markoto vs Overleaf](/compare/overleaf).
+Citations come in six built-in styles (APA, Chicago author-date, Harvard, IEEE, Vancouver, DIN 1505-2). Other CSL styles are not available, and there is no live sync with a reference manager: you import a BibTeX or CSL JSON export. There is no university-specific template either, only this general thesis layout, which you can adjust in the theme (fonts, margins, header, footer, cover). If your university requires its own LaTeX or Word class, use that. See [markoto vs Overleaf](/compare/overleaf).
 
 ## Who it's for
 
@@ -111,7 +111,7 @@ items:
   - q: Does each chapter start on a new page?
     a: Yes. The Thesis theme starts every top-level heading on a new page and labels it "Chapter 1", "Chapter 2" and so on. Headings marked with {.unnumbered}, such as the abstract and the bibliography, are not numbered.
   - q: Can I write the bibliography with BibTeX?
-    a: No. markoto has no BibTeX or reference manager. You type the entries by hand, one paragraph each; the theme sets a hanging indent.
+    a: Yes. Add your sources in the References panel by DOI, by pasting BibTeX or by importing a .bib or CSL JSON export from Zotero, and cite them as [@key]. The bibliography is generated in the style you pick.
   - q: Can my supervisor comment on the draft?
     a: Yes. Anyone with edit access to the document can comment on a passage, reply and resolve threads. Share the link with edit access, or invite them to a workspace.
   - q: Can I change the layout to match my department's rules?

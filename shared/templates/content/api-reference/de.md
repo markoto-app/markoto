@@ -29,7 +29,7 @@ curl https://api.example.com/v1/items \
 
 # Fehler
 
-<!-- Der Aufbau einer Fehlerantwort, dann eine Zeile pro Statuscode: Fehlertyp, die häufigen maschinenlesbaren Codes und ob ein Client es erneut versuchen soll. -->
+<!-- Der Aufbau einer Fehlerantwort, dann eine Zeile pro Statuscode: Fehlertyp, die häufigen maschinenlesbaren Codes und ob ein Client die Anfrage wiederholen soll. -->
 
 ```json
 {
@@ -52,7 +52,7 @@ curl https://api.example.com/v1/items \
 
 # Rate-Limits
 
-<!-- Die Limits pro Geltungsbereich, die Header, die sie melden, und wie ein Client zurückweichen soll, wenn er an ein Limit stösst. -->
+<!-- Die Limits pro Geltungsbereich, die Header, die sie melden, und wie ein Client seine Anfragen drosseln soll, wenn er an ein Limit stösst. -->
 
 | Geltungsbereich | Limit | Zeitfenster |
 |---|---|---|
@@ -77,7 +77,7 @@ curl https://api.example.com/v1/items \
 POST /items
 ```
 
-<!-- Ein Satz dazu, was der Endpunkt tut, und zu allfälligen Nebenwirkungen. -->
+<!-- Ein Satz dazu, was der Endpunkt tut, und zu etwaigen Nebeneffekten. -->
 
 ### Parameter
 

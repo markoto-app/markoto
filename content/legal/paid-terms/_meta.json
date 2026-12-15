@@ -1,7 +1,7 @@
 {
   "slug": "paid-terms",
-  "version": 2,
-  "effectiveDate": "2026-11-17",
+  "version": 3,
+  "effectiveDate": "2026-12-15",
   "authoritativeLocale": "en",
-  "translatedLocales": ["en", "fr", "de", "es"]
+  "translatedLocales": ["en", "fr", "de", "es", "it"]
 }

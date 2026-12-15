@@ -4,7 +4,8 @@ import { HOUR_MS } from '~~/shared/config/units'
 import { resolveBillingContext } from '../../../../utils/billing/billing'
 import { requireAiProviders } from '../../../../utils/aiProviders/guard'
 import { assertFreeAllowanceAvailable, freeAllowanceExhaustedHttpError } from '../../../../utils/billing/freeAllowance'
-import { budgetExhaustedMessageKey, limitRecovery } from '../../../../utils/billing/billingMode'
+import { budgetExhaustedMessageKey, budgetExhaustedRecovery } from '../../../../utils/billing/billingMode'
+import type { PlanName } from '~~/shared/config/tiers'
 import { imageQuotaError } from '../../../../utils/storage/imageQuota'
 import { generateDocumentImage, type DocumentImageFailure } from '../../../../utils/ai/tools/imageTools'
 import { appendActivity, pruneActivity } from '../../../../repos/activity'
@@ -48,7 +49,7 @@ export default defineApiHandler({
       virtualKey: billing.virtualKey,
       updateStatus: () => {}
     }, { prompt: body.prompt, alt: body.prompt.slice(0, 200), width, height })
-    if (!result.ok) throw failureError(result.failure)
+    if (!result.ok) throw failureError(result.failure, billing.plan)
 
     try {
       await appendActivity(docAccess, {
@@ -65,7 +66,7 @@ export default defineApiHandler({
   }
 })
 
-function failureError(failure: DocumentImageFailure) {
+function failureError(failure: DocumentImageFailure, plan: PlanName) {
   switch (failure.kind) {
     case 'storage-quota':
       return imageQuotaError(failure.maxBytes)
@@ -75,7 +76,7 @@ function failureError(failure: DocumentImageFailure) {
     case 'generation': {
       const { budget, providerUnavailable, error } = failure.failure
       if (budget === 'free-allowance') return freeAllowanceExhaustedHttpError()
-      if (budget === 'personal') return apiError('ai/budget-exhausted', { messageKey: budgetExhaustedMessageKey(), recovery: limitRecovery() })
+      if (budget === 'personal') return apiError('ai/budget-exhausted', { messageKey: budgetExhaustedMessageKey(plan), recovery: budgetExhaustedRecovery(plan) })
       if (providerUnavailable) return apiError('ai/image-provider-unavailable')
       log.warn('image generation failed', { message: error })
       return apiError('ai/image-failed')

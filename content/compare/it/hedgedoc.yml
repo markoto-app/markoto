@@ -1,0 +1,79 @@
+# Italian table texts for /it/compare/hedgedoc (content/marketing/it/compare/hedgedoc.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/hedgedoc.yml, `text` is what the Italian page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: Licence
+    text: Licenza
+  - en: Source-available (FSL-1.1, becomes Apache-2.0 after two years)
+    text: Codice sorgente disponibile, source-available (FSL-1.1, passa ad Apache-2.0 dopo due anni)
+  - en: AGPL-3.0 (open source)
+    text: AGPL-3.0 (open source)
+  - en: Price
+    text: Prezzo
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Piano gratuito; Pro 9 al mese, Team 12 e Business 20 per posto al mese (EUR o CHF)
+  - en: Free
+    text: Gratis
+  - en: Self-hosting
+    text: Self-hosting
+  - en: Docker setup
+    text: Installazione con Docker
+  - en: App, sync server, Postgres, Valkey, S3 storage, AI gateway, PDF renderer, converter; about 6 GB RAM
+    text: App, server di sincronizzazione, Postgres, Valkey, spazio di archiviazione S3, gateway IA, renderer PDF, convertitore; circa 6 GB di RAM
+  - en: App and Postgres (example Compose file)
+    text: App e Postgres (file Compose di esempio)
+  - en: Hosted service
+    text: Servizio ospitato
+  - en: markoto.app, stored in the EU
+    text: markoto.app, con i dati conservati nell'UE
+  - en: Demo instance only
+    text: Solo un'istanza dimostrativa
+  - en: Release status
+    text: Stato delle versioni
+  - en: Version 0.x, a young project
+    text: Versione 0.x, un progetto giovane
+  - en: 1.12.0 is the latest release; 1.x is maintenance-only, 2.0 is a rewrite in development
+    text: 1.12.0 è l'ultima versione; la 1.x riceve solo manutenzione, la 2.0 è una riscrittura in fase di sviluppo
+  - en: Real-time co-editing
+    text: Scrittura a più mani in tempo reale
+  - en: Sharing permissions
+    text: Autorizzazioni di condivisione
+  - en: 4 access modes, incl. password; workspace roles
+    text: 4 modalità di accesso, compresa la password; ruoli nelle aree di lavoro
+  - en: 6 permission levels per note
+    text: 6 livelli di autorizzazione per nota
+  - en: Version history
+    text: Cronologia delle versioni
+  - en: Every edit, with a diff and restore (30 days back on the free plan)
+    text: Ogni modifica, con differenze e ripristino (fino a 30 giorni indietro nel piano gratuito)
+  - en: Revisions you can compare, download or revert to
+    text: Revisioni che puoi confrontare, scaricare o ripristinare
+  - en: Slide mode
+    text: Modalità presentazione
+  - en: HedgeDoc uses reveal.js.
+    text: HedgeDoc usa reveal.js.
+  - en: Math and diagrams
+    text: Formule e diagrammi
+  - en: KaTeX math, Mermaid diagrams
+    text: Formule KaTeX, diagrammi Mermaid
+  - en: MathJax math; Mermaid, Graphviz, flow charts, sequence diagrams, ABC notation
+    text: Formule MathJax; Mermaid, Graphviz, diagrammi di flusso, diagrammi di sequenza, notazione ABC
+  - en: PDF export
+    text: Esportazione in PDF
+  - en: Paged PDF with print themes
+    text: PDF in pagine con temi di stampa
+  - en: Removed for security reasons; browser print instead
+    text: Rimossa per motivi di sicurezza; al suo posto la stampa del browser
+  - en: Other downloads
+    text: Altri download
+  - en: Markdown
+    text: Markdown
+  - en: Markdown, HTML, raw HTML
+    text: Markdown, HTML, HTML grezzo
+  - en: Import
+    text: Importazione
+  - en: DOCX, PDF, PPTX, XLSX, HTML, EPUB, Markdown
+    text: DOCX, PDF, PPTX, XLSX, HTML, EPUB, Markdown
+  - en: Markdown from Dropbox, or pasted text
+    text: Markdown da Dropbox, o testo incollato

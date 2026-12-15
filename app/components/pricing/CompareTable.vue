@@ -38,6 +38,12 @@ function seatValue(plan: PlanName, value: string): string {
   return isPerSeatPlan(plan) ? t('pricing.compare.perSeat', { value }) : value
 }
 
+/** Team / Business are priced per seat; Pro per account. */
+function priceKey(plan: PlanName): string {
+  if (isPerSeatPlan(plan)) return props.planned ? 'pricing.compare.pricePlannedPerSeat' : 'pricing.compare.priceMonthlyPerSeat'
+  return props.planned ? 'pricing.compare.pricePlanned' : 'pricing.compare.priceMonthly'
+}
+
 function num(n: number): string {
   return formatCount(n, locale.value)
 }
@@ -69,9 +75,7 @@ const rows = computed<Row[]>(() => {
       cells: [
         text(t('pricing.price.free')),
         ...PAID_PLAN_NAMES.map(plan => text(
-          t(props.planned ? 'pricing.compare.pricePlanned' : 'pricing.compare.priceMonthly', {
-            price: formatPrice(props.prices[plan], props.currency, locale.value)
-          })
+          t(priceKey(plan), { price: formatPrice(props.prices[plan], props.currency, locale.value) })
         ))
       ]
     },

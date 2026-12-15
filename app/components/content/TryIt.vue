@@ -3,6 +3,7 @@ import { KATEX_CSS_SRI, KATEX_CSS_URL } from '~~/shared/utils/vendor/katexAssets
 import { hljsTheme } from '~~/shared/utils/vendor/hljsAssets'
 import { trimTrailing } from '~/utils/markdown/trimTrailing'
 import { DEFAULT_MARKETING_LOCALE, parseMarketingRoute } from '~~/shared/seo/marketing'
+import { documentLocale, localizeAlertTitles } from '~~/shared/utils/documents/documentLocale'
 
 // A small Markdown editor next to the live paged preview, for marketing
 // content (`::try-it` in content/marketing/**):
@@ -62,11 +63,12 @@ const heightPx = computed(() => {
 // Imported inside the callback so markdown-it stays out of this block's
 // client chunk: on the client the result comes from the payload.
 const { data: staticHtml } = await useAsyncData(
-  `try-it:${hashOf(initial.value)}`,
+  `try-it:${language.value}:${hashOf(initial.value)}`,
   // Headings become styled <div>s (`utils/sampleHeadings.ts`): the
   // sample's "# Title" is not a heading of this page.
   () => Promise.all([import('~/utils/markdown/renderMarkdown'), import('~/utils/marketing/sampleHeadings')])
-    .then(([m, h]) => m.renderTrustedMarkdown(initial.value).then(h.sampleHeadingsToDivs)),
+    // Alert titles in the document language, as the live preview writes them.
+    .then(([m, h]) => m.renderTrustedMarkdown(initial.value).then(h.sampleHeadingsToDivs).then(html => localizeAlertTitles(html, documentLocale(language.value)))),
   { default: () => '' }
 )
 

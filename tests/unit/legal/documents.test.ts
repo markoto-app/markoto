@@ -114,9 +114,12 @@ describe('legal wording', () => {
     }
   })
 
-  it('the liability cap is a fixed amount, not the (zero) fees paid', () => {
+  // Free plan: a fixed cap (no fees to measure); paid plans: the fees of the
+  // last 12 months with the same floor.
+  it('the liability cap is CHF 100 on the free plan and the 12-month fees, at least CHF 100, on a paid plan', () => {
     const terms = read('terms', 'en')
-    expect(terms).toMatch(/CHF 100/)
-    expect(terms).not.toMatch(/fees you paid us/i)
+    expect(terms).toMatch(/on the free plan, to \*\*CHF 100\*\* per person/)
+    expect(terms).toMatch(/fees paid for that plan in the 12 months before .*at least \*\*CHF 100\*\*/)
+    expect(terms).not.toMatch(/free service/i)
   })
 })

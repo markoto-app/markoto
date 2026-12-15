@@ -10,7 +10,7 @@ import { useLogger } from '../platform/logger'
 const log = useLogger('workspace-billing-email')
 
 // Billing emails to a Team / Business workspace's admins:
-//   budget_80 / budget_100: the workspace's AI budget is 80 % / fully used
+//   budget_80 / budget_100: the workspace's AI Points are 80 % / fully used
 //   payment_failed: Stripe couldn't charge (first failure only)
 //   seat_added: another admin added a seat (to the billing admin)
 //   ending / ended: the subscription won't renew / has ended
@@ -35,60 +35,70 @@ type Copy = Record<WorkspaceBillingEmail, { subject: (v: Vars) => string, body: 
 
 const COPY: Record<InviteEmailLocale, Copy> = {
   en: {
-    budget_80: { subject: v => `"${v.workspace}" has used 80% of this month's AI budget`, body: v => `The workspace "${v.workspace}" has used 80% of its AI budget for this month. When it's used up, AI stops for everyone in the workspace until the budget resets. You can add seats to raise it.` },
-    budget_100: { subject: v => `"${v.workspace}" has used its AI budget for this month`, body: v => `The workspace "${v.workspace}" has used its whole AI budget for this month. AI is paused for its members until the budget resets${v.date ? ` on ${v.date}` : ''}. Adding seats raises it right away.` },
+    budget_80: { subject: v => `"${v.workspace}" has used 80% of this month's AI Points`, body: v => `The workspace "${v.workspace}" has used 80% of its AI Points for this month. When they are used up, AI stops for everyone in the workspace until they refill. You can add seats for more.` },
+    budget_100: { subject: v => `"${v.workspace}" has used up this month's AI Points`, body: v => `The workspace "${v.workspace}" has used all of its AI Points for this month. AI is paused for its members until they refill${v.date ? ` on ${v.date}` : ''}. Adding seats gives it more right away.` },
     payment_failed: { subject: v => `Payment for "${v.workspace}" failed`, body: v => `Stripe couldn't take the payment for the workspace "${v.workspace}". It will try again over the next days. Please update the payment method so the workspace keeps its plan.` },
-    seat_added: { subject: v => `A seat was added to "${v.workspace}"`, body: v => `${v.actor ?? 'An admin'} added a seat to the workspace "${v.workspace}" to invite someone. It now has ${v.seats} seats; the extra seat is charged pro rata on the next invoice.` },
+    seat_added: { subject: v => `A seat was added to "${v.workspace}"`, body: v => `${v.actor ?? 'An admin'} added a seat to the workspace "${v.workspace}" to invite someone. It now has ${v.seats} seats; the extra seat is charged pro rata right away.` },
     ending: { subject: v => `The plan of "${v.workspace}" will end`, body: v => `The subscription of the workspace "${v.workspace}" won't renew${v.date ? ` and ends on ${v.date}` : ''}. After that the workspace goes back to the free plan; nothing is deleted.` },
     ended: { subject: v => `The plan of "${v.workspace}" has ended`, body: v => `The subscription of the workspace "${v.workspace}" has ended. The workspace is back on the free plan; nothing was deleted. You can buy Team or Business again on the billing tab.` },
     link: 'Billing:',
     footer: 'You get this email because you are an admin of this workspace on markoto.'
   },
   de: {
-    budget_80: { subject: v => `«${v.workspace}» hat 80 % des KI-Budgets dieses Monats verbraucht`, body: v => `Der Arbeitsbereich «${v.workspace}» hat 80 % seines KI-Budgets für diesen Monat verbraucht. Ist es aufgebraucht, pausiert die KI für alle im Arbeitsbereich bis zur Zurücksetzung. Mit zusätzlichen Plätzen erhöhst du es.` },
-    budget_100: { subject: v => `«${v.workspace}» hat sein KI-Budget für diesen Monat verbraucht`, body: v => `Der Arbeitsbereich «${v.workspace}» hat sein ganzes KI-Budget für diesen Monat verbraucht. Die KI pausiert für seine Mitglieder bis zur Zurücksetzung${v.date ? ` am ${v.date}` : ''}. Zusätzliche Plätze erhöhen es sofort.` },
-    payment_failed: { subject: v => `Zahlung für «${v.workspace}» fehlgeschlagen`, body: v => `Stripe konnte die Zahlung für den Arbeitsbereich «${v.workspace}» nicht einziehen und versucht es in den nächsten Tagen erneut. Bitte aktualisiere die Zahlungsmethode, damit der Arbeitsbereich seinen Plan behält.` },
-    seat_added: { subject: v => `Ein Platz wurde zu «${v.workspace}» hinzugefügt`, body: v => `${v.actor ?? 'Ein Admin'} hat dem Arbeitsbereich «${v.workspace}» einen Platz hinzugefügt, um jemanden einzuladen. Er hat jetzt ${v.seats} Plätze; der zusätzliche Platz wird anteilig auf der nächsten Rechnung berechnet.` },
-    ending: { subject: v => `Der Plan von «${v.workspace}» endet`, body: v => `Das Abonnement des Arbeitsbereichs «${v.workspace}» verlängert sich nicht${v.date ? ` und endet am ${v.date}` : ''}. Danach gilt wieder der kostenlose Plan; es wird nichts gelöscht.` },
-    ended: { subject: v => `Der Plan von «${v.workspace}» ist beendet`, body: v => `Das Abonnement des Arbeitsbereichs «${v.workspace}» ist beendet. Es gilt wieder der kostenlose Plan; es wurde nichts gelöscht. Team oder Business kannst du im Tab «Abrechnung» wieder kaufen.` },
+    budget_80: { subject: v => `„${v.workspace}“ hat 80 % der KI-Punkte dieses Monats verbraucht`, body: v => `Der Workspace „${v.workspace}“ hat 80 % seiner KI-Punkte für diesen Monat verbraucht. Sind sie aufgebraucht, pausiert die KI für alle im Workspace, bis sie wieder aufgefüllt werden. Mit zusätzlichen Plätzen bekommst du mehr.` },
+    budget_100: { subject: v => `„${v.workspace}“ hat seine KI-Punkte für diesen Monat aufgebraucht`, body: v => `Der Workspace „${v.workspace}“ hat alle seine KI-Punkte für diesen Monat verbraucht. Die KI pausiert für seine Mitglieder, bis sie${v.date ? ` am ${v.date}` : ''} wieder aufgefüllt werden. Zusätzliche Plätze bringen sofort mehr.` },
+    payment_failed: { subject: v => `Zahlung für „${v.workspace}“ fehlgeschlagen`, body: v => `Stripe konnte die Zahlung für den Workspace „${v.workspace}“ nicht einziehen und versucht es in den nächsten Tagen erneut. Bitte aktualisiere die Zahlungsmethode, damit der Workspace seinen Tarif behält.` },
+    seat_added: { subject: v => `Ein Platz wurde zu „${v.workspace}“ hinzugefügt`, body: v => `${v.actor ?? 'Ein Admin'} hat dem Workspace „${v.workspace}“ einen Platz hinzugefügt, um jemanden einzuladen. Er hat jetzt ${v.seats} Plätze; der zusätzliche Platz wird sofort anteilig berechnet.` },
+    ending: { subject: v => `Der Tarif von „${v.workspace}“ endet`, body: v => `Das Abonnement des Workspace „${v.workspace}“ verlängert sich nicht${v.date ? ` und endet am ${v.date}` : ''}. Danach gilt wieder der kostenlose Tarif; es wird nichts gelöscht.` },
+    ended: { subject: v => `Der Tarif von „${v.workspace}“ ist beendet`, body: v => `Das Abonnement des Workspace „${v.workspace}“ ist beendet. Es gilt wieder der kostenlose Tarif; es wurde nichts gelöscht. Team oder Business kannst du im Tab „Abrechnung“ wieder kaufen.` },
     link: 'Abrechnung:',
-    footer: 'Du erhältst diese E-Mail, weil du Admin dieses Arbeitsbereichs auf markoto bist.'
+    footer: 'Du erhältst diese E-Mail, weil du Admin dieses Workspace auf markoto bist.'
   },
   fr: {
-    budget_80: { subject: v => `« ${v.workspace} » a utilisé 80 % du budget IA du mois`, body: v => `L’espace de travail « ${v.workspace} » a utilisé 80 % de son budget IA pour ce mois. Une fois épuisé, l’IA s’arrête pour tout l’espace jusqu’à la remise à zéro. Ajouter des places l’augmente.` },
-    budget_100: { subject: v => `« ${v.workspace} » a épuisé son budget IA du mois`, body: v => `L’espace de travail « ${v.workspace} » a utilisé tout son budget IA pour ce mois. L’IA est en pause pour ses membres jusqu’à la remise à zéro${v.date ? ` le ${v.date}` : ''}. Ajouter des places l’augmente immédiatement.` },
-    payment_failed: { subject: v => `Échec du paiement pour « ${v.workspace} »`, body: v => `Stripe n’a pas pu encaisser le paiement de l’espace « ${v.workspace} » et réessaiera dans les prochains jours. Mettez à jour le moyen de paiement pour que l’espace conserve son plan.` },
-    seat_added: { subject: v => `Une place a été ajoutée à « ${v.workspace} »`, body: v => `${v.actor ?? 'Un admin'} a ajouté une place à l’espace « ${v.workspace} » pour inviter quelqu’un. Il compte maintenant ${v.seats} places ; la place supplémentaire est facturée au prorata sur la prochaine facture.` },
-    ending: { subject: v => `Le plan de « ${v.workspace} » va se terminer`, body: v => `L’abonnement de l’espace « ${v.workspace} » ne sera pas renouvelé${v.date ? ` et se termine le ${v.date}` : ''}. L’espace repassera ensuite au plan gratuit ; rien n’est supprimé.` },
-    ended: { subject: v => `Le plan de « ${v.workspace} » est terminé`, body: v => `L’abonnement de l’espace « ${v.workspace} » est terminé. L’espace est revenu au plan gratuit ; rien n’a été supprimé. Vous pouvez reprendre Team ou Business dans l’onglet Facturation.` },
+    budget_80: { subject: v => `« ${v.workspace} » a utilisé 80 % des points IA du mois`, body: v => `L’espace de travail « ${v.workspace} » a utilisé 80 % de ses points IA pour ce mois. Une fois qu’ils sont épuisés, l’IA s’arrête pour tout l’espace jusqu’à leur renouvellement. Ajouter des places en apporte davantage.` },
+    budget_100: { subject: v => `« ${v.workspace} » a épuisé ses points IA du mois`, body: v => `L’espace de travail « ${v.workspace} » a utilisé tous ses points IA pour ce mois. L’IA est en pause pour ses membres jusqu’à leur renouvellement${v.date ? ` le ${v.date}` : ''}. Ajouter des places en apporte immédiatement davantage.` },
+    payment_failed: { subject: v => `Échec du paiement pour « ${v.workspace} »`, body: v => `Stripe n’a pas pu encaisser le paiement de l’espace « ${v.workspace} » et réessaiera dans les prochains jours. Mettez à jour le moyen de paiement pour que l’espace conserve son forfait.` },
+    seat_added: { subject: v => `Une place a été ajoutée à « ${v.workspace} »`, body: v => `${v.actor ?? 'Un administrateur'} a ajouté une place à l’espace « ${v.workspace} » pour inviter quelqu’un. Il compte maintenant ${v.seats} places ; la place supplémentaire est facturée au prorata immédiatement.` },
+    ending: { subject: v => `Le forfait de « ${v.workspace} » va se terminer`, body: v => `L’abonnement de l’espace « ${v.workspace} » ne sera pas renouvelé${v.date ? ` et se termine le ${v.date}` : ''}. L’espace repassera ensuite au forfait gratuit ; rien n’est supprimé.` },
+    ended: { subject: v => `Le forfait de « ${v.workspace} » est terminé`, body: v => `L’abonnement de l’espace « ${v.workspace} » est terminé. L’espace est revenu au forfait gratuit ; rien n’a été supprimé. Vous pouvez reprendre Team ou Business dans l’onglet Facturation.` },
     link: 'Facturation :',
-    footer: 'Vous recevez cet e-mail parce que vous êtes admin de cet espace de travail sur markoto.'
+    footer: 'Vous recevez cet e-mail parce que vous êtes administrateur de cet espace de travail sur markoto.'
   },
   es: {
-    budget_80: { subject: v => `«${v.workspace}» ha usado el 80 % del presupuesto de IA del mes`, body: v => `El espacio de trabajo «${v.workspace}» ha usado el 80 % de su presupuesto de IA de este mes. Cuando se agote, la IA se detiene para todo el espacio hasta que se reinicie. Añadir puestos lo aumenta.` },
-    budget_100: { subject: v => `«${v.workspace}» ha agotado su presupuesto de IA del mes`, body: v => `El espacio de trabajo «${v.workspace}» ha usado todo su presupuesto de IA de este mes. La IA queda en pausa para sus miembros hasta que se reinicie${v.date ? ` el ${v.date}` : ''}. Añadir puestos lo aumenta al momento.` },
-    payment_failed: { subject: v => `Falló el pago de «${v.workspace}»`, body: v => `Stripe no pudo cobrar el pago del espacio «${v.workspace}» y lo volverá a intentar en los próximos días. Actualiza el método de pago para que el espacio conserve su plan.` },
-    seat_added: { subject: v => `Se añadió un puesto a «${v.workspace}»`, body: v => `${v.actor ?? 'Un admin'} añadió un puesto al espacio «${v.workspace}» para invitar a alguien. Ahora tiene ${v.seats} puestos; el puesto adicional se cobra de forma proporcional en la próxima factura.` },
-    ending: { subject: v => `El plan de «${v.workspace}» va a terminar`, body: v => `La suscripción del espacio «${v.workspace}» no se renovará${v.date ? ` y termina el ${v.date}` : ''}. Después el espacio vuelve al plan gratuito; no se borra nada.` },
-    ended: { subject: v => `El plan de «${v.workspace}» ha terminado`, body: v => `La suscripción del espacio «${v.workspace}» ha terminado. El espacio ha vuelto al plan gratuito; no se ha borrado nada. Puedes volver a comprar Team o Business en la pestaña Facturación.` },
+    budget_80: { subject: v => `«${v.workspace}» ha usado el 80 % de los puntos de IA del mes`, body: v => `El espacio de trabajo «${v.workspace}» ha usado el 80 % de sus puntos de IA de este mes. Cuando se agoten, la IA se detiene para todo el espacio de trabajo hasta que se recarguen. Añadir puestos te da más.` },
+    budget_100: { subject: v => `«${v.workspace}» ha agotado sus puntos de IA del mes`, body: v => `El espacio de trabajo «${v.workspace}» ha usado todos sus puntos de IA de este mes. La IA queda en pausa para sus miembros hasta que se recarguen${v.date ? ` el ${v.date}` : ''}. Añadir puestos te da más al momento.` },
+    payment_failed: { subject: v => `Ha fallado el pago de «${v.workspace}»`, body: v => `Stripe no ha podido cobrar el pago del espacio de trabajo «${v.workspace}» y lo volverá a intentar en los próximos días. Actualiza el método de pago para que el espacio de trabajo conserve su plan.` },
+    seat_added: { subject: v => `Se ha añadido un puesto a «${v.workspace}»`, body: v => `${v.actor ?? 'Un administrador'} ha añadido un puesto al espacio de trabajo «${v.workspace}» para invitar a alguien. Ahora tiene ${v.seats} puestos; el puesto adicional se cobra de forma proporcional en el momento.` },
+    ending: { subject: v => `El plan de «${v.workspace}» va a terminar`, body: v => `La suscripción del espacio de trabajo «${v.workspace}» no se renovará${v.date ? ` y termina el ${v.date}` : ''}. Después el espacio de trabajo vuelve al plan gratuito; no se borra nada.` },
+    ended: { subject: v => `El plan de «${v.workspace}» ha terminado`, body: v => `La suscripción del espacio de trabajo «${v.workspace}» ha terminado. El espacio de trabajo ha vuelto al plan gratuito; no se ha borrado nada. Puedes volver a comprar Team o Business en la pestaña Facturación.` },
     link: 'Facturación:',
-    footer: 'Recibes este correo porque eres admin de este espacio de trabajo en markoto.'
+    footer: 'Recibes este correo porque eres administrador de este espacio de trabajo en markoto.'
+  },
+  it: {
+    budget_80: { subject: v => `“${v.workspace}” ha usato l'80% dei punti IA di questo mese`, body: v => `L'area di lavoro “${v.workspace}” ha usato l'80% dei suoi punti IA di questo mese. Quando sono esauriti, l'IA si ferma per tutti i membri dell'area di lavoro finché i punti non si ricaricano. Puoi averne altri aggiungendo posti.` },
+    budget_100: { subject: v => `“${v.workspace}” ha esaurito i punti IA di questo mese`, body: v => `L'area di lavoro “${v.workspace}” ha usato tutti i suoi punti IA di questo mese. L'IA è in pausa per i suoi membri finché i punti non si ricaricano${v.date ? ` il ${v.date}` : ''}. Aggiungendo posti ne ottieni subito altri.` },
+    payment_failed: { subject: v => `Pagamento per “${v.workspace}” non riuscito`, body: v => `Stripe non è riuscito a incassare il pagamento per l'area di lavoro “${v.workspace}” e riproverà nei prossimi giorni. Aggiorna il metodo di pagamento perché l'area di lavoro mantenga il suo piano.` },
+    seat_added: { subject: v => `È stato aggiunto un posto a “${v.workspace}”`, body: v => `${v.actor ?? 'Un amministratore'} ha aggiunto un posto all'area di lavoro “${v.workspace}” per invitare una persona. Ora i posti sono ${v.seats}; il posto in più viene addebitato subito pro rata.` },
+    ending: { subject: v => `Il piano di “${v.workspace}” sta per terminare`, body: v => `L'abbonamento dell'area di lavoro “${v.workspace}” non si rinnova${v.date ? ` e termina il ${v.date}` : ''}. Dopodiché l'area di lavoro torna al piano gratuito; non viene eliminato nulla.` },
+    ended: { subject: v => `Il piano di “${v.workspace}” è terminato`, body: v => `L'abbonamento dell'area di lavoro “${v.workspace}” è terminato. L'area di lavoro è tornata al piano gratuito; non è stato eliminato nulla. Puoi acquistare di nuovo Team o Business nella scheda Fatturazione.` },
+    link: 'Fatturazione:',
+    footer: 'Ricevi questa email perché sei amministratore di quest\'area di lavoro su markoto.'
   },
   ja: {
-    budget_80: { subject: v => `「${v.workspace}」が今月の AI 予算の 80% を使用しました`, body: v => `ワークスペース「${v.workspace}」は今月の AI 予算の 80% を使用しました。使い切ると、リセットまでワークスペースの全員の AI が止まります。席数を増やすと予算が増えます。` },
-    budget_100: { subject: v => `「${v.workspace}」が今月の AI 予算を使い切りました`, body: v => `ワークスペース「${v.workspace}」は今月の AI 予算をすべて使用しました。${v.date ? `${v.date} の` : ''}リセットまでメンバーの AI は一時停止します。席数を増やすとすぐに予算が増えます。` },
+    budget_80: { subject: v => `「${v.workspace}」が今月の AI ポイントの 80% を使用しました`, body: v => `ワークスペース「${v.workspace}」は今月の AI ポイントの 80% を使用しました。使い切ると、補充されるまでワークスペースの全員の AI が止まります。席数を増やすとポイントが増えます。` },
+    budget_100: { subject: v => `「${v.workspace}」が今月の AI ポイントを使い切りました`, body: v => `ワークスペース「${v.workspace}」は今月の AI ポイントをすべて使用しました。${v.date ? `${v.date} に` : ''}補充されるまでメンバーの AI は一時停止します。席数を増やすとすぐにポイントが増えます。` },
     payment_failed: { subject: v => `「${v.workspace}」の支払いに失敗しました`, body: v => `Stripe はワークスペース「${v.workspace}」の支払いを受け取れませんでした。数日のうちに再試行します。ワークスペースのプランを維持するため、支払い方法を更新してください。` },
-    seat_added: { subject: v => `「${v.workspace}」に席が追加されました`, body: v => `${v.actor ?? '管理者'}が招待のためにワークスペース「${v.workspace}」に席を追加しました。現在の席数は ${v.seats} です。追加分は次回の請求で日割り計算されます。` },
+    seat_added: { subject: v => `「${v.workspace}」に席が追加されました`, body: v => `${v.actor ?? '管理者'}が招待のためにワークスペース「${v.workspace}」に席を追加しました。現在の席数は ${v.seats} です。追加分はすぐに日割りで請求されます。` },
     ending: { subject: v => `「${v.workspace}」のプランが終了します`, body: v => `ワークスペース「${v.workspace}」のサブスクリプションは更新されません${v.date ? `（${v.date} に終了）` : ''}。その後は無料プランに戻ります。何も削除されません。` },
     ended: { subject: v => `「${v.workspace}」のプランが終了しました`, body: v => `ワークスペース「${v.workspace}」のサブスクリプションが終了し、無料プランに戻りました。何も削除されていません。請求タブから Team または Business を再度購入できます。` },
     link: '請求：',
     footer: 'このメールは、あなたが markoto のこのワークスペースの管理者であるため送信されています。'
   },
   zh: {
-    budget_80: { subject: v => `“${v.workspace}”已使用本月 AI 预算的 80%`, body: v => `工作区“${v.workspace}”已使用本月 AI 预算的 80%。预算用完后，工作区内所有人的 AI 都会暂停，直到重置。增加席位可以提高预算。` },
-    budget_100: { subject: v => `“${v.workspace}”已用完本月 AI 预算`, body: v => `工作区“${v.workspace}”已用完本月全部 AI 预算。成员的 AI 将暂停，直到${v.date ? ` ${v.date} ` : ''}重置。增加席位可立即提高预算。` },
+    budget_80: { subject: v => `“${v.workspace}”已使用本月 AI 点数的 80%`, body: v => `工作区“${v.workspace}”已使用本月 AI 点数的 80%。点数用完后，工作区内所有人的 AI 都会暂停，直到点数补充。增加席位可以获得更多点数。` },
+    budget_100: { subject: v => `“${v.workspace}”已用完本月 AI 点数`, body: v => `工作区“${v.workspace}”已用完本月全部 AI 点数。成员的 AI 将暂停，直到${v.date ? ` ${v.date} ` : ''}点数补充。增加席位可立即获得更多点数。` },
     payment_failed: { subject: v => `“${v.workspace}”付款失败`, body: v => `Stripe 未能收取工作区“${v.workspace}”的款项，将在接下来几天重试。请更新付款方式，以保留工作区的方案。` },
-    seat_added: { subject: v => `已为“${v.workspace}”增加一个席位`, body: v => `${v.actor ?? '一位管理员'}为邀请他人在工作区“${v.workspace}”增加了一个席位，现在共有 ${v.seats} 个席位；新增席位将按比例计入下一张账单。` },
+    seat_added: { subject: v => `已为“${v.workspace}”增加一个席位`, body: v => `${v.actor ?? '一位管理员'}为邀请他人在工作区“${v.workspace}”增加了一个席位，现在共有 ${v.seats} 个席位；新增席位立即按比例收费。` },
     ending: { subject: v => `“${v.workspace}”的方案即将结束`, body: v => `工作区“${v.workspace}”的订阅不会续订${v.date ? `，将于 ${v.date} 结束` : ''}。之后工作区将恢复为免费方案，不会删除任何内容。` },
     ended: { subject: v => `“${v.workspace}”的方案已结束`, body: v => `工作区“${v.workspace}”的订阅已结束，已恢复为免费方案，未删除任何内容。你可以在账单标签页重新购买 Team 或 Business。` },
     link: '账单：',

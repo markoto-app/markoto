@@ -150,7 +150,8 @@ export default defineApiHandler({
 
     return {
       slug,
-      title: meta.defaultTitle,
+      // The document's own heading, so a translation's browser title is in its language.
+      title: /^# (.+)$/m.exec(substituted)?.[1]?.trim() || meta.defaultTitle,
       version: meta.version,
       effectiveDate: meta.effectiveDate,
       requestedLocale: locale,

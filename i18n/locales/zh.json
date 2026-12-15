@@ -11,6 +11,7 @@
     }
   },
   "landing": {
+    "metaTitle": "markoto · 协作式 Markdown 编辑器",
     "hero": "排版精美的 {markdown}。",
     "heroMarkdown": "Markdown",
     "subtitle": "一款支持协作的 Markdown 编辑器，带实时分页预览。用纯文本写作，导出的 PDF 与预览逐页一致。",
@@ -579,6 +580,7 @@
     "de": "Deutsch",
     "fr": "Français",
     "es": "Español",
+    "it": "Italiano",
     "ja": "日本語",
     "zh": "中文"
   },
@@ -707,7 +709,7 @@
         "reason": "它在后台运行。你可以取消,也可以在活动记录中撤销。",
         "start": "开始",
         "cancel": "取消",
-        "share": "约占本月 AI 额度的 {share}",
+        "share": "约占本月 AI 点数的 {share}",
         "tokens": "使用你自己的密钥约 {tokens} 个令牌",
         "minutes": "约 {minutes} 分钟",
         "modes": {
@@ -773,7 +775,7 @@
     "exhaustedPlaceholderFree": "AI 点数已用完：下个周期会重新补充",
     "budgetExhaustedResetDescription": "你已用完本周期的 AI 点数。下个周期开始时会重新补充。",
     "webToolsHourlyLimit": "已达到网页搜索的每小时上限。请稍后重试，或不使用它继续。",
-    "webToolsDailyLimit": "您已达到网页搜索和页面抓取的每日上限。请明天再试，或不使用网页工具继续。",
+    "webToolsDailyLimit": "你已达到网页搜索和页面抓取的 24 小时上限。请稍后再试，或不使用网页工具继续。",
     "budgetExhaustedComingSoonDescription": "您本周期的 AI 点数已用完。下个周期会补充。",
     "freeAllowanceExhaustedTitle": "免费 AI 额度已用完",
     "freeAllowanceExhaustedUpgrade": "本月的免费 AI 额度已用完。升级到 Pro 或添加您自己的密钥即可继续使用。",
@@ -817,7 +819,7 @@
     "workspaceBudgetExhaustedAdminDescription": "此工作区本月的 AI 点数已用完。请在账单中增加席位或购买 AI 点数。",
     "workspaceBudgetExhaustedAdminSeatsDescription": "此工作区本月的 AI 点数已用完。点数将在下个月补充，或在账单中增加席位以立即获得更多点数。",
     "workspaceBillingCta": "打开账单",
-    "workspaceExhaustedPlaceholderAdmin": "工作区 AI 点数已用完：请在账单中增加",
+    "workspaceExhaustedPlaceholderAdmin": "工作区 AI 点数已用完：请在账单中增加席位",
     "step": {
       "thinking": "思考中…",
       "done": "完成",
@@ -831,7 +833,7 @@
       "pointsExhausted": "AI 点数已用完",
       "aiUnavailable": "AI 暂时不可用，请稍后再试。",
       "aiRateLimited": "短时间内 AI 请求过多。请等一分钟后再试。",
-      "teamBudgetExhausted": "此工作区本月的 AI 点数已用完。请让管理员增加席位或 AI 点数。",
+      "teamBudgetExhausted": "此工作区本月的 AI 点数已用完。请让管理员增加席位。",
       "memberLimitReached": "你本月在此工作区的 AI 上限已用完。请让管理员提高上限。",
       "freeAllowanceExhausted": "本月的免费 AI 额度已用完。请在 设置 → AI 服务商 中添加你自己的密钥以继续使用。",
       "webSearch": "正在网上搜索“{query}”",
@@ -914,7 +916,7 @@
       "dismiss": "关闭",
       "done": "完成:已更改 {done}/{total} 部分。",
       "cancelled": "在 {done}/{total} 部分后取消。",
-      "paused": "已暂停:AI 额度已用完。",
+      "paused": "已暂停：AI 点数已用完。",
       "interrupted": "已中断。继续即可接着处理。",
       "failed": "后台编辑已停止。{reason}",
       "reverted": "已撤销。",
@@ -926,7 +928,8 @@
       "keptExpired": "{count} 部分保持不变,因为用于撤销的副本只保留 7 天:{headings}。",
       "skipped": "{count} 部分保持原样。",
       "flagged": "{count} 部分需要查看。"
-    }
+    },
+    "budgetExhaustedPlansDescription": "你已用完本周期的 AI 点数。下个周期开始时会重新补充；可在价格页面查看套餐选项。"
   },
   "mobileTabBar": {
     "label": "文档面板",
@@ -964,9 +967,9 @@
   },
   "pricing": {
     "title": "定价",
-    "subtitle": "套餐决定你的 AI 点数、工作区和存储空间。使用你自己密钥的 AI 不受限制。",
-    "metaDescription": "比较 markoto 套餐：AI 点数、工作区和存储空间的上限。使用你自己服务商密钥的 AI 不受任何套餐限制。",
-    "creditsHint": "AI 点数用于支付 markoto 为你运行 AI 的费用。简短的修改只消耗少量点数，长文本或图片消耗更多。使用你自己密钥的 AI 不消耗点数。",
+    "subtitle": "套餐决定你的 AI 点数、上限和功能。使用你自己的 AI 密钥进行对话和编辑不消耗 AI 点数。",
+    "metaDescription": "比较 markoto 套餐：AI 点数、上限和功能。使用你自己的 AI 密钥进行对话和编辑不消耗 AI 点数。",
+    "creditsHint": "AI 点数用于支付 markoto 为你运行 AI 的费用。简短的修改只消耗少量点数，长文本或图片消耗更多。使用你自己密钥的对话和编辑不消耗点数，但网页搜索和网页读取仍会消耗。",
     "currentPlan": "当前套餐",
     "manageSubscription": "管理订阅",
     "upgrade": "升级",
@@ -980,10 +983,10 @@
     "selfHostedTitle": "此实例的使用上限",
     "selfHostedSubtitle": "此 markoto 实例不销售套餐。每个账户都享有以下上限，实例运营者可以调整。",
     "tiers": {
-      "free": "全部写作功能，外加一份起步 AI 点数。",
-      "pro": "面向个人：更多 AI 点数、工作区和存储空间。",
+      "free": "大部分写作功能，外加一份起步 AI 点数。",
+      "pro": "面向个人：更多 AI 点数、更高上限和更多功能。",
       "team": "适合团队：按席位计费，共享 AI 点数和存储，管理员控制。",
-      "business": "适合组织：在 Team 基础上增加单点登录、审计导出和自定义上限。"
+      "business": "适合组织：在 Team 基础上增加单点登录、审计日志和更多存储空间。"
     },
     "freeAllowanceNote": "免费额度使用由 Mistral AI 在欧盟托管的模型，在本月共享额度用完之前可用。如需更多，请添加你自己的密钥。",
     "price": {
@@ -997,7 +1000,7 @@
       "plannedShort": "（计划）"
     },
     "freeAccount": {
-      "byok": "使用你自己的服务商密钥，AI 不限量。",
+      "byok": "使用你自己的服务商密钥进行对话和编辑，不消耗 AI 点数。",
       "signIn": "登录"
     },
     "paid": {
@@ -1006,7 +1009,8 @@
       "setUpInWorkspaceHint": "打开工作区，然后进入其账单标签页。只有工作区管理员可以购买。"
     },
     "instance": {
-      "title": "每个账户"
+      "title": "每个账户",
+      "tagline": "全部写作功能，外加一份起步 AI 点数。"
     },
     "count": {
       "aiPoints": "每月 {n} AI 点数",
@@ -1048,17 +1052,19 @@
       "brandKit": "品牌套件和工作区模板",
       "guests": "工作区访客",
       "sso": "单点登录 (SSO) 和 SCIM",
-      "auditLog": "工作区审计日志"
+      "auditLog": "工作区审计日志",
+      "priceMonthlyPerSeat": "每个席位 {price} / 月",
+      "pricePlannedPerSeat": "每个席位 {price} / 月（计划）"
     },
     "faq": {
       "title": "常见问题",
       "comingSoonQ": "“即将推出”是什么意思？",
       "comingSoonA": "付费套餐尚未开售。本页价格是我们的计划价格，价格和上限在推出前仍可能变化。在此之前，所有账户都使用免费套餐。加入候补名单，付费套餐推出时我们会给你发一封邮件。",
       "byokQ": "没有付费套餐也能使用 AI 吗？",
-      "byokA": "可以。在 设置 → AI 服务商 中添加 OpenAI 兼容服务商的密钥。这些请求由你的服务商计费，不消耗 AI 点数，也不受任何套餐限制。免费账户每月还有一定的 AI 点数额度。",
+      "byokA": "可以。在 设置 → AI 服务商 中添加 OpenAI 兼容服务商的密钥。对话和编辑随后通过你的密钥运行，由你的服务商计费，不消耗 AI 点数。网页搜索、网页读取和知识检索仍在 markoto 的服务商处运行，受套餐上限约束；24 小时内可启动的 AI 任务数量也由套餐决定。免费账户每月还有一定的 AI 点数额度。",
       "pointsQ": "什么是 AI 点数？",
       "euQ": "我的数据在哪里处理？",
-      "euA": "文档、文件和备份由 OVHcloud 存储在欧盟境内。markoto.app 付费的 AI 运行在欧盟服务商处：Mistral AI（文本、语音、知识检索）、Staan（网页搜索、网页读取）和 Black Forest Labs（图片）。使用你自己的 AI 密钥时，请求会发送到你选择的服务商。隐私政策列出了所有分处理者。",
+      "euA": "文档、文件和备份由 OVHcloud 存储在欧盟境内。markoto.app 付费的 AI 运行在欧盟服务商处：Mistral AI（文本、语音、知识检索）、Staan（网页搜索、网页读取）和 Black Forest Labs（图片）。使用你自己的 AI 密钥时，对话和编辑会发送到你选择的服务商；网页搜索、网页读取和知识检索仍由 Staan 和 Mistral AI 处理。隐私政策列出了所有分处理者。",
       "anonQ": "无需账户写的文档会怎样？",
       "anonA": "任何拥有链接的人都可以阅读和编辑。{n} 天无编辑后会被删除，只有创建文档的浏览器能提前删除它。登录后可以保留文档、设为私有或用密码保护。",
       "anonKeptA": "任何拥有链接的人都可以阅读和编辑，只有创建文档的浏览器才能删除它。登录后可以设为私有或用密码保护。",
@@ -1732,7 +1738,7 @@
       "revoke": "撤销邀请",
       "revokeFailed": "无法撤销邀请",
       "invitePeople": "邀请成员",
-      "guestHint": "访客只能看到你与其共享的文档，不占用席位，并使用自己的 AI 额度。"
+      "guestHint": "访客只能看到你与其共享的文档，不占用席位，并使用自己的 AI 点数。"
     },
     "capReachedFree": "已使用 {used} / {limit} 个工作区。请删除一个后再创建新的。",
     "capReachedShortFree": "已达工作区上限",
@@ -1754,7 +1760,7 @@
         "missingToken": "此邀请链接不完整。请从邮件中重新打开。",
         "home": "前往控制台"
       },
-      "planIncluded": "{name} 使用 {plan} 方案：在其中，该方案的功能和 AI 预算同样适用于你。"
+      "planIncluded": "{name} 使用 {plan} 方案：在其中，该方案的功能和 AI 点数同样适用于你。"
     },
     "actions": "工作区操作",
     "billing": {
@@ -1764,7 +1770,7 @@
       "paymentProblemTitle": "付款问题",
       "paymentProblemBody": "上一次付款失败。请在“管理账单”中更新付款方式，以保留你的套餐。",
       "buyTitle": "升级此工作区",
-      "buyBody": "Team 和 Business 按席位付费。工作区中的每个人都能在其中使用该方案的功能，并共享每月的 AI 预算。",
+      "buyBody": "Team 和 Business 按席位付费。工作区中的每个人都能在其中使用该方案的功能，并共享每月的 AI 点数。",
       "planLabel": "方案",
       "seatsLabel": "席位",
       "seatsHint": "至少 {min} 个（工作区中的所有人，包括待接受的邀请）",
@@ -1780,7 +1786,7 @@
       "manage": "管理账单",
       "seatCounter": "已使用 {used} / {seats} 个席位",
       "updateSeats": "更改席位",
-      "seatsFootnote": "增加的席位立即按比例收费。减少的席位不予退款，其 AI 预算保留到月底。每人至少需要一个席位。",
+      "seatsFootnote": "增加的席位立即按比例收费。减少的席位不予退款，其 AI 点数保留到月底。每人至少需要一个席位。",
       "switchToBusiness": "改为 Business",
       "switchToTeam": "改为 Team",
       "switchToAnnual": "改为按年付费",
@@ -1807,7 +1813,7 @@
       "checkoutSuccessBody": "Stripe 确认后方案即生效，通常只需几秒钟。",
       "checkoutCancelled": "付款已取消",
       "addSeatTitle": "{seats} 个席位已全部占用",
-      "addSeatBody": "邀请 {email} 会为此工作区的方案增加一个席位，按比例计入下一张账单。",
+      "addSeatBody": "邀请 {email} 会为此工作区的方案增加一个席位，立即按比例收费。",
       "addSeatConfirm": "增加席位并邀请",
       "pricePerSeatMonth": "每个席位每月 {price}。",
       "pricePerSeatYear": "每个席位每年 {price}。",
@@ -1836,7 +1842,7 @@
     "description": "上传 PDF、Word 文件、幻灯片或电子表格。AI 可在本工作区的每个文档中搜索它们。",
     "upload": "上传文件",
     "capFilesReached": "此工作区已达文件数量上限（{limit}）。删除一个文件或升级以添加更多。",
-    "capBytesReached": "此工作区已达存储上限（{limit} MB）。删除一个文件或升级以添加更多。",
+    "capBytesReached": "此工作区已达存储上限（{limit}）。删除一个文件或升级以添加更多。",
     "capReachedShort": "已达上限，升级",
     "empty": "暂无知识文件。",
     "emptyDescription": "上传一个 PDF 或 Word 文档，让 markoto 在你写作时拥有上下文。",
@@ -1856,7 +1862,7 @@
       "failed": "失败"
     },
     "capFilesReachedFree": "此工作区已达到文件数量上限（{limit}）。请删除一个文件后再添加。",
-    "capBytesReachedFree": "此工作区已达到存储上限（{limit} MB）。请删除文件以释放空间。",
+    "capBytesReachedFree": "此工作区已达到存储上限（{limit}）。请删除文件以释放空间。",
     "capReachedShortFree": "已达上限",
     "uploadStorageFailed": "文件无法上传到存储（状态码 {status}）。",
     "uploadNetworkError": "上传时发生网络错误。"
@@ -1918,7 +1924,7 @@
       "no-vision": "你的 AI 服务商无法读取图片。请选择能读取图片的模型后重试。",
       "provider-missing": "尚未设置 AI 服务商。请在 AI 设置中添加。",
       "provider-error": "你的 AI 服务商返回了错误。请检查 AI 设置后重试。",
-      "budget": "你本月的 AI 预算已用完。",
+      "budget": "你本月的 AI 点数已用完。",
       "unreadable": "无法读取该文件。请确认它是能正常打开的 PDF 或 Word 文档。",
       "too-large": "文件太大。请选择不超过 20 MB 的文件。",
       "format": "请选择 PDF 或 Word（.docx）文件。",
@@ -2160,7 +2166,7 @@
     "seoDescription": {
       "privacy": "markoto 如何处理个人数据：处理哪些数据、原因、保存多久、由哪些分处理者处理，以及你在 GDPR 和瑞士法律下的权利。",
       "terms": "markoto 使用条款：账户、无账户文档、可接受的使用、AI 功能、责任以及条款如何变更。",
-      "paid-terms": "Pro、Team 和 Business 套餐及 AI 额度的条款：席位、续订与取消、额度、退款和撤回权。",
+      "paid-terms": "Pro、Team 和 Business 套餐及额外 AI 点数的条款：席位、续订与取消、点数包、退款和撤回权。",
       "dpa": "面向工作区所有者的数据处理协议：markoto 依据 GDPR 第 28 条代表你处理工作区内容。",
       "abuse-policy": "markoto 禁止哪些行为、如何举报违法内容或滥用，以及举报如何处理和裁决。",
       "imprint": "markoto 法律声明：运营公司、其地址及联系方式。",
@@ -2189,7 +2195,7 @@
         "paymentOverdueTitle": "付款逾期",
         "paymentOverdueBody": "Pro 的上一次付款失败，系统会再次尝试扣款。请在“管理账单”中更新付款方式，以保留你的套餐。",
         "coveringTitle": "为你提供方案的工作区",
-        "coveringHint": "在这些工作区内适用其方案和共享 AI 预算。其他地方适用你自己的方案。",
+        "coveringHint": "在这些工作区内适用其方案和共享 AI 点数。其他地方适用你自己的方案。",
         "pricePerMonth": "每月 {price}",
         "pricePerYear": "每年 {price}"
       },
@@ -2281,7 +2287,7 @@
     },
     "planUpdated": {
       "title": "套餐已更新",
-      "description": "你现在使用的是 {plan} 套餐。新的 AI 额度立即可用。"
+      "description": "你现在使用的是 {plan} 套餐。新的 AI 点数立即可用。"
     },
     "completePayment": "完成付款",
     "soldThroughLink": {
@@ -2310,12 +2316,12 @@
       "savedThemes": "你已达到套餐的已保存主题上限。请删除一个后再保存新主题。",
       "importMaxBytes": "此文件超出了你的套餐允许导入的大小。",
       "aiJobUnitsPerJob": "此任务超出了你的套餐允许的范围。请选择更少的章节。",
-      "aiJobsPerDay": "你已用完套餐中今天的 AI 任务次数。请明天再试。",
+      "aiJobsPerDay": "你已达到套餐在过去 24 小时内的 AI 任务上限。请稍后再试。",
       "historyEntry": "此更改早于此文档套餐所包含的历史记录。",
-      "mcpToolCallsPerDay": "你已用完套餐中今天的 MCP 工具调用次数。请明天再试。",
+      "mcpToolCallsPerDay": "你已达到套餐在过去 24 小时内的 MCP 工具调用上限。请稍后再试。",
       "importFilesPerJob": "此次导入的文件数量超出了你的方案允许的单次导入上限。",
       "importBytesPerJob": "此次导入的大小超出了你的方案允许的单次导入上限。",
-      "importJobsPerDay": "你已用完方案中包含的今日导入次数。请明天再试。"
+      "importJobsPerDay": "你已达到套餐在过去 24 小时内的导入上限。请稍后再试。"
     },
     "notice": {
       "historyHidden": "在此文档的套餐下，超过 {days} 天的活动已隐藏。这些记录会被保留，套餐包含更长的历史记录后会再次显示。"
@@ -2362,7 +2368,7 @@
     "platformNote": "知识库搜索、网页搜索和网页抓取始终使用 markoto 自己的服务商。",
     "allowedProvidersNote": "本实例允许的服务商：{list}",
     "privateAllowedNote": "本实例也接受你私有网络中的服务商，例如 Ollama。",
-    "pointsOwnKeyHint": "使用你自己服务商密钥的调用由服务商计费，不消耗 AI 点数。",
+    "pointsOwnKeyHint": "使用你自己服务商密钥的对话和编辑由服务商计费，不消耗 AI 点数。网页搜索、网页读取和知识检索仍在 markoto 的服务商处运行，受套餐上限约束。",
     "capability": {
       "chat": {
         "title": "写作助手",
@@ -2453,9 +2459,9 @@
       "title": "AI 模型",
       "description": "AI 为你使用此实例的哪个模型。如果你添加了自己的聊天密钥，始终优先使用它。",
       "fast": "快速",
-      "fastHint": "快速回答和编辑，消耗较少 AI 预算。",
+      "fastHint": "快速回答和编辑，消耗较少 AI 点数。",
       "strong": "强大",
-      "strongHint": "更擅长长篇、细致的写作和复杂编辑，消耗较多 AI 预算。",
+      "strongHint": "更擅长长篇、细致的写作和复杂编辑，消耗较多 AI 点数。",
       "locked": "强大模型属于付费方案。",
       "saveFailed": "无法保存模型"
     }
@@ -3284,7 +3290,7 @@
       "publishing": "发布",
       "aiSpend": "AI 成本",
       "subscriptions": "有效订阅",
-      "topups": "AI 额度购买",
+      "topups": "额外 AI 点数购买",
       "planMix": "方案构成",
       "exports": "数据导出",
       "abuse": "滥用举报",

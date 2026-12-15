@@ -14,6 +14,8 @@ import { THEME_PRESETS } from '../../../shared/utils/theme/themePresets'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { renderTemplate } from '../../../server/utils/documents/templateRenderer'
+import { DUPLICATE_TITLE_WORDS } from '../../../shared/utils/documents/duplicateTitle'
+import { LANGUAGE_PRESETS } from '../../../shared/languages'
 
 // Template registry + renderer contract.
 //
@@ -187,6 +189,16 @@ describe('renderTemplate', () => {
     expect(en).toContain('# Untitled')
     const de = renderTemplate('meeting-notes', { ...baseCtx, title: '   ', language: 'de' })
     expect(de).toContain('# Unbenannt')
+  })
+
+  it('names an untitled document in every UI language, also with a region tag', () => {
+    for (const locale of LANGUAGE_PRESETS) {
+      const out = renderTemplate('meeting-notes', { ...baseCtx, title: '', language: locale })
+      expect(out, locale).toContain(`# ${DUPLICATE_TITLE_WORDS[locale].untitled}`)
+    }
+    expect(renderTemplate('meeting-notes', { ...baseCtx, title: '', language: 'it' })).toContain('# Senza titolo')
+    expect(renderTemplate('meeting-notes', { ...baseCtx, title: '', language: 'fr-CH' })).toContain('# Sans titre')
+    expect(renderTemplate('meeting-notes', { ...baseCtx, title: '', language: 'Romansh' })).toContain('# Untitled')
   })
 
   it('matches the doc language to the matching locale file', () => {

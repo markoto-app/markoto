@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { fetchCompareData } from '~/utils/marketing/marketingPage'
-
 // Trademark note at the end of a comparison page:
 //
 //   ::compare-note{competitor="hackmd"}
@@ -12,7 +10,7 @@ const props = defineProps<{ competitor: string }>()
 
 const { t } = useI18n()
 
-const { data } = await useAsyncData(`compare:${props.competitor}`, () => fetchCompareData(props.competitor))
+const { data } = await useCompareData(props.competitor)
 </script>
 
 <template>

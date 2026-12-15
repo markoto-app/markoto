@@ -8,7 +8,7 @@ keywords:
   - markdown resume template
   - markdown meeting notes template
   - academic paper markdown template
-updated: '2026-11-19'
+updated: '2026-12-15'
 navGroup: templates
 navLabel: All templates
 navOrder: 0
@@ -18,7 +18,7 @@ navOrder: 0
 
 Most Markdown templates are a file of headings you copy into your editor. These come with a page: each one opens as a markoto document with a theme, so the preview shows how it will print and the PDF matches it.
 
-Every template is also in the new-document dialog, as a picture of its first page. **Use this template** on each page opens that dialog with the template selected, in its theme; you only add a title. Every template is written in English and German; the resume and report also in French, Spanish, Japanese and Chinese. Pick the language in the dialog.
+Every template is also in the new-document dialog, as a picture of its first page. **Use this template** on each page opens that dialog with the template selected, in its theme; you only add a title. Every template is written in English, German, French, Spanish and Italian; the resume, the report and the markoto demo also in Japanese and Chinese. Pick the language in the dialog.
 
 ::template-cards
 ---

@@ -65,7 +65,7 @@ describe('content dates', () => {
 
 describe('legal page descriptions', () => {
   // Every UI language: a reader of the German UI gets a German description.
-  for (const locale of ['en', 'de', 'fr', 'es', 'ja', 'zh']) {
+  for (const locale of ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh']) {
     it(`${locale}: cover every sitemap legal page and fit a search result`, () => {
       const messages: unknown = JSON.parse(readFileSync(join(ROOT, 'i18n/locales', `${locale}.json`), 'utf8'))
       for (const path of LEGAL_SITEMAP_PATHS) {

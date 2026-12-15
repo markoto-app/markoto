@@ -7,7 +7,7 @@ keywords:
   - markdown editor europe
   - google docs alternative eu
   - gdpr compliant collaborative editor
-updated: '2026-11-25'
+updated: '2026-12-15'
 navGroup: use-cases
 navLabel: Hosted in the EU
 navOrder: 60
@@ -38,6 +38,7 @@ In short: storage and every AI provider sit in the EU. The providers based in th
 
 - **Google and GitHub** only if you choose to sign in with them. markoto reads your name, verified email address and account ID, and nothing else from those accounts.
 - **Resend** delivers the few emails markoto sends (for example invitations and account-deletion confirmations).
+- **Stripe** handles paid plans: it keeps the subscription and payment records, and for the purchase itself Link (a Stripe company) is the seller. markoto doesn't see your card details.
 - **Google Ads** receives the ad click identifier described under "No tracking cookies" below, only if ad conversion measurement is switched on.
 - **Sentry** receives error reports. They are stored in Sentry's EU region (Frankfurt); the US company may access them for support and operations.
 
@@ -91,7 +92,7 @@ items:
   - q: Is markoto GDPR compliant?
     a: markoto.app is run to meet the GDPR and the Swiss FADP, and the privacy policy explains how. There is no official GDPR certification for products, so markoto doesn't claim one. Check the privacy policy, the data processing addendum and the sub-processor list against your own requirements.
   - q: Do US companies get my documents?
-    a: No. Documents are stored in the EU and the AI providers are in the EU. US-based providers handle sign-in with Google or GitHub (if you choose it), transactional email and error reports.
+    a: No. Documents are stored in the EU and the AI providers are in the EU. US-based providers handle sign-in with Google or GitHub (if you choose it), payments and subscription records for paid plans (Stripe, with Link as the seller), transactional email and error reports.
   - q: Does markoto use my documents to train AI?
     a: No. markoto doesn't train models, and it has opted out of training with the AI providers that offer one.
   - q: Is there a data processing agreement?

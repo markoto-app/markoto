@@ -7,7 +7,7 @@
 ## Profil
 
 <!-- Zwei oder drei Sätze: was du machst, für wen, und was du als Nächstes suchst. -->
-Produktdesignerin mit acht Jahren Erfahrung in Business-Software für Logistik und Handel. Ich mache aus komplizierten Abläufen Werkzeuge, die Menschen jeden Tag nutzen, und arbeite eng mit Entwicklung und Support zusammen. Ich suche eine Lead-Rolle in einem kleinen Produktteam.
+Produktdesignerin mit acht Jahren Erfahrung in Unternehmenssoftware für Logistik und Handel. Ich mache aus komplizierten Abläufen Werkzeuge, die Menschen jeden Tag nutzen, und arbeite eng mit Entwicklung und Support zusammen. Ich suche eine leitende Rolle in einem kleinen Produktteam.
 
 ## Berufserfahrung
 

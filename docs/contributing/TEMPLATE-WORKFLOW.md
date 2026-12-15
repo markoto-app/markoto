@@ -67,7 +67,7 @@ for what no theme field covers, and a Markdown fixture that shows it off.
 7. **Bake** it into a preset: values in `THEME_PRESETS`, template CSS as
    the preset's `customCss` (a commented constant next to the preset; each
    rule names its source in the original), i18n
-   `theme.presets.<id>.{name,description}` in all six locales, a
+   `theme.presets.<id>.{name,description}` in all seven locales, a
    `category` (the design-picker tab), an entry in
    `tests/fixtures/theme-shots/thumbnails.json` plus its picture
    (`make theme-thumbs URL=… PRESETS=<id>`), the

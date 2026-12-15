@@ -1,6 +1,6 @@
 // The registry of every error code the API answers with (see docs/contributing/api-handlers.md).
 // Each namespace file is owned by the domain that throws its codes; add a code there and its text
-// to all six i18n/locales/errors/<locale>.json files (tests/unit/repoHygiene/apiErrorKeys.test.ts).
+// to all seven i18n/locales/errors/<locale>.json files (tests/unit/repoHygiene/apiErrorKeys.test.ts).
 import type { z } from 'zod'
 import type { ErrorSpec, ErrorStatus } from './define'
 import { commonErrors } from './common'

@@ -1,14 +1,14 @@
 ---
 slug: terms
 locale: en
-version: 4
-effectiveDate: 2026-11-17
+version: 5
+effectiveDate: 2026-12-15
 translationStatus: authoritative
 ---
 
 # Terms of Service
 
-> **In short:** markoto is a free service, provided as is. You must be 16 or older. Use it lawfully and follow the acceptable-use rules in §6. Documents you create without an account can be opened and edited by anyone with the link, are deleted after 30 days without being edited, and can only be deleted by the browser that created them. We claim no rights in AI output made for you; check it before you rely on it. If you connect your own AI provider, you pay its costs. We may remove content or suspend accounts that break these Terms, and we tell you why when we can reach you.
+> **In short:** markoto has a free plan, provided as is, and paid plans that you buy from Link, a Stripe company, under our Paid Plans Terms. You must be 16 or older. Use it lawfully and follow the acceptable-use rules in §6. Documents you create without an account can be opened and edited by anyone with the link, are deleted after 30 days without being edited, and can only be deleted by the browser that created them. We claim no rights in AI output made for you; check it before you rely on it. If you connect your own AI provider, you pay its costs. We may remove content or suspend accounts that break these Terms, and we tell you why when we can reach you.
 
 **Contents**
 
@@ -24,15 +24,15 @@ markoto is a collaborative Markdown editor operated by **{{controllerName}}** ({
 - **Sanctions.** You may not use markoto if you are located in, or ordinarily resident in, a country or region subject to comprehensive Swiss, EU or UN sanctions, or if you are listed on a Swiss (SECO), EU, UN or US sanctions list, or act on behalf of a listed person.
 - **Business users and consumers.** If you use markoto for an organisation or for your trade, business or profession (also as a self-employed person), you act as a **business user**. If you use it for an organisation, you confirm that you may bind it to these Terms. If you use markoto for private purposes, you are a **consumer**.
 - **One person per account.** An account belongs to one natural person. Don't share accounts or sign-in credentials, and don't create several accounts to get around limits or a suspension.
-- **Sign-in security.** You sign in through a provider such as GitHub or Google. Protect that account, for example with two-factor authentication, and tell us at **{{privacyContactEmail}}** if you think someone else has accessed your markoto account.
+- **Sign-in security.** You sign in through a provider such as GitHub or Google, or through your organisation's single sign-on if your workspace uses it. Protect that account, for example with two-factor authentication, and tell us at **{{privacyContactEmail}}** if you think someone else has accessed your markoto account.
 
-## 3. Free service, fair use and limits
+## 3. Free plan, paid plans, fair use and limits
 
-You can use markoto free of charge. Paid plans and AI credits are optional; as long as they are not offered on markoto.app, no payment terms are in force.
+You can use markoto free of charge on the free plan. Paid plans are optional; you pay only for what you buy.
 
 To keep the service available for everyone we apply rate limits and usage limits, for example on document creation, AI usage, knowledge-base storage, image storage, the number of workspaces you can own, and web search and page fetching by the AI. These limits may change. Do not try to get around them.
 
-When we offer them, paid plans (Pro, Team and Business) and AI credits are sold through **Link** (Sold through Link, LLC, a Stripe company), which acts as reseller and merchant of record: Link takes the payment, charges and pays the applicable VAT or sales tax, issues the invoice and decides on refunds, and Link's buyer terms ([link.com/terms](https://link.com/terms)) apply to the purchase. Our Paid Plans Terms ([/legal/paid-terms](/legal/paid-terms)), which you accept before buying, set out what a plan includes, how it renews and how you cancel it. We provide the service you buy. Nothing you used for free will be charged retroactively.
+Paid plans (Pro, Team and Business) and, where we offer them, extra AI Points packs are sold through **Link** (Sold through Link, LLC, a Stripe company), which acts as reseller and merchant of record: Link takes the payment, charges and pays the applicable VAT or sales tax, issues the invoice and decides on refunds, and Link's buyer terms ([link.com/terms](https://link.com/terms)) apply to the purchase. Our Paid Plans Terms ([/legal/paid-terms](/legal/paid-terms)), which you accept before buying, set out what a plan includes, how it renews and how you cancel it. We provide the service you buy. Nothing you used for free will be charged retroactively.
 
 ## 4. Anonymous documents
 
@@ -100,7 +100,7 @@ If you are unsure whether something is allowed, write to **{{abuseContactEmail}}
 
 ### Free AI allowance
 
-If you are signed in and have not connected your own provider for the writing assistant, you can use it within a free monthly allowance:
+If you are signed in on the free plan and have not connected your own provider for the writing assistant, you can use it within a free monthly allowance (paid plans have a monthly AI budget under the Paid Plans Terms instead):
 
 - The allowance runs on AI models served by Mistral AI in the EU; the Privacy Policy names the current models.
 - Each account has a monthly limit, and all free accounts together share a monthly pool. The allowance is available only while this month's pool lasts; both reset at the start of each month. Unused allowance does not carry over and has no cash value.
@@ -131,7 +131,7 @@ This section describes how we handle content that may be illegal or break these 
 
 ## 9. Availability, changes and beta features
 
-We aim to keep markoto available, but there are no guaranteed uptime, response times or support. Maintenance may interrupt the service briefly. Keep your own copy of anything important: you can download documents as Markdown and export your data at any time.
+We aim to keep markoto available, but there are no guaranteed uptime, response times or support. This applies to every plan, free or paid, unless the Paid Plans Terms say otherwise. Maintenance may interrupt the service briefly. Keep your own copy of anything important: you can download documents as Markdown and export your data at any time.
 
 Some features are marked as **beta** or experimental. They may be incomplete, change without notice or be withdrawn.
 
@@ -139,12 +139,14 @@ We may change, limit or discontinue features, or the whole service. If we discon
 
 ## 10. Warranty
 
-markoto is free and provided **"as is" and "as available"**. To the extent the law allows, we give no warranties, express or implied, for example that the service will be uninterrupted or error-free, that data will never be lost, or that it suits a particular purpose. Mandatory warranty rights you have as a consumer are not affected.
+markoto is provided **"as is" and "as available"**. What a paid plan includes is set out in the Paid Plans Terms. Beyond that, and to the extent the law allows, we give no warranties, express or implied, for example that the service will be uninterrupted or error-free, that data will never be lost, or that it suits a particular purpose. Mandatory warranty rights you have as a consumer are not affected.
 
 ## 11. Liability
 
 - We are liable without limitation for damage caused intentionally or through gross negligence, for injury to life, body or health, and where mandatory law (such as product-liability law) requires it.
-- For damage caused through slight negligence, our liability is excluded to the extent the law allows. Where it cannot be excluded, it is limited to foreseeable damage typical for a free service of this kind, and in total to **CHF 100** per person for all claims arising in a calendar year.
+- For damage caused through slight negligence, our liability is excluded to the extent the law allows. Where it cannot be excluded, it is limited to foreseeable damage typical for a service of this kind, and in total:
+  - on the free plan, to **CHF 100** per person for all claims arising in a calendar year;
+  - for a paid plan, to the fees paid for that plan in the 12 months before the event giving rise to the claim, and at least **CHF 100**.
 - We are not liable for third-party services you choose to use with markoto, including AI providers you connect yourself, or for the content other users create.
 - These limits also protect our employees and agents.
 - If you are a consumer, nothing in these Terms limits rights that the mandatory consumer-protection law of your country of habitual residence gives you.
@@ -183,7 +185,8 @@ We may change these Terms, for example to reflect new features or legal requirem
 
 This is **version {{currentVersion}}**, effective **{{effectiveDate}}**.
 
-- **v4 (2026-11-17).** Paid plans and AI credits, once offered, are sold through Link (Sold through Link, LLC, a Stripe company) as reseller and merchant of record under Link's buyer terms and our Paid Plans Terms (§3).
+- **v5 (2026-12-15).** markoto has a free plan and paid plans, which are offered on markoto.app and sold through Link; extra AI Points packs only where we offer them (§3). Liability for slight negligence on a paid plan is limited to the fees paid for it in the 12 months before the event giving rise to the claim, at least CHF 100; the free plan keeps the cap of CHF 100 per person and calendar year (§11). No guaranteed uptime, response times or support on any plan unless the Paid Plans Terms say otherwise (§9, §10). Sign-in through your organisation's single sign-on (§2). The free AI allowance applies to the free plan (§7).
+- **v4 (2026-11-17).** Paid plans and extra AI Points, once offered, are sold through Link (Sold through Link, LLC, a Stripe company) as reseller and merchant of record under Link's buyer terms and our Paid Plans Terms (§3).
 - **v3 (2026-11-03).** Anonymous documents (bot check, accepting the Terms, deletion 30 days after the last edit, deletion only by the creating browser); a full acceptable-use section; content moderation and complaint handling under the Digital Services Act; age rule of 16 everywhere; sanctions and one person per account; AI output ownership, accuracy and transparency; beta features; new liability clause with a fixed cap, indemnity for business users, courts; 30-day notice of changes; general provisions. Free AI allowance for signed-in users within a monthly per-account limit and a shared monthly pool, without guarantee (§7).
 - **v2 (2026-10-26).** Aligned with the free-only service: no paid plans or payment terms in force, fair use and limits, anonymous-document clean-up, bring-your-own-key AI provider responsibilities, "as is" and discontinuation clauses.
 - **v1 (2026-05-04).** Initial publication.

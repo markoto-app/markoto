@@ -1,0 +1,71 @@
+# German table texts for /de/compare/scrivener (content/marketing/de/compare/scrivener.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/scrivener.yml, `text` is what the German page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: Where you write
+    text: Wo du schreibst
+  - en: In the browser, on any device; no install
+    text: Im Browser, auf jedem Gerät; ohne Installation
+  - en: Apps for macOS, Windows and iOS; a licence covers one platform
+    text: Apps für macOS, Windows und iOS; eine Lizenz gilt für eine Plattform
+  - en: Price
+    text: Preis
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Kostenloser Tarif; Pro 9 pro Monat, Team 12 und Business 20 pro Platz und Monat (EUR oder CHF)
+  - en: Paid licence per platform, listed in its store; the iOS app is US$23.99
+    text: Kostenpflichtige Lizenz pro Plattform, Preise im Shop des Herstellers; die iOS-App kostet 23,99 US-Dollar
+  - en: Free trial
+    text: Kostenlos testen
+  - en: The free plan has no time limit
+    text: Der kostenlose Tarif ist zeitlich unbegrenzt
+  - en: 30 days of use, with all features
+    text: 30 Nutzungstage, mit allen Funktionen
+  - en: What you write
+    text: Was du schreibst
+  - en: Markdown; the layout comes from a theme
+    text: Markdown; das Layout kommt aus einem Design
+  - en: Text in sections of any size, which you reorder freely
+    text: Text in beliebig grossen Abschnitten, die du frei umordnest
+  - en: Planning
+    text: Planung
+  - en: Headings; no corkboard or index cards
+    text: Überschriften; keine Pinnwand, keine Karteikarten
+  - en: Corkboard with index cards and an outliner
+    text: Pinnwand mit Karteikarten und eine Gliederungsansicht
+  - en: Research next to the draft
+    text: Recherche neben dem Entwurf
+  - en: Upload files to a workspace's Knowledge tab and ask the AI about them
+    text: Dateien im Tab „Wissen“ eines Workspace hochladen und die KI dazu befragen
+  - en: Notes, PDFs, images and web pages beside the draft, up to four documents side by side
+    text: Notizen, PDFs, Bilder und Webseiten neben dem Entwurf, bis zu vier Dokumente nebeneinander
+  - en: Earlier versions
+    text: Frühere Versionen
+  - en: Every edit is recorded; restore any earlier state (30 days back on the free plan)
+    text: Jede Bearbeitung wird aufgezeichnet; jeder frühere Stand lässt sich wiederherstellen (30 Tage zurück im kostenlosen Tarif)
+  - en: Snapshots of a section, taken before a rewrite, with a compare view
+    text: Schnappschüsse eines Abschnitts, vor dem Umschreiben erstellt, mit Vergleichsansicht
+  - en: Writing targets
+    text: Schreibziele
+  - en: Word and page count in the status bar; no targets
+    text: Wort- und Seitenzahl in der Statusleiste; keine Ziele
+  - en: Word or character targets for the manuscript, a section or a session
+    text: Wort- oder Zeichenziele für das Manuskript, einen Abschnitt oder eine Sitzung
+  - en: Output
+    text: Ausgabe
+  - en: PDF, Markdown file, published web page
+    text: PDF, Markdown-Datei, veröffentlichte Webseite
+  - en: Compiles to Word, RTF, OpenOffice, PDF, Final Draft, ePub and Kindle, plain text
+    text: Kompiliert zu Word, RTF, OpenOffice, PDF, Final Draft, ePub und Kindle sowie reinem Text
+  - en: Several people on one draft
+    text: Mehrere Personen an einem Entwurf
+  - en: Live co-editing with comments on single passages
+    text: Gemeinsames Schreiben in Echtzeit, mit Kommentaren zu einzelnen Textstellen
+  - en: Not live; two authors merge copies of a project with Import and Merge
+    text: Nicht in Echtzeit; zwei Schreibende führen Kopien eines Projekts mit „Import and Merge“ zusammen
+  - en: AI assistant
+    text: KI-Assistent
+  - en: Built in; rewrites a selection and answers in comments
+    text: Eingebaut; schreibt eine Auswahl um und antwortet in Kommentaren
+  - en: Not among the features on its overview page
+    text: Nicht unter den Funktionen auf der Übersichtsseite

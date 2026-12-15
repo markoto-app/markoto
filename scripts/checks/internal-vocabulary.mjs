@@ -8,8 +8,9 @@
 // Opt-out for a genuine non-milestone use (a numbered phase of a protocol):
 // put `vocab-ok` on the same line.
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { listRepoFiles } from './repoFiles.mjs'
 
 const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()
 // eslint-disable-next-line sonarjs/regex-complexity -- one alternation of literal labels; reads best as written
@@ -32,13 +33,7 @@ const EXCLUDE = [
   /\.(png|jpe?g|gif|webp|ico|svg|woff2?|ttf|otf|pdf|zip|gz|docx|pptx|xlsx|mp4|webm)$/i
 ]
 
-const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
-  cwd: root,
-  encoding: 'utf8',
-  maxBuffer: 1 << 28
-})
-  .split('\0')
-  .filter(f => f && !EXCLUDE.some(re => re.test(f)) && existsSync(join(root, f)))
+const files = listRepoFiles(root, EXCLUDE)
 
 const hits = []
 for (const f of files) {

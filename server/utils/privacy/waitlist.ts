@@ -15,7 +15,7 @@ export const WAITLIST_CONFIRM_TTL_MS = 7 * DAY_MS
 /** RFC 5321 caps a forward-path at 254 characters. */
 const WAITLIST_EMAIL_MAX_LENGTH = 254
 
-export const WAITLIST_LOCALES = ['en', 'de', 'fr', 'es', 'ja', 'zh'] as const
+export const WAITLIST_LOCALES = ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh'] as const
 export type WaitlistLocale = (typeof WAITLIST_LOCALES)[number]
 
 /**
@@ -89,16 +89,16 @@ const WAITLIST_EMAIL_COPY: Record<WaitlistLocale, WaitlistEmailCopy> = {
     ignore: 'If you didn\'t sign up, ignore this email, nothing else will be sent.'
   },
   de: {
-    subject: 'Bestätige deinen Platz auf der Warteliste für die markoto-Bezahlpläne',
-    intro: 'Jemand (hoffentlich du) möchte informiert werden, sobald die Bezahlpläne von markoto starten. Wir schreiben dir ausschliesslich zu diesem Start.',
+    subject: 'Bestätige deinen Platz auf der Warteliste für die kostenpflichtigen Tarife von markoto',
+    intro: 'Jemand (hoffentlich du) möchte informiert werden, sobald die kostenpflichtigen Tarife von markoto starten. Wir schreiben dir ausschliesslich zu diesem Start.',
     confirmLabel: 'Anmeldung bestätigen:',
     expiry: 'Dieser Link ist 7 Tage gültig. Ohne Bestätigung löschen wir deine Adresse automatisch.',
     unsubscribeLabel: 'Meinung geändert? Hier entfernst du deine Adresse jederzeit:',
     ignore: 'Falls du dich nicht angemeldet hast, ignoriere diese E-Mail, du erhältst nichts weiter.'
   },
   fr: {
-    subject: 'Confirmez votre inscription à la liste d\'attente des offres payantes markoto',
-    intro: 'Quelqu\'un (vous, nous l\'espérons) a demandé à être prévenu du lancement des offres payantes de markoto. Nous ne vous écrirons qu\'à ce sujet.',
+    subject: 'Confirmez votre inscription à la liste d\'attente des forfaits payants markoto',
+    intro: 'Quelqu\'un (vous, nous l\'espérons) a demandé à être prévenu du lancement des forfaits payants de markoto. Nous ne vous écrirons qu\'à ce sujet.',
     confirmLabel: 'Confirmez votre inscription :',
     expiry: 'Ce lien est valable 7 jours. Sans confirmation, nous supprimons automatiquement votre adresse.',
     unsubscribeLabel: 'Vous avez changé d\'avis ? Retirez votre adresse à tout moment :',
@@ -111,6 +111,14 @@ const WAITLIST_EMAIL_COPY: Record<WaitlistLocale, WaitlistEmailCopy> = {
     expiry: 'Este enlace es válido durante 7 días. Si no lo confirmas, eliminaremos tu dirección automáticamente.',
     unsubscribeLabel: '¿Has cambiado de opinión? Elimina tu dirección en cualquier momento:',
     ignore: 'Si no te has inscrito, ignora este correo: no recibirás nada más.'
+  },
+  it: {
+    subject: 'Conferma l\'iscrizione alla lista d\'attesa dei piani a pagamento di markoto',
+    intro: 'Qualcuno (speriamo tu) ha chiesto di ricevere un avviso al lancio dei piani a pagamento di markoto. Ti scriveremo soltanto per quel lancio.',
+    confirmLabel: 'Conferma la tua iscrizione:',
+    expiry: 'Questo link è valido per 7 giorni. Se non confermi, eliminiamo automaticamente il tuo indirizzo.',
+    unsubscribeLabel: 'Hai cambiato idea? Puoi rimuovere il tuo indirizzo in qualsiasi momento:',
+    ignore: 'Se la richiesta non è partita da te, ignora questa email: non riceverai altro.'
   },
   ja: {
     subject: 'markoto 有料プランのウェイトリスト登録を確認してください',

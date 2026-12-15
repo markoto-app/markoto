@@ -34,7 +34,7 @@ Erster Schritt.[^1]
 
 # Experimente
 
-<!-- Berichte, was du gefunden hast, nicht, was es bedeutet. Tabellen und Abbildungen tragen die Ergebnisse; der Text verweist auf sie. Die Beschriftung einer Tabelle steht auf einer Zeile „Table:“ direkt darüber; mit einer Marke an ihrem Ende ({#tbl:name}) schreibst du im Text @tbl:name, das ergibt „Tabelle 1“. Eine Abbildung ist ein Bild allein in seinem Absatz; sein Alternativtext wird zur Bildunterschrift. -->
+<!-- Berichte, was du gefunden hast, nicht, was es bedeutet. Tabellen und Abbildungen tragen die Ergebnisse; der Text verweist auf sie. Die Beschriftung einer Tabelle steht in einer Zeile „Table:“ direkt darüber; mit einer Marke an ihrem Ende ({#tbl:name}) schreibst du im Text @tbl:name, das ergibt „Tabelle 1“. Eine Abbildung ist ein Bild allein in seinem Absatz; sein Alternativtext wird zur Bildunterschrift. -->
 
 ## Versuchsaufbau
 

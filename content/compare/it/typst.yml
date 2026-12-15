@@ -1,0 +1,85 @@
+# Italian table texts for /it/compare/typst (content/marketing/it/compare/typst.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/typst.yml, `text` is what the Italian page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: What you write
+    text: Che cosa scrivi
+  - en: Markdown
+    text: Markdown
+  - en: Typst markup, its own language with scripting
+    text: Markup Typst, un linguaggio proprio con scripting
+  - en: Via packages such as cmarker
+    text: Tramite pacchetti come cmarker
+  - en: Price
+    text: Prezzo
+  - en: Free plan; Pro 9 a month, Team 12 and Business 20 per seat a month (EUR or CHF)
+    text: Piano gratuito; Pro 9 al mese, Team 12 e Business 20 per posto al mese (EUR o CHF)
+  - en: Free; Pro $7.99 per month (less with annual billing)
+    text: Gratis; Pro 7,99 $ al mese (meno con la fatturazione annuale)
+  - en: Storage on the free plan
+    text: Spazio di archiviazione nel piano gratuito
+  - en: 100 MB of images; 5 knowledge files
+    text: 100 MB di immagini; 5 file di conoscenza
+  - en: 200 MB, up to 100 files per project
+    text: 200 MB, fino a 100 file per progetto
+  - en: Real-time co-editing
+    text: Scrittura a più mani in tempo reale
+  - en: Comments
+    text: Commenti
+  - en: On every plan
+    text: In ogni piano
+  - en: Pro plan
+    text: Piano Pro
+  - en: Bibliography and citations
+    text: Bibliografia e citazioni
+  - en: BibTeX, CSL JSON or a DOI; APA, Chicago, Harvard, IEEE, Vancouver, DIN 1505-2
+    text: BibTeX, CSL JSON o un DOI; APA, Chicago, Harvard, IEEE, Vancouver, DIN 1505-2
+  - en: BibLaTeX .bib or Hayagriva files, CSL styles
+    text: File .bib di BibLaTeX o file Hayagriva, stili CSL
+  - en: Math
+    text: Formule
+  - en: LaTeX math syntax (KaTeX)
+    text: Sintassi matematica di LaTeX (KaTeX)
+  - en: Own math syntax, not LaTeX
+    text: Sintassi matematica propria, non quella di LaTeX
+  - en: Layout control
+    text: Controllo del layout
+  - en: Themes and custom CSS
+    text: Temi e CSS personalizzato
+  - en: Full typesetting language with functions, loops and conditionals
+    text: Linguaggio di composizione tipografica completo, con funzioni, cicli e condizioni
+  - en: Output
+    text: Output
+  - en: PDF and Markdown
+    text: PDF e Markdown
+  - en: PDF, PNG, SVG; HTML (experimental)
+    text: PDF, PNG, SVG; HTML (sperimentale)
+  - en: Git sync
+    text: Sincronizzazione con Git
+  - en: GitHub and GitLab on Pro (experimental)
+    text: GitHub e GitLab in Pro (sperimentale)
+  - en: Offline
+    text: Offline
+  - en: markoto keeps edits made during a short connection drop.
+    text: markoto conserva le modifiche fatte durante una breve interruzione della connessione.
+  - en: Open-source compiler and CLI run locally
+    text: Il compilatore e la CLI, open source, funzionano in locale
+  - en: Self-hosting
+    text: Self-hosting
+  - en: Free, with Docker Compose
+    text: Gratis, con Docker Compose
+  - en: On-premises web app from 5 members (custom price)
+    text: Web app on-premise a partire da 5 membri (prezzo su misura)
+  - en: Where the hosted service stores data
+    text: Dove il servizio ospitato conserva i dati
+  - en: EU (OVHcloud, France)
+    text: UE (OVHcloud, Francia)
+  - en: Germany
+    text: Germania
+  - en: Licence
+    text: Licenza
+  - en: Source-available (FSL-1.1, Apache-2.0 after two years)
+    text: Codice sorgente disponibile, source-available (FSL-1.1, Apache-2.0 dopo due anni)
+  - en: Compiler Apache-2.0; web app proprietary
+    text: Compilatore Apache-2.0; web app proprietaria
