@@ -12,13 +12,13 @@ translationStatus: machine-translated
 
 ## Was diese Richtlinie abdeckt
 
-Diese Richtlinie ist unser **Melde- und Abhilfeverfahren** nach Artikel 16 des **Digital Services Act** der EU (Verordnung (EU) 2022/2065, «DSA»). Sie beschreibt zudem unsere Begründungen (Art. 17), wie betroffene Nutzende Einspruch erheben können und wann wir Behörden informieren (Art. 18). Die Regeln dazu, was erlaubt ist, stehen in §6 unserer Nutzungsbedingungen ([/legal/terms](/legal/terms)), und wie wir moderieren, in §8.
+Diese Richtlinie ist unser **Melde- und Abhilfeverfahren** nach Artikel 16 des **Digital Services Act** der EU (Verordnung (EU) 2022/2065, „DSA“). Sie beschreibt zudem unsere Begründungen (Art. 17), wie betroffene Nutzende Einspruch erheben können und wann wir Behörden informieren (Art. 18). Die Regeln dazu, was erlaubt ist, stehen in §6 unserer Nutzungsbedingungen ([/legal/terms](/legal/terms)), und wie wir moderieren, in §8.
 
 ## So meldest du
 
 Du kannst Inhalte auf zwei Wegen melden. Beide werden gleich behandelt:
 
-- **Das Meldeformular** unter [/legal/abuse](/legal/abuse). Es funktioniert ohne Konto; dein Browser löst dann eine kurze Bot-Prüfung, die auf unserem eigenen Server läuft, ohne Dritte und ohne Cookie. Anonyme Dokumente (ohne Konto erstellte Dokumente) zeigen eine Leiste mit dem Hinweis «Erstellt von einer Person ohne markoto-Konto, nicht von markoto» und einem Link «Melden». Der Link öffnet das Formular mit bereits eingetragener Adresse des Dokuments.
+- **Das Meldeformular** unter [/legal/abuse](/legal/abuse). Es funktioniert ohne Konto; dein Browser löst dann eine kurze Bot-Prüfung, die auf unserem eigenen Server läuft, ohne Dritte und ohne Cookie. Anonyme Dokumente (ohne Konto erstellte Dokumente) zeigen eine Leiste mit dem Hinweis „Erstellt von einer Person ohne markoto-Konto, nicht von markoto“ und einem Link „Melden“. Der Link öffnet das Formular mit bereits eingetragener Adresse des Dokuments.
 - **E-Mail** an **{{abuseContactEmail}}**.
 
 Eine vollständige Meldung enthält (Art. 16 Abs. 2 DSA):

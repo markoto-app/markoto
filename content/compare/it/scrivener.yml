@@ -1,0 +1,71 @@
+# Italian table texts for /it/compare/scrivener (content/marketing/it/compare/scrivener.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/scrivener.yml, `text` is what the Italian page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: Where you write
+    text: Dove scrivi
+  - en: In the browser, on any device; no install
+    text: Nel browser, su qualsiasi dispositivo; niente da installare
+  - en: Apps for macOS, Windows and iOS; a licence covers one platform
+    text: App per macOS, Windows e iOS; una licenza copre una sola piattaforma
+  - en: Price
+    text: Prezzo
+  - en: Free on markoto.app; paid plans not launched yet
+    text: Gratis su markoto.app; piani a pagamento non ancora lanciati
+  - en: Paid licence per platform, listed in its store; the iOS app is US$23.99
+    text: Licenza a pagamento per piattaforma, indicata nel suo store; l'app per iOS costa 23,99 USD
+  - en: Free trial
+    text: Prova gratuita
+  - en: The free plan has no time limit
+    text: Il piano gratuito non ha limiti di tempo
+  - en: 30 days of use, with all features
+    text: 30 giorni di utilizzo, con tutte le funzioni
+  - en: What you write
+    text: Che cosa scrivi
+  - en: Markdown; the layout comes from a theme
+    text: Markdown; il layout arriva da un tema
+  - en: Text in sections of any size, which you reorder freely
+    text: Testo in sezioni di qualsiasi dimensione, che riordini liberamente
+  - en: Planning
+    text: Pianificazione
+  - en: Headings; no corkboard or index cards
+    text: Titoli; niente bacheca di sughero né schede indice
+  - en: Corkboard with index cards and an outliner
+    text: Bacheca di sughero con schede indice e una struttura
+  - en: Research next to the draft
+    text: Ricerca accanto alla stesura
+  - en: Upload files to a workspace's Knowledge tab and ask the AI about them
+    text: Carichi i file nella scheda Conoscenza di un'area di lavoro e interroghi l'IA sul loro contenuto
+  - en: Notes, PDFs, images and web pages beside the draft, up to four documents side by side
+    text: Note, PDF, immagini e pagine web accanto alla stesura, fino a quattro documenti affiancati
+  - en: Earlier versions
+    text: Versioni precedenti
+  - en: Every edit is recorded; restore any earlier state
+    text: Ogni modifica viene registrata; puoi ripristinare qualsiasi stato precedente
+  - en: Snapshots of a section, taken before a rewrite, with a compare view
+    text: Istantanee di una sezione, fatte prima di una riscrittura, con una vista di confronto
+  - en: Writing targets
+    text: Obiettivi di scrittura
+  - en: Word and page count in the status bar; no targets
+    text: Conteggio di parole e pagine nella barra di stato; nessun obiettivo
+  - en: Word or character targets for the manuscript, a section or a session
+    text: Obiettivi di parole o di caratteri per il manoscritto, una sezione o una sessione
+  - en: Output
+    text: Output
+  - en: PDF, Markdown file, published web page
+    text: PDF, file Markdown, pagina web pubblicata
+  - en: Compiles to Word, RTF, OpenOffice, PDF, Final Draft, ePub and Kindle, plain text
+    text: Compila in Word, RTF, OpenOffice, PDF, Final Draft, ePub e Kindle, testo semplice
+  - en: Several people on one draft
+    text: Più persone sulla stessa stesura
+  - en: Live co-editing with comments on single passages
+    text: Scrittura a più mani in tempo reale, con commenti sui singoli passaggi
+  - en: Not live; two authors merge copies of a project with Import and Merge
+    text: Non in tempo reale; due autori uniscono copie di un progetto con Import and Merge
+  - en: AI assistant
+    text: Assistente IA
+  - en: Built in; rewrites a selection and answers in comments
+    text: Integrato; riscrive una selezione e risponde nei commenti
+  - en: Not among the features on its overview page
+    text: Non figura tra le funzioni della sua pagina di presentazione

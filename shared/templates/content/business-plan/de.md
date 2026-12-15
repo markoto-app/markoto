@@ -24,7 +24,7 @@
 <!-- Die ersten drei Kanäle für die Kundengewinnung: warum diese, in welcher Reihenfolge, mit welchem Budget in den ersten 12 Monaten. -->
 
 # Roadmap
-<!-- Meilensteine nach 6, 12 und 18 Monaten, je eine Zeile. Verknüpfe die Ziele wo möglich mit Umsatz- oder Nutzerzahlen. -->
+<!-- Meilensteine nach 6, 12 und 18 Monaten, je eine Zeile. Verknüpfe die Ziele, wo möglich, mit Umsatz- oder Nutzerzahlen. -->
 
 | Zeitpunkt | Meilenstein | Ziel |
 |---|---|---|
@@ -38,11 +38,11 @@
 # Finanzen
 <!-- Drei-Jahres-Prognose mit den wichtigsten Zahlen. Rechtsbündige Zahlenspalten mit `--:`. Darunter eine Sensitivitätsrechnung für die zwei oder drei unsichersten Annahmen. -->
 
-| (CHF k) | Jahr 1 | Jahr 2 | Jahr 3 |
+| (TEUR) | Jahr 1 | Jahr 2 | Jahr 3 |
 |---|--:|--:|--:|
 | Umsatz | | | |
 | Kosten | | | |
 | Ergebnis | | | |
 
 # Risiken & Gegenmassnahmen
-<!-- Die drei bis fünf grössten Risiken, je mit einem Satz, was du tust, wenn es eintritt. -->
+<!-- Die drei bis fünf grössten Risiken, jeweils mit einem Satz dazu, was du tust, wenn es eintritt. -->

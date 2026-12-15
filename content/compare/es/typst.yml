@@ -1,0 +1,85 @@
+# Spanish table texts for /es/compare/typst (content/marketing/es/compare/typst.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/typst.yml, `text` is what the Spanish page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: What you write
+    text: Qué escribes
+  - en: Markdown
+    text: Markdown
+  - en: Typst markup, its own language with scripting
+    text: Marcado de Typst, un lenguaje propio con scripting
+  - en: Via packages such as cmarker
+    text: Mediante paquetes como cmarker
+  - en: Price
+    text: Precio
+  - en: Free on markoto.app; paid plans not launched yet
+    text: Gratis en markoto.app; los planes de pago aún no se han lanzado
+  - en: Free; Pro $7.99 per month (less with annual billing)
+    text: Gratis; Pro 7,99 $ al mes (menos con facturación anual)
+  - en: Storage on the free plan
+    text: Almacenamiento en el plan gratuito
+  - en: 100 MB of images; 5 knowledge files
+    text: 100 MB de imágenes; 5 archivos de conocimiento
+  - en: 200 MB, up to 100 files per project
+    text: 200 MB, hasta 100 archivos por proyecto
+  - en: Real-time co-editing
+    text: Coedición en tiempo real
+  - en: Comments
+    text: Comentarios
+  - en: On every plan
+    text: En todos los planes
+  - en: Pro plan
+    text: Plan Pro
+  - en: Bibliography and citations
+    text: Bibliografía y citas
+  - en: BibTeX, CSL JSON or a DOI; APA, Chicago, Harvard, IEEE, Vancouver, DIN 1505-2
+    text: BibTeX, CSL JSON o un DOI; APA, Chicago, Harvard, IEEE, Vancouver, DIN 1505-2
+  - en: BibLaTeX .bib or Hayagriva files, CSL styles
+    text: Archivos .bib de BibLaTeX o de Hayagriva, estilos CSL
+  - en: Math
+    text: Fórmulas
+  - en: LaTeX math syntax (KaTeX)
+    text: Sintaxis matemática de LaTeX (KaTeX)
+  - en: Own math syntax, not LaTeX
+    text: Sintaxis matemática propia, no la de LaTeX
+  - en: Layout control
+    text: Control de la maquetación
+  - en: Themes and custom CSS
+    text: Temas y CSS personalizado
+  - en: Full typesetting language with functions, loops and conditionals
+    text: Lenguaje de composición tipográfica completo, con funciones, bucles y condicionales
+  - en: Output
+    text: Salida
+  - en: PDF and Markdown
+    text: PDF y Markdown
+  - en: PDF, PNG, SVG; HTML (experimental)
+    text: PDF, PNG, SVG; HTML (experimental)
+  - en: Git sync
+    text: Sincronización con Git
+  - en: GitHub and GitLab on Pro (experimental)
+    text: GitHub y GitLab en Pro (experimental)
+  - en: Offline
+    text: Sin conexión
+  - en: markoto keeps edits made during a short connection drop.
+    text: markoto conserva las ediciones hechas durante un corte breve de la conexión.
+  - en: Open-source compiler and CLI run locally
+    text: El compilador y la CLI, de código abierto, se ejecutan en local
+  - en: Self-hosting
+    text: Autoalojamiento
+  - en: Free, with Docker Compose
+    text: Gratis, con Docker Compose
+  - en: On-premises web app from 5 members (custom price)
+    text: Aplicación web en infraestructura propia a partir de 5 miembros (precio a medida)
+  - en: Where the hosted service stores data
+    text: Dónde guarda los datos el servicio alojado
+  - en: EU (OVHcloud, France)
+    text: UE (OVHcloud, Francia)
+  - en: Germany
+    text: Alemania
+  - en: Licence
+    text: Licencia
+  - en: Source-available (FSL-1.1, Apache-2.0 after two years)
+    text: Código fuente disponible, source-available (FSL-1.1, Apache-2.0 a los dos años)
+  - en: Compiler Apache-2.0; web app proprietary
+    text: Compilador Apache-2.0; aplicación web propietaria

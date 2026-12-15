@@ -3,12 +3,13 @@ import en from '../../../i18n/locales/en.json'
 import de from '../../../i18n/locales/de.json'
 import fr from '../../../i18n/locales/fr.json'
 import es from '../../../i18n/locales/es.json'
+import itMessages from '../../../i18n/locales/it.json'
 import ja from '../../../i18n/locales/ja.json'
 import zh from '../../../i18n/locales/zh.json'
 
 // Pin the i18n keys the billing-off / coming-soon / waitlist surfaces
 // reference. Every key must resolve to a non-empty string in ALL
-// six locales, and non-English locales must not just copy the English
+// seven locales, and non-English locales must not just copy the English
 // text (a copy renders English to a German user without anyone noticing).
 
 const KEYS: string[] = [
@@ -58,7 +59,7 @@ const KEYS: string[] = [
 // Keys whose value may legitimately be identical across locales.
 const MAY_MATCH_ENGLISH = new Set(['waitlist.emailPlaceholder'])
 
-const LOCALES: Record<string, unknown> = { en, de, fr, es, ja, zh }
+const LOCALES: Record<string, unknown> = { en, de, fr, es, it: itMessages, ja, zh }
 
 function resolve(obj: unknown, path: string): unknown {
   return path.split('.').reduce<unknown>((acc, seg) => {
@@ -80,7 +81,7 @@ describe('billing-mode + waitlist i18n keys', () => {
     })
   }
 
-  for (const locale of ['de', 'fr', 'es', 'ja', 'zh']) {
+  for (const locale of ['de', 'fr', 'es', 'it', 'ja', 'zh']) {
     it(`${locale}: values are translated, not English copies`, () => {
       for (const key of KEYS) {
         if (MAY_MATCH_ENGLISH.has(key)) continue

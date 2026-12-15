@@ -8,7 +8,7 @@ keywords:
   - overleaf alternative markdown
   - obsidian alternative
   - typora alternative
-updated: '2026-11-25'
+updated: '2026-12-14'
 navGroup: compare
 navLabel: All comparisons
 navOrder: 0

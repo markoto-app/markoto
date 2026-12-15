@@ -11,6 +11,7 @@
     }
   },
   "landing": {
+    "metaTitle": "markoto · 协作式 Markdown 编辑器",
     "hero": "排版精美的 {markdown}。",
     "heroMarkdown": "Markdown",
     "subtitle": "一款支持协作的 Markdown 编辑器，带实时分页预览。用纯文本写作，导出的 PDF 与预览逐页一致。",
@@ -579,6 +580,7 @@
     "de": "Deutsch",
     "fr": "Français",
     "es": "Español",
+    "it": "Italiano",
     "ja": "日本語",
     "zh": "中文"
   },
@@ -2160,7 +2162,7 @@
     "seoDescription": {
       "privacy": "markoto 如何处理个人数据：处理哪些数据、原因、保存多久、由哪些分处理者处理，以及你在 GDPR 和瑞士法律下的权利。",
       "terms": "markoto 使用条款：账户、无账户文档、可接受的使用、AI 功能、责任以及条款如何变更。",
-      "paid-terms": "Pro、Team 和 Business 套餐及 AI 额度的条款：席位、续订与取消、额度、退款和撤回权。",
+      "paid-terms": "Pro、Team 和 Business 套餐及额外 AI 点数的条款：席位、续订与取消、点数包、退款和撤回权。",
       "dpa": "面向工作区所有者的数据处理协议：markoto 依据 GDPR 第 28 条代表你处理工作区内容。",
       "abuse-policy": "markoto 禁止哪些行为、如何举报违法内容或滥用，以及举报如何处理和裁决。",
       "imprint": "markoto 法律声明：运营公司、其地址及联系方式。",
@@ -3284,7 +3286,7 @@
       "publishing": "发布",
       "aiSpend": "AI 成本",
       "subscriptions": "有效订阅",
-      "topups": "AI 额度购买",
+      "topups": "额外 AI 点数购买",
       "planMix": "方案构成",
       "exports": "数据导出",
       "abuse": "滥用举报",

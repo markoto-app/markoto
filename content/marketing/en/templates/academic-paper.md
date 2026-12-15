@@ -7,7 +7,7 @@ keywords:
   - scientific paper in markdown
   - markdown latex math
   - markdown paper to pdf
-updated: '2026-11-19'
+updated: '2026-12-14'
 navGroup: templates
 navLabel: Academic paper template
 navOrder: 40
@@ -73,7 +73,7 @@ Opens the new-document dialog with the arXiv preprint template selected: the tex
 - **Abstract.** A brief for 150 to 250 words: context, gap, what you did, what you found, why it matters.
 - **Introduction, related work, methods, results, discussion, conclusion.** Each section has a note on what goes there, such as "report what you found, not what it means" under Results.
 - **A table, an equation and a footnote.** One of each, to show the syntax: a `Table:` caption line, a numbered display equation, a footnote.
-- **References.** Typed by hand in the style the venue asks for.
+- **References.** Generated from the sources you cite, in the style the venue asks for.
 
 The notes are Markdown comments: they show in the editor and to the AI assistant, never on the page or in the PDF.
 

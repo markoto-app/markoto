@@ -9,7 +9,7 @@ content/legal/
   privacy/
     _meta.json           # version, effective date, authoritative locale
     en.md                # AUTHORITATIVE
-    fr.md, de.md, es.md  # translations
+    fr.md, de.md, es.md, it.md  # translations
   dpa/
   terms/
   abuse-policy/
@@ -18,7 +18,7 @@ content/legal/
 ## Authoring rules
 
 - **English is authoritative.** Bumping the English text on a material change requires bumping `PRIVACY_VERSION` (etc.) in `shared/legal/versions.ts`. Translations get the same version once they catch up.
-- **Translation banner.** Non-English pages render a "translation for convenience; English is authoritative" notice automatically. The fr/de/es files SHOULD be reviewed by a privacy-law-trained native translator before publishing; DeepL first pass is acceptable for review draft only.
+- **Translation banner.** Non-English pages render a "translation for convenience; English is authoritative" notice automatically. The fr/de/es/it files SHOULD be reviewed by a privacy-law-trained native translator before publishing; DeepL first pass is acceptable for review draft only.
 - **Material vs. cosmetic changes.** Adding a sub-processor, processing purpose, retention period, or user right is material → bump version. Typo fixes and pure-translation polish do NOT bump.
 - **Sub-processor list and lawful-basis table.** Don't hard-code these in markdown: render them from `server/legal/{subProcessors,lawfulBasis}.ts` so a single edit propagates.
 

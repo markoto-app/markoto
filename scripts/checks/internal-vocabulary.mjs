@@ -8,7 +8,7 @@
 // Opt-out for a genuine non-milestone use (a numbered phase of a protocol):
 // put `vocab-ok` on the same line.
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 
 const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()
@@ -32,13 +32,18 @@ const EXCLUDE = [
   /\.(png|jpe?g|gif|webp|ico|svg|woff2?|ttf|otf|pdf|zip|gz|docx|pptx|xlsx|mp4|webm)$/i
 ]
 
+// git lists an untracked symlink to a directory as a path: only regular files are read.
+function isFile(path) {
+  return statSync(path, { throwIfNoEntry: false })?.isFile() ?? false
+}
+
 const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {
   cwd: root,
   encoding: 'utf8',
   maxBuffer: 1 << 28
 })
   .split('\0')
-  .filter(f => f && !EXCLUDE.some(re => re.test(f)) && existsSync(join(root, f)))
+  .filter(f => f && !EXCLUDE.some(re => re.test(f)) && isFile(join(root, f)))
 
 const hits = []
 for (const f of files) {

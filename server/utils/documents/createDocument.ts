@@ -11,6 +11,7 @@ import { proveWorkspaceAccess } from '../access/workspaceAccess'
 import type { UserScope, WorkspaceAccess } from '../../repos/proofs'
 import { isAudienceKind, type AudienceKind } from '~~/shared/audiences'
 import { LANGUAGE_MAX_LENGTH } from '~~/shared/languages'
+import { untitledTitle } from '~~/shared/utils/documents/duplicateTitle'
 import { THEME_PRESETS } from '~~/shared/utils/theme/themePresets'
 import { getTemplate, templateCover, type TemplateMeta } from '~~/shared/templates'
 import type { DocTheme } from '~~/shared/types/theme'
@@ -36,8 +37,8 @@ export interface CreateDocumentParams {
   /** The creating user acting for themselves, or null for anonymous
    *  creation. Tool handlers ALWAYS pass the initiator (`ctx.self`). */
   owner: UserScope | null
-  /** Free-form title, ≤255 chars after trimming. Falls back to the
-   *  default 'Untitled' when omitted or empty. */
+  /** Free-form title, ≤255 chars after trimming. Falls back to
+   *  "Untitled" in the document's language when omitted or empty. */
   title?: string
   description?: string
   audience?: AudienceKind
@@ -151,8 +152,8 @@ export async function createDocument(input: CreateDocumentParams): Promise<Creat
 
 /** Title, description, audience and language of the new row (each validated); returns the language. */
 function applyDocumentProperties(create: Omit<CreateDocInput, 'ownerId' | 'workspaceId'>, input: CreateDocumentParams): string | null {
-  const title = parseTitle(input.title)
-  if (title !== null) create.title = title
+  // No title given: "Untitled" in the document's language (the column default is English).
+  create.title = parseTitle(input.title) ?? untitledTitle(input.language)
 
   const description = parseDescription(input.description)
   if (description !== null) create.description = description

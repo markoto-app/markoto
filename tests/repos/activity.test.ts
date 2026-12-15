@@ -270,8 +270,24 @@ describe('appendActivity dedup (cross-instance flush race)', () => {
     expect(await activityCount(doc.docId)).toBe(2)
   })
 
+  it('keeps an edit, a rename and a theme change of the same store (shared boundary ids)', async () => {
+    // One flush whose debounce window held a text change, a rename and a
+    // theme change posts all three with the same boundary ids. They race to
+    // the database; the theme row committing first must not swallow the edit.
+    const u = await createUser()
+    const doc = await seedDoc({ ownerId: u.id })
+    const boundary = { yjsDocIdBefore: 399, yjsDocIdAfter: 400 }
+    expect(await recordActivity(docAs(doc.docId), { userName: 'A', action: 'theme.changed', metadata: { kind: 'theme.changed' }, ...boundary }, { bumpLastActive: false })).toBe('inserted')
+    expect(await recordActivity(docAs(doc.docId), { userName: 'A', action: 'title.changed', metadata: { kind: 'title.changed', from: 'a', to: 'b' }, ...boundary }, { bumpLastActive: false })).toBe('inserted')
+    expect(await recordActivity(docAs(doc.docId), { userName: 'A', action: 'edit', linesAdded: 3, linesRemoved: 0, ...boundary }, { bumpLastActive: true })).toBe('inserted')
+    const r = await appendActivity(docAs(doc.docId), { userName: 'A', action: 'edit', linesAdded: 3, linesRemoved: 0, ...boundary })
+    expect(r.inserted).toBe(false)
+    const actions = (await listRecentActivity(docAs(doc.docId))).map(e => e.action).sort()
+    expect(actions).toEqual(['edit', 'theme.changed', 'title.changed'])
+  })
+
   it('allows different docs to share a yjsDocIdAfter', async () => {
-    // The dedup arbiter is (docId, yjsDocIdAfter). Two different docs
+    // The dedup arbiter is (docId, yjsDocIdAfter, action). Two different docs
     // that happen to land on the same y-postgresql row id sequence
     // must both insert.
     const u = await createUser()

@@ -1,4 +1,4 @@
-<!-- Ein Angebot an eine Kundin oder einen Kunden. Die Titelseite (Dokument-Design › Titelseite) zeigt den Titel, den Untertitel („Erstellt für …“) und deine Firma; die Tabelle darunter wiederholt die Angaben, die der Einkauf sucht. Lass die leere Kopfzeile stehen: Sie macht die Tabelle zu einer Liste aus Begriff und Wert. -->
+<!-- Ein Angebot an eine Kundin oder einen Kunden. Die Titelseite (Dokumentdesign › Titelseite) zeigt den Titel, den Untertitel („Erstellt für …“) und deine Firma; die Tabelle darunter wiederholt die Angaben, die der Einkauf sucht. Lass die leere Kopfzeile stehen: Sie macht die Tabelle zu einer Liste aus Begriff und Wert. -->
 
 | | |
 |---|---|
@@ -28,7 +28,7 @@
 
 # Vorgehen
 
-<!-- Ein Absatz dazu, wie du arbeitest: in welchen Zyklen, wie die Kundschaft mitwirkt, wie Ergebnisse getestet werden, was übergeben wird. Danach eine H2 pro Phase, die Wochen im Titel, drei bis fünf konkrete Ergebnisse als Aufzählung. Ein Hinweis `> [!TIP]` passt zu einer Option, die der Kundschaft gefallen könnte, etwa nur mit Phase 1 zu beginnen. -->
+<!-- Ein Absatz dazu, wie du arbeitest: in welchen Zyklen, wie die Kundschaft mitwirkt, wie Ergebnisse getestet werden, was übergeben wird. Danach eine H2 pro Phase, die Wochen in der Überschrift, drei bis fünf konkrete Ergebnisse als Aufzählung. Ein Hinweis `> [!TIP]` passt zu einer Option, die der Kundschaft gefallen könnte, etwa nur mit Phase 1 zu beginnen. -->
 
 ## Phase 1: Name der Phase (Wochen 1–4)
 
@@ -40,28 +40,28 @@
 
 # Zeitplan
 
-<!-- Eine Zeile pro Phase oder Meilenstein, mit Daten, die sich in einen Kalender eintragen lassen. Hängt der Start von der Kundschaft ab (Unterschrift, Zugang zu Systemen), sage das in einem Satz unter der Tabelle. Ein ```mermaid-Block mit `gantt` zeigt denselben Plan als Grafik. -->
+<!-- Eine Zeile pro Phase oder Meilenstein, mit Terminen, die sich in einen Kalender eintragen lassen. Hängt der Start von der Kundschaft ab (Unterschrift, Zugang zu Systemen), sage das in einem Satz unter der Tabelle. Ein ```mermaid-Block mit `gantt` zeigt denselben Plan als Grafik. -->
 
 | Phase | Beginn | Ende | Meilenstein |
 |---|---|---|---|
 | Phase 1 | TT.MM.JJJJ | TT.MM.JJJJ | Meilenstein |
 | Phase 2 | TT.MM.JJJJ | TT.MM.JJJJ | Meilenstein |
 
-# Preis
+# Investition
 
-<!-- Nenne die Währung und ob es ein Festpreis ist oder nach Aufwand abgerechnet wird. Eine Zeile pro Position, Beträge rechtsbündig. Lass Zwischensumme und Total fett: Das Design setzt sie wie auf einer Rechnung, mit einer Doppellinie unter dem Total. -->
+<!-- Nenne die Währung und ob es ein Festpreis ist oder nach Aufwand abgerechnet wird. Eine Zeile pro Position, Beträge rechtsbündig. Lass Zwischensumme und Gesamtsumme fett: Das Design setzt sie wie auf einer Rechnung, mit einer Doppellinie unter der Gesamtsumme. -->
 
-| Position | Tage | Ansatz | Betrag |
+| Position | Tage | Tagessatz | Betrag |
 |---|---:|---:|---:|
 | Position eins | | | |
 | Position zwei | | | |
 | **Zwischensumme** | | | |
-| MWST | | | |
-| **Total** | | | |
+| MwSt. | | | |
+| **Gesamtsumme** | | | |
 
 ## Optionen
 
-<!-- Zusatzleistungen, die die Kundschaft jetzt oder später dazunehmen kann, jede mit eigenem Preis, damit der Hauptpreis mit anderen Angeboten vergleichbar bleibt. -->
+<!-- Zusatzleistungen, die die Kundschaft jetzt oder später hinzubuchen kann, jede mit eigenem Preis, damit der Hauptpreis mit anderen Angeboten vergleichbar bleibt. -->
 
 | Option | Betrag |
 |---|---:|
@@ -69,7 +69,7 @@
 
 <!-- pagebreak -->
 
-# Konditionen
+# Bedingungen
 
 <!-- Nummerierte Klauseln, jede beginnt mit einem fetten Stichwort: Leistungsumfang und Änderungen, Zahlungsplan (Unterpunkte werden a, b, c nummeriert), Mitwirkung der Kundschaft, Verzug, Rechte am Ergebnis, Gewährleistung, Haftung, anwendbares Recht und Gerichtsstand. Lass sie einmal prüfen und verwende sie dann wieder. -->
 
@@ -79,11 +79,11 @@
 4. **Gewährleistung und Haftung.** Text der Klausel.
 5. **Recht und Gerichtsstand.** Text der Klausel.
 
-# Auftragserteilung
+# Annahme
 
-<!-- Der Unterschriftenblock ist eine Tabelle: Eine Zeile aus leeren Zellen ist eine Linie zum Unterschreiben, die Zeile darunter ihre Beschriftung. Ergänze ein weiteres Zeilenpaar, wenn pro Seite zwei Personen unterschreiben. -->
+<!-- Der Unterschriftenblock ist eine Tabelle: Eine Zeile aus leeren Zellen ist eine Linie zum Unterschreiben, die Zeile darunter ihre Beschriftung. Ergänze ein weiteres Zeilenpaar, wenn für jede Partei zwei Personen unterschreiben. -->
 
-Mit ihrer Unterschrift nehmen beide Parteien dieses Angebot und seine Konditionen an.
+Mit ihrer Unterschrift nehmen beide Parteien dieses Angebot und seine Bedingungen an.
 
 | Kundenname | Deine Firma |
 |---|---|

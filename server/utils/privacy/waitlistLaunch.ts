@@ -55,14 +55,14 @@ const LAUNCH_EMAIL_COPY: Record<WaitlistLocale, LaunchEmailCopy> = {
     onlyEmail: 'This is the only email we send you about the launch, as promised. Your address has now been deleted from the waitlist, so there is nothing to unsubscribe from.'
   },
   de: {
-    subject: 'Die Bezahlpläne von markoto sind da',
-    intro: 'Du wolltest wissen, wann die Bezahlpläne von markoto starten. Ab sofort sind sie verfügbar:',
+    subject: 'Die kostenpflichtigen Tarife von markoto sind da',
+    intro: 'Du wolltest wissen, wann die kostenpflichtigen Tarife von markoto starten. Ab sofort sind sie verfügbar:',
     offer: ({ code, percent, date }) => `Danke fürs Warten. Mit dem Code ${code} erhältst du ${percent} % Rabatt auf das erste Jahr von Pro bei jährlicher Abrechnung. Wähle auf der Preisseite die jährliche Abrechnung und gib den Code beim Bezahlen ein. Der Code gilt bis zum ${date}.`,
     onlyEmail: 'Wie versprochen ist dies die einzige E-Mail, die wir dir zum Start schicken. Deine Adresse ist jetzt von der Warteliste gelöscht, du musst dich also nirgends abmelden.'
   },
   fr: {
-    subject: 'Les offres payantes de markoto sont disponibles',
-    intro: 'Vous aviez demandé à être prévenu du lancement des offres payantes de markoto. Elles sont disponibles dès maintenant :',
+    subject: 'Les forfaits payants de markoto sont disponibles',
+    intro: 'Vous aviez demandé à être prévenu du lancement des forfaits payants de markoto. Ils sont disponibles dès maintenant :',
     offer: ({ code, percent, date }) => `Merci de votre patience. Le code ${code} vous offre ${percent} % de réduction sur la première année de Pro avec facturation annuelle. Choisissez la facturation annuelle sur la page des tarifs et saisissez le code lors du paiement. Le code est valable jusqu'au ${date}.`,
     onlyEmail: 'Comme promis, c\'est le seul e-mail que nous vous envoyons à propos du lancement. Votre adresse a été supprimée de la liste d\'attente, vous n\'avez donc rien à faire pour vous désinscrire.'
   },
@@ -71,6 +71,12 @@ const LAUNCH_EMAIL_COPY: Record<WaitlistLocale, LaunchEmailCopy> = {
     intro: 'Pediste que te avisáramos cuando se lanzaran los planes de pago de markoto. Ya están disponibles:',
     offer: ({ code, percent, date }) => `Gracias por esperar. El código ${code} te descuenta un ${percent} % del primer año de Pro con facturación anual. Elige la facturación anual en la página de precios e introduce el código al pagar. El código es válido hasta el ${date}.`,
     onlyEmail: 'Como prometimos, este es el único correo que te enviamos sobre el lanzamiento. Hemos eliminado tu dirección de la lista de espera, así que no tienes que darte de baja de nada.'
+  },
+  it: {
+    subject: 'I piani a pagamento di markoto sono disponibili',
+    intro: 'Ci avevi chiesto di avvisarti al lancio dei piani a pagamento di markoto. Da oggi sono disponibili:',
+    offer: ({ code, percent, date }) => `Grazie per l'attesa. Il codice ${code} ti dà il ${percent}% di sconto sul primo anno di Pro con fatturazione annuale. Scegli la fatturazione annuale nella pagina dei prezzi e inserisci il codice al momento del pagamento. Il codice è valido fino al ${date}.`,
+    onlyEmail: 'Come promesso, questa è l\'unica email che ti inviamo sul lancio. Il tuo indirizzo è stato eliminato dalla lista d\'attesa, quindi non devi annullare nessuna iscrizione.'
   },
   ja: {
     subject: 'markoto の有料プランが始まりました',

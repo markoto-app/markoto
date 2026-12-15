@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
-const LOCALES = ['en', 'de', 'fr', 'es', 'ja', 'zh'] as const
+const LOCALES = ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh'] as const
 
 function message(locale: string, key: string): unknown {
   const messages: unknown = JSON.parse(readFileSync(resolve(__dirname, `../../../i18n/locales/${locale}.json`), 'utf8'))

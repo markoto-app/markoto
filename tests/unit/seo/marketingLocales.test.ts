@@ -95,10 +95,11 @@ describe('marketingUiRoutes (pages:extend)', () => {
 
   it('adds one copy per prefixed language of the UI pages only, without aliases', () => {
     const routes = marketingUiRoutes(pages)
-    expect(routes).toHaveLength(15)
+    expect(routes).toHaveLength(18)
     expect(routes.map(r => r.path)).toContain('/de')
     expect(routes.map(r => r.path)).toContain('/zh/pricing')
     expect(routes.map(r => r.path)).toContain('/es/demo')
+    expect(routes.map(r => r.path)).toContain('/it')
     expect(routes.find(r => r.path === '/de')).toEqual({ name: 'index-de', path: '/de', file: 'app/pages/index.vue' })
     expect(routes.some(r => r.file === 'app/pages/d/[id].vue')).toBe(false)
   })
@@ -117,7 +118,7 @@ describe('marketingUiRoutes (pages:extend)', () => {
 describe('language versions, hreflang and canonicals of the UI pages', () => {
   it('every UI language has a version; only reviewed ones are indexable', () => {
     const variants = uiPageVariants('/pricing')
-    expect(variants.map(v => v.path)).toEqual(['/pricing', '/de/pricing', '/fr/pricing', '/es/pricing', '/ja/pricing', '/zh/pricing'])
+    expect(variants.map(v => v.path)).toEqual(['/pricing', '/de/pricing', '/fr/pricing', '/es/pricing', '/it/pricing', '/ja/pricing', '/zh/pricing'])
     for (const v of variants) expect(v.indexable).toBe(REVIEWED_UI_LOCALES.includes(v.locale))
   })
 
@@ -158,8 +159,8 @@ describe('language versions, hreflang and canonicals of the UI pages', () => {
 describe('preferredMarketingLocale (language suggestion)', () => {
   it('the locale cookie first, then the browser languages, primary subtag', () => {
     expect(preferredMarketingLocale('de', ['fr-FR'])).toBe('de')
-    expect(preferredMarketingLocale(null, ['it-IT', 'de-CH', 'en'])).toBe('de')
+    expect(preferredMarketingLocale(null, ['pt-PT', 'de-CH', 'en'])).toBe('de')
     expect(preferredMarketingLocale('xx', ['zh-CN'])).toBe('zh')
-    expect(preferredMarketingLocale(undefined, ['it', 'pt'])).toBeNull()
+    expect(preferredMarketingLocale(undefined, ['nl', 'pt'])).toBeNull()
   })
 })

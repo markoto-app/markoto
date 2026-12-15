@@ -6,7 +6,7 @@ keywords:
   - google docs alternative
   - google docs markdown
   - markdown alternative to google docs
-updated: '2026-11-25'
+updated: '2026-12-14'
 navGroup: compare
 navLabel: markoto vs Google Docs
 navOrder: 40

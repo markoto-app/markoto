@@ -1,20 +1,20 @@
 <!-- Ein Runbook für den Bereitschaftsdienst eines Service oder einer Plattform. Der Titelblock zeigt Titel, die abgedeckten Services (Untertitel), das verantwortliche Team und das Datum; das Datum steht auf jeder Seite, weil Ausdrucke veralten. Die Abschnittsnummern setzt das Design, so funktioniert „siehe 3.2“ auch am Telefon. -->
 
-# So benutzen Sie dieses Runbook
+# So verwendest du dieses Runbook
 
-<!-- Zwei, drei Sätze: für wen das Runbook ist, welche Services es abdeckt und wie ein Ablauf aufgebaut ist (der Alarm, der hierher führt, dann die Schritte der Reihe nach). Bitte die Leserin oder den Leser, im Incident-Kanal mitzuschreiben, was sie tun. -->
+<!-- Zwei, drei Sätze: für wen das Runbook gedacht ist, welche Services es abdeckt und wie ein Ablauf aufgebaut ist (der Alarm, der hierher führt, dann die Schritte der Reihe nach). Bitte die Leserin oder den Leser, im Incident-Kanal mitzuschreiben, was sie oder er tut. -->
 
 > [!IMPORTANT]
-> Wenn Kundinnen und Kunden betroffen sind und Sie die Ursache nach 15 Minuten nicht gefunden haben: Incident ausrufen und die Incident-Leitung alarmieren.
+> Wenn Kundinnen und Kunden betroffen sind und du die Ursache nach 15 Minuten nicht gefunden hast: Incident ausrufen und die Incident-Leitung alarmieren.
 
-## Vor Ihrer Schicht
+## Vor deiner Schicht
 
 <!-- Eine Checkliste für die Übergabe: Zugang funktioniert, Tokens sind gültig, der Pager erreicht die Person, die Übergabenotizen sind gelesen. Den Befehl, der den Punkt prüft, in Backticks setzen. -->
 
-- [ ] Sie erreichen die Produktionsumgebung: `befehl zum prüfen`.
-- [ ] Ihre Zugangsdaten gelten für die ganze Schicht.
+- [ ] Du erreichst die Produktionsumgebung: `befehl zum prüfen`.
+- [ ] Deine Zugangsdaten gelten für die ganze Schicht.
 - [ ] Die Pager-App ist installiert und ein Testalarm kam an.
-- [ ] Sie haben die Übergabenotizen gelesen.
+- [ ] Du hast die Übergabenotizen gelesen.
 
 # Schweregrade
 
@@ -40,7 +40,7 @@
    befehl --ausfuehren
    ```
 3. Ist die Änderung die Ursache, zurückrollen. Sonst weiter mit Schritt 4.
-4. Prüfen, ob der Alarm innert weniger Minuten verschwindet. Wenn nicht: eskalieren.
+4. Prüfen, ob der Alarm innerhalb weniger Minuten verschwindet. Wenn nicht: eskalieren.
 
 <!-- Hinweis-Blöcke dort, wo ein Schritt die Lage verschlimmern kann: > [!WARNING] für einen riskanten Befehl, > [!CAUTION] für etwas, das Daten verliert. -->
 
@@ -58,7 +58,7 @@
 
 # Eskalation
 
-<!-- Wen anrufen, wenn der Ablauf nicht hilft: eine Zeile pro Bereich, eine erste und eine zweite Ansprechperson (Rollen, nicht nur Namen), die abgedeckten Zeiten und der Weg dorthin (Pager-Kennung, Telefoneintrag). -->
+<!-- Wen anrufen, wenn der Ablauf nicht hilft: eine Zeile pro Bereich, eine erste und eine zweite Ansprechperson (Rollen, nicht nur Namen), die abgedeckten Zeiten und der Weg dorthin (Pager-Kennung, Telefonnummer). -->
 
 | Bereich | Erster Kontakt | Zweiter Kontakt | Zeiten | Wie |
 |---|---|---|---|---|

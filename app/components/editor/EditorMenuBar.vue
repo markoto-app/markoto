@@ -259,7 +259,7 @@ const viewItems = computed(() => [
         label: l.name,
         type: 'checkbox' as const,
         checked: locale.value === l.code,
-        onSelect: () => setLocale(l.code as 'en' | 'de' | 'fr' | 'es' | 'ja' | 'zh')
+        onSelect: () => setLocale(l.code as 'en' | 'de' | 'fr' | 'es' | 'it' | 'ja' | 'zh')
       }))
     }
   ]

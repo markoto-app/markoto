@@ -1,69 +1,67 @@
 ---
-title: "Angebot erstellen: Software für Beratung"
-description: Angebote und Berichte in Markdown schreiben, mit eigenen Schriften, Logo und Vorlagen. Das PDF entspricht der Vorschau, Kunden erhalten Link oder Webseite.
+title: "Angebot erstellen: Software für Beratungen"
+description: Angebote und Berichte in Markdown schreiben, mit eigenen Schriften, Logo und Vorlagen. Das PDF sieht aus wie die Vorschau, Kunden erhalten Link oder Webseite.
 keywords:
   - angebot erstellen
+  - angebot vorlage
   - offerte erstellen
-  - angebotssoftware beratung
+  - angebotssoftware
   - angebotssoftware agentur
   - angebot als pdf mit logo
-  - angebotsvorlage markdown
 # Menu label once reviewed (group + order come from the English page).
 navLabel: "Beratung und Agenturen"
-updated: '2026-11-25'
-# Machine draft, not yet read by a native speaker: noindex, no hreflang,
-# not in the sitemap (shared/seo/marketing.ts). Review status: the operator runbook, kept outside this repository.
-reviewed: false
+updated: '2026-12-14'
+reviewed: true
 ---
 
-# Angebot erstellen: Software für Beratung und Agenturen
+# Angebot erstellen: Angebotssoftware für Beratungen und Agenturen
 
-Ein Angebot ist ein Dokument mit deinem Namen darauf. Es soll aussehen, als hätte deine Firma es gemacht, einen Nachmittag zum Schreiben brauchen statt einer Woche zum Formatieren und beim Kunden als PDF oder als Link ankommen, der auch auf dem Handy funktioniert. In markoto schreibst du den Text in Markdown, legst das Design einmal fest, und ein Workspace gibt dieses Design und deine Vorlagen an alle im Team weiter.
+Auf einem Angebot steht dein Name. Es soll aussehen, als käme es aus deinem Haus, und du willst einen Nachmittag daran schreiben, nicht eine Woche lang formatieren. Beim Kunden kommt es als PDF an oder als Link, der auch auf dem Handy funktioniert. In markoto schreibst du den Text in Markdown und legst das Design ein einziges Mal fest. Ein Workspace gibt dieses Design und deine Vorlagen an alle im Team weiter.
 
 ::tour-clip{scene="themes"}
 ::
 
-## Mit einem Angebot starten, nicht mit einer leeren Seite
+## Mit einer Angebotsvorlage beginnen statt mit einer leeren Seite
 
-Die Vorlage **Angebot** hat die Abschnitte, nach denen ein Einkaufsteam sucht: ein Deckblatt, eine Tabelle mit den Eckdaten, eine Zusammenfassung, die Ausgangslage des Kunden, Ziele, dein Vorgehen in Phasen, einen Zeitplan, eine Preistabelle im Stil einer Rechnung, Bedingungen und einen Unterschriftenblock. Unter jeder Überschrift sagt eine kurze Notiz, was dorthin gehört. Die Notizen erscheinen im Editor und für den KI-Assistenten, nie im PDF.
+Die Vorlage **Angebot** hat die Abschnitte, die ein Einkaufsteam sucht: Titelseite, Tabelle mit den Eckdaten, Zusammenfassung, Ausgangslage des Kunden, Ziele, dein Vorgehen in Phasen, Zeitplan, eine Preistabelle, die wie eine Rechnung aussieht, Bedingungen und ein Unterschriftenfeld. Unter jeder Überschrift steht ein kurzer Hinweis, was dort hingehört. Im Editor sind die Hinweise für dich und den KI-Assistenten sichtbar, im PDF erscheinen sie nie.
 
-::page-shots{caption="Das Deckblatt der Vorlage Angebot."}
+::page-shots{caption="Die Titelseite der Vorlage „Angebot“."}
 ---
 pages:
   - src: /template-thumbs/proposal.webp
-    alt: Deckblatt der Vorlage Angebot mit einem Titel, dem Namen des Kunden und der Firma der Autorin oder des Autors.
+    alt: Titelseite der Vorlage „Angebot“ mit einem Titel, dem Namen des Kunden und der Firma, die das Angebot verfasst hat.
 ---
 ::
 
-Mehr dazu in der [Vorlage Angebot](/de/templates/proposal). Eine Vorlage **One-Pager** und eine Vorlage **Bericht** gibt es auch, für den kurzen Pitch und den Abschlussbericht.
+Mehr dazu auf der Seite zur [Angebotsvorlage](/de/templates/proposal). Für den kurzen Pitch und den Bericht zum Projektabschluss gibt es ausserdem die Vorlagen **One-Pager** und **Bericht**.
 
-::cta{title="Fang ein Angebot an." label="Diese Vorlage verwenden" template="proposal" secondary-label="Alle Vorlagen" secondary-to="/templates"}
-Öffnet den Dialog für neue Dokumente mit der Vorlage Angebot. Auf markoto.app kostenlos, ohne Registrierung.
+::cta{title="Leg mit deinem Angebot los." label="Diese Vorlage verwenden" template="proposal" secondary-label="Alle Vorlagen" secondary-to="/de/templates"}
+Öffnet den Dialog „Neues Dokument“ mit der Vorlage „Angebot“. Kostenlos auf markoto.app, ohne Registrierung.
 ::
 
 ## Deine Marke in jedem Dokument
 
-Ein Workspace hat ein **Brand-Kit**: deine Schriften, hochgeladen als eine Datei pro Schnitt und Stil, deine Logos und ein Workspace-Design, mit dem jedes neue Dokument beginnt. Sperrst du das Design, sieht jedes Dokument im Workspace in der Vorschau und im PDF gleich aus; Autorinnen und Autoren füllen nur den Text des Deckblatts aus, etwa Untertitel, Datum und Autorenzeile.
+Ein Workspace hat ein **Brand-Kit**: deine Schriften (eine Datei pro Schriftschnitt), deine Logos und ein Workspace-Design, mit dem jedes neue Dokument beginnt. Wenn du das Design sperrst, sieht jedes Dokument im Workspace gleich aus, in der Vorschau wie im PDF. Wer schreibt, füllt nur noch den Text der Titelseite aus, etwa Untertitel, Datum und Verfasser.
 
 ::flow-strip{id="set-up-a-workspace-brand-kit" frames="05,09"}
 ---
 captions:
-  - Das Brand-Kit enthält die Schriftdateien und das Logo.
-  - Ein anderes Dokument im Workspace verwendet das Workspace-Design; nur der Text des Deckblatts ist sein eigener.
+  - Im Brand-Kit liegen die Schriftdateien und das Logo.
+  - Ein weiteres Dokument im Workspace übernimmt das Workspace-Design; nur der Text der Titelseite ist sein eigener.
 ---
 ::
 
 > **Verfügbarkeit.** Auf markoto.app gehört das Brand-Kit mit gesperrten Designs und Workspace-Vorlagen zu den Tarifen Team und Business. Auf einer selbst gehosteten Instanz hat jeder Workspace es.
 
-Auch ohne Brand-Kit kannst du ein eigenes Design bauen: Stelle Schriften, Farben, Ränder, Kopfzeile, Fusszeile und Deckblatt im Dokument-Theme ein und speichere es als Vorlage, die in jedem neuen Dokument von dir erscheint. Eine Workspace-Admin kann ein gespeichertes Design als Standard des Workspace festlegen, sodass ein leeres Dokument in diesem Workspace damit beginnt.
+Ein eigenes Design geht auch ohne Brand-Kit: Stelle Schriften, Farben, Ränder, Kopfzeile, Fusszeile und Titelseite im Dokumentdesign ein und speichere das Ergebnis als eigenes Design. Es steht dir dann in jedem neuen Dokument zur Wahl. Wer einen Workspace verwaltet, kann ein gespeichertes Design als Standard festlegen. Ein leeres Dokument in diesem Workspace beginnt dann damit.
 
 ## Vorlagen für das ganze Team
 
-Mache aus jedem fertigen Angebot eine **Workspace-Vorlage**: Wähle es im Brand-Kit aus, gib ihm einen Namen, und es erscheint im Dialog für neue Dokumente unter **Dieser Workspace**. Ein neues Dokument daraus ist eine Kopie von Text, Design und Bildern der Vorlage, so wie sie jetzt sind. Verbesserst du die Vorlage, verbessert das jedes Angebot, das du danach beginnst. Deine Standardbedingungen, das Layout deiner Preistabelle und dein Abschnitt mit Referenzprojekten sind einmal geschrieben.
+Aus jedem fertigen Angebot kannst du eine **Workspace-Vorlage** machen: Wähle es im Brand-Kit aus und gib ihm einen Namen. Danach erscheint es im Dialog „Neues Dokument“ unter **Dieser Workspace**. Ein neues Dokument aus der Vorlage ist eine Kopie ihres Textes, ihres Designs und ihrer Bilder auf dem aktuellen Stand. Wenn du die Vorlage verbesserst, profitiert also jedes Angebot, das danach aus ihr entsteht. Deine Standardbedingungen, den Aufbau deiner Preistabelle und den Abschnitt mit Referenzprojekten schreibst du nur einmal.
 
-## Ein PDF, das stimmt, ein Link, der funktioniert
+## Ein PDF, das stimmt, und ein Link, der funktioniert
 
-Lade das PDF herunter und schick es, oder teile das Dokument so, wie es dem Kunden passt:
+Lade das PDF herunter und verschick es, oder teile das Dokument so, wie es für den Kunden passt:
 
 - **Nur-Lesen-Link.** Der Kunde liest es im Browser, ohne Konto. Ein Passwort kann den Link schützen.
 - **Veröffentlichte Webseite.** Eine Momentaufnahme des Angebots unter einer eigenen Adresse, die alle mit dem Link lesen können, mit deinem Design, auch auf dem Handy. Klicke auf **Seite aktualisieren**, um unter derselben Adresse eine neue Version zu veröffentlichen. Das Veröffentlichen ist in jedem Tarif enthalten.
@@ -73,29 +71,29 @@ Lade das PDF herunter und schick es, oder teile das Dokument so, wie es dem Kund
 ::flow-strip{id="publish-a-document-as-a-web-page" frames="05,06"}
 ---
 captions:
-  - Ein Dokument, veröffentlicht unter einer eigenen Adresse.
+  - Ein Dokument, veröffentlicht unter eigener Adresse.
   - Wer die Adresse hat, liest es, ohne Konto und ohne Editor.
 ---
 ::
 
 ## Kommentare vom Kunden
 
-Ein Kunde, der ein Angebot kommentieren soll, braucht Bearbeitungsrechte für dieses Dokument. Ein **Gast** in einem Workspace sieht nur die Dokumente, die du mit ihm teilst, kann jedes ansehen oder bearbeiten, wie du es festlegst, belegt keinen Platz und sieht nie den Rest des Workspace. Gäste gehören zu den Tarifen Team und Business auf markoto.app und zu jedem selbst gehosteten Workspace. Kommentare bleiben an der Stelle haften, um die es geht, du antwortest und schliesst den Thread, wenn der Punkt geklärt ist. Der Verlauf zeigt, wer welche Zahl geändert hat.
+Soll ein Kunde ein Angebot kommentieren, braucht er Bearbeitungsrechte für dieses Dokument. Ein **Gast** in einem Workspace sieht nur die Dokumente, die du mit ihm teilst. Du legst für jedes fest, ob er es lesen oder bearbeiten darf. Ein Gast belegt keinen Platz und sieht den Rest des Workspace nie. Gäste gehören auf markoto.app zu den Tarifen Team und Business und sind in jedem selbst gehosteten Workspace verfügbar. Kommentare bleiben an der Textstelle hängen, um die es geht. Du antwortest und löst den Thread auf, sobald der Punkt geklärt ist. Der Verlauf zeigt, wer welche Zahl geändert hat.
 
-## Schneller schreiben mit deinem eigenen Material
+## Schneller schreiben mit deinen eigenen Unterlagen
 
-Lade deine früheren Angebote, Referenzprojekte und Leistungsbeschreibungen in den Tab **Wissen** des Workspace hoch. Wenn du die KI bittest, einen Abschnitt zu entwerfen, durchsucht sie zuerst diese Dateien und schreibt aus dem, was darin steht, mit deinen Zahlen und deinen Formulierungen statt erfundenen. Die KI schreibt auch einen markierten Absatz um, übersetzt Abschnitte in die Sprache des Kunden und beantwortet eine Frage in einem Kommentar, wenn du `@markoto` erwähnst. Sie arbeitet, wenn du sie darum bittest, und jede Änderung erscheint im Tab Aktivität, wo du sie rückgängig machen kannst.
+Lade frühere Angebote, Referenzprojekte und Leistungsbeschreibungen im Tab **Wissen** des Workspace hoch. Bittest du die KI um den Entwurf eines Abschnitts, durchsucht sie zuerst diese Dateien und schreibt auf ihrer Grundlage: mit deinen Zahlen und deinen Formulierungen statt mit erfundenen. Die KI formuliert auch einen markierten Absatz um, übersetzt Abschnitte in die Sprache des Kunden und beantwortet eine Frage in einem Kommentar, wenn du `@markoto` erwähnst. Sie arbeitet nur, wenn du sie dazu aufforderst, und jede ihrer Änderungen steht im Tab „Aktivität“, wo du sie rückgängig machen kannst.
 
-## Was es nicht kann
+## Was markoto nicht kann
 
-- **Keine elektronische Unterschrift und keine Zahlung.** Der Unterschriftenblock ist zum Ausdrucken oder zum Unterschreiben auf einer Kopie gedacht.
-- **Keine Berechnung.** Tabellen sind Markdown: Beträge und Summe tippst du selbst.
-- **Kein CRM und keine Rechnungsstellung.** Es gibt keine Kontaktdatensätze, keine Deal-Pipeline und keine Anbindung an Rechnungstools.
-- **Ausgabe ist ein PDF, eine Markdown-Datei oder eine veröffentlichte Webseite.**
+- **Keine elektronische Signatur und keine Zahlung.** Das Unterschriftenfeld ist für den Ausdruck gedacht oder zum Unterschreiben auf einer Kopie.
+- **Keine Berechnung.** Tabellen sind Markdown: Du tippst die Beträge und die Summe selbst.
+- **Kein CRM und keine Rechnungsstellung.** Es gibt keine Kontaktverwaltung, keine Deal-Pipeline und keine Anbindung an Rechnungsprogramme.
+- **Ausgegeben wird ein PDF, eine Markdown-Datei oder eine veröffentlichte Webseite.**
 
-## In der EU gehostet, betrieben von einer Schweizer Firma
+## In der EU gehostet, von einem Schweizer Unternehmen betrieben
 
-markoto.app speichert Dokumente in Frankreich und nutzt für die KI Anbieter aus der EU. Betrieben wird es von einer Schweizer Firma. Kundendokumente sind privat, bis du sie teilst. Details stehen auf der Seite [EU-Hosting](/de/eu-markdown-editor), und du kannst markoto stattdessen auf deinem eigenen Server betreiben.
+markoto.app speichert Dokumente in Frankreich und nutzt für die KI Anbieter mit Sitz in der EU. Betrieben wird es von einem Schweizer Unternehmen. Kundendokumente sind privat, bis du sie teilst. Die Einzelheiten stehen auf der Seite zum [Hosting in der EU](/de/eu-markdown-editor). Du kannst markoto stattdessen auch auf deinem eigenen Server betreiben.
 
 ## Fragen
 
@@ -107,16 +105,16 @@ items:
   - q: Wie sieht jedes Angebot gleich aus?
     a: Lege ein Workspace-Design fest und sperre es, damit jedes Dokument im Workspace es verwendet. Autorinnen und Autoren füllen nur den Text des Deckblatts aus. Ohne Brand-Kit kannst du dein eigenes Theme als Vorlage speichern und jedes Dokument damit beginnen.
   - q: Kann der Kunde das Angebot kommentieren?
-    a: Ja, mit Bearbeitungsrechten für dieses Dokument: ein Link mit Bearbeitungsrechten oder ein Gast, der mit «Darf bearbeiten» in den Workspace eingeladen wurde. Ein Nur-Lesen-Link erlaubt keine Kommentare.
+    a: Ja, mit Bearbeitungsrechten für dieses Dokument, also über einen Link mit Bearbeitungsrechten oder als Gast, den du mit „Darf bearbeiten“ in den Workspace einlädst. Ein Link nur zum Lesen erlaubt keine Kommentare.
   - q: Gibt es eine Vorlage, die ich für jeden neuen Kunden kopieren kann?
-    a: Ja. Beginne mit der Vorlage Angebot oder mache aus deinem eigenen fertigen Angebot eine Workspace-Vorlage, die Teammitglieder kopieren.
+    a: Ja. Beginne mit der Vorlage „Angebot“, oder mach aus deinem eigenen fertigen Angebot eine Workspace-Vorlage, die das Team kopiert.
   - q: Kann der Kunde in markoto unterschreiben?
-    a: Nein. markoto hat keine elektronische Unterschrift. Exportiere das PDF und unterschreibe es mit dem Tool, das du schon nutzt, oder auf Papier.
+    a: Nein. markoto hat keine elektronische Signatur. Exportiere das PDF und lass es mit dem Signaturwerkzeug unterschreiben, das du schon verwendest, oder auf Papier.
   - q: Wo werden die Kundendaten gespeichert?
-    a: markoto.app ist in der EU gehostet, mit Dokumenten in Frankreich, und wird von einer Schweizer Firma betrieben. Du kannst auch selbst hosten.
+    a: markoto.app ist in der EU gehostet, die Dokumente liegen in Frankreich, und betrieben wird es von einem Schweizer Unternehmen. Du kannst markoto auch selbst hosten.
 ---
 ::
 
-::cta{title="Angebote, die aussehen, als hätte deine Firma sie geschrieben." secondary-label="Tarife vergleichen" secondary-to="/pricing"}
-Auf markoto.app kostenlos, zum Start ist keine Registrierung nötig.
+::cta{title="Angebote, die aussehen, als kämen sie aus deinem Haus." secondary-label="Tarife vergleichen" secondary-to="/de/pricing"}
+Kostenlos auf markoto.app. Zum Loslegen brauchst du keine Registrierung.
 ::

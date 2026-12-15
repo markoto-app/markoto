@@ -11,6 +11,7 @@
     }
   },
   "landing": {
+    "metaTitle": "markoto · 共同編集できるMarkdownエディター",
     "hero": "{markdown}を、美しく組版。",
     "heroMarkdown": "Markdown",
     "subtitle": "ライブでページ組版されるプレビューを備えた、共同編集できるMarkdownエディター。プレーンテキストで書けば、プレビューとページ単位で同じPDFを書き出せます。",
@@ -579,6 +580,7 @@
     "de": "Deutsch",
     "fr": "Français",
     "es": "Español",
+    "it": "Italiano",
     "ja": "日本語",
     "zh": "中文"
   },
@@ -2160,7 +2162,7 @@
     "seoDescription": {
       "privacy": "markoto が個人データをどう扱うか：処理する内容、その理由と期間、委託先、そして GDPR とスイス法に基づくあなたの権利。",
       "terms": "markoto の利用規約：アカウント、アカウントなしのドキュメント、許容される利用、AI 機能、責任、規約の変更方法。",
-      "paid-terms": "Pro・Team・Business プランと AI クレジットの規約：シート、更新と解約、クレジット、返金、撤回権。",
+      "paid-terms": "Pro・Team・Business プランと追加の AI ポイントの規約：シート、更新と解約、パック、返金、撤回権。",
       "dpa": "ワークスペース所有者向けのデータ処理契約：markoto は GDPR 第 28 条に基づき、あなたに代わってワークスペースの内容を処理します。",
       "abuse-policy": "markoto で禁止されていること、違法なコンテンツや不正利用の報告方法、報告の処理と判断の方法。",
       "imprint": "markoto の法的表示：運営会社、所在地、連絡方法。",
@@ -3284,7 +3286,7 @@
       "publishing": "公開",
       "aiSpend": "AIコスト",
       "subscriptions": "有効なサブスクリプション",
-      "topups": "AIクレジットの購入",
+      "topups": "追加の AI ポイントの購入",
       "planMix": "プランの内訳",
       "exports": "データエクスポート",
       "abuse": "不正利用の報告",

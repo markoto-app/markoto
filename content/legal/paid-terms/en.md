@@ -8,7 +8,7 @@ translationStatus: authoritative
 
 # Paid Plans Terms
 
-> **In short:** these terms add to the Terms of Service when you buy Pro, Team, Business or AI credits. You buy from **Link** (Sold through Link, LLC, a Stripe company), which resells markoto as merchant of record: Link takes the payment, handles VAT, sends the invoice and decides on refunds under its buyer terms. Plans renew every month or year until you cancel; cancelling stops the next renewal and you keep the plan until the period ends. Team and Business are bought for a workspace and billed per seat, with at least 3 seats. AI credits top up the monthly AI budget, are used only after the plan's budget is spent, and expire 12 months after purchase. EU and Swiss consumers keep their statutory rights; if you ask for the plan to start right away, a withdrawal within 14 days costs the share of the period you used.
+> **In short:** these terms add to the Terms of Service when you buy Pro, Team, Business or extra AI Points. You buy from **Link** (Sold through Link, LLC, a Stripe company), which resells markoto as merchant of record: Link takes the payment, handles VAT, sends the invoice and decides on refunds under its buyer terms. Plans renew every month or year until you cancel; cancelling stops the next renewal and you keep the plan until the period ends. Team and Business are bought for a workspace and billed per seat, with at least 3 seats. Extra AI Points top up the monthly AI budget, are used only after the plan's budget is spent, and expire 12 months after purchase. EU and Swiss consumers keep their statutory rights; if you ask for the plan to start right away, a withdrawal within 14 days costs the share of the period you used.
 
 **Contents**
 
@@ -16,10 +16,10 @@ translationStatus: authoritative
 
 ## 1. Scope and seller
 
-These terms apply when you buy a paid plan (Pro, Team or Business) or AI credits on markoto.app. They add to our Terms of Service ([/legal/terms](/legal/terms)); where the two differ, these terms win for paid plans and credits. You accept them when you tick the box before checkout. The current plans, limits and prices are on the pricing page ([/pricing](/pricing)).
+These terms apply when you buy a paid plan (Pro, Team or Business) or extra AI Points on markoto.app. They add to our Terms of Service ([/legal/terms](/legal/terms)); where the two differ, these terms win for paid plans and extra AI Points. You accept them when you tick the box before checkout. The current plans, limits and prices are on the pricing page ([/pricing](/pricing)).
 
-- **Who sells.** Paid plans and AI credits are sold to you by **Sold through Link, LLC** ("Link"), a subsidiary of Stripe, as reseller and merchant of record. Checkout shows "Sold through Link". Link takes the payment, calculates and pays the VAT or sales tax, issues receipts and invoices in its own name, and handles order support and refunds. **Link's buyer terms** ([link.com/terms](https://link.com/terms)) apply to the purchase and the payment.
-- **Who provides the service.** **{{controllerName}}** ({{controllerAddress}}), "we", provides markoto and what your plan or credits include. These terms set out what that is, how it renews and how it ends. Questions about markoto itself go to us; Link may refer you to us for them.
+- **Who sells.** Paid plans and extra AI Points are sold to you by **Sold through Link, LLC** ("Link"), a subsidiary of Stripe, as reseller and merchant of record. Checkout shows "Sold through Link". Link takes the payment, calculates and pays the VAT or sales tax, issues receipts and invoices in its own name, and handles order support and refunds. **Link's buyer terms** ([link.com/terms](https://link.com/terms)) apply to the purchase and the payment.
+- **Who provides the service.** **{{controllerName}}** ({{controllerAddress}}), "we", provides markoto and what your plan or extra AI Points include. These terms set out what that is, how it renews and how it ends. Questions about markoto itself go to us; Link may refer you to us for them.
 
 ## 2. Plans
 
@@ -43,20 +43,20 @@ These terms apply when you buy a paid plan (Pro, Team or Business) or AI credits
 - **Deleting a workspace** with a Team or Business plan ends its subscription at once; the unused share of the period is kept as a credit on the workspace's customer account, not refunded. Ask us at **{{privacyContactEmail}}** if you need a refund instead; we ask Link to issue it.
 - **Deleting your account** ends your Pro plan at once. A Team or Business subscription you pay passes to the workspace's longest-serving other admin, or ends at the end of the period if there is none.
 
-## 5. AI budget and AI credits
+## 5. AI budget and extra AI Points
 
 - Each plan has a **monthly AI budget**, shown as AI Points (1,000 points = 1 US dollar of AI costs at our provider prices). It resets every month and doesn't carry over. In a Team or Business workspace the budget is shared; workspace admins can set a limit per member.
-- Pro users and Team or Business workspace admins can buy **AI credits** in fixed packs. Credits are used only after the month's plan budget is spent. Unused credits carry over from month to month and expire **12 months** after purchase. Credits are only usable while a paid plan is active; they are not money, can't be paid out and can't be moved to another account or workspace.
-- AI used through your own AI provider (bring your own key) never uses your budget or credits.
+- Pro users and Team or Business workspace admins can buy **extra AI Points** in fixed packs. Extra AI Points are used only after the month's plan budget is spent. Unused extra AI Points carry over from month to month and expire **12 months** after purchase. Extra AI Points are only usable while a paid plan is active; they are not money, can't be paid out and can't be moved to another account or workspace.
+- AI used through your own AI provider (bring your own key) never uses your budget or extra AI Points.
 
 ## 6. Refunds and right of withdrawal
 
-**Refunds.** Link decides on refund requests under its buyer terms ([link.com/terms](https://link.com/terms)); ask Link through your Link account or its support, or ask us at **{{privacyContactEmail}}** and we pass it on. A refunded credit pack loses the refunded share of its credits (credits already used stay used); a plan whose subscription is cancelled with a refund ends at that time.
+**Refunds.** Link decides on refund requests under its buyer terms ([link.com/terms](https://link.com/terms)); ask Link through your Link account or its support, or ask us at **{{privacyContactEmail}}** and we pass it on. A refunded pack of extra AI Points loses the refunded share of its points (points already used stay used); a plan whose subscription is cancelled with a refund ends at that time.
 
 **Right of withdrawal.** If you are a consumer living in the EU, the EEA, Switzerland or the United Kingdom and the law gives you a right to withdraw from a purchase within **14 days** without giving a reason, you exercise it towards Link as the seller, as described in Link's buyer terms. You can also tell us clearly at **{{privacyContactEmail}}** within the 14 days, and we pass it on to Link.
 
 - **Plans.** By ticking the box at checkout, you ask for your plan to start right away. If you then withdraw within 14 days, you get back what you paid minus the share for the time the plan was active.
-- **AI credits.** By ticking the box at checkout, you agree that the credits are available right away and that your right of withdrawal ends once you start using them. Unused credits can be withdrawn within 14 days for a full refund.
+- **Extra AI Points.** By ticking the box at checkout, you agree that the points are available right away and that your right of withdrawal ends once you start using them. Unused points can be withdrawn within 14 days for a full refund.
 
 Other statutory consumer rights, under EU, Swiss or UK law, are not limited by these terms. Business users have no right of withdrawal.
 
@@ -76,5 +76,5 @@ Questions about markoto and your plan: **{{privacyContactEmail}}**. Questions ab
 
 ---
 
-- **v2 (2026-11-17).** Paid plans and AI credits are sold through Link (Sold through Link, LLC, a Stripe company) as reseller and merchant of record (§1); Link's buyer terms apply to the purchase, Link handles VAT, invoices and refunds (§3, §6, §8); renewal authorisation (§3); withdrawal is exercised towards Link (§6); a paid change waits until its payment is completed (§7).
+- **v2 (2026-11-17).** Paid plans and extra AI Points are sold through Link (Sold through Link, LLC, a Stripe company) as reseller and merchant of record (§1); Link's buyer terms apply to the purchase, Link handles VAT, invoices and refunds (§3, §6, §8); renewal authorisation (§3); withdrawal is exercised towards Link (§6); a paid change waits until its payment is completed (§7).
 - **v1 (2026-11-09).** First version.

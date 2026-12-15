@@ -1,0 +1,79 @@
+# German table texts for /de/compare/hackmd (content/marketing/de/compare/hackmd.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/hackmd.yml, `text` is what the German page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: Price
+    text: Preis
+  - en: Free on markoto.app; paid plans not launched yet
+    text: Kostenlos auf markoto.app; kostenpflichtige Tarife gibt es noch nicht
+  - en: Free; Prime $5 per seat/month, billed annually
+    text: Kostenlos; Prime 5 $ pro Person und Monat bei jährlicher Abrechnung
+  - en: People on the free plan
+    text: Personen im kostenlosen Tarif
+  - en: No collaborator limit; anyone with the link can join
+    text: Keine Obergrenze für Mitschreibende; wer den Link hat, kann mitschreiben
+  - en: Up to 3 teammates and 3 invitees
+    text: Bis zu 3 Teammitglieder und 3 Eingeladene
+  - en: Real-time co-editing
+    text: Gemeinsames Schreiben in Echtzeit
+  - en: Comments
+    text: Kommentare
+  - en: Suggested edits
+    text: Änderungsvorschläge
+  - en: Suggest edit (beta)
+    text: „Suggest edit“ (Beta)
+  - en: Version history
+    text: Versionsverlauf
+  - en: Every edit, with a diff and restore
+    text: Jede Bearbeitung, mit Diff und Wiederherstellen
+  - en: Last 10 versions on Free; unlimited on Prime
+    text: Die letzten 10 Versionen in Free; unbegrenzt in Prime
+  - en: Math and diagrams
+    text: Formeln und Diagramme
+  - en: KaTeX math, Mermaid diagrams
+    text: Formeln mit KaTeX, Diagramme mit Mermaid
+  - en: MathJax math; Mermaid, Graphviz, PlantUML, Vega-Lite and more
+    text: Formeln mit MathJax; Mermaid, Graphviz, PlantUML, Vega-Lite und weitere
+  - en: Slide mode
+    text: Folienmodus
+  - en: GitHub sync
+    text: GitHub-Synchronisation
+  - en: 20 pushes/month on Free; unlimited on Prime
+    text: 20 Pushes pro Monat in Free; unbegrenzt in Prime
+  - en: PDF export
+    text: PDF-Export
+  - en: Paged PDF with print themes, on every plan
+    text: PDF mit Seitenlayout und Designs, in jedem Tarif
+  - en: Prime plan
+    text: Prime-Tarif
+  - en: Other downloads
+    text: Weitere Downloads
+  - en: Markdown
+    text: Markdown
+  - en: Markdown, HTML
+    text: Markdown, HTML
+  - en: Image size
+    text: Bildgrösse
+  - en: 10 MB per image, 100 MB in total on the free plan
+    text: 10 MB pro Bild, insgesamt 100 MB im kostenlosen Tarif
+  - en: 1 MB per image on Free, 20 MB on Prime
+    text: 1 MB pro Bild in Free, 20 MB in Prime
+  - en: API for scripts and agents
+    text: API für Skripte und Agenten
+  - en: MCP server with personal access tokens
+    text: MCP-Server mit persönlichen Zugriffstoken
+  - en: REST API and CLI
+    text: REST-API und CLI
+  - en: Self-hosting
+    text: Selbsthosten
+  - en: Free, with Docker Compose
+    text: Kostenlos, mit Docker Compose
+  - en: Enterprise plan (on-premises)
+    text: Enterprise-Tarif (On-Premises)
+  - en: Where the hosted service stores data
+    text: Wo der gehostete Dienst Daten speichert
+  - en: EU (OVHcloud, France)
+    text: EU (OVHcloud, Frankreich)
+  - en: Not stated on its pricing or Enterprise pages
+    text: Auf der Preis- und der Enterprise-Seite nicht angegeben

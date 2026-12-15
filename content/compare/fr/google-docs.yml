@@ -1,0 +1,65 @@
+# French table texts for /fr/compare/google-docs (content/marketing/fr/compare/google-docs.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/google-docs.yml, `text` is what the French page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: What you write
+    text: Ce que vous écrivez
+  - en: Markdown, stored as plain text
+    text: Markdown, stocké en texte brut
+  - en: Rich text; Markdown import, export and paste since July 2024
+    text: Texte enrichi ; import, export et collage de Markdown depuis juillet 2024
+  - en: Price
+    text: Prix
+  - en: Free on markoto.app; paid plans not launched yet
+    text: Gratuit sur markoto.app ; les forfaits payants ne sont pas encore lancés
+  - en: Free with a Google account; paid Workspace plans on its pricing page
+    text: Gratuit avec un compte Google ; forfaits Workspace payants sur sa page de tarifs
+  - en: Real-time co-editing
+    text: Coédition en temps réel
+  - en: Comments
+    text: Commentaires
+  - en: Suggesting mode
+    text: Mode suggestion
+  - en: Version history
+    text: Historique des versions
+  - en: Every edit, with a diff and restore
+    text: Chaque modification, avec diff et restauration
+  - en: Restore earlier versions; up to 40 named versions
+    text: Restauration de versions antérieures ; jusqu'à 40 versions nommées
+  - en: Offline editing
+    text: Modification hors ligne
+  - en: markoto keeps edits made during a short connection drop.
+    text: markoto conserve les modifications faites pendant une courte coupure de connexion.
+  - en: In Chrome or Edge, after turning it on
+    text: Dans Chrome ou Edge, après l'avoir activée
+  - en: Citations and bibliography
+    text: Citations et bibliographie
+  - en: Six built-in styles; no custom CSL style files.
+    text: Six styles intégrés ; pas de fichiers de style CSL personnalisés.
+  - en: BibTeX, CSL JSON or a DOI; APA, Chicago, Harvard, IEEE, Vancouver, DIN 1505-2
+    text: BibTeX, CSL JSON ou un DOI ; APA, Chicago, Harvard, IEEE, Vancouver, DIN 1505-2
+  - en: MLA, APA, Chicago author-date
+    text: MLA, APA, Chicago auteur-date
+  - en: PDF export
+    text: Export PDF
+  - en: Paged PDF from print themes, with cover page, headers and footers
+    text: PDF paginé à partir de thèmes d'impression, avec page de couverture, en-têtes et pieds de page
+  - en: Download as PDF
+    text: Téléchargement en PDF
+  - en: AI assistance
+    text: Assistance par IA
+  - en: Built in; your own AI key or a small free monthly allowance
+    text: Intégrée ; avec votre propre clé d'IA ou un petit quota mensuel gratuit
+  - en: Gemini, on eligible Workspace or Google AI plans
+    text: Gemini, dans les forfaits Workspace ou Google AI éligibles
+  - en: Self-hosting
+    text: Auto-hébergement
+  - en: Free, with Docker Compose
+    text: Gratuit, avec Docker Compose
+  - en: Where data is stored
+    text: Où les données sont stockées
+  - en: EU (OVHcloud, France) on markoto.app; your server when self-hosted
+    text: UE (OVHcloud, France) sur markoto.app ; votre serveur en auto-hébergement
+  - en: US or Europe with Data Regions, on Business Standard and higher editions
+    text: États-Unis ou Europe avec Data Regions, dans les éditions Business Standard et supérieures

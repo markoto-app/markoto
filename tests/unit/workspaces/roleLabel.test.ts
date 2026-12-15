@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { workspaceRoleKey } from '../../../app/utils/workspace/roleLabel'
 
-const LOCALES = ['en', 'de', 'fr', 'es', 'ja', 'zh'] as const
+const LOCALES = ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh'] as const
 const ROLES = ['admin', 'editor', 'viewer', 'guest'] as const
 
 function message(locale: string, key: string): unknown {

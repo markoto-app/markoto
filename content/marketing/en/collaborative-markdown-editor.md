@@ -6,7 +6,7 @@ keywords:
   - real-time markdown collaboration
   - shared markdown editor
   - markdown editor for teams
-updated: '2026-11-25'
+updated: '2026-12-14'
 navGroup: use-cases
 navLabel: Collaborative editing
 navOrder: 30

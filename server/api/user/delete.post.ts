@@ -1,5 +1,6 @@
 import { requestAccountDeletionByUser } from '../../utils/privacy/accountDeletion'
 import { bumpSessionEpoch } from '../../repos/users'
+import { requestLocale } from '../../utils/platform/requestLocale'
 import { isRepoError } from '../../repos/errors'
 import { HOUR_MS } from '~~/shared/config/units'
 
@@ -38,7 +39,8 @@ export default defineApiHandler({
     try {
       const result = await requestAccountDeletionByUser({
         self,
-        actorIp: ip
+        actorIp: ip,
+        locale: requestLocale(event)
       })
 
       // Sign out every OTHER session: a deletion request is exactly when a

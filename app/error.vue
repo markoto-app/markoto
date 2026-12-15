@@ -9,7 +9,7 @@
 // re-introduce them from the page-render path).
 import type { NuxtError } from '#app'
 import { uiFontStylesheetUrls } from '~~/shared/utils/theme/themeFonts'
-import { de, en, es, fr, ja, zh_cn } from '@nuxt/ui/locale'
+import { de, en, es, fr, it, ja, zh_cn } from '@nuxt/ui/locale'
 
 const props = defineProps<{ error: NuxtError }>()
 
@@ -19,7 +19,7 @@ const isNotFound = computed(() => props.error.statusCode === 404)
 const title = computed(() => isNotFound.value ? t('error.page.notFoundTitle') : t('error.page.genericTitle'))
 const message = computed(() => isNotFound.value ? t('error.page.notFoundMessage') : t('error.page.genericMessage'))
 
-const uiLocales = { en, de, fr, es, ja, zh: zh_cn }
+const uiLocales = { en, de, fr, es, it, ja, zh: zh_cn }
 const uiLocale = computed(() => uiLocales[locale.value] ?? en)
 
 useHead({

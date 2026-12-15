@@ -114,6 +114,22 @@ export default defineContentConfig({
           competitor: compareClaim
         }))
       })
+    }),
+    // Translated table texts of a comparison page, one file per language
+    // and competitor: content/compare/<locale>/<slug>.yml. Texts only: each
+    // entry pairs an English text of content/compare/<slug>.yml (`en`) with
+    // its translation (`text`), so sources, check dates and yes/no values
+    // exist once, in the English file. tests/unit/seo/compareClaims.test.ts
+    // fails when the pairs and the English texts differ.
+    compareStrings: defineCollection({
+      type: 'data',
+      source: 'compare/*/*.yml',
+      schema: z.object({
+        strings: z.array(z.object({
+          en: z.string(),
+          text: z.string()
+        }))
+      })
     })
   }
 })

@@ -20,6 +20,14 @@ describe('buildDataExportReadyEmail', () => {
     expect(de.body).toContain('7 Tage')
   })
 
+  it('is written in Italian for an Italian account', () => {
+    const mail = buildDataExportReadyEmail('it', 'https://markoto.example', 7)
+    expect(mail.subject).toBe('L\'esportazione dei tuoi dati di markoto è pronta')
+    expect(mail.body).toContain('Accedi e fai clic su “Scarica” nel tuo profilo:')
+    expect(mail.body).toContain('Il download è disponibile per 7 giorni.')
+    expect(buildDataExportReadyEmail('it', null, 7).body).toContain('Impostazioni → Profilo')
+  })
+
   it('has a text for every locale, each with the link', () => {
     const subjects = new Set<string>()
     for (const locale of INVITE_EMAIL_LOCALES) {

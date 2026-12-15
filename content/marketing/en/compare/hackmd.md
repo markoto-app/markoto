@@ -6,7 +6,7 @@ keywords:
   - hackmd alternative
   - hackmd vs
   - collaborative markdown editor
-updated: '2026-11-25'
+updated: '2026-12-14'
 navGroup: compare
 navLabel: markoto vs HackMD
 navOrder: 10

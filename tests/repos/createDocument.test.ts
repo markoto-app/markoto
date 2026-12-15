@@ -74,6 +74,15 @@ describe('createDocument: happy paths', () => {
     expect(row.audience).toBe('casual')
     expect(row.language).toBe('Deutsch')
   })
+  it('without a title the document is "Untitled" in its language', async () => {
+    const user = await createUser()
+    const db = useDatabase()
+    for (const [language, expected] of [['it', 'Senza titolo'], ['de-CH', 'Unbenannt'], [undefined, 'Untitled']] as const) {
+      const result = await createDocument({ owner: asUser(user.id), title: '  ', ...(language ? { language } : {}) })
+      const row = (await db.select().from(documents).where(eq(documents.docId, result.docId)))[0]!
+      expect(row.title, String(language)).toBe(expected)
+    }
+  })
 })
 
 describe('createDocument: workspace authz gating', () => {

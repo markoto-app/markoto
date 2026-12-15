@@ -24,15 +24,15 @@ const COPY: Record<InviteEmailLocale, Copy> = {
   de: {
     subject: 'Dein markoto-Datenexport ist bereit',
     ready: 'Dein Datenexport steht zum Herunterladen bereit.',
-    open: 'Melde dich an und klicke in deinem Profil auf «Herunterladen»:',
-    openWithoutLink: 'Melde dich an, öffne Einstellungen → Profil und klicke auf «Herunterladen».',
+    open: 'Melde dich an und klicke in deinem Profil auf „Herunterladen“:',
+    openWithoutLink: 'Melde dich an, öffne Einstellungen → Profil und klicke auf „Herunterladen“.',
     expires: days => `Der Download ist ${days} Tage verfügbar.`
   },
   fr: {
     subject: 'Votre export de données markoto est prêt',
     ready: 'Votre export de données est prêt à être téléchargé.',
     open: 'Connectez-vous et cliquez sur « Télécharger » dans votre profil :',
-    openWithoutLink: 'Connectez-vous, ouvrez Paramètres → Profil et cliquez sur « Télécharger ».',
+    openWithoutLink: 'Connectez-vous, ouvrez Réglages → Profil et cliquez sur « Télécharger ».',
     expires: days => `Le téléchargement est disponible pendant ${days} jours.`
   },
   es: {
@@ -41,6 +41,13 @@ const COPY: Record<InviteEmailLocale, Copy> = {
     open: 'Inicia sesión y haz clic en «Descargar» en tu perfil:',
     openWithoutLink: 'Inicia sesión, abre Ajustes → Perfil y haz clic en «Descargar».',
     expires: days => `La descarga está disponible durante ${days} días.`
+  },
+  it: {
+    subject: 'L\'esportazione dei tuoi dati di markoto è pronta',
+    ready: 'L\'esportazione dei tuoi dati è pronta per essere scaricata.',
+    open: 'Accedi e fai clic su “Scarica” nel tuo profilo:',
+    openWithoutLink: 'Accedi, apri Impostazioni → Profilo e fai clic su “Scarica”.',
+    expires: days => `Il download è disponibile per ${days} giorni.`
   },
   ja: {
     subject: 'markoto のデータエクスポートの準備ができました',

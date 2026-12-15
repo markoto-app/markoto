@@ -31,7 +31,7 @@ describe('normaliseWaitlistEmail', () => {
 describe('normaliseWaitlistLocale', () => {
   it('keeps supported locales and falls back to en', () => {
     for (const l of WAITLIST_LOCALES) expect(normaliseWaitlistLocale(l)).toBe(l)
-    expect(normaliseWaitlistLocale('it')).toBe('en')
+    expect(normaliseWaitlistLocale('pt')).toBe('en')
     expect(normaliseWaitlistLocale(null)).toBe('en')
   })
 })
@@ -93,5 +93,17 @@ describe('buildWaitlistConfirmEmail', () => {
     const de = buildWaitlistConfirmEmail({ locale: 'de', baseUrl: 'https://x.test', confirmToken: 'c'.repeat(30), unsubscribeToken: 'u'.repeat(30) })
     expect(de.subject).not.toBe(en.subject)
     expect(de.subject).toMatch(/Warteliste/)
+  })
+
+  it('is written in Italian for an Italian sign-up', () => {
+    expect(normaliseWaitlistLocale('it')).toBe('it')
+    const args = { baseUrl: 'https://x.test', confirmToken: 'c'.repeat(30), unsubscribeToken: 'u'.repeat(30) }
+    const mail = buildWaitlistConfirmEmail({ ...args, locale: 'it' })
+    const english = buildWaitlistConfirmEmail({ ...args, locale: 'en' })
+    expect(mail.subject).toBe('Conferma l\'iscrizione alla lista d\'attesa dei piani a pagamento di markoto')
+    expect(mail.body).toContain('Conferma la tua iscrizione:')
+    expect(mail.body).toContain('Questo link è valido per 7 giorni.')
+    const urlLine = (line: string) => line.startsWith('https://')
+    for (const line of mail.body.split('\n').filter(l => l && !urlLine(l))) expect(english.body.split('\n')).not.toContain(line)
   })
 })

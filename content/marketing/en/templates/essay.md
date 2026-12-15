@@ -7,7 +7,7 @@ keywords:
   - essay template markdown
   - apa title page template
   - write an essay in markdown
-updated: '2026-11-19'
+updated: '2026-12-14'
 navGroup: templates
 navLabel: APA essay template
 navOrder: 80
@@ -81,11 +81,11 @@ The briefs under the headings are Markdown comments: visible in the editor and t
 
 ## What it doesn't do
 
-You write the in-text citations, such as (Author, Year), and the reference list by hand. markoto doesn't format citations from a database and doesn't check APA rules for you. Ask your instructor if a layout detail in the theme differs from what the course requires; you can change fonts, margins and the header in the document theme.
+The template starts with in-text citations, such as (Author, Year), and a reference list written by hand, as a pattern. markoto can also format them: add your sources in the References panel, cite them as `[@key]` and pick APA ([Citations, bibliography and cross-references](/docs/writing/citations)). It doesn't check APA rules for you. Ask your instructor if a layout detail in the theme differs from what the course requires; you can change fonts, margins and the header in the document theme.
 
 ## Who it's for
 
-Students writing a course essay or a short paper in APA 7, in English or in German (the template exists in both). Share the link for peer review: anyone with edit access can comment on a passage.
+Students writing a course essay or a short paper in APA 7, in English, German, French, Spanish or Italian (the template exists in all five). Share the link for peer review: anyone with edit access can comment on a passage.
 
 ## Questions
 
@@ -95,11 +95,11 @@ items:
   - q: Is this the APA 7 student paper format?
     a: It follows the structure of an APA 7 student paper: a title page with name, affiliation, course and instructor, double-spaced text, Level 1 headings and a reference list with a hanging indent. Check the details against your instructor's requirements.
   - q: Does markoto format my citations?
-    a: No. You write the in-text citations and the reference list by hand. There is no citation database or style engine.
+    a: It can. The template starts with a reference list written by hand, as a pattern. If you add your sources in the References panel and cite them as [@key], markoto formats the citations and the reference list in APA.
   - q: Can a classmate comment on my draft?
     a: Yes. Anyone with edit access to the document can comment on a passage. Share the link with edit access, then resolve the threads as you work through them.
-  - q: Can I write the essay in German?
-    a: Yes. The template exists in English and German; pick the document language in the new-document dialog.
+  - q: Can I write the essay in another language?
+    a: Yes. The template exists in English, German, French, Spanish and Italian; pick the document language in the new-document dialog.
 ---
 ::
 

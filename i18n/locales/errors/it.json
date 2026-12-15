@@ -1,0 +1,451 @@
+{
+  "apiErrors": {
+    "abuse": {
+      "already-closed": "Questa segnalazione ha già lo stato {status} e non può essere riaperta.",
+      "body-too-long": "La spiegazione è troppo lunga (al massimo 5000 caratteri).",
+      "body-too-short": "Spiega che cosa non va nel contenuto (almeno 10 caratteri).",
+      "conflict": "Nel frattempo la segnalazione è cambiata. Ricarica e riprova.",
+      "contact-required": "Indica il tuo nome e il tuo indirizzo email.",
+      "decision-action": "Scegli il provvedimento adottato sul contenuto (rimozione o limitazione dell'accesso).",
+      "decision-explanation": "La spiegazione deve avere da {min} a {max} caratteri. Viene inviata al segnalante e al proprietario.",
+      "decision-rule": "Scegli la regola violata dal contenuto.",
+      "good-faith-required": "Conferma che la tua segnalazione è accurata e fatta in buona fede.",
+      "invalid-category": "Scegli che cosa stai segnalando.",
+      "invalid-email": "Inserisci un indirizzo email valido.",
+      "login-required": "Accedi per segnalare un contenuto.",
+      "rate-limited": "Troppe segnalazioni dalla tua rete. Riprova più tardi.",
+      "report-not-found": "Questa segnalazione non esiste più.",
+      "url-required": "Indica l'indirizzo (URL) del contenuto."
+    },
+    "account": {
+      "delete-cancel-conflict": "Non c'è nessuna eliminazione dell'account programmata da annullare.",
+      "delete-conflict": "L'eliminazione del tuo account è già programmata.",
+      "delete-rate-limited": "Troppe richieste di eliminazione dell'account. Riprova più tardi.",
+      "sessions-revoke-rate-limited": "Troppe richieste. Attendi un momento e riprova."
+    },
+    "admin": {
+      "forbidden": "Accesso da amministratore richiesto."
+    },
+    "ai": {
+      "abort-not-initiator": "Solo la persona che ha avviato questa sessione di markoto può interromperla.",
+      "audio-missing": "Non è stato ricevuto alcun audio.",
+      "audio-too-long": "La registrazione è troppo lunga (al massimo circa 5 MiB).",
+      "audio-too-short": "La registrazione è troppo breve per essere trascritta.",
+      "audio-unsupported-type": "Tipo MIME dell'audio non supportato. Registra in WebM, Ogg o WAV.",
+      "budget-exhausted": "I tuoi punti IA per questo periodo sono esauriti.",
+      "comment-not-author": "Solo l'autore può eliminare questo commento o questa risposta.",
+      "comment-trigger-not-eligible": "Discussione non trovata o non idonea ad attivare l'IA.",
+      "confirmation-not-pending": "Questa richiesta non è più in attesa di una risposta.",
+      "duplicate-session": "Hai già una sessione di markoto in corso su questo documento.",
+      "free-allowance-exhausted": "La quota IA gratuita di questo mese è esaurita.",
+      "image-failed": "Impossibile generare l'immagine. Riprova o cambia la descrizione.",
+      "image-provider-unavailable": "Il provider di immagini non è disponibile in questo momento. Riprova più tardi.",
+      "image-rate-limited": "Limite di immagini raggiunto per quest'ora. Riprova più tardi.",
+      "job-busy": "Un'altra operazione IA è già in corso per te o su questo documento. Attendi che finisca o annullala.",
+      "job-not-found": "Operazione IA non trovata.",
+      "job-state": "Non è possibile farlo nello stato attuale di questa operazione IA.",
+      "provider-error": "Il tuo provider di trascrizione ha restituito un errore. Controlla le impostazioni del provider IA.",
+      "provider-missing": "Nessun provider IA configurato per questa funzione. Aggiungine uno in Impostazioni.",
+      "session-not-found": "Sessione IA non trovata.",
+      "transcription-failed": "Trascrizione non riuscita. Riprova tra poco.",
+      "web-tools-rate-limited": "Limite di ricerche web e letture di pagine web raggiunto ({limit} ogni {window}). Riprova più tardi o continua senza gli strumenti web."
+    },
+    "ai-provider": {
+      "invalid": "Impostazioni del provider non valide.",
+      "key-required": "Inserisci la chiave API. È obbligatoria quando aggiungi un provider o ne cambi l'URL.",
+      "not-configured": "Nessun provider configurato per questa funzione.",
+      "rate-limited": "Troppi tentativi. Riprova tra qualche minuto.",
+      "url-refused": "Questo URL del provider non è consentito.",
+      "verify-failed": "Impossibile verificare il provider. Controlla l'URL, la chiave API e il modello IA."
+    },
+    "anon-gate": {
+      "bot-check-expired": "Il controllo anti-bot è scaduto. Riprova.",
+      "bot-check-failed": "Il controllo anti-bot automatico non è riuscito. Riprova.",
+      "bot-check-replayed": "Questo controllo anti-bot è già stato usato. Riprova.",
+      "bot-check-required": "Il controllo anti-bot automatico non è riuscito. Riprova.",
+      "misconfigured": "Il controllo anti-bot non è disponibile in questo momento. Riprova tra poco.",
+      "rate-limited": "Troppe richieste. Attendi un momento e riprova.",
+      "terms-required": "Accetta prima i termini di servizio.",
+      "unavailable": "Il controllo anti-bot non è disponibile in questo momento. Riprova tra poco."
+    },
+    "audit": {
+      "admin-required": "Solo gli amministratori dell'area di lavoro possono vedere il registro di audit.",
+      "invalid-query": "Filtro del registro di audit non valido.",
+      "rate-limited": "Troppe esportazioni. Riprova più tardi.",
+      "too-many-rows": "Più di {max} eventi. Scegli un periodo più breve."
+    },
+    "auth": {
+      "forbidden": "Non hai accesso a questa risorsa.",
+      "oidc-disabled": "L'accesso con OpenID Connect non è configurato.",
+      "oidc-failed": "Accesso con il provider di identità non riuscito. Riprova.",
+      "oidc-misconfigured": "L'accesso con OpenID Connect non è configurato del tutto su questa istanza.",
+      "oidc-unavailable": "Impossibile raggiungere il provider di identità.",
+      "reauth-required": "Per la tua sicurezza, questa azione richiede un accesso recente. Accedi di nuovo e riprova.",
+      "required": "Accedi per continuare."
+    },
+    "billing": {
+      "admin-required": "Solo gli amministratori dell'area di lavoro possono gestire la fatturazione.",
+      "already-on-plan": "Hai già questo piano con questo periodo di fatturazione.",
+      "cancel-failed": "Impossibile disdire l'abbonamento dell'area di lavoro, quindi non è stato eliminato nulla. Riprova.",
+      "checkout-failed": "Impossibile avviare il pagamento. Riprova.",
+      "currency-locked": "Il tuo abbonamento è fatturato in un'altra valuta, che non può essere cambiata. Scegli quella valuta per continuare.",
+      "disabled": "La fatturazione non è attiva su questa istanza.",
+      "invalid-member-limit": "Il limite deve essere un numero da 0 a {max}, nessun limite o il valore predefinito.",
+      "invalid-seats": "I posti devono essere un numero intero da {min} a {max}.",
+      "member-not-found": "Membro non trovato.",
+      "no-billing-history": "Ancora nessuno storico di fatturazione. Prima abbonati, poi potrai gestire l'abbonamento.",
+      "no-subscription": "Quest'area di lavoro non ha un abbonamento attivo.",
+      "not-configured": "La fatturazione non è configurata. Contatta l'assistenza.",
+      "payment-failed": "Pagamento non riuscito, quindi non è stato modificato nulla.",
+      "payment-pending": "Il pagamento deve ancora essere completato. La modifica viene applicata a pagamento avvenuto; fino ad allora non cambia nulla. Se non viene pagata, decade dopo circa un giorno.",
+      "plan-cancelled": "Questo piano è stato disdetto. Riattivalo prima di modificare i posti.",
+      "plan-change-failed": "Impossibile cambiare il piano. Non è stato modificato nulla; riprova.",
+      "portal-failed": "Impossibile aprire il portale di fatturazione. Riprova.",
+      "price-unavailable": "Questo piano non è in vendita in questo momento.",
+      "rate-limited": "Troppe richieste. Attendi un momento e riprova.",
+      "seats-below-members": "In quest'area di lavoro ci sono più persone che posti. Rimuovi qualcuno o mantieni più posti.",
+      "seats-busy": "È in corso un'altra modifica dei posti o un altro invito. Riprova tra poco.",
+      "seats-full": "Tutti i posti a pagamento sono occupati. Aggiungi un posto per invitare un'altra persona.",
+      "subscription-active": "Quest'area di lavoro ha ancora un abbonamento attivo. Contatta l'assistenza per eliminarla.",
+      "subscription-check-failed": "Impossibile verificare l'abbonamento attuale. Riprova.",
+      "terms-required": "Accetta le condizioni dei piani a pagamento per continuare.",
+      "topup-needs-plan": "I punti IA extra sono riservati ai piani a pagamento. Passa a Pro per acquistarli.",
+      "topups-disabled": "I punti IA extra non sono in vendita su questa istanza.",
+      "webhook-body-empty": "Il corpo della richiesta è vuoto.",
+      "webhook-failed": "Impossibile elaborare l'evento webhook.",
+      "webhook-signature-invalid": "Impossibile verificare la firma di Stripe.",
+      "webhook-signature-missing": "Manca l'header Stripe-Signature.",
+      "workspace-plan": "Team e Business si acquistano per un'area di lavoro, dalle sue impostazioni di fatturazione."
+    },
+    "brand": {
+      "admin-required": "Solo gli amministratori dell'area di lavoro possono modificare il kit del brand.",
+      "family-built-in": "“{family}” è uno dei font integrati. Dai un altro nome al tuo font.",
+      "file-missing": "Invia il file come campo “file” di un modulo multipart.",
+      "file-too-large": "Il file è troppo grande.",
+      "font-exists": "L'area di lavoro ha già questo font con questo peso e questo stile. Per sostituirlo, prima eliminalo.",
+      "font-refused": "Questo file di font non può essere usato.",
+      "image-type": "Carica un'immagine PNG, JPEG o WebP.",
+      "invalid": "Impostazioni del kit del brand non valide.",
+      "invalid-family": "Il nome del font può contenere lettere, cifre e spazi (fino a 40).",
+      "invalid-weight": "Il peso va da 100 a 900, a intervalli di 100.",
+      "licence-required": "Conferma che la tua licenza consente di incorporare questo font nei documenti.",
+      "no-design": "Ancora nessun design dell'area di lavoro. Prendilo da un documento oppure scegli un design predefinito in Impostazioni.",
+      "rate-limited": "Troppe richieste. Attendi un momento e riprova.",
+      "too-many-fonts": "Un'area di lavoro può avere fino a {limit} file di font.",
+      "too-many-images": "Un'area di lavoro può avere fino a {limit} immagini del brand."
+    },
+    "citations": {
+      "doi-invalid": "Questo non è un DOI. Un DOI ha questa forma: 10.1000/xyz123.",
+      "doi-not-found": "Crossref non ha alcuna voce per questo DOI. Controlla il DOI o aggiungi il riferimento come BibTeX.",
+      "doi-lookup-failed": "Ricerca del DOI su Crossref non riuscita. Riprova tra poco.",
+      "rate-limited": "Troppe ricerche di DOI. Attendi qualche minuto e riprova."
+    },
+    "common": {
+      "internal": "Qualcosa è andato storto sui nostri sistemi. Riprova. Ne siamo già al corrente."
+    },
+    "consent": {
+      "no-decisions": "Non è stata inviata alcuna scelta sul consenso.",
+      "no-valid-decisions": "Nessuna delle scelte sul consenso è stata registrata.",
+      "rate-limited": "Troppe richieste. Attendi un momento e riprova."
+    },
+    "csrf": {
+      "origin-mismatch": "Richiesta cross-origin rifiutata."
+    },
+    "custom-domain": {
+      "disabled": "I domini personalizzati non sono configurati su questa istanza.",
+      "invalid": "Inserisci un nome di dominio come docs.example.com.",
+      "limit": "Puoi aggiungere fino a {limit} domini.",
+      "not-found": "Dominio non trovato.",
+      "page-not-allowed": "Solo il proprietario e gli amministratori dell'area di lavoro possono mostrare questo documento su un dominio.",
+      "page-not-published": "Pubblica prima il documento come pagina web.",
+      "rate-limited": "Troppe richieste. Attendi un momento e riprova.",
+      "reserved": "Questo dominio appartiene a questo servizio.",
+      "taken": "Questo dominio è già in uso."
+    },
+    "design-import": {
+      "busy": "È già in corso la creazione di un design. Attendi che sia terminata.",
+      "content-mismatch": "Impossibile leggere il file. Controlla che sia un PDF o un documento Word che si apre normalmente.",
+      "mismatch": "Il file caricato non corrisponde a quanto richiesto.",
+      "no-vision": "Il tuo provider IA non può leggere le immagini. Scegli un modello IA che possa farlo, poi riprova.",
+      "rate-limited": "Hai creato molti design nell'ultima ora. Riprova più tardi.",
+      "too-large": "Il file è troppo grande. Scegli un file fino a 20 MB.",
+      "unsupported-format": "Scegli un file PDF o Word (.docx).",
+      "upload-missing": "Il caricamento non è arrivato. Scegli di nuovo il file.",
+      "upload-not-found": "Caricamento non trovato. Scegli di nuovo il file."
+    },
+    "docs": {
+      "activity-not-found": "Questa voce di attività non esiste per questo documento.",
+      "comment-thread-gone": "Questa discussione non esiste più.",
+      "content-too-long": "Il contenuto è troppo lungo (al massimo {max} caratteri).",
+      "delete-forbidden": "Non puoi eliminare questo documento.",
+      "diff-unavailable": "Differenze non disponibili per questa voce.",
+      "edit-forbidden": "Non hai accesso in modifica a questo documento.",
+      "manage-forbidden": "Solo il proprietario e gli amministratori dell'area di lavoro possono cambiare chi può aprire questo documento.",
+      "not-a-comment": "Questa voce di attività non riguarda un commento.",
+      "not-found": "Documento non trovato.",
+      "rate-limited": "Troppi nuovi documenti dalla tua rete. Accedi oppure riprova più tardi.",
+      "render-failed": "Impossibile generare il PDF. Riprova.",
+      "render-timeout": "La creazione del PDF ha richiesto troppo tempo. Riprova tra poco.",
+      "restore-compacted": "Questo punto di ripristino è troppo vecchio: la sua cronologia è stata compattata e non può più essere ripristinata. Ripristina un punto più recente.",
+      "restore-unavailable": "Impossibile ripristinare da questa voce: è precedente alla funzione di ripristino."
+    },
+    "dpa": {
+      "version-stale": "L'Accordo sul trattamento dei dati è cambiato da quando hai aperto questa finestra. Rileggilo."
+    },
+    "export": {
+      "conflict": "Un'esportazione è già in corso.",
+      "expired": "Questa esportazione è scaduta. Richiedine una nuova.",
+      "not-found": "Esportazione non trovata.",
+      "not-ready": "Questa esportazione non è ancora pronta.",
+      "rate-limited": "Hai già richiesto un'esportazione oggi. Riprova domani."
+    },
+    "files": {
+      "access-denied": "Accesso negato."
+    },
+    "import": {
+      "conversion-failed": "Impossibile convertire il file: {detail}",
+      "file-too-large": "Il file è troppo grande per essere importato.",
+      "no-file": "Nessun file fornito.",
+      "not-configured": "La conversione dei documenti non è configurata su questo server.",
+      "not-utf8": "Questo file Markdown non è un testo UTF-8 valido.",
+      "rate-limited": "Troppe richieste. Attendi un momento e riprova.",
+      "timeout": "La conversione ha richiesto troppo tempo.",
+      "too-complex": "Questo file è troppo grande o troppo complesso per essere convertito.",
+      "unavailable": "Impossibile raggiungere il servizio di conversione.",
+      "unsupported-format": "Questo formato di file non è supportato.",
+      "job-not-found": "Questa importazione non è stata trovata.",
+      "job-active": "Un'importazione è già in corso. Attendi che finisca o interrompila.",
+      "job-not-uploading": "Questa importazione è già iniziata.",
+      "nothing-to-import": "Nessuno di questi file può essere importato.",
+      "path-invalid": "Il percorso di un file non è valido.",
+      "github-url-invalid": "Questo non è un link a un repository GitHub pubblico.",
+      "github-not-found": "Il repository non è stato trovato.",
+      "github-unavailable": "Impossibile raggiungere GitHub. Riprova più tardi."
+    },
+    "internal": {
+      "forbidden": "Credenziali non valide o mancanti."
+    },
+    "knowledge": {
+      "content-type-mismatch": "Il file caricato non è del tipo previsto.",
+      "editor-required": "Solo gli amministratori e gli editor possono modificare la base di conoscenza.",
+      "empty-upload": "Il file caricato è vuoto.",
+      "file-too-large": "Il file è troppo grande (al massimo {maxMb} MB).",
+      "invalid-key": "La chiave di archiviazione non appartiene alla base di conoscenza di quest'area di lavoro.",
+      "key-mismatch": "knowledgeId deve corrispondere a s3Key.",
+      "not-found": "File di conoscenza non trovato.",
+      "not-uploader": "Gli editor possono eliminare solo i file che hanno caricato.",
+      "rate-limited": "Troppe richieste. Attendi un momento e riprova.",
+      "too-many-pending": "Troppi caricamenti in sospeso. Riprova tra poco.",
+      "unsupported-format": "Formato non supportato: .{ext}. Formati consentiti: {allowed}.",
+      "upload-not-found": "Caricamento non trovato. Richiedi un nuovo caricamento e riprova.",
+      "user-bytes-cap": "Hai raggiunto il tuo limite di spazio per i file di conoscenza ({maxMb} MB).",
+      "user-file-cap": "Hai raggiunto il tuo limite di file di conoscenza caricati ({max} file).",
+      "workspace-bytes-cap": "Quest'area di lavoro ha raggiunto il suo limite di spazio per i file di conoscenza ({maxMb} MB).",
+      "workspace-file-cap": "Quest'area di lavoro ha raggiunto il suo limite di file di conoscenza ({max} file)."
+    },
+    "legal": {
+      "disabled": "Le pagine legali non sono attive su questa istanza."
+    },
+    "mcp": {
+      "doc-not-found": "Documento non trovato.",
+      "invalid-token-request": "Richiesta di token non valida.",
+      "missing-doc-id": "doc_id è obbligatorio.",
+      "missing-workspace-id": "workspace_id è obbligatorio.",
+      "render-rate-limited": "Troppe richieste di rendering. Riprova tra un minuto.",
+      "token-not-found": "Token non trovato.",
+      "too-many-open-docs": "Troppi documenti aperti contemporaneamente (al massimo {max}). Attendi qualche minuto e riprova.",
+      "too-many-tokens": "Hai il numero massimo di token MCP attivi. Prima revocane uno.",
+      "tool-not-found": "Strumento {tool} non trovato.",
+      "unauthenticated": "Autenticazione MCP richiesta.",
+      "workspace-not-found": "Area di lavoro non trovata.",
+      "tool-call-limit": "Troppe chiamate di strumenti (limite: {limit} ogni {minutes} min). Riprova più tardi."
+    },
+    "moderation": {
+      "not-restricted": "Questo documento non è soggetto a limitazioni.",
+      "note-required": "Indica perché la limitazione viene revocata (da 1 a {max} caratteri).",
+      "restricted": "L'accesso a questo documento è stato limitato in seguito a una segnalazione. Non può essere condiviso, reso pubblico o pubblicato finché la limitazione non viene revocata."
+    },
+    "onboarding": {
+      "age-required": "Per usare markoto devi confermare di avere almeno 16 anni.",
+      "privacy-version-stale": "L'informativa sulla privacy è cambiata da quando hai aperto questa finestra. Rileggila.",
+      "required": "Conferma prima la tua età e accetta l'informativa sulla privacy e i termini di servizio attuali.",
+      "tos-version-stale": "I termini di servizio sono cambiati da quando hai aperto questa finestra. Rileggili."
+    },
+    "password": {
+      "invalid": "Password non valida.",
+      "locked": "Troppe richieste. Attendi un momento e riprova.",
+      "not-set": "Questo documento non ha una password.",
+      "rate-limited": "Troppe richieste. Attendi un momento e riprova.",
+      "required": "Inserisci la password.",
+      "too-short": "La password deve avere almeno {minLength} caratteri."
+    },
+    "plan": {
+      "feature-unavailable": "Il tuo piano non include questa funzione.",
+      "limit-reached": "Hai raggiunto un limite del tuo piano."
+    },
+    "publish": {
+      "busy": "Questa pagina è in fase di aggiornamento. Riprova tra poco.",
+      "invalid": "Impostazioni di pubblicazione non valide.",
+      "not-allowed": "Solo il proprietario e gli amministratori dell'area di lavoro possono pubblicare questo documento.",
+      "not-published": "Questo documento non è pubblicato.",
+      "rate-limited": "Troppe pubblicazioni. Riprova più tardi.",
+      "render-failed": "Impossibile generare la pagina. Riprova.",
+      "slug-invalid": "Usa 3–60 caratteri: lettere minuscole, cifre e trattini singoli.",
+      "slug-taken": "Questo indirizzo è già in uso. Scegline un altro.",
+      "too-large": "Questo documento è troppo grande per essere pubblicato come pagina web."
+    },
+    "published": {
+      "rate-limited": "Troppe richieste. Attendi un momento e riprova.",
+      "not-found": "Questa pagina non esiste o non è più pubblicata."
+    },
+    "rate": {
+      "limited": "Troppe richieste. Attendi un momento e riprova."
+    },
+    "request": {
+      "invalid": "Alcune delle informazioni inviate non sono valide.",
+      "too-large": "La richiesta è troppo grande."
+    },
+    "resource": {
+      "not-found": "Elemento non trovato."
+    },
+    "share": {
+      "download-disabled": "Il proprietario ha disattivato il download e la stampa di questo documento.",
+      "expired": "Questo link è scaduto.",
+      "expiry-past": "La scadenza deve essere una data futura.",
+      "expiry-too-far": "La scadenza può essere al massimo tra {maxDays} giorni.",
+      "invalid": "Impostazioni di condivisione non valide.",
+      "move-not-allowed": "Solo il proprietario o un amministratore dell'area di lavoro può spostare questo documento.",
+      "move-target-viewer": "I visualizzatori non possono spostare documenti in quest'area di lavoro.",
+      "not-a-guest": "Questa persona non è un ospite dell'area di lavoro.",
+      "not-allowed": "Non puoi modificare la condivisione di questo documento.",
+      "not-shared": "Questo documento non è condiviso con questa persona.",
+      "rate-limited": "Troppe richieste. Attendi un momento e riprova."
+    },
+    "sso": {
+      "admin-required": "Solo gli amministratori dell'area di lavoro possono gestire il Single Sign-On.",
+      "connection-not-found": "Connessione sconosciuta.",
+      "domain-not-found": "Dominio non trovato.",
+      "deactivated": "Il tuo accesso a quest'area di lavoro è stato disattivato dalla tua organizzazione.",
+      "domain-cap": "Al massimo {max} domini per area di lavoro.",
+      "domain-exists": "Questo dominio è già stato aggiunto all'area di lavoro.",
+      "domain-taken": "Un'altra area di lavoro usa già questo dominio.",
+      "domain-unverified": "Il record TXT non è ancora stato trovato. Le modifiche al DNS possono richiedere fino a un'ora.",
+      "incomplete": "Questa connessione Single Sign-On non è configurata del tutto.",
+      "invalid-domain": "Inserisci il dominio email della tua organizzazione, ad es. example.com. I domini di posta pubblici non possono essere usati.",
+      "invalid-settings": "Impostazioni del Single Sign-On non valide.",
+      "member-limit": "Quest'area di lavoro ha raggiunto il limite di membri del suo piano.",
+      "misconfigured": "Per il Single Sign-On, su questa istanza deve essere impostato NUXT_SITE_URL.",
+      "not-configured": "Il Single Sign-On non è configurato per quest'area di lavoro.",
+      "no-connection": "Il Single Sign-On non è configurato per questo indirizzo email.",
+      "no-seat": "Tutti i posti a pagamento di quest'area di lavoro sono occupati.",
+      "not-active": "Il Single Sign-On non è attivo per quest'area di lavoro.",
+      "not-provisioned": "La tua organizzazione non ti ha ancora dato accesso a quest'area di lavoro.",
+      "rate-limited": "Troppe richieste. Attendi un momento e riprova.",
+      "required": "Quest'area di lavoro usa il Single Sign-On. Accedi tramite la tua organizzazione per continuare.",
+      "test-mismatch": "L'accesso di prova ha usato un account diverso.",
+      "test-not-admin": "Solo un amministratore dell'area di lavoro può provarne l'accesso.",
+      "unknown": "Link di accesso sconosciuto.",
+      "scim-needs-connection": "Configura prima il Single Sign-On.",
+      "certificate-format": "Incolla il certificato di firma del provider di identità (PEM o Base64).",
+      "certificate-invalid": "Questo non è un certificato X.509 valido.",
+      "certificate-expired": "Questo certificato è scaduto.",
+      "client-secret-required": "Inserisci il client secret.",
+      "url-invalid": "Questo non è un URL valido.",
+      "url-not-https": "L'URL deve iniziare con https://.",
+      "url-credentials": "L'URL non deve contenere un nome utente o una password.",
+      "url-unresolvable": "Impossibile risolvere il nome host {host}.",
+      "url-refused": "markoto non può connettersi a questo indirizzo (un servizio interno, un indirizzo di loopback, link-local o di metadati, oppure una rete privata)."
+    },
+    "template": {
+      "doc-not-found": "Documento non trovato in quest'area di lavoro.",
+      "exists": "Questo documento è già un modello.",
+      "invalid": "Impostazioni del modello non valide.",
+      "too-many": "Un'area di lavoro può avere fino a {limit} modelli."
+    },
+    "theme": {
+      "custom-css-invalid": "Il CSS personalizzato è stato rifiutato.",
+      "description-not-a-string": "La descrizione deve essere un testo.",
+      "description-too-long": "La descrizione è troppo lunga.",
+      "image-not-in-doc": "Le immagini del tema devono essere caricate in questo documento.",
+      "name-not-a-string": "Il nome deve essere un testo.",
+      "name-required": "Il nome è obbligatorio.",
+      "name-too-long": "Il nome è troppo lungo."
+    },
+    "upload": {
+      "confirm-in-progress": "La conferma di questo caricamento è già in corso. Riprova tra poco.",
+      "content-type-mismatch": "Il file caricato non è del tipo previsto.",
+      "file-too-large": "File troppo grande. Massimo 10 MB.",
+      "not-found": "Caricamento non trovato.",
+      "not-landed": "Il caricamento non è ancora arrivato. Riprova tra poco.",
+      "rate-limited": "Troppi caricamenti. Riprova tra un minuto.",
+      "size-mismatch": "La dimensione del file caricato non corrisponde a quella richiesta.",
+      "storage-quota": "Hai raggiunto il tuo limite di spazio per le immagini. Le immagini che rimuovi dai tuoi documenti liberano spazio dopo la pulizia.",
+      "unsupported-format": "Questo tipo di file non è consentito."
+    },
+    "usage": {
+      "admin-required": "Solo gli amministratori dell'area di lavoro possono vedere l'utilizzo."
+    },
+    "validation": {
+      "custom": "Questo valore non è valido.",
+      "invalid_element": "Questo valore non è valido.",
+      "invalid_format": "Questo valore ha un formato errato.",
+      "invalid_key": "Questo valore non è valido.",
+      "invalid_type": "Questo valore è di un tipo errato.",
+      "invalid_union": "Questo valore non è valido.",
+      "invalid_value": "Questo valore non è tra le opzioni consentite.",
+      "not_multiple_of": "Questo valore non è consentito.",
+      "too_big": "Questo valore è troppo lungo o troppo grande.",
+      "too_small": "Questo valore è troppo corto o troppo piccolo.",
+      "unrecognized_keys": "Questa richiesta contiene campi non consentiti."
+    },
+    "waitlist": {
+      "consent-required": "Spunta la casella del consenso per iscriverti alla lista d'attesa.",
+      "disabled": "La lista d'attesa non è disponibile su questa istanza.",
+      "invalid-email": "Inserisci un indirizzo email valido.",
+      "invalid-token": "Questo link non è valido o è scaduto.",
+      "rate-limited": "Troppe richieste. Attendi un momento e riprova."
+    },
+    "workspace": {
+      "admin-required": "Solo gli amministratori dell'area di lavoro possono farlo.",
+      "already-member": "Questa persona è già un membro dell'area di lavoro.",
+      "billing-not-configured": "La fatturazione non è configurata. Contatta l'assistenza.",
+      "cap-reached": "Hai raggiunto il limite di aree di lavoro del tuo piano ({plan}: {cap} aree di lavoro). Elimina un'area di lavoro inutilizzata per crearne una nuova.",
+      "dpa-required": "Prima di creare un'area di lavoro devi accettare l'Accordo sul trattamento dei dati (DPA).",
+      "guest-cannot-create": "Gli ospiti non possono creare documenti in quest'area di lavoro.",
+      "guest-cap": "Quest'area di lavoro ha il numero massimo di ospiti consentito dal suo piano (5 per ogni posto a pagamento). Rimuovi prima un ospite o aggiungi un posto.",
+      "guest-role-change": "L'accesso di un ospite è gestito dalla condivisione, non da un ruolo. Per cambiarlo, rimuovi l'ospite e invitalo di nuovo.",
+      "invalid-email": "Inserisci un indirizzo email valido.",
+      "invite-cap": "Quest'area di lavoro ha troppi inviti in sospeso. Prima revocane alcuni.",
+      "invite-not-found": "Questo invito non esiste più o è scaduto.",
+      "invite-rate-limited": "Troppe richieste. Attendi un momento e riprova.",
+      "last-admin": "Un'area di lavoro deve avere almeno un amministratore. Assegna prima questo ruolo a un'altra persona oppure elimina l'area di lavoro.",
+      "member-not-found": "Questa persona non è un membro di quest'area di lavoro.",
+      "not-found": "Area di lavoro non trovata.",
+      "role-required": "I visualizzatori non possono creare documenti in quest'area di lavoro.",
+      "template-rate-limited": "Troppe richieste. Attendi un momento e riprova."
+    },
+    "folder": {
+      "not-found": "Questa cartella è stata spostata o eliminata da un'altra persona.",
+      "name-taken": "Qui esiste già una cartella con questo nome.",
+      "too-deep": "Le cartelle possono essere annidate al massimo su {max} livelli.",
+      "cycle": "Una cartella non può essere spostata in sé stessa o in una delle sue sottocartelle.",
+      "forbidden": "Qui non puoi modificare le cartelle.",
+      "delete-blocked": "Documenti di questa cartella che non puoi eliminare: {blocked}. Per questo non è stato eliminato nulla."
+    },
+    "suggestion": {
+      "invalid": "Questo suggerimento non è valido.",
+      "not-allowed": "Non puoi proporre suggerimenti in questo documento.",
+      "review-not-allowed": "Solo chi può modificare questo documento può accettare o rifiutare i suggerimenti.",
+      "not-found": "Questo suggerimento non esiste più. Forse un'altra persona l'ha accettato o rifiutato.",
+      "too-many": "Questo documento ha troppi suggerimenti aperti ({max}). Prima accettane o rifiutane alcuni.",
+      "too-many-authors": "Accetta i suggerimenti di al massimo {max} persone alla volta.",
+      "rate-limited": "Troppe richieste. Attendi un momento e riprova."
+    },
+    "context": {
+      "not-found": "Questo documento non esiste o non puoi aprirlo.",
+      "self": "Un documento non può essere il contesto di sé stesso.",
+      "too-many": "Un documento può avere al massimo {max} documenti di contesto aggiuntivi.",
+      "not-attached": "Questo documento non è allegato come contesto."
+    }
+  }
+}

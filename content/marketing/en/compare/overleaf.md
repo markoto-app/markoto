@@ -6,7 +6,7 @@ keywords:
   - markoto vs overleaf
   - overleaf alternative without latex
   - overleaf markdown
-updated: '2026-11-25'
+updated: '2026-12-14'
 navGroup: compare
 navLabel: markoto vs Overleaf
 navOrder: 30

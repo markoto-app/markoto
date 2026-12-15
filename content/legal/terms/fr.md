@@ -28,11 +28,11 @@ markoto est un éditeur Markdown collaboratif exploité par **{{controllerName}}
 
 ## 3. Service gratuit, usage raisonnable et limites
 
-Vous pouvez utiliser markoto gratuitement. Les offres payantes et les crédits IA sont facultatifs ; tant qu'ils ne sont pas proposés sur markoto.app, aucune condition de paiement n'est en vigueur.
+Vous pouvez utiliser markoto gratuitement. Les forfaits payants et les points IA supplémentaires sont facultatifs ; tant qu'ils ne sont pas proposés sur markoto.app, aucune condition de paiement n'est en vigueur.
 
 Pour que le service reste disponible pour tous, nous appliquons des limites de débit et d'utilisation, par exemple sur la création de documents, l'usage de l'IA, le stockage de la base de connaissances, le stockage d'images, le nombre d'espaces de travail que vous pouvez posséder, ainsi que la recherche web et la récupération de pages par l'IA. Ces limites peuvent évoluer. Ne cherchez pas à les contourner.
 
-Lorsque nous les proposerons, les offres payantes (Pro, Team et Business) et les crédits IA seront vendus par l'intermédiaire de **Link** (Sold through Link, LLC, une société de Stripe), qui agit en tant que revendeur et marchand de référence (merchant of record) : Link encaisse le paiement, facture et reverse la TVA ou la taxe de vente applicable, émet la facture et décide des remboursements, et les conditions d'achat de Link ([link.com/terms](https://link.com/terms)) s'appliquent à l'achat. Nos conditions des offres payantes ([/legal/paid-terms](/legal/paid-terms)), que vous acceptez avant tout achat, précisent ce que comprend un plan, comment il se renouvelle et comment le résilier. Nous fournissons le service que vous achetez. Rien de ce que vous avez utilisé gratuitement ne vous sera facturé rétroactivement.
+Lorsque nous les proposerons, les forfaits payants (Pro, Team et Business) et les points IA supplémentaires seront vendus par l'intermédiaire de **Link** (Sold through Link, LLC, une société de Stripe), qui agit en tant que revendeur et marchand de référence (merchant of record) : Link encaisse le paiement, facture et reverse la TVA ou la taxe de vente applicable, émet la facture et décide des remboursements, et les conditions d'achat de Link ([link.com/terms](https://link.com/terms)) s'appliquent à l'achat. Nos conditions des offres payantes ([/legal/paid-terms](/legal/paid-terms)), que vous acceptez avant tout achat, précisent ce que comprend un forfait, comment il se renouvelle et comment le résilier. Nous fournissons le service que vous achetez. Rien de ce que vous avez utilisé gratuitement ne vous sera facturé rétroactivement.
 
 ## 4. Documents anonymes
 
@@ -98,23 +98,23 @@ En cas de doute sur ce qui est autorisé, écrivez à **{{abuseContactEmail}}**.
 - **Transparence.** Lorsque l'IA travaille dans un document, elle apparaît comme un collaborateur distinct, ses réponses sont identifiées comme provenant de l'IA de markoto, et ses modifications sont enregistrées dans le journal d'activité du document comme effectuées par l'IA (ou par le client MCP qui les a effectuées). Si vous publiez un texte généré par l'IA dans le but d'informer le public sur des questions d'intérêt public, ou des images ou vidéos générées par l'IA représentant des personnes, des lieux ou des événements réels, il vous appartient d'indiquer qu'il s'agit d'un contenu généré par l'IA lorsque la loi l'exige (par exemple l'article 50 du règlement sur l'IA de l'UE).
 - **Fournisseurs.** Sauf si vous connectez votre propre fournisseur, les requêtes d'IA sont transmises aux fournisseurs indiqués dans notre politique de confidentialité. Leurs propres filtres de sécurité peuvent refuser une requête.
 
-### Allocation d'IA gratuite
+### Quota IA gratuit
 
-Si vous êtes connecté à votre compte et n'avez pas configuré votre propre fournisseur pour l'assistant de rédaction, vous pouvez l'utiliser dans la limite d'une allocation mensuelle gratuite :
+Si vous êtes connecté à votre compte et n'avez pas configuré votre propre fournisseur pour l'assistant d'écriture, vous pouvez l'utiliser dans la limite d'un quota IA mensuel gratuit :
 
-- L'allocation fonctionne avec des modèles d'IA fournis par Mistral AI dans l'UE ; la Politique de confidentialité indique les modèles actuels.
-- Chaque compte dispose d'une limite mensuelle, et tous les comptes gratuits partagent une réserve mensuelle commune. L'allocation n'est disponible que tant que la réserve de ce mois n'est pas épuisée ; les deux sont remises à zéro au début de chaque mois. L'allocation non utilisée n'est pas reportée et n'a aucune valeur monétaire.
-- L'allocation est fournie gratuitement et **« en l'état »**, sans garantie de disponibilité, de qualité ni d'un modèle particulier. Il s'agit d'une limite d'utilisation au sens du point 3 : nous pouvons modifier le modèle, les limites ou la réserve, ou mettre fin à l'allocation.
+- Le quota fonctionne avec des modèles d'IA fournis par Mistral AI dans l'UE ; la Politique de confidentialité indique les modèles actuels.
+- Chaque compte dispose d'une limite mensuelle, et tous les comptes gratuits partagent une réserve mensuelle commune. Le quota n'est disponible que tant que la réserve de ce mois n'est pas épuisée ; les deux sont remises à zéro au début de chaque mois. Le quota non utilisé n'est pas reporté et n'a aucune valeur monétaire.
+- Le quota est fourni gratuitement et **« en l'état »**, sans garantie de disponibilité, de qualité ni d'un modèle particulier. Il s'agit d'une limite d'utilisation au sens du point 3 : nous pouvons modifier le modèle, les limites ou la réserve, ou mettre fin au quota.
 - N'essayez pas de contourner ces limites, par exemple en utilisant plusieurs comptes.
-- Dès que vous configurez votre propre fournisseur pour l'assistant de rédaction, il est utilisé à la place de l'allocation.
+- Dès que vous configurez votre propre fournisseur pour l'assistant d'écriture, il est utilisé à la place du quota.
 
 ### Votre propre fournisseur d'IA (apportez votre propre clé)
 
-Vous pouvez connecter votre propre compte de fournisseur d'IA (discussion, génération d'images et transcription vocale séparément). Dans ce cas :
+Vous pouvez connecter votre propre compte de fournisseur d'IA (assistant d'écriture, génération d'images et transcription vocale séparément). Dans ce cas :
 
 - Vous êtes responsable de ce compte : d'avoir le droit de l'utiliser, de ses conditions et règles d'utilisation acceptable, et de tous les coûts facturés par le fournisseur, y compris ceux causés par les requêtes que markoto effectue sur votre instruction. Nous ne les prenons pas en charge, ne les plafonnons pas et ne les remboursons pas.
-- markoto transmet vos requêtes au fournisseur que vous avez configuré et conserve vos paramètres de fournisseur et votre clé d'API (chiffrée) à cette fin. Nous ne sommes pas partie au contrat entre vous et votre fournisseur et ne sommes pas responsables de sa disponibilité, de ses résultats, de ses tarifs, de son traitement des données ni de ses changements.
-- Gardez le contrôle de votre clé d'API. Utilisez une clé assortie d'un plafond de dépenses lorsque votre fournisseur le permet, et supprimez-la dans les paramètres, ou révoquez-la auprès du fournisseur, si vous pensez qu'elle a été exposée.
+- markoto transmet vos requêtes au fournisseur que vous avez configuré et conserve vos réglages de fournisseur et votre clé d'API (chiffrée) à cette fin. Nous ne sommes pas partie au contrat entre vous et votre fournisseur et ne sommes pas responsables de sa disponibilité, de ses résultats, de ses tarifs, de son traitement des données ni de ses changements.
+- Gardez le contrôle de votre clé d'API. Utilisez une clé assortie d'un plafond de dépenses lorsque votre fournisseur le permet, et supprimez-la dans les réglages, ou révoquez-la auprès du fournisseur, si vous pensez qu'elle a été exposée.
 - Les fonctionnalités qui n'utilisent pas votre fournisseur, telles que les embeddings, la recherche web et la récupération de pages, continuent d'être fournies par nous dans les limites prévues à l'article 3.
 
 ## 8. Modération des contenus et signalements
@@ -183,7 +183,7 @@ Nous pouvons modifier les présentes conditions, par exemple pour tenir compte d
 
 Il s'agit de la **version {{currentVersion}}**, en vigueur le **{{effectiveDate}}**.
 
-- **v4 (2026-11-17).** Les offres payantes et les crédits IA, dès qu'ils sont proposés, sont vendus par l'intermédiaire de Link (Sold through Link, LLC, une société de Stripe) en tant que revendeur et marchand de référence, selon les conditions d'achat de Link et nos conditions des offres payantes (point 3).
-- **v3 (2026-11-03).** Documents anonymes (vérification anti-robots, acceptation des conditions, suppression 30 jours après la dernière modification, suppression uniquement par le navigateur créateur) ; article complet sur l'utilisation acceptable ; modération des contenus et traitement des réclamations au titre du règlement sur les services numériques ; âge minimal de 16 ans partout ; sanctions et une personne par compte ; propriété, exactitude et transparence des résultats de l'IA ; fonctionnalités bêta ; nouvelle clause de responsabilité avec plafond fixe, garantie contre les réclamations de tiers pour les utilisateurs professionnels, for ; préavis de 30 jours pour les modifications ; dispositions générales. Allocation d'IA gratuite pour les utilisateurs connectés, dans le cadre d'une limite mensuelle par compte et d'une réserve mensuelle commune, sans garantie (point 7).
-- **v2 (2026-10-26).** Alignement sur le service exclusivement gratuit : aucune offre payante ni condition de paiement en vigueur, usage raisonnable et limites, nettoyage des documents anonymes, responsabilités liées à la connexion d'un fournisseur d'IA personnel, clauses « en l'état » et d'interruption du service.
+- **v4 (2026-11-17).** Les forfaits payants et les points IA supplémentaires, dès qu'ils sont proposés, sont vendus par l'intermédiaire de Link (Sold through Link, LLC, une société de Stripe) en tant que revendeur et marchand de référence, selon les conditions d'achat de Link et nos conditions des offres payantes (point 3).
+- **v3 (2026-11-03).** Documents anonymes (vérification anti-robots, acceptation des conditions, suppression 30 jours après la dernière modification, suppression uniquement par le navigateur créateur) ; article complet sur l'utilisation acceptable ; modération des contenus et traitement des réclamations au titre du règlement sur les services numériques ; âge minimal de 16 ans partout ; sanctions et une personne par compte ; propriété, exactitude et transparence des résultats de l'IA ; fonctionnalités bêta ; nouvelle clause de responsabilité avec plafond fixe, garantie contre les réclamations de tiers pour les utilisateurs professionnels, for ; préavis de 30 jours pour les modifications ; dispositions générales. Quota IA gratuit pour les utilisateurs connectés, dans le cadre d'une limite mensuelle par compte et d'une réserve mensuelle commune, sans garantie (point 7).
+- **v2 (2026-10-26).** Alignement sur le service exclusivement gratuit : aucun forfait payant ni condition de paiement en vigueur, usage raisonnable et limites, nettoyage des documents anonymes, responsabilités liées à la connexion d'un fournisseur d'IA personnel, clauses « en l'état » et d'interruption du service.
 - **v1 (2026-05-04).** Publication initiale.

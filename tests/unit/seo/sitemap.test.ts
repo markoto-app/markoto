@@ -42,7 +42,11 @@ describe('sitemapEntries', () => {
       docsPaths: ['/docs/b', '/docs/a', '/docs'],
       legalSurfaces: true
     }).map(e => e.loc)
-    expect(locs.slice(0, 4)).toEqual([`${BASE}/`, `${BASE}/pricing`, `${BASE}/demo`, `${BASE}/docs`])
+    // Each UI page is followed by its reviewed language versions, so only the relative order is fixed.
+    const order = [`${BASE}/`, `${BASE}/pricing`, `${BASE}/demo`, `${BASE}/docs`].map(loc => locs.indexOf(loc))
+    expect(order[0]).toBe(0)
+    expect(order).toEqual([...order].sort((a, b) => a - b))
+    expect(order).not.toContain(-1)
     expect(locs).toContain(`${BASE}/docs/a`)
     expect(locs).toContain(`${BASE}/legal/privacy`)
     expect(locs.filter(l => l === `${BASE}/docs`)).toHaveLength(1)
@@ -102,7 +106,7 @@ describe('uiSitemapPages (/, /pricing, /demo in every reviewed UI language)', ()
 
   it('unreviewed UI languages (noindex) are not in the sitemap', () => {
     const xml = buildSitemapXml(sitemapEntries(BASE, { docsPaths: [], legalSurfaces: false }))
-    for (const locale of ['de', 'fr', 'es', 'ja', 'zh'].filter(l => !REVIEWED_UI_LOCALES.includes(l as never))) {
+    for (const locale of ['de', 'fr', 'es', 'it', 'ja', 'zh'].filter(l => !REVIEWED_UI_LOCALES.includes(l as never))) {
       expect(xml).not.toContain(`${BASE}/${locale}/pricing`)
       expect(xml).not.toContain(`hreflang="${locale}"`)
     }
@@ -142,7 +146,7 @@ describe('marketingSitemapPages (marketing content collection)', () => {
     expect(xml).not.toContain('/fr/markdown-to-pdf')
   })
 
-  it('the committed content: the cheat sheet is listed, its unreviewed de stub is not', () => {
+  it('the committed content: the cheat sheet is listed with its reviewed de version', () => {
     const dir = join(__dirname, '..', '..', '..', 'content', 'marketing')
     const versions = ['en', 'de'].map((locale) => {
       const text = readFileSync(join(dir, locale, 'markdown-cheat-sheet.md'), 'utf8')
@@ -150,8 +154,10 @@ describe('marketingSitemapPages (marketing content collection)', () => {
       const reviewed = typeof fm === 'object' && fm !== null ? (fm as Record<string, unknown>).reviewed : undefined
       return { path: `/marketing/${locale}/markdown-cheat-sheet`, reviewed: typeof reviewed === 'boolean' ? reviewed : undefined }
     })
-    expect(versions[1]?.reviewed).toBe(false)
-    expect(marketingSitemapPages(versions)).toEqual([{ paths: { en: '/markdown-cheat-sheet' }, defaultLanguage: 'en' }])
+    expect(versions[1]?.reviewed).toBe(true)
+    expect(marketingSitemapPages(versions)).toEqual([
+      { paths: { en: '/markdown-cheat-sheet', de: '/de/markdown-cheat-sheet' }, defaultLanguage: 'en' }
+    ])
   })
 })
 

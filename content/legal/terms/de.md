@@ -16,7 +16,7 @@ translationStatus: machine-translated
 
 ## 1. Der Dienst
 
-markoto ist ein kollaborativer Markdown-Editor, betrieben von **{{controllerName}}** ({{controllerAddress}}), nachfolgend «wir» oder «uns». Diese Bedingungen gelten für alle, die markoto.app nutzen, mit oder ohne Konto. Unsere Datenschutzerklärung ([/legal/privacy](/legal/privacy)) erläutert, wie wir mit Personendaten umgehen. Workspace-Eigentümerinnen und -Eigentümer akzeptieren zusätzlich unseren Auftragsverarbeitungsvertrag ([/legal/dpa](/legal/dpa)). Unsere Richtlinie zu Missbrauch und rechtswidrigen Inhalten ([/legal/abuse-policy](/legal/abuse-policy)) erläutert, wie du Inhalte melden kannst.
+markoto ist ein kollaborativer Markdown-Editor, betrieben von **{{controllerName}}** ({{controllerAddress}}), nachfolgend „wir“ oder „uns“. Diese Bedingungen gelten für alle, die markoto.app nutzen, mit oder ohne Konto. Unsere Datenschutzerklärung ([/legal/privacy](/legal/privacy)) erläutert, wie wir mit Personendaten umgehen. Workspace-Eigentümerinnen und -Eigentümer akzeptieren zusätzlich unseren Auftragsverarbeitungsvertrag ([/legal/dpa](/legal/dpa)). Unsere Richtlinie zu Missbrauch und rechtswidrigen Inhalten ([/legal/abuse-policy](/legal/abuse-policy)) erläutert, wie du Inhalte melden kannst.
 
 ## 2. Teilnahmevoraussetzungen und Konten
 
@@ -28,15 +28,15 @@ markoto ist ein kollaborativer Markdown-Editor, betrieben von **{{controllerName
 
 ## 3. Kostenloser Dienst, faire Nutzung und Limiten
 
-Du kannst markoto kostenlos nutzen. Kostenpflichtige Pläne und KI-Guthaben sind optional; solange sie auf markoto.app nicht angeboten werden, gelten keine Zahlungsbedingungen.
+Du kannst markoto kostenlos nutzen. Kostenpflichtige Tarife und zusätzliche KI-Punkte sind optional; solange sie auf markoto.app nicht angeboten werden, gelten keine Zahlungsbedingungen.
 
 Damit der Dienst für alle verfügbar bleibt, wenden wir Ratenbegrenzungen und Nutzungslimiten an, zum Beispiel für das Erstellen von Dokumenten, die KI-Nutzung, den Speicher der Wissensdatenbank, den Bildspeicher, die Anzahl der Workspaces, die du besitzen kannst, sowie für Websuche und Seitenabruf durch die KI. Diese Limiten können sich ändern. Versuche nicht, sie zu umgehen.
 
-Wenn wir sie anbieten, werden kostenpflichtige Pläne (Pro, Team und Business) und KI-Guthaben über **Link** (Sold through Link, LLC, ein Unternehmen von Stripe) verkauft, das als Wiederverkäuferin und Merchant of Record auftritt: Link zieht die Zahlung ein, erhebt und entrichtet die anfallende MWST oder Verkaufssteuer, stellt die Rechnung aus und entscheidet über Rückerstattungen, und für den Kauf gelten die Käuferbedingungen von Link ([link.com/terms](https://link.com/terms)). Unsere Bedingungen für kostenpflichtige Pläne ([/legal/paid-terms](/legal/paid-terms)), die du vor dem Kauf akzeptierst, legen fest, was ein Plan umfasst, wie er sich verlängert und wie du ihn kündigst. Wir erbringen den Dienst, den du kaufst. Nichts, was du kostenlos genutzt hast, wird dir rückwirkend in Rechnung gestellt.
+Wenn wir sie anbieten, werden kostenpflichtige Tarife (Pro, Team und Business) und zusätzliche KI-Punkte über **Link** (Sold through Link, LLC, ein Unternehmen von Stripe) verkauft, das als Wiederverkäuferin und Merchant of Record auftritt: Link zieht die Zahlung ein, erhebt und entrichtet die anfallende MWST oder Verkaufssteuer, stellt die Rechnung aus und entscheidet über Rückerstattungen, und für den Kauf gelten die Käuferbedingungen von Link ([link.com/terms](https://link.com/terms)). Unsere Bedingungen für kostenpflichtige Tarife ([/legal/paid-terms](/legal/paid-terms)), die du vor dem Kauf akzeptierst, legen fest, was ein Tarif umfasst, wie er sich verlängert und wie du ihn kündigst. Wir erbringen den Dienst, den du kaufst. Nichts, was du kostenlos genutzt hast, wird dir rückwirkend in Rechnung gestellt.
 
 ## 4. Anonyme Dokumente
 
-Du kannst ein Dokument ohne Konto erstellen («anonymes Dokument»). Dafür gelten folgende Regeln:
+Du kannst ein Dokument ohne Konto erstellen („anonymes Dokument“). Dafür gelten folgende Regeln:
 
 - **Vor dem Erstellen.** Du bestätigst, dass du mindestens 16 Jahre alt bist, akzeptierst diese Bedingungen, und dein Browser löst eine kurze automatische Bot-Prüfung. Wir speichern die Version der Bedingungen, die du akzeptiert hast, und den Zeitpunkt zusammen mit dem Dokument. Dein Browser merkt sich die Zustimmung, sodass du erst wieder gefragt wirst, wenn sich diese Bedingungen ändern.
 - **Wer darauf zugreifen kann.** Jede Person, die den Link hat, kann das Dokument öffnen und bearbeiten. Du kannst ein anonymes Dokument nicht privat machen oder mit einem Passwort schützen. Das Dokument zeigt an, dass es von einer Person ohne Konto erstellt wurde, mit einem Link, um es zu melden. Suchmaschinen werden gebeten, Dokumente nicht zu indexieren, ein Link kann aber trotzdem weitergegeben werden. **Gib keine vertraulichen oder sensiblen Informationen in ein anonymes Dokument ein.**
@@ -49,7 +49,7 @@ Dokumente, die einem Konto gehören, werden wegen Inaktivität nicht gelöscht.
 
 ## 5. Deine Inhalte
 
-Du behaltest alle Rechte an den Dokumenten, Kommentaren und Dateien, die du in markoto einbringst. Du räumst uns eine nicht ausschliessliche, weltweite und unentgeltliche Lizenz ein, deine Inhalte zu speichern, zu kopieren, zu synchronisieren, darzustellen, umzuwandeln, zu sichern und anzuzeigen, jedoch nur, soweit dies erforderlich ist, um markoto für dich und die Personen, mit denen du teilst, zu betreiben. Die Lizenz endet, wenn die Inhalte aus dem Dienst und aus unseren Sicherungskopien gelöscht sind (siehe Datenschutzerklärung).
+Du behältst alle Rechte an den Dokumenten, Kommentaren und Dateien, die du in markoto einbringst. Du räumst uns eine nicht ausschliessliche, weltweite und unentgeltliche Lizenz ein, deine Inhalte zu speichern, zu kopieren, zu synchronisieren, darzustellen, umzuwandeln, zu sichern und anzuzeigen, jedoch nur, soweit dies erforderlich ist, um markoto für dich und die Personen, mit denen du teilst, zu betreiben. Die Lizenz endet, wenn die Inhalte aus dem Dienst und aus unseren Sicherungskopien gelöscht sind (siehe Datenschutzerklärung).
 
 Wir verwenden deine Inhalte nicht zum Training von KI-Modellen und verkaufen sie nicht. Du bist dafür verantwortlich, dass du die Rechte an den Inhalten besitzt, die du hochlädst und teilst.
 
@@ -62,7 +62,7 @@ Diese Regeln gelten für alles, was du auf markoto tust: Dokumente, Kommentare, 
 - Inhalte zu speichern oder zu teilen, die nach Schweizer Recht, EU-Recht oder dem Recht des Landes, in dem du markoto nutzt, rechtswidrig sind, einschliesslich Darstellungen sexuellen Kindesmissbrauchs, terroristischer Inhalte, rechtswidriger Hassrede und Inhalte, die Rechte Dritter verletzen.
 - Urheberrechte, Marken oder andere Rechte des geistigen Eigentums zu verletzen oder vertrauliche Informationen anderer ohne Erlaubnis zu teilen.
 - Personen zu belästigen, zu bedrohen, zu stalken oder einzuschüchtern oder private Informationen anderer zu veröffentlichen (Doxxing).
-- sich als eine Person, ein Unternehmen oder eine Behörde auszugeben oder falsche Angaben dazu zu machen, wer du sind oder für wen du arbeitest.
+- sich als eine Person, ein Unternehmen oder eine Behörde auszugeben oder falsche Angaben dazu zu machen, wer du bist oder für wen du arbeitest.
 
 **Betrug, Spam und Schadsoftware**
 
@@ -104,13 +104,13 @@ Wenn du angemeldet bist und für den Schreibassistenten keinen eigenen Anbieter 
 
 - Das Kontingent läuft auf KI-Modellen, die Mistral AI in der EU bereitstellt; die Datenschutzerklärung nennt die aktuellen Modelle.
 - Jedes Konto hat ein monatliches Limit, und alle kostenlosen Konten teilen sich einen monatlichen Topf. Das Kontingent steht nur zur Verfügung, solange der Topf dieses Monats reicht; beide werden zu Beginn jedes Monats zurückgesetzt. Nicht genutztes Kontingent verfällt und hat keinen Geldwert.
-- Das Kontingent wird kostenlos und **«wie besehen»** bereitgestellt, ohne Gewähr für Verfügbarkeit, Qualität oder ein bestimmtes Modell. Es ist ein Nutzungslimit im Sinne von §3: Wir können das Modell, die Limiten oder den Topf ändern oder das Kontingent beenden.
+- Das Kontingent wird kostenlos und **„wie besehen“** bereitgestellt, ohne Gewähr für Verfügbarkeit, Qualität oder ein bestimmtes Modell. Es ist ein Nutzungslimit im Sinne von §3: Wir können das Modell, die Limiten oder den Topf ändern oder das Kontingent beenden.
 - Versuche nicht, die Limiten zu umgehen, zum Beispiel mit mehreren Konten.
 - Sobald du für den Schreibassistenten deinen eigenen Anbieter anbindest, wird dieser anstelle des Kontingents verwendet.
 
 ### Dein eigener KI-Anbieter (Bring your own key)
 
-Du kannst dein eigenes KI-Anbieterkonto anbinden (Chat, Bilderzeugung und Sprachtranskription getrennt). Wenn du das tust:
+Du kannst dein eigenes KI-Anbieterkonto anbinden (Chat, Bildgenerierung und Sprachtranskription getrennt). Wenn du das tust:
 
 - Bist du für dieses Anbieterkonto verantwortlich: dafür, dass du es nutzen darfst, für dessen Bedingungen und Regeln zur zulässigen Nutzung sowie für alle Kosten, die der Anbieter erhebt – einschliesslich Kosten, die durch Anfragen entstehen, die markoto auf deine Anweisung hin stellt. Wir übernehmen, begrenzen oder erstatten diese Kosten nicht.
 - Leitet markoto deine Anfragen an den von dir konfigurierten Anbieter weiter und speichert dazu deine Anbietereinstellungen und deinen API-Schlüssel (verschlüsselt). Wir sind nicht Partei des Vertrags zwischen dir und deinem Anbieter und nicht verantwortlich für dessen Verfügbarkeit, Ausgaben, Preise, Datenverarbeitung oder Änderungen.
@@ -139,7 +139,7 @@ Wir können Funktionen oder den gesamten Dienst ändern, einschränken oder eins
 
 ## 10. Gewährleistung
 
-markoto ist kostenlos und wird **«wie besehen» und «wie verfügbar»** bereitgestellt. Soweit gesetzlich zulässig, geben wir keine ausdrücklichen oder stillschweigenden Gewährleistungen ab, zum Beispiel dafür, dass der Dienst unterbrechungs- oder fehlerfrei ist, dass Daten nie verloren gehen oder dass er sich für einen bestimmten Zweck eignet. Zwingende Gewährleistungsrechte, die dir als Konsumentin oder Konsument zustehen, bleiben unberührt.
+markoto ist kostenlos und wird **„wie besehen“ und „wie verfügbar“** bereitgestellt. Soweit gesetzlich zulässig, geben wir keine ausdrücklichen oder stillschweigenden Gewährleistungen ab, zum Beispiel dafür, dass der Dienst unterbrechungs- oder fehlerfrei ist, dass Daten nie verloren gehen oder dass er sich für einen bestimmten Zweck eignet. Zwingende Gewährleistungsrechte, die dir als Konsumentin oder Konsument zustehen, bleiben unberührt.
 
 ## 11. Haftung
 
@@ -168,7 +168,7 @@ Diese Bedingungen unterliegen **{{governingLaw}}**, unter Ausschluss seiner Koll
 
 ## 15. Änderungen dieser Bedingungen
 
-Wir können diese Bedingungen ändern, zum Beispiel um neue Funktionen oder rechtliche Anforderungen zu berücksichtigen. Wesentliche Änderungen kündigen wir im Dienst mindestens **30 Tage** vor ihrem Inkrafttreten an. Ab diesem Datum wirst du gebeten, die neue Version zu akzeptieren, bevor du fortfahrst. Wenn du nicht einverstanden bist, kannst du die Nutzung von markoto beenden und dein Konto löschen, bevor die Änderungen wirksam werden. Gesetzlich vorgeschriebene Änderungen oder Änderungen, die zur Abwehr von Sicherheitsrisiken oder Missbrauch dringend nötig sind, können früher wirksam werden. Änderungen gelten nie rückwirkend.
+Wir können diese Bedingungen ändern, zum Beispiel um neue Funktionen oder rechtliche Anforderungen zu berücksichtigen. Wesentliche Änderungen kündigen wir im Dienst mindestens **30 Tage** vor ihrem Inkrafttreten an. Ab diesem Datum wirst du gebeten, die neue Version zu akzeptieren, bevor du fortfährst. Wenn du nicht einverstanden bist, kannst du die Nutzung von markoto beenden und dein Konto löschen, bevor die Änderungen wirksam werden. Gesetzlich vorgeschriebene Änderungen oder Änderungen, die zur Abwehr von Sicherheitsrisiken oder Missbrauch dringend nötig sind, können früher wirksam werden. Änderungen gelten nie rückwirkend.
 
 ## 16. Allgemeine Bestimmungen
 
@@ -183,7 +183,7 @@ Wir können diese Bedingungen ändern, zum Beispiel um neue Funktionen oder rech
 
 Dies ist **Version {{currentVersion}}**, gültig ab **{{effectiveDate}}**.
 
-- **v4 (2026-11-17).** Kostenpflichtige Pläne und KI-Guthaben werden, sobald sie angeboten werden, über Link (Sold through Link, LLC, ein Unternehmen von Stripe) als Wiederverkäuferin und Merchant of Record verkauft, nach den Käuferbedingungen von Link und unseren Bedingungen für kostenpflichtige Pläne (§3).
+- **v4 (2026-11-17).** Kostenpflichtige Tarife und zusätzliche KI-Punkte werden, sobald sie angeboten werden, über Link (Sold through Link, LLC, ein Unternehmen von Stripe) als Wiederverkäuferin und Merchant of Record verkauft, nach den Käuferbedingungen von Link und unseren Bedingungen für kostenpflichtige Tarife (§3).
 - **v3 (2026-11-03).** Anonyme Dokumente (Bot-Prüfung, Akzeptieren der Bedingungen, Löschung 30 Tage nach der letzten Bearbeitung, Löschung nur durch den erstellenden Browser); ein vollständiger Abschnitt zur zulässigen Nutzung; Moderation von Inhalten und Behandlung von Beschwerden nach dem Digital Services Act; Altersgrenze von 16 Jahren überall; Sanktionen und eine Person pro Konto; Eigentum, Genauigkeit und Transparenz von KI-Ausgaben; Beta-Funktionen; neue Haftungsklausel mit fester Obergrenze, Freistellung für geschäftliche Nutzende, Gerichtsstand; Ankündigung von Änderungen 30 Tage im Voraus; allgemeine Bestimmungen. Kostenloses KI-Kontingent für angemeldete Nutzerinnen und Nutzer im Rahmen eines monatlichen Limits pro Konto und eines gemeinsamen Monatstopfs, ohne Gewähr (§7).
-- **v2 (2026-10-26).** An den ausschliesslich kostenlosen Dienst angepasst: keine kostenpflichtigen Pläne oder Zahlungsbedingungen in Kraft, faire Nutzung und Limiten, Bereinigung anonymer Dokumente, Pflichten bei Anbindung eines eigenen KI-Anbieters, Klauseln zu «wie besehen» und zur Einstellung des Dienstes.
+- **v2 (2026-10-26).** An den ausschliesslich kostenlosen Dienst angepasst: keine kostenpflichtigen Tarife oder Zahlungsbedingungen in Kraft, faire Nutzung und Limiten, Bereinigung anonymer Dokumente, Pflichten bei Anbindung eines eigenen KI-Anbieters, Klauseln zu „wie besehen“ und zur Einstellung des Dienstes.
 - **v1 (2026-05-04).** Erstveröffentlichung.

@@ -125,6 +125,6 @@ export const AUTHORITATIVE_LOCALE = 'en'
 
 // Locales for which we publish a translated legal document. Other
 // locales (ja, zh) fall back to English with a "translation pending"
-// banner. UI strings are translated for all 6 locales independently
+// banner. UI strings are translated for all 7 locales independently
 // in i18n/locales/.
-export const LEGAL_DOCUMENT_LOCALES = ['en', 'fr', 'de', 'es'] as const
+export const LEGAL_DOCUMENT_LOCALES = ['en', 'fr', 'de', 'es', 'it'] as const

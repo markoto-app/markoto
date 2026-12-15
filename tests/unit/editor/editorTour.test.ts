@@ -7,7 +7,7 @@ import {
 
 // The first-run editor tour: step data, anchors and the "seen" flag.
 
-const LOCALES = ['en', 'de', 'fr', 'es', 'ja', 'zh']
+const LOCALES = ['en', 'de', 'fr', 'es', 'it', 'ja', 'zh']
 
 function lookup(obj: unknown, key: string): unknown {
   let cur: unknown = obj

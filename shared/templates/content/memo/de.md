@@ -9,23 +9,23 @@
 
 <!-- Anrede, dann ein oder zwei Sätze: warum die Leserin oder der Leser diese Notiz erhält und was du von ihr oder ihm brauchst. Bei einer Notiz an einen Verteiler lass die Anrede weg. -->
 
-Liebe Kolleginnen und Kollegen
+Liebe Kolleginnen und Kollegen,
 
-## Anlass
+## Zweck
 
-<!-- Ein kurzer Absatz: der Entscheid, die Bitte oder die Mitteilung, gleich im ersten Satz. Ersetzt diese Notiz eine frühere, sage das. -->
+<!-- Ein kurzer Absatz: die Entscheidung, die Bitte oder die Mitteilung, gleich im ersten Satz. Ersetzt diese Notiz eine frühere, sage das. -->
 
-Der Entscheid, die Bitte oder die Mitteilung in einem Satz.
+Die Entscheidung, die Bitte oder die Mitteilung in einem Satz.
 
-## Ausgangslage
+## Hintergrund
 
 <!-- Was die Leserschaft wissen muss, um dir zu folgen, und nicht mehr: was geschehen ist, was sich geändert hat, die ein oder zwei Fakten, auf die es ankommt. Höchstens zwei kurze Absätze. -->
 
 Was geschehen ist und die eine Tatsache, auf die es ankommt.
 
-## Antrag
+## Empfehlung
 
-<!-- Was du vorschlägst oder beantragst, mit dem wichtigsten Grund. Bei mehreren Anliegen eine Aufzählung, jede mit einem fetten Verb am Anfang („**Genehmigen** Sie das Budget bis …“). Nenne, was geschieht, wenn nichts entschieden wird. -->
+<!-- Was du vorschlägst oder worum du bittest, mit dem wichtigsten Grund. Bei mehreren Anliegen eine Aufzählung, jede mit einem fetten Verb am Anfang („**Genehmigen** Sie das Budget bis …“). Nenne, was geschieht, wenn nichts entschieden wird. -->
 
 - **Anliegen.** Einzelheiten.
 
@@ -37,9 +37,9 @@ Was geschehen ist und die eine Tatsache, auf die es ankommt.
 |---|---|---|
 | Schritt eins | Name | TT.MM.JJJJ |
 
-<!-- Schliesse mit einem Satz dazu, an wen man sich mit Fragen wendet. Name, Funktion und Organisation unter dem Gruss, je eine Zeile; das Design lässt über dem Namen Platz für die Unterschrift. -->
+<!-- Schliesse mit einem Satz dazu, an wen man sich bei Fragen wendet. Name, Funktion und Organisation unter dem Gruss, je eine Zeile; das Design lässt über dem Namen Platz für die Unterschrift. -->
 
-Freundliche Grüsse
+Mit freundlichen Grüssen
 
 **Name**\
 Funktion\

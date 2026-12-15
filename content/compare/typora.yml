@@ -100,7 +100,7 @@ rows:
     markoto:
       value: Eighteen print presets, theme editor, custom CSS per document
       source: /docs/themes
-      checked: '2026-11-25'
+      checked: '2026-12-14'
     competitor:
       value: CSS themes, with a community theme gallery
       source: https://theme.typora.io/

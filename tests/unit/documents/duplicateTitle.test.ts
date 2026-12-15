@@ -1,10 +1,11 @@
 import { describe, it, expect, vi } from 'vitest'
-import { asAppLocale, duplicateTitle, DUPLICATE_TITLE_WORDS } from '../../../shared/utils/documents/duplicateTitle'
-import { requestLocale } from '../../../server/utils/platform/requestLocale'
+import { asAppLocale, duplicateTitle, DUPLICATE_TITLE_WORDS, untitledTitle } from '../../../shared/utils/documents/duplicateTitle'
+import { chosenLocale, requestLocale } from '../../../server/utils/platform/requestLocale'
 import en from '../../../i18n/locales/en.json'
 import de from '../../../i18n/locales/de.json'
 import fr from '../../../i18n/locales/fr.json'
 import es from '../../../i18n/locales/es.json'
+import itMessages from '../../../i18n/locales/it.json'
 import ja from '../../../i18n/locales/ja.json'
 import zh from '../../../i18n/locales/zh.json'
 
@@ -18,7 +19,7 @@ vi.mock('h3', () => ({
   getRequestHeader: () => headers.value
 }))
 
-const LOCALES = { en, de, fr, es, ja, zh } as const
+const LOCALES = { en, de, fr, es, it: itMessages, ja, zh } as const
 
 describe('duplicateTitle', () => {
   it('names the copy in the caller language', () => {
@@ -26,6 +27,8 @@ describe('duplicateTitle', () => {
     expect(duplicateTitle('Report', 'en')).toBe('Copy of Report')
     expect(duplicateTitle('Rapport', 'fr-CH')).toBe('Copie de Rapport')
     expect(duplicateTitle('Informe', 'es')).toBe('Copia de Informe')
+    expect(duplicateTitle('Relazione', 'it')).toBe('Copia di Relazione')
+    expect(duplicateTitle('  ', 'it-CH')).toBe('Copia di Senza titolo')
     expect(duplicateTitle('報告', 'ja')).toBe('報告 のコピー')
     expect(duplicateTitle('报告', 'zh')).toBe('报告 的副本')
   })
@@ -41,9 +44,16 @@ describe('duplicateTitle', () => {
     expect(duplicateTitle('x'.repeat(400), 'en')).toHaveLength(255)
   })
 
+  it('names an untitled document in a UI language or a document language, else in English', () => {
+    expect(untitledTitle('it')).toBe('Senza titolo')
+    expect(untitledTitle('de-CH')).toBe('Unbenannt')
+    expect(untitledTitle('Schwiizerdütsch')).toBe('Untitled')
+    expect(untitledTitle(null)).toBe('Untitled')
+  })
+
   it('recognises UI locales only', () => {
     expect(asAppLocale('DE_ch')).toBe('de')
-    expect(asAppLocale('it')).toBeNull()
+    expect(asAppLocale('pt')).toBeNull()
     expect(asAppLocale(undefined)).toBeNull()
   })
 
@@ -66,14 +76,24 @@ describe('requestLocale', () => {
     cookies.value = undefined
     expect(requestLocale(event, 'es')).toBe('es')
     expect(requestLocale(event)).toBe('de')
-    headers.value = 'it-IT,it;q=0.9,ja;q=0.5'
+    headers.value = 'pt-PT,pt;q=0.9,ja;q=0.5'
     expect(requestLocale(event)).toBe('ja')
+  })
+
+  it('chosenLocale is the cookie only: what the account stores for emails sent outside a request', () => {
+    cookies.value = 'it'
+    headers.value = 'de-CH'
+    expect(chosenLocale(event)).toBe('it')
+    cookies.value = undefined
+    expect(chosenLocale(event)).toBeNull()
+    cookies.value = 'xx'
+    expect(chosenLocale(event)).toBeNull()
   })
 
   it('is null when nothing names a UI locale', () => {
     cookies.value = 'xx'
-    headers.value = 'it-IT'
-    expect(requestLocale(event, 'it')).toBeNull()
+    headers.value = 'pt-PT'
+    expect(requestLocale(event, 'pt')).toBeNull()
     headers.value = undefined
     expect(requestLocale(event)).toBeNull()
   })

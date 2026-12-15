@@ -111,7 +111,7 @@ export const shareErrors = defineErrors('share', {
 - `status` is the HTTP status; `statuses` lists further ones a code is already sent with (pick one with `apiError(code, params, { status: 409 })`).
 - `params` are the `data` fields next to `code` (`data` stays flat: `{ code, ...params }`). A code used as `invalidCode` must accept optional `field` and `fields`. Codes used as `deny` must be 403 without params.
 - `apiError` type-checks the params; in test mode it also checks them at runtime and refuses an unregistered status.
-- The text: add `apiErrors.<namespace>.<slug>` to **all six** `i18n/locales/errors/<locale>.json` (en, de, fr, es, ja, zh), in the namespace's block. A `{placeholder}` may only name a **required** param (the client falls back to the route's `messageKey` / message when a param is missing). vue-i18n syntax applies: no bare `@`, `|`, `{`, `}`. The English text is also the response `message` for API and MCP clients and logs.
+- The text: add `apiErrors.<namespace>.<slug>` to **all seven** `i18n/locales/errors/<locale>.json` (en, de, fr, es, it, ja, zh), in the namespace's block. A `{placeholder}` may only name a **required** param (the client falls back to the route's `messageKey` / message when a param is missing). vue-i18n syntax applies: no bare `@`, `|`, `{`, `}`. The English text is also the response `message` for API and MCP clients and logs.
 - Non-English texts of the seeded codes are English for now (they were raw English before); translate them in the locale's block when you touch a namespace, consistent with the terms in `i18n/locales/<locale>.json`.
 
 On the client, `useErrorHandler().extractError(err)` resolves the text: a per-occurrence key (plan feature or limit, provider refusal reason: the route's `messageKey`), the registered code's text, the route's `messageKey`, the raw message of an unregistered code, a status-based text. It reads a `$fetch` error's fields from the body's own `data` (`apiErrorData`, `app/utils/api/errors.ts`). A code whose text is fixed sends no `messageKey`: its text lives only under `apiErrors.<ns>.<slug>`.
@@ -131,7 +131,7 @@ The route is the pattern (`:param`), not a template literal, so the response typ
 
 - `eslint.config.mjs`: in every handler file except the raw exceptions `defineEventHandler`, `readBody` / `getQuery` / `getRouterParam` / `requireDocId` / …, `requireValidatedUserSession` / `requireAdminUser` / …, and `createError` are errors. In `app/`, `$fetch<T>(…)` and `.data.message` reads are errors too.
 - `tests/unit/platform/apiRoutes.test.ts`: every handler uses `defineApiHandler` or is a listed raw exception; `access` is an `allow.*` call with a reason where required; writes declare `body`; sessionless ⇔ public allowlist; no stale allowlist entry.
-- `tests/unit/repoHygiene/apiErrorKeys.test.ts`: texts in all six locales, placeholders ⊆ required params, no orphan texts, every `code: '…'` literal under `server/` registered.
+- `tests/unit/repoHygiene/apiErrorKeys.test.ts`: texts in all seven locales, placeholders ⊆ required params, no orphan texts, every `code: '…'` literal under `server/` registered.
 - `tests/unit/platform/defineApiHandler.test.ts`: the policy matrix against `docPermissions`, the order of the steps, fail-closed cases.
 - `tests/nuxt/apiContract.typecheck.ts`: compile-time checks of inference, request types and the secret-key guard (run by `bun run typecheck`).
 

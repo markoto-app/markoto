@@ -1,6 +1,6 @@
 import { LANGUAGE_PRESETS } from '../../languages'
 
-/** UI locales (the same six as the language presets). */
+/** UI locales (the same list as the language presets). */
 export type AppLocale = typeof LANGUAGE_PRESETS[number]
 
 /** `locale` when it is one of the UI locales, else null. */
@@ -20,8 +20,14 @@ export const DUPLICATE_TITLE_WORDS: Record<AppLocale, { copyOf: string, untitled
   de: { copyOf: 'Kopie von {title}', untitled: 'Unbenannt' },
   fr: { copyOf: 'Copie de {title}', untitled: 'Sans titre' },
   es: { copyOf: 'Copia de {title}', untitled: 'Sin título' },
+  it: { copyOf: 'Copia di {title}', untitled: 'Senza titolo' },
   ja: { copyOf: '{title} のコピー', untitled: '無題' },
   zh: { copyOf: '{title} 的副本', untitled: '无标题' }
+}
+
+/** "Untitled" in `language`, a UI locale or a document language such as `de-CH` (English when it is neither). */
+export function untitledTitle(language: string | null | undefined): string {
+  return DUPLICATE_TITLE_WORDS[asAppLocale(language) ?? 'en'].untitled
 }
 
 /** "Copy of X" in `locale` (English when unknown), at most 255 characters. */

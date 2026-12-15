@@ -4,6 +4,8 @@
 //
 // Data: content/compare/<slug>.yml (Nuxt Content collection `compare`).
 // Every cell is a claim with a value, a source and the day it was checked.
+// Translated pages take their table texts from
+// content/compare/<locale>/<slug>.yml (collection `compareStrings`).
 // A competitor's source is an https URL; markoto's is a site path of its
 // own docs (`/docs/…`, `/legal/…`) or a path in this repository.
 
@@ -28,6 +30,54 @@ export interface CompareRow {
 export interface CompareData {
   name: string
   rows: CompareRow[]
+}
+
+/**
+ * One translated table text (content/compare/<locale>/<slug>.yml): an
+ * English feature label, note or text value and what a page in that
+ * language shows instead.
+ */
+export interface CompareString {
+  en: string
+  text: string
+}
+
+/**
+ * The texts of a data file a translation has to cover: feature labels,
+ * notes and text values, each once, in table order. Yes/no values and the
+ * competitor's name are not texts.
+ */
+export function compareDisplayStrings(data: CompareData): string[] {
+  const out = new Set<string>()
+  for (const row of data.rows) {
+    out.add(row.feature)
+    if (row.note) out.add(row.note)
+    for (const claim of [row.markoto, row.competitor]) {
+      if (typeof claim.value === 'string') out.add(claim.value)
+    }
+  }
+  return [...out]
+}
+
+/**
+ * A data file with its texts in another language. Rows, their order,
+ * yes/no values, sources and check dates stay those of the English file;
+ * a text without a translation stays English (the unit test fails then).
+ */
+export function localizeCompareData(data: CompareData, strings: readonly CompareString[]): CompareData {
+  const texts = new Map(strings.map(s => [s.en, s.text]))
+  const tr = (value: string): string => texts.get(value) || value
+  const claim = (c: CompareClaim): CompareClaim => (typeof c.value === 'string' ? { ...c, value: tr(c.value) } : c)
+  return {
+    name: data.name,
+    rows: data.rows.map(row => ({
+      ...row,
+      feature: tr(row.feature),
+      ...(row.note ? { note: tr(row.note) } : {}),
+      markoto: claim(row.markoto),
+      competitor: claim(row.competitor)
+    }))
+  }
 }
 
 /** Months after which a checked claim counts as stale and must be re-verified. */

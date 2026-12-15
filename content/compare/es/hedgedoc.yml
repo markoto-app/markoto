@@ -1,0 +1,79 @@
+# Spanish table texts for /es/compare/hedgedoc (content/marketing/es/compare/hedgedoc.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/hedgedoc.yml, `text` is what the Spanish page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: Licence
+    text: Licencia
+  - en: Source-available (FSL-1.1, becomes Apache-2.0 after two years)
+    text: Código fuente disponible, source-available (FSL-1.1, pasa a Apache-2.0 a los dos años)
+  - en: AGPL-3.0 (open source)
+    text: AGPL-3.0 (código abierto)
+  - en: Price
+    text: Precio
+  - en: Free, hosted or self-hosted
+    text: Gratis, alojado o autoalojado
+  - en: Free
+    text: Gratis
+  - en: Self-hosting
+    text: Autoalojamiento
+  - en: Docker setup
+    text: Instalación con Docker
+  - en: App, sync server, Postgres, Valkey, S3 storage, AI gateway, PDF renderer, converter; about 6 GB RAM
+    text: Aplicación, servidor de sincronización, Postgres, Valkey, almacenamiento S3, pasarela de IA, generador de PDF, conversor; unos 6 GB de RAM
+  - en: App and Postgres (example Compose file)
+    text: Aplicación y Postgres (archivo Compose de ejemplo)
+  - en: Hosted service
+    text: Servicio alojado
+  - en: markoto.app, stored in the EU
+    text: markoto.app, con los datos guardados en la UE
+  - en: Demo instance only
+    text: Solo una instancia de demostración
+  - en: Release status
+    text: Estado de las versiones
+  - en: Version 0.x, a young project
+    text: Versión 0.x, un proyecto joven
+  - en: 1.12.0 is the latest release; 1.x is maintenance-only, 2.0 is a rewrite in development
+    text: 1.12.0 es la última versión; la 1.x solo recibe mantenimiento, la 2.0 es una reescritura en desarrollo
+  - en: Real-time co-editing
+    text: Coedición en tiempo real
+  - en: Sharing permissions
+    text: Permisos para compartir
+  - en: 4 access modes, incl. password; workspace roles
+    text: 4 modos de acceso, incluida la contraseña; roles en los espacios de trabajo
+  - en: 6 permission levels per note
+    text: 6 niveles de permiso por nota
+  - en: Version history
+    text: Historial de versiones
+  - en: Every edit, with a diff and restore
+    text: Cada edición, con diferencias y restauración
+  - en: Revisions you can compare, download or revert to
+    text: Revisiones que puedes comparar, descargar o recuperar
+  - en: Slide mode
+    text: Modo de diapositivas
+  - en: HedgeDoc uses reveal.js.
+    text: HedgeDoc usa reveal.js.
+  - en: Math and diagrams
+    text: Fórmulas y diagramas
+  - en: KaTeX math, Mermaid diagrams
+    text: Fórmulas con KaTeX, diagramas Mermaid
+  - en: MathJax math; Mermaid, Graphviz, flow charts, sequence diagrams, ABC notation
+    text: Fórmulas con MathJax; Mermaid, Graphviz, diagramas de flujo, diagramas de secuencia, notación ABC
+  - en: PDF export
+    text: Exportación a PDF
+  - en: Paged PDF with print themes
+    text: PDF paginado con temas de impresión
+  - en: Removed for security reasons; browser print instead
+    text: Retirada por motivos de seguridad; en su lugar, la impresión del navegador
+  - en: Other downloads
+    text: Otras descargas
+  - en: Markdown
+    text: Markdown
+  - en: Markdown, HTML, raw HTML
+    text: Markdown, HTML, HTML sin procesar
+  - en: Import
+    text: Importación
+  - en: DOCX, PDF, PPTX, XLSX, HTML, EPUB, Markdown
+    text: DOCX, PDF, PPTX, XLSX, HTML, EPUB, Markdown
+  - en: Markdown from Dropbox, or pasted text
+    text: Markdown desde Dropbox, o texto pegado

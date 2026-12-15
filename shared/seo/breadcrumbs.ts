@@ -40,12 +40,16 @@ export function docsBreadcrumbs(path: string, pageTitle: string): Crumb[] {
   return trail
 }
 
-/** Home › <page>: pages without a hub (pricing, use cases, legal). */
-export function pageBreadcrumbs(path: string, pageTitle: string): Crumb[] {
-  return [HOME_CRUMB, { name: pageTitle, path: trimPath(path) }]
+/**
+ * Home › <page>: pages without a hub (pricing, use cases, legal). A page
+ * with language versions passes its language's home (`/de`, named in that
+ * language), so the trail stays inside one language.
+ */
+export function pageBreadcrumbs(path: string, pageTitle: string, home: Crumb = HOME_CRUMB): Crumb[] {
+  return [home, { name: pageTitle, path: trimPath(path) }]
 }
 
 /** Home › <hub> › <page>: a page listed by a hub (comparisons under /compare). */
-export function hubBreadcrumbs(hub: Crumb, path: string, pageTitle: string): Crumb[] {
-  return [HOME_CRUMB, hub, { name: pageTitle, path: trimPath(path) }]
+export function hubBreadcrumbs(hub: Crumb, path: string, pageTitle: string, home: Crumb = HOME_CRUMB): Crumb[] {
+  return [home, hub, { name: pageTitle, path: trimPath(path) }]
 }

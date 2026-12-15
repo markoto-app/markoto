@@ -63,6 +63,17 @@ export async function markSessionUserActive(sessionUserId: number, day: string):
     .where(sql`${users.id} = ${sessionUserId} AND (${users.lastActiveOn} IS NULL OR ${users.lastActiveOn} < ${day}::date)`)
 }
 
+/**
+ * Store the language the user picked in the UI, which is what emails sent
+ * outside a request (invites, billing, exports) are written in. Called only
+ * when the pick differs from the stored value, so it costs a write per change.
+ */
+export async function setSessionUserLocale(sessionUserId: number, locale: string): Promise<void> {
+  await useDatabase().update(users)
+    .set({ locale })
+    .where(eq(users.id, sessionUserId))
+}
+
 /** The user's current session epoch (0 for a missing user). */
 export async function getSessionEpoch(userId: number): Promise<number> {
   const db = useDatabase()

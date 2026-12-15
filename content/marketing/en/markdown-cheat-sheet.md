@@ -7,7 +7,7 @@ keywords:
   - markdown table syntax
   - markdown footnotes
   - github markdown alert syntax
-updated: '2026-11-04'
+updated: '2026-12-14'
 navGroup: use-cases
 navLabel: Markdown cheat sheet
 navOrder: 90
@@ -301,7 +301,7 @@ source: |
 
 ## What doesn't work in markoto
 
-- **Raw HTML** is removed for safety. Use the syntax above instead.
+- **Raw HTML** is not rendered: tags show as text. Use the syntax above instead.
 - **`:::` containers** aren't supported; use an alert.
 - **Image sizes in the alt text** like `![alt =50%](url)` don't work; write `![alt](url){width=50%}`.
 

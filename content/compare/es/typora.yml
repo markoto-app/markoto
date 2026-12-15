@@ -1,0 +1,77 @@
+# Spanish table texts for /es/compare/typora (content/marketing/es/compare/typora.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/typora.yml, `text` is what the Spanish page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: Where you write
+    text: Dónde escribes
+  - en: In the browser, on any device; no install
+    text: En el navegador, en cualquier dispositivo; sin instalar nada
+  - en: Desktop app for macOS, Windows and Linux
+    text: Aplicación de escritorio para macOS, Windows y Linux
+  - en: Price
+    text: Precio
+  - en: Free on markoto.app; paid plans not launched yet
+    text: Gratis en markoto.app; los planes de pago aún no se han lanzado
+  - en: $14.99 one-time, up to 3 devices; 15-day free trial
+    text: '14,99 $ en un pago único, hasta 3 dispositivos; prueba gratuita de 15 días'
+  - en: Where files live
+    text: Dónde están los archivos
+  - en: On the server (markoto.app or your own)
+    text: En el servidor (markoto.app o el tuyo)
+  - en: Markdown files on your computer; works with sync folders such as Dropbox or iCloud
+    text: Archivos Markdown en tu ordenador; funciona con carpetas sincronizadas como Dropbox o iCloud
+  - en: Real-time co-editing
+    text: Coedición en tiempo real
+  - en: Not among its listed features
+    text: No figura entre las funciones que anuncia
+  - en: Comments and version history
+    text: Comentarios e historial de versiones
+  - en: Comment threads; every edit with a diff and restore
+    text: Hilos de comentarios; cada edición con diferencias y restauración
+  - en: Editing style
+    text: Forma de editar
+  - en: Markdown source next to a live paged preview
+    text: El Markdown en bruto junto a una vista previa paginada en directo
+  - en: Single pane; Markdown turns into formatted text as you type
+    text: Un solo panel; el Markdown se convierte en texto con formato mientras escribes
+  - en: Math and diagrams
+    text: Fórmulas y diagramas
+  - en: KaTeX math; Mermaid diagrams
+    text: Fórmulas con KaTeX; diagramas Mermaid
+  - en: MathJax math; Mermaid, flowchart.js and sequence diagrams
+    text: Fórmulas con MathJax; Mermaid, flowchart.js y diagramas de secuencia
+  - en: PDF export
+    text: Exportación a PDF
+  - en: Paged preview; page size, margins, headers, footers, page numbers, cover page, table of contents with page numbers
+    text: Vista previa paginada; tamaño de página, márgenes, encabezados, pies, números de página, portada, tabla de contenidos con números de página
+  - en: Page size and margins, headers and footers with page numbers
+    text: Tamaño de página y márgenes, encabezados y pies con números de página
+  - en: Other exports
+    text: Otras exportaciones
+  - en: Markdown
+    text: Markdown
+  - en: HTML and images built in; Word, LaTeX, ePub and more via Pandoc
+    text: HTML e imágenes de serie; Word, LaTeX, ePub y más con Pandoc
+  - en: Import
+    text: Importación
+  - en: Word, PDF, PowerPoint, Excel, HTML, EPUB converted to Markdown
+    text: Word, PDF, PowerPoint, Excel, HTML y EPUB convertidos a Markdown
+  - en: Word, OpenOffice, LaTeX, MediaWiki, ePub and more
+    text: Word, OpenOffice, LaTeX, MediaWiki, ePub y más
+  - en: Themes
+    text: Temas
+  - en: Built-in print themes, theme editor, custom CSS per document
+    text: Preajustes de impresión integrados, editor de temas, CSS personalizado por documento
+  - en: CSS themes, with a community theme gallery
+    text: Temas CSS, con una galería de temas de la comunidad
+  - en: AI assistant
+    text: Asistente de IA
+  - en: Built in; edits the document, answers in comments
+    text: Integrado; edita el documento y responde en los comentarios
+  - en: Licence
+    text: Licencia
+  - en: Source-available (FSL-1.1, Apache-2.0 after two years)
+    text: Código fuente disponible, source-available (FSL-1.1, Apache-2.0 a los dos años)
+  - en: Proprietary
+    text: Propietaria

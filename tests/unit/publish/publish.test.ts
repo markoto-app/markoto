@@ -77,6 +77,18 @@ describe('published page HTML', () => {
     expect(buildPublishedPageHtml({ ...base, hljsUrl: 'https://cdn.example/x.css' })).not.toContain('cdn.example')
   })
 
+  it('footer and the title of an untitled page follow the page language', () => {
+    const italian = buildPublishedPageHtml({ ...base, language: 'it', title: '' })
+    expect(italian).toContain('<html lang="it">')
+    expect(italian).toContain('Pubblicato con markoto')
+    expect(italian).toContain('rel="nofollow">Segnala</a>')
+    expect(italian).toContain('<title>Senza titolo</title>')
+    expect(buildPublishedPageHtml({ ...base, language: 'fr-CH', title: '' })).toContain('<title>Sans titre</title>')
+    const unknown = buildPublishedPageHtml({ ...base, language: 'pt', title: '' })
+    expect(unknown).toContain('Published with markoto')
+    expect(unknown).toContain('<title>Untitled</title>')
+  })
+
   it('an odd language tag falls back to en', () => {
     expect(buildPublishedPageHtml({ ...base, language: '"><script>' })).toContain('<html lang="en">')
   })

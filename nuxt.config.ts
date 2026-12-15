@@ -342,6 +342,7 @@ export default defineNuxtConfig({
       { code: 'de', language: 'de-DE', name: 'Deutsch', files: ['de.json', 'errors/de.json'] },
       { code: 'fr', language: 'fr-FR', name: 'Français', files: ['fr.json', 'errors/fr.json'] },
       { code: 'es', language: 'es-ES', name: 'Español', files: ['es.json', 'errors/es.json'] },
+      { code: 'it', language: 'it-IT', name: 'Italiano', files: ['it.json', 'errors/it.json'] },
       { code: 'ja', language: 'ja-JP', name: '日本語', files: ['ja.json', 'errors/ja.json'] },
       { code: 'zh', language: 'zh-CN', name: '中文', files: ['zh.json', 'errors/zh.json'] }
     ],

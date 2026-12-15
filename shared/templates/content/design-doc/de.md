@@ -1,4 +1,4 @@
-<!-- Ein Designdokument oder RFC: eine vorgeschlagene Änderung, so geschrieben, dass das Review Abschnitt für Abschnitt zustimmen oder widersprechen kann. Der Titelblock zeigt Titel, Team und Dokumentart (Untertitel) und das Datum. Die Tabelle unten ist der Dokumentkopf: Lass den Status in der ersten Zeile (Entwurf, Im Review, Angenommen, Abgelehnt, Ersetzt) und führe ihn nach, wenn sich der Entscheid bewegt. -->
+<!-- Ein Designdokument oder RFC: eine vorgeschlagene Änderung, so geschrieben, dass die Reviewer Abschnitt für Abschnitt zustimmen oder widersprechen können. Der Titelblock zeigt Titel, Team und Dokumentart (Untertitel) und das Datum. Die Tabelle unten ist der Dokumentkopf: Lass den Status in der ersten Zeile (Entwurf, In Review, Angenommen, Abgelehnt, Ersetzt) und aktualisiere ihn, wenn sich der Stand der Entscheidung ändert. -->
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@
 | **Erstellt** | JJJJ-MM-TT |
 | **Zuletzt geändert** | JJJJ-MM-TT |
 | **Ticket** | - |
-| **Entscheid bis** | JJJJ-MM-TT |
+| **Entscheidung bis** | JJJJ-MM-TT |
 
 # Zusammenfassung
 
@@ -27,7 +27,7 @@
 
 ## Nicht-Ziele
 
-<!-- Was dieser Vorschlag bewusst nicht tut, damit das Review nicht darüber streitet. Verweise darauf, wo es später behandelt werden könnte. -->
+<!-- Was dieser Vorschlag bewusst nicht tut, damit im Review nicht darüber gestritten wird. Verweise darauf, wo es später behandelt werden könnte. -->
 
 - Erstes Nicht-Ziel.
 
@@ -57,17 +57,17 @@ flowchart LR
 | Risiko | | | |
 | Kosten | | | |
 
-# Entscheide
+# Entscheidungen
 
-<!-- Die Entscheide, die das Review annehmen soll, je ein Absatz, beginnend mit einer fetten Marke (E1., E2. …), damit Kommentare darauf verweisen können. -->
+<!-- Die Entscheidungen, denen die Reviewer zustimmen sollen, je ein Absatz, beginnend mit einer fetten Marke (E1., E2. …), damit Kommentare darauf verweisen können. -->
 
-**E1.** Erster Entscheid.
+**E1.** Erste Entscheidung.
 
-**E2.** Zweiter Entscheid.
+**E2.** Zweite Entscheidung.
 
 # Einführungsplan
 
-<!-- Die Phasen in Reihenfolge, je mit Umfang und dem Kriterium, das erfüllt sein muss, bevor die nächste beginnt. Sage, wie jede Phase zurückgerollt wird. -->
+<!-- Die Phasen der Reihe nach, jeweils mit Umfang und dem Kriterium, das erfüllt sein muss, bevor die nächste beginnt. Sage, wie jede Phase zurückgerollt wird. -->
 
 | Phase | Umfang | Abschlusskriterium |
 |---|---|---|
@@ -84,7 +84,7 @@ flowchart LR
 
 # Offene Fragen
 
-<!-- Fragen, die vor dem Entscheid beantwortet sein müssen, je mit verantwortlicher Person. Abhaken und die Antwort in die Zeile schreiben, sobald geklärt. -->
+<!-- Fragen, die vor der Entscheidung beantwortet sein müssen, jeweils mit verantwortlicher Person. Abhaken und die Antwort in die Zeile schreiben, sobald geklärt. -->
 
 - [ ] Erste Frage? (Verantwortlich: Name)
 - [ ] Zweite Frage? (Verantwortlich: Name)

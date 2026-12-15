@@ -1,6 +1,6 @@
-<!-- Ein Prosamanuskript: Roman, Novelle oder Erzählband. Die Titelseite zeigt den Titel, den Untertitel („Roman“) und die Autorin oder den Autor (Dokument-Design › Titelseite); der Buchtitel steht zudem oben auf den Seiten. Jedes Kapitel ist eine H1 ohne Nummer: Das Design nummeriert die Kapitel, beginnt jedes auf einer neuen Seite und setzt die ersten Wörter in Kapitälchen. Setze hier `[[toc]]`, wenn das Buch ein Inhaltsverzeichnis braucht. -->
+<!-- Ein Prosamanuskript: Roman, Novelle oder Erzählband. Die Titelseite zeigt den Titel, den Untertitel („Roman“) und die Autorin oder den Autor (Dokumentdesign › Titelseite); der Buchtitel steht zudem oben auf den Seiten. Jedes Kapitel ist eine H1 ohne Nummer: Das Design nummeriert die Kapitel, beginnt jedes auf einer neuen Seite und setzt die ersten Wörter in Kapitälchen. Setze hier `[[toc]]`, wenn das Buch ein Inhaltsverzeichnis braucht. -->
 
-<!-- Motto (optional): ein kurzes Zitat, das den Ton vorgibt, allein auf seiner Seite. Setze die Quelle in einen eigenen Absatz nach einer leeren Zeile mit `>`. Lösche das ganze Zitat, wenn du kein Motto willst. -->
+<!-- Motto (optional): ein kurzes Zitat, das den Ton vorgibt, allein auf einer eigenen Seite. Setze die Quelle in einen eigenen Absatz nach einer leeren Zeile mit `>`. Lösche das ganze Zitat, wenn du kein Motto willst. -->
 
 > Ein Satz, der den Ton des Buches vorgibt.
 >
@@ -8,7 +8,7 @@
 
 # Titel des ersten Kapitels
 
-<!-- Beginne mit einer Szene, nicht mit einer Zusammenfassung: eine Person, ein Ort, etwas, das sich gleich ändert. Führe nicht zu viele Namen auf einmal ein. Beende das Kapitel mit einer Frage oder einer Wendung, die zum Weiterlesen bringt. Kapitel von 2000 bis 5000 Wörtern sind üblich; variiere die Länge mit dem Tempo der Geschichte. -->
+<!-- Beginne mit einer Szene, nicht mit einer Zusammenfassung: eine Person, ein Ort, etwas, das sich gleich ändert. Führe nicht zu viele Namen auf einmal ein. Beende das Kapitel mit einer Frage oder einer Wendung, die zum Weiterlesen verlockt. Kapitel von 2000 bis 5000 Wörtern sind üblich; variiere die Länge mit dem Tempo der Geschichte. -->
 
 Der erste Satz des Kapitels.
 

@@ -1,23 +1,22 @@
 ---
-title: Romanmanuskript Vorlage in Markdown
-description: Manuskript Vorlage in Markdown für Roman oder Erzählband. Titelseite, Motto, Kapitel auf neuen Seiten, Szenenwechsel und fertig als PDF zum Weitergeben.
+title: Manuskriptvorlage für Romane in Markdown
+description: Manuskriptvorlage in Markdown für Roman oder Erzählband. Titelseite, Motto, Kapitel auf neuen Seiten, Szenenwechsel, und als PDF bereit zum Weitergeben.
 keywords:
+  - manuskript vorlage
   - romanmanuskript vorlage
+  - roman schreiben
   - roman schreiben vorlage
-  - manuskript vorlage markdown
   - manuskript format roman
-  - roman in markdown schreiben
+  - novel manuscript template
 # Menu label once reviewed (group + order come from the English page).
-navLabel: "Romanmanuskript Vorlage"
-updated: '2026-11-19'
-# Machine draft, not yet read by a native speaker: noindex, no hreflang,
-# not in the sitemap (shared/seo/marketing.ts). Review status: the operator runbook, kept outside this repository.
-reviewed: false
+navLabel: "Manuskriptvorlage"
+updated: '2026-12-14'
+reviewed: true
 ---
 
-# Romanmanuskript Vorlage in Markdown
+# Manuskriptvorlage für Romane in Markdown
 
-Ein Manuskript hat ein paar Formatregeln, die zählen, und viele, die es nicht tun. Diese Vorlage hält sich an die wichtigen: eine Titelseite, Kapitel, die auf einer neuen Seite beginnen, einen Szenenwechsel zwischen den Szenen und den Buchtitel oben auf den Seiten. Du schreibst die Geschichte in einfachem Markdown, und das Design **Manuskript** übernimmt das Layout.
+Für ein Manuskript gibt es ein paar Formatregeln, die zählen, und viele, die nicht zählen. Diese Manuskriptvorlage hält sich an die wichtigen: eine Titelseite, Kapitel, die auf einer neuen Seite beginnen, ein Trennzeichen zwischen den Szenen und der Buchtitel oben auf den Seiten. Du schreibst deinen Roman in reinem Markdown, und das Design **Buch (Belletristik)** übernimmt das Layout.
 
 Unten siehst du den Anfang eines erfundenen Romans. Ändere den Text, und die Seiten ziehen mit.
 
@@ -26,58 +25,58 @@ Unten siehst du den Anfang eines erfundenen Romans. Ändere den Text, und die Se
 source: |
   # Der Salzweg
 
-  > Der Weg erinnert sich an jeden Fuss, der ihn verlassen hat.
+  > Der Weg vergisst keinen Fuss, der ihn verlassen hat.
   >
   > Altes Sprichwort
 
   # Die Tochter des Fährmanns
 
-  Mara zählte die Lampen am anderen Ufer zweimal, bevor sie sich zu glauben erlaubte, dass eine fehlte.
+  Mara zählte die Lampen am anderen Ufer zweimal, bevor sie sich eingestand, dass eine fehlte.
 
-  «Vater», sagte sie. «Das Licht des Stallmeisters ist aus.»
+  „Vater“, sagte sie. „Beim Stallmeister brennt kein Licht.“
 
-  Er sah nicht von dem Seil auf, das er flickte. «Dann schläft der Stallmeister.»
+  Er sah nicht von dem Seil auf, das er flickte. „Dann schläft der Stallmeister.“
 
   * * *
 
-  Um Mitternacht wusste es das ganze Dorf. Am Morgen war die Fähre fort.
+  Um Mitternacht wusste es das ganze Dorf. Am Morgen war die Fähre verschwunden.
 
   # Was das Wasser behielt
 
-  Am neunten Tag gab der Fluss das Boot zurück, leer, mit einem einzelnen Mantel, sauber gefaltet auf der Bank.
+  Am neunten Tag gab der Fluss das Boot zurück, leer, nur ein Mantel lag gefaltet auf der Bank.
 ---
 ::
 
-::page-shots{caption="Die erste Seite der Manuskript-Vorlage: die Titelseite mit Titel, Untertitel und Autorin oder Autor."}
+::page-shots{caption="Die erste Seite der Manuskriptvorlage: die Titelseite mit Titel, Untertitel und Autorin oder Autor."}
 ---
 pages:
   - src: /template-thumbs/manuscript.webp
-    alt: Titelseite der Manuskript-Vorlage mit einem Buchtitel, dem Untertitel Ein Roman und einem Autorennamen.
+    alt: Titelseite der Manuskriptvorlage mit einem Buchtitel, dem Untertitel „Ein Roman“ und einem Autorennamen.
 ---
 ::
 
-::cta{title="Starte dein Manuskript mit dieser Vorlage." label="Diese Vorlage verwenden" template="manuscript" secondary-label="Alle Vorlagen" secondary-to="/templates"}
-Öffnet den Dialog für neue Dokumente mit ausgewählter Manuskript-Vorlage: Text und Design Manuskript in einem. Sie beginnt mit einer Titelseite, einem optionalen Motto und zwei Kapiteln.
+::cta{title="Starte dein Manuskript mit dieser Vorlage." label="Diese Vorlage verwenden" template="manuscript" secondary-label="Alle Vorlagen" secondary-to="/de/templates"}
+Öffnet den Dialog „Neues Dokument“ mit der Vorlage „Romanmanuskript“: Text und das Design „Buch (Belletristik)“ in einem. Du startest mit einer Titelseite, einem Motto, das du weglassen kannst, und zwei Kapiteln.
 ::
 
-## Was drin ist
+## Was die Vorlage enthält
 
-- **Titelseite.** Titel, Untertitel („Ein Roman“) und Autorin oder Autor, eingestellt unter **Titelseite** im Dokument-Design. Der Buchtitel steht ausserdem oben auf den Seiten.
-- **Motto.** Ein optionales Zitat allein auf seiner Seite, die Quelle in einem eigenen Absatz.
-- **Kapitel.** Jedes Kapitel ist eine Überschrift der obersten Ebene ohne Nummer. Das Design nummeriert die Kapitel, beginnt jedes auf einer neuen Seite und setzt die ersten Wörter in Kapitälchen. Setze `[[toc]]` dorthin, wo das Buch ein Inhaltsverzeichnis braucht.
-- **Szenenwechsel.** Eine Zeile mit `* * *` oder `---` innerhalb eines Kapitels wird zu drei gesperrten Sternchen, und der nächste Absatz beginnt ohne Einzug.
-- **Hinweise.** Eine kurze Notiz unter jeder Überschrift dazu, wie du ein Kapitel eröffnest, beendest und Dialoge setzt. Sie sind Markdown-Kommentare: im Editor und für den KI-Assistenten sichtbar, nie auf der Seite.
+- **Titelseite.** Titel, Untertitel („Ein Roman“) und Autorin oder Autor, einzustellen unter **Titelseite** im Dokumentdesign. Der Buchtitel steht ausserdem oben auf den Seiten.
+- **Motto.** Ein Zitat allein auf einer Seite, mit der Quelle in einem eigenen Absatz. Du kannst es weglassen.
+- **Kapitel.** Jedes Kapitel ist eine Überschrift der obersten Ebene, ohne Nummer. Das Design nummeriert die Kapitel, beginnt jedes auf einer neuen Seite und setzt die ersten Wörter in Kapitälchen. Schreibe `[[toc]]` dorthin, wo das Buch ein Inhaltsverzeichnis braucht.
+- **Szenenwechsel.** Eine Zeile mit `* * *` oder `---` innerhalb eines Kapitels wird zu drei Sternchen mit Abstand, und der nächste Absatz beginnt ohne Einzug.
+- **Hinweise.** Unter jeder Überschrift steht eine kurze Notiz dazu, wie du ein Kapitel beginnst, wie du es beendest und wie du Dialoge setzt. Es sind Markdown-Kommentare: im Editor und für den KI-Assistenten sichtbar, nie auf der Seite.
 
-## Das Buch in markoto schreiben
+## Den Roman in markoto schreiben
 
-- **Kapitel verschieben.** Bitte die KI, zwei Kapitel zu tauschen, und sie verschiebt jedes mit allen Szenen, in einer Änderung, die du rückgängig machen kannst.
-- **Wort- und Seitenzahl.** Die Statusleiste zeigt die Wörter im Dokument und in der Vorschau die Anzahl Seiten.
-- **Jeder Entwurf bleibt.** Jede Änderung wird festgehalten, und du kannst einen früheren Stand wiederherstellen. Im kostenlosen Plan auf markoto.app reicht der Verlauf 30 Tage zurück; eine selbst gehostete Instanz hat keine Grenze.
+- **Kapitel verschieben.** Bitte die KI, zwei Kapitel zu tauschen. Sie verschiebt jedes mit all seinen Szenen, in einer einzigen Änderung, die du rückgängig machen kannst.
+- **Wörter und Seiten zählen.** Die Statusleiste zeigt die Zahl der Wörter im Dokument und, in der Vorschau, die Zahl der Seiten.
+- **Jeder Entwurf bleibt erhalten.** Jede Änderung wird aufgezeichnet, und du kannst einen früheren Stand wiederherstellen. Im kostenlosen Tarif von markoto.app reicht der Verlauf 30 Tage zurück; eine selbst gehostete Instanz hat keine Begrenzung.
 - **Eine Datei, die dir gehört.** Der Text ist eine Markdown-Datei, die du jederzeit herunterladen kannst.
 
-## Was es nicht kann
+## Was die Vorlage nicht kann
 
-Ein Manuskript ist hier ein einziges Dokument. Es gibt keinen Manuskriptordner, der Kapiteldateien zu einem Buch zusammensetzt, und keine Korkwand und keine Schreibziele. markoto erzeugt ein PDF, eine Markdown-Datei und, wenn du willst, eine veröffentlichte Webseite. Einen ausführlicheren Vergleich mit einem spezialisierten Romanschreibprogramm findest du unter [markoto vs Scrivener](/compare/scrivener) (auf Englisch). Mehr zum Thema: [Software zum Romanschreiben](/de/novel-writing-software).
+Ein Manuskript ist hier ein einziges Dokument. Es gibt keinen Manuskriptordner, der Kapiteldateien zu einem Buch zusammenfügt, keine Pinnwand und keine Schreibziele. markoto erzeugt ein PDF, eine Markdown-Datei und, wenn du willst, eine veröffentlichte Webseite. Einen ausführlicheren Vergleich mit einem Programm, das eigens fürs Romanschreiben gemacht ist, findest du unter [markoto und Scrivener im Vergleich](/de/compare/scrivener). Mehr zum Thema: [Schreibprogramm für Autorinnen und Autoren](/de/novel-writing-software).
 
 ## Fragen
 
@@ -85,16 +84,16 @@ Ein Manuskript ist hier ein einziges Dokument. Es gibt keinen Manuskriptordner, 
 ---
 items:
   - q: Beginnt jedes Kapitel auf einer neuen Seite?
-    a: Ja. Das Design Manuskript beginnt jede Überschrift der obersten Ebene auf einer neuen Seite, nummeriert sie und setzt die ersten Wörter in Kapitälchen.
+    a: Ja. Das Design Buch (Belletristik) beginnt jede Überschrift der obersten Ebene auf einer neuen Seite, nummeriert sie und setzt die ersten Wörter in Kapitälchen.
   - q: Wie markiere ich einen Szenenwechsel?
-    a: Setze eine Zeile mit * * * oder --- zwischen die Szenen. Das Design setzt drei gesperrte Sternchen und beginnt den nächsten Absatz ohne Einzug.
+    a: Setze eine Zeile mit * * * oder --- zwischen die Szenen. Das Design macht daraus drei Sternchen mit Abstand und beginnt den nächsten Absatz ohne Einzug.
   - q: Kann ich jedes Kapitel in einer eigenen Datei führen?
-    a: Nicht als ein Buch. Ein Manuskript ist ein Dokument, die Kapitel sind Überschriften. Du kannst Kapitel als einzelne Dokumente in einem Ordner führen, aber markoto fügt sie nicht zu einem PDF zusammen.
+    a: Nicht als ein Buch. Ein Manuskript ist ein Dokument, die Kapitel sind Überschriften. Du kannst Kapitel als einzelne Dokumente in einem Ordner ablegen, aber markoto fügt sie nicht zu einem PDF zusammen.
   - q: Können Testleserinnen und Testleser ein Kapitel kommentieren?
-    a: Ja. Wer Bearbeitungsrechte am Dokument hat, kann eine Stelle kommentieren, antworten und Threads abschliessen. Mit einem Link nur zum Lesen können Leute lesen, aber nicht kommentieren.
+    a: Ja. Wer das Dokument bearbeiten darf, kann eine Textstelle kommentieren, antworten und Kommentare auflösen. Mit einem Link nur zum Lesen können Leute lesen, aber nicht kommentieren.
 ---
 ::
 
-::cta{title="Schreib das Buch. Die Seiten erledigen sich von selbst." label="Diese Vorlage verwenden" template="manuscript"}
+::cta{title="Schreib das Buch. Um die Seiten kümmert sich die Vorlage." label="Diese Vorlage verwenden" template="manuscript"}
 Kostenlos auf markoto.app, ohne Registrierung.
 ::

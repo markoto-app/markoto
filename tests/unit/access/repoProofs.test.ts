@@ -29,6 +29,7 @@ const EXEMPT: Record<string, keyof typeof WHY> = {
   'users.ts#findSessionUser': 'bootstrap',
   'users.ts#getSessionEpoch': 'bootstrap',
   'users.ts#markSessionUserActive': 'bootstrap',
+  'users.ts#setSessionUserLocale': 'bootstrap',
   'userSignIn.ts#upsertOAuthUser': 'bootstrap',
   'sso.ts#getSsoConnectionById': 'bootstrap',
   'sso.ts#getSsoConnectionForWorkspace': 'bootstrap',

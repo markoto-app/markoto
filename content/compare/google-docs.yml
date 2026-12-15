@@ -46,7 +46,7 @@ rows:
     markoto:
       value: true
       source: /docs/collaborate/suggestions
-      checked: '2026-11-25'
+      checked: '2026-12-14'
     competitor:
       value: true
       source: https://support.google.com/docs/answer/6033474

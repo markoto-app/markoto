@@ -25,7 +25,11 @@ vi.stubGlobal('createError', (opts: { statusCode: number, statusMessage?: string
   return err
 })
 
-vi.mock('../../../server/repos/users', () => ({ findSessionUser }))
+const markSessionUserActive = vi.fn(async () => {})
+const setSessionUserLocale = vi.fn(async () => {})
+const chosenLocale = vi.fn((): string | null => null)
+vi.mock('../../../server/repos/users', () => ({ findSessionUser, markSessionUserActive, setSessionUserLocale }))
+vi.mock('../../../server/utils/platform/requestLocale', () => ({ chosenLocale }))
 
 const {
   SESSION_VERSION,
@@ -45,6 +49,9 @@ beforeEach(() => {
   clearUserSession.mockReset()
   clearUserSession.mockImplementation(async () => {})
   findSessionUser.mockReset()
+  setSessionUserLocale.mockClear()
+  chosenLocale.mockReset()
+  chosenLocale.mockReturnValue(null)
 })
 
 describe('getValidatedUserSession', () => {
@@ -254,5 +261,27 @@ describe('requireRecentLogin', () => {
     getUserSession.mockResolvedValueOnce({ user: { id: 42 }, v: SESSION_VERSION })
     findSessionUser.mockResolvedValueOnce({ id: 42, name: 'Alice', sessionEpoch: 0 })
     await expect(requireRecentLogin(fakeEvent())).rejects.toMatchObject({ statusCode: 401 })
+  })
+})
+
+describe('the language picked in the UI', () => {
+  // Emails sent outside a request (invites, billing, exports) use the stored
+  // language, so a new pick is stored at once, not with the daily activity write.
+  async function validateWith(stored: string | null, picked: string | null) {
+    chosenLocale.mockReturnValue(picked)
+    getUserSession.mockResolvedValue({ v: SESSION_VERSION, user: { id: 7 } })
+    findSessionUser.mockResolvedValue({ id: 7, name: 'Giulia', sessionEpoch: 0, lastActiveOn: new Date().toISOString().slice(0, 10), locale: stored })
+    await getValidatedUserSession(fakeEvent())
+  }
+
+  it('stores a new pick the same day', async () => {
+    await validateWith('de', 'it')
+    expect(setSessionUserLocale).toHaveBeenCalledWith(7, 'it')
+  })
+
+  it('writes nothing when the pick is unchanged or absent', async () => {
+    await validateWith('it', 'it')
+    await validateWith('it', null)
+    expect(setSessionUserLocale).not.toHaveBeenCalled()
   })
 })

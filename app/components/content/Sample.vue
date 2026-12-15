@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { renderTrustedMarkdown } from '~/utils/markdown/renderMarkdown'
+import { localizeAlertTitles } from '~~/shared/utils/documents/documentLocale'
+import { DEFAULT_MARKETING_LOCALE, parseMarketingRoute } from '~~/shared/seo/marketing'
 import { trimTrailing } from '~/utils/markdown/trimTrailing'
 import { sampleHeadingsToDivs } from '~/utils/marketing/sampleHeadings'
 import { KATEX_CSS_SRI, KATEX_CSS_URL } from '~~/shared/utils/vendor/katexAssets'
@@ -30,6 +32,9 @@ const props = withDefaults(defineProps<{
 }>(), { kind: 'commonmark' })
 
 const { t } = useI18n()
+const route = useRoute()
+// The page's language (`/de/…` → de), like the try-it block's document language.
+const pageLocale = computed(() => parseMarketingRoute(route.path)?.locale ?? DEFAULT_MARKETING_LOCALE)
 
 function hashOf(text: string): string {
   let h = 0
@@ -39,9 +44,10 @@ function hashOf(text: string): string {
 
 const source = computed(() => trimTrailing(props.source, '\n'))
 const { data: html } = await useAsyncData(
-  `sample:${hashOf(source.value)}`,
+  `sample:${pageLocale.value}:${hashOf(source.value)}`,
   // Headings become styled <div>s: the sample's "# Title" is not a heading of this page.
-  () => renderTrustedMarkdown(source.value).then(sampleHeadingsToDivs),
+  // Alert titles follow the page's language, as they follow a document's.
+  () => renderTrustedMarkdown(source.value).then(sampleHeadingsToDivs).then(html => localizeAlertTitles(html, pageLocale.value)),
   { default: () => '' }
 )
 

@@ -7,6 +7,7 @@ import en from '../../../i18n/locales/en.json'
 import de from '../../../i18n/locales/de.json'
 import fr from '../../../i18n/locales/fr.json'
 import es from '../../../i18n/locales/es.json'
+import itMessages from '../../../i18n/locales/it.json'
 import ja from '../../../i18n/locales/ja.json'
 import zh from '../../../i18n/locales/zh.json'
 
@@ -15,7 +16,7 @@ import zh from '../../../i18n/locales/zh.json'
 // strings, and every locale needs every step with the same placeholders.
 
 const KEYS = Object.keys(AI_STATUS_STEPS) as AiStatusStepKey[]
-const LOCALES = { de, fr, es, ja, zh }
+const LOCALES = { de, fr, es, it: itMessages, ja, zh }
 
 function placeholders(template: string): string[] {
   return [...new Set([...template.matchAll(/\{(\w+)\}/g)].map(m => m[1]!))].sort()

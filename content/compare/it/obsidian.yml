@@ -1,0 +1,85 @@
+# Italian table texts for /it/compare/obsidian (content/marketing/it/compare/obsidian.md).
+# Texts only: `en` repeats a feature label, note or text value of
+# content/compare/obsidian.yml, `text` is what the Italian page shows. Sources,
+# check dates and yes/no values exist only in the English file.
+strings:
+  - en: Where you write
+    text: Dove scrivi
+  - en: In the browser, on any device; no install
+    text: Nel browser, su qualsiasi dispositivo; niente da installare
+  - en: Desktop and mobile apps (Windows, macOS, Linux, iOS, Android)
+    text: App desktop e per dispositivi mobili (Windows, macOS, Linux, iOS, Android)
+  - en: Where your notes live
+    text: Dove stanno le tue note
+  - en: On the server (markoto.app or your own)
+    text: Sul server (markoto.app o il tuo)
+  - en: Plain Markdown files on your device
+    text: Semplici file Markdown sul tuo dispositivo
+  - en: Offline editing
+    text: Modifica offline
+  - en: markoto keeps edits made during a short connection drop.
+    text: markoto conserva le modifiche fatte durante una breve interruzione della connessione.
+  - en: Price
+    text: Prezzo
+  - en: Free on markoto.app; paid plans not launched yet
+    text: Gratis su markoto.app; piani a pagamento non ancora lanciati
+  - en: App free, also for work; optional commercial licence $50 per user/year
+    text: App gratuita, anche per lavoro; licenza commerciale facoltativa a 50 $ per utente all'anno
+  - en: Sync between devices
+    text: Sincronizzazione tra dispositivi
+  - en: Included; documents are online
+    text: Inclusa; i documenti sono online
+  - en: Obsidian Sync from $4 per user/month (billed annually) or $5 monthly
+    text: Obsidian Sync da 4 $ per utente al mese (con fatturazione annuale) o 5 $ con fatturazione mensile
+  - en: Working with others
+    text: Lavorare con altre persone
+  - en: Live co-editing with cursors, by link or in a workspace
+    text: Scrittura a più mani in tempo reale con i cursori, tramite link o in un'area di lavoro
+  - en: Shared vaults in Sync (up to 20 people); edits merge on sync, no live co-editing of a note
+    text: Vault condivisi in Sync (fino a 20 persone); le modifiche vengono unite alla sincronizzazione, nessuna modifica simultanea in tempo reale di una nota
+  - en: Version history
+    text: Cronologia delle versioni
+  - en: Every edit, with a diff and restore
+    text: Ogni modifica, con differenze e ripristino
+  - en: With Sync, 1 month (Standard) or 12 months (Plus)
+    text: Con Sync, 1 mese (Standard) o 12 mesi (Plus)
+  - en: Encryption
+    text: Crittografia
+  - en: In transit and at rest; not end-to-end
+    text: In transito e a riposo; non end-to-end
+  - en: Sync is end-to-end encrypted
+    text: Sync usa la crittografia end-to-end
+  - en: Math and diagrams
+    text: Formule e diagrammi
+  - en: KaTeX math, Mermaid diagrams
+    text: Formule KaTeX, diagrammi Mermaid
+  - en: MathJax math, Mermaid diagrams
+    text: Formule MathJax, diagrammi Mermaid
+  - en: PDF export
+    text: Esportazione in PDF
+  - en: Paged preview; headers, footers, page numbers, cover page, table of contents with page numbers
+    text: Anteprima in pagine; intestazioni, piè di pagina, numeri di pagina, copertina, sommario con i numeri di pagina
+  - en: Built in (page size, margins, landscape); headers, footers and page numbers via plugins; not on mobile
+    text: Integrata (formato pagina, margini, orizzontale); intestazioni, piè di pagina e numeri di pagina tramite plugin; non sui dispositivi mobili
+  - en: Extending it
+    text: Estensioni
+  - en: Themes and custom CSS per document; no plugins
+    text: Temi e CSS personalizzato per documento; nessun plugin
+  - en: Thousands of community plugins and themes
+    text: Migliaia di plugin e temi della comunità
+  - en: Linked notes and graph
+    text: Note collegate e grafo
+  - en: Links between notes, graph view, Canvas
+    text: Link tra le note, vista a grafo, Canvas
+  - en: Publish to the web
+    text: Pubblicazione sul web
+  - en: Share a document by link (edit, view or password)
+    text: Condivisione di un documento tramite link (modifica, visualizzazione o password)
+  - en: Obsidian Publish, $8 per site/month (billed annually), custom domain
+    text: Obsidian Publish, 8 $ per sito al mese (con fatturazione annuale), dominio personalizzato
+  - en: Licence
+    text: Licenza
+  - en: Source-available (FSL-1.1, Apache-2.0 after two years)
+    text: Codice sorgente disponibile, source-available (FSL-1.1, Apache-2.0 dopo due anni)
+  - en: Proprietary; not open source
+    text: Proprietaria; non open source

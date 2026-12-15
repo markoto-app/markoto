@@ -3,6 +3,7 @@ import en from '../../../i18n/locales/en.json'
 import de from '../../../i18n/locales/de.json'
 import fr from '../../../i18n/locales/fr.json'
 import es from '../../../i18n/locales/es.json'
+import itMessages from '../../../i18n/locales/it.json'
 import ja from '../../../i18n/locales/ja.json'
 import zh from '../../../i18n/locales/zh.json'
 import { REPORT_CATEGORIES } from '../../../shared/config/moderation'
@@ -10,16 +11,17 @@ import enErrors from '../../../i18n/locales/errors/en.json'
 import deErrors from '../../../i18n/locales/errors/de.json'
 import frErrors from '../../../i18n/locales/errors/fr.json'
 import esErrors from '../../../i18n/locales/errors/es.json'
+import itErrors from '../../../i18n/locales/errors/it.json'
 import jaErrors from '../../../i18n/locales/errors/ja.json'
 import zhErrors from '../../../i18n/locales/errors/zh.json'
 
 // Anonymous gate + user-content bar + report form strings: every English
-// leaf exists as a non-empty string in all six locales, and the
+// leaf exists as a non-empty string in all seven locales, and the
 // translations are not copies of the English text. The refusals the form
 // shows are the texts of their codes (`apiErrors.abuse.*`, `apiErrors.anon-gate.*`),
 // pinned as translated too.
 
-const LOCALES: Record<string, unknown> = { en, de, fr, es, ja, zh }
+const LOCALES: Record<string, unknown> = { en, de, fr, es, it: itMessages, ja, zh }
 const SUBTREES = ['anonGate', 'userContent', 'legal.abuse']
 
 // Words that are legitimately the same in English and that language.
@@ -86,7 +88,7 @@ describe('anonymous gate + report form i18n', () => {
 // The report form shows these through the error handler (by code), so a
 // non-English reader must get them in their language.
 describe('report form + anonymous gate refusals are translated by code', () => {
-  const ERRORS: Record<string, { apiErrors: Record<string, Record<string, string>> }> = { de: deErrors, fr: frErrors, es: esErrors, ja: jaErrors, zh: zhErrors }
+  const ERRORS: Record<string, { apiErrors: Record<string, Record<string, string>> }> = { de: deErrors, fr: frErrors, es: esErrors, it: itErrors, ja: jaErrors, zh: zhErrors }
   // What POST /api/abuse-reports answers (the admin triage codes are an English-only admin page).
   const FORM_ABUSE_CODES = ['rate-limited', 'login-required', 'invalid-category', 'url-required', 'body-too-short', 'body-too-long', 'good-faith-required', 'invalid-email', 'contact-required']
   const english = (enErrors as { apiErrors: Record<string, Record<string, string>> }).apiErrors

@@ -47,7 +47,7 @@ function demoStructuredData(): PageStructuredData {
   return {
     name: title.value,
     description: description.value,
-    breadcrumbs: pageBreadcrumbs(route.path, title.value),
+    breadcrumbs: pageBreadcrumbs(route.path, title.value, { name: t('home.title'), path: marketingPath('/') }),
     about: [{ self: true }],
     extraNodes: videoUrl.value && posterUrl.value
       ? [{
