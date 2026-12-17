@@ -27,6 +27,22 @@ export interface WebSnapshot {
   language: string
 }
 
+/**
+ * A render the renderer refuses for a reason the user can act on (answered
+ * with 422), as opposed to a failure (5xx). The app turns each reason into a
+ * registered error code, so the user reads why, never a generic failure.
+ */
+export type RenderRejection
+  = | { reason: 'too-many-pages', pages: number, max: number }
+    // The published web snapshot would exceed its size cap.
+    | { reason: 'web-too-large' }
+
+/** Body of a non-200 answer of POST /render. */
+export interface RenderErrorBody {
+  error?: string
+  rejection?: RenderRejection
+}
+
 /** Answer of POST /render (200). */
 export interface RenderResponse {
   pageCount: number

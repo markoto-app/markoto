@@ -10,14 +10,18 @@
 import type { NuxtError } from '#app'
 import { uiFontStylesheetUrls } from '~~/shared/utils/theme/themeFonts'
 import { de, en, es, fr, it, ja, zh_cn } from '@nuxt/ui/locale'
+import { registeredErrorMessage } from '~/utils/api/errors'
 
 const props = defineProps<{ error: NuxtError }>()
 
-const { t, locale, localeProperties } = useI18n()
+const { t, te, locale, localeProperties } = useI18n()
 
 const isNotFound = computed(() => props.error.statusCode === 404)
 const title = computed(() => isNotFound.value ? t('error.page.notFoundTitle') : t('error.page.genericTitle'))
-const message = computed(() => isNotFound.value ? t('error.page.notFoundMessage') : t('error.page.genericMessage'))
+// A registered 4xx code (an API URL opened as a tab, e.g. the PDF download)
+// has its own text, from the catalog by code, never from `message`.
+const codeMessage = computed(() => registeredErrorMessage(props.error.data, { t, te }))
+const message = computed(() => codeMessage.value ?? (isNotFound.value ? t('error.page.notFoundMessage') : t('error.page.genericMessage')))
 
 const uiLocales = { en, de, fr, es, it, ja, zh: zh_cn }
 const uiLocale = computed(() => uiLocales[locale.value] ?? en)

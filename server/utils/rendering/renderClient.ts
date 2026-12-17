@@ -7,7 +7,7 @@ import { flushSyncDocument } from '../documents/syncNotify'
 import { resolveDocBrand } from '../brandKit/docBrand'
 import type { DocAccess } from '../../repos/proofs'
 import * as Sentry from '@sentry/nuxt'
-import type { RenderFormat, RenderManifest, RenderRequest, RenderResponse, WebSnapshot } from '~~/shared/contracts/render'
+import type { RenderFormat, RenderManifest, RenderRejection, RenderRequest, RenderResponse, WebSnapshot } from '~~/shared/contracts/render'
 import { renderErrorSchema, renderManifestSchema, renderResponseSchema } from '~~/shared/contracts/renderSchemas'
 import { useEnv } from '~~/shared/env/load'
 import { useLogger } from '../platform/logger'
@@ -63,6 +63,14 @@ export class RenderTimeoutError extends Error {
   constructor(message: string, options?: { cause?: unknown }) {
     super(message, options)
     this.name = 'RenderTimeoutError'
+  }
+}
+
+/** The renderer refused the document for a reason the user can act on (`RenderRejection`). */
+export class RenderRejectedError extends Error {
+  constructor(readonly rejection: RenderRejection, message: string) {
+    super(message)
+    this.name = 'RenderRejectedError'
   }
 }
 // Lock TTL is set comfortably above RENDER_TIMEOUT_MS so the lock outlives
@@ -246,19 +254,24 @@ async function callRenderer(
     body: JSON.stringify(variant ? { docId, snapshotId, format, variant } satisfies RenderRequest : { docId, snapshotId, format } satisfies RenderRequest)
   }, timeoutMs)
 
-  if (!res.ok) {
-    let detail = ''
-    try {
-      const body = renderErrorSchema.safeParse(await res.json())
-      detail = body.success ? body.data.error || '' : ''
-    } catch { /* non-JSON body */ }
-    const tail = detail ? `: ${detail}` : ''
-    // 503: the renderer's page pool stayed full for its whole queue wait.
-    if (res.status === 503) throw new RenderTimeoutError(`Renderer ${res.status}${tail}`)
-    throw new Error(`Renderer ${res.status}${tail}`)
-  }
-
+  if (!res.ok) throw await renderFailure(res)
   return renderResponseSchema.parse(await res.json())
+}
+
+/** The error a non-200 renderer answer stands for: a refusal, a full queue, or a failure. */
+async function renderFailure(res: Response): Promise<Error> {
+  let detail = ''
+  let rejection: RenderRejection | undefined
+  try {
+    const body = renderErrorSchema.safeParse(await res.json())
+    detail = body.success ? body.data.error || '' : ''
+    rejection = body.success ? body.data.rejection : undefined
+  } catch { /* non-JSON body */ }
+  const tail = detail ? `: ${detail}` : ''
+  if (rejection) return new RenderRejectedError(rejection, `Renderer refused${tail}`)
+  // 503: the renderer's page pool stayed full for its whole queue wait.
+  if (res.status === 503) return new RenderTimeoutError(`Renderer ${res.status}${tail}`)
+  return new Error(`Renderer ${res.status}${tail}`)
 }
 
 interface RenderJob {

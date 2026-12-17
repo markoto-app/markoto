@@ -1,5 +1,6 @@
 import { canDownload } from '../../../../shared/utils/documents/docPermissions'
-import { renderDocument, RenderTimeoutError } from '../../../utils/rendering/renderClient'
+import { renderDocument } from '../../../utils/rendering/renderClient'
+import { pdfRenderError } from '../../../utils/rendering/renderFailure'
 import { RENDER_RATE_LIMIT } from '../../../utils/rendering/renderRateLimit'
 import { docPdfQuery } from '~~/shared/api/docs'
 import { openRenderedPdf, pdfContentDisposition } from '../../../utils/rendering/pdfResponse'
@@ -45,10 +46,7 @@ export default defineApiHandler({
     try {
       result = await renderDocument(docAccess, { format: 'pdf' })
     } catch (e) {
-      // Too slow (renderer queue full, deadline reached): 504, so the
-      // client can tell "try again in a moment" from a broken render.
-      if (e instanceof RenderTimeoutError) throw apiError('docs/render-timeout', undefined, { cause: e })
-      throw apiError('docs/render-failed', undefined, { cause: e })
+      throw pdfRenderError(e)
     }
 
     const pdfKey = result.manifest.pdfKey

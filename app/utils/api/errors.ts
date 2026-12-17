@@ -144,3 +144,22 @@ export function resolveErrorMessage(err: unknown, i18n: ErrorTranslator): string
   const key = isNetwork ? 'error.network' : statusErrorKey(status)
   return i18n.t(key && i18n.te(key) ? key : 'error.generic')
 }
+
+/**
+ * The registered code's text of an error page's `data` (`server/error.ts`
+ * passes a 4xx's code and params), or null. Only the registry's own text:
+ * the page's query string is anyone's to write, so no free-form key or message.
+ */
+export function registeredErrorMessage(data: unknown, i18n: ErrorTranslator): string | null {
+  let parsed = data
+  if (typeof parsed === 'string') {
+    try {
+      parsed = JSON.parse(parsed)
+    } catch {
+      return null
+    }
+  }
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return null
+  const text = registryText(parsed as ApiErrorData)
+  return text && i18n.te(text.key) ? i18n.t(text.key, text.params) : null
+}

@@ -1810,6 +1810,24 @@
       "deprecatedNames": []
     },
     {
+      "name": "RENDERER_MAX_PAGES",
+      "namespace": "renderer",
+      "key": "maxPages",
+      "type": "integer ≥ 1",
+      "services": [
+        "renderer"
+      ],
+      "names": {
+        "renderer": "RENDERER_MAX_PAGES"
+      },
+      "scope": "both",
+      "required": null,
+      "secret": false,
+      "default": 50,
+      "passedByCompose": false,
+      "deprecatedNames": []
+    },
+    {
       "name": "PORT",
       "namespace": "renderer",
       "key": "port",

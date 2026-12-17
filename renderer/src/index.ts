@@ -4,7 +4,8 @@
 // use for continueTrace / startSpan inside the request handler.
 import { Sentry } from './sentry'
 import { MAX_RENDER_REQUEST_MS, renderDocument } from './render'
-import type { RenderRequest } from '../../shared/contracts/render'
+import type { RenderErrorBody, RenderRequest } from '../../shared/contracts/render'
+import { RenderRejected } from './rejection'
 import { checkInternalSecret, INTERNAL_SECRET_HEADER } from '../../shared/utils/security/internalSecret'
 import { env } from './env'
 import { useLogger } from './logger'
@@ -99,6 +100,10 @@ async function render(request: RenderRequest, reqLog: typeof log): Promise<Respo
     return jsonResponse(out, 200)
   } catch (e) {
     const msg = e instanceof Error ? e.message : 'render failed'
+    if (e instanceof RenderRejected) {
+      reqLog.info('render refused', { docId, snapshotId, format, durationMs: Date.now() - t0, ...e.rejection })
+      return jsonResponse({ error: msg, rejection: e.rejection } satisfies RenderErrorBody, 422)
+    }
     const status = (e as { statusCode?: number }).statusCode ?? 500
     reqLog.warn('render failed', { docId, snapshotId, format, durationMs: Date.now() - t0, status, err: e })
     Sentry.captureException(e, {

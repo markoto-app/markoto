@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { buildSanitizedErrorPayload, warnUnregisteredCode } from '../../../server/error'
+import { buildSanitizedErrorPayload, wantsErrorPage, warnUnregisteredCode } from '../../../server/error'
 import { captureLogs } from '../../helpers/logs'
 
 // Pin the sanitization policy. The actual handler that calls this
@@ -193,5 +193,24 @@ describe('warnUnregisteredCode', () => {
     vi.stubEnv('NODE_ENV', 'test')
     warnUnregisteredCode({ code: 'made/up-code' }, 409, '/api/x')
     expect(logs.all('warn')).toEqual([])
+  })
+})
+
+describe('wantsErrorPage', () => {
+  it('renders the page for a browser navigation, JSON for API calls', () => {
+    expect(wantsErrorPage('/d/abc', { accept: 'text/html,application/xhtml+xml' })).toBe(true)
+    expect(wantsErrorPage('/api/docs/abc', { accept: 'application/json' })).toBe(false)
+  })
+
+  it('renders the page for an API URL opened as a tab (the PDF download), never for a fetch of it', () => {
+    expect(wantsErrorPage('/api/docs/abc/pdf?inline=1', { accept: 'text/html', secFetchDest: 'document' })).toBe(true)
+    expect(wantsErrorPage('/api/docs/abc/pdf', { accept: 'text/html', secFetchDest: 'empty' })).toBe(false)
+    expect(wantsErrorPage('/api/docs/abc/pdf', { accept: 'text/html' })).toBe(false)
+  })
+
+  it('never renders it for MCP, SCIM, internal or asset paths', () => {
+    for (const path of ['/mcp', '/scim/v2/Users', '/internal/x', '/_nuxt/a.js', '/__nuxt_error']) {
+      expect(wantsErrorPage(path, { accept: 'text/html', secFetchDest: 'document' })).toBe(false)
+    }
   })
 })

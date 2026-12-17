@@ -3,7 +3,7 @@ import { CopyObjectCommand, DeleteObjectsCommand, ListObjectsV2Command } from '@
 import { customAlphabet, nanoid } from 'nanoid'
 import { listConfirmedUploadKeys } from '../../repos/uploads'
 import type { DocAccess } from '../../repos/proofs'
-import { renderWebSnapshot, type WebSnapshot } from '../rendering/renderClient'
+import { RenderRejectedError, renderWebSnapshot, type WebSnapshot } from '../rendering/renderClient'
 import { listBrandAssetsForDoc } from '../../repos/brandAssets'
 import { getModerationRestriction } from '../../repos/documents'
 import { moderationRestrictedError } from '../privacy/moderationRestriction'
@@ -41,8 +41,7 @@ async function renderOrFail(doc: DocAccess<'manage'>): Promise<WebSnapshot> {
   try {
     return await renderWebSnapshot(doc)
   } catch (e) {
-    const msg = e instanceof Error ? e.message : ''
-    if (msg.includes('413') || msg.includes('too large')) {
+    if (e instanceof RenderRejectedError) {
       throw createError({ statusCode: 413, message: 'This document is too large to publish as a web page.', data: { code: PUBLISH_ERROR_CODES.tooLarge } })
     }
     log.warn('web snapshot failed', { docId, err: e })
