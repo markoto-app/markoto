@@ -20,10 +20,10 @@ export interface SentryClient {
   setUserId: (id: string | null) => void
 }
 
-export function startSentry(options: { dsn: string, router: Router, production: boolean }): SentryClient {
+export function startSentry(options: { dsn: string, environment?: string, router: Router, production: boolean }): SentryClient {
   init({
     dsn: options.dsn,
-    environment: options.production ? 'production' : 'development',
+    environment: options.environment || (options.production ? 'production' : 'development'),
     // A small slice of transactions spots hot paths without burning the
     // Sentry quota. Dev samples everything so distributed traces
     // (browser → app → renderer / sync-server) are always visible.

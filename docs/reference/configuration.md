@@ -394,6 +394,7 @@ Optional. Empty keeps telemetry off.
 |---|---|---|---|---|---|---|
 | `NUXT_PUBLIC_SENTRY_DSN` | http/https URL |  |  | app | both | Browser DSN (runtimeConfig.public.sentry.dsn); also the server DSN when SENTRY_DSN is empty. |
 | `SENTRY_DSN` | http/https URL |  |  | app, sync, renderer | both | Server-side DSN of the app, sync server and renderer. |
+| `NUXT_PUBLIC_SENTRY_ENVIRONMENT` | string |  |  | app, sync (as `SENTRY_ENVIRONMENT`), renderer (as `SENTRY_ENVIRONMENT`) | both | Sentry `environment` of every event (browser, app, sync server, renderer), e.g. `prod` or `staging`. Empty = `production` / `development` from NODE_ENV, which cannot tell two production deployments apart. |
 | `SENTRY_AUTH_TOKEN` | string |  |  | build | hosted | Build time only: uploads source maps during `bun run build`. Secret. |
 | `SENTRY_ORG` | string |  |  | build | hosted | Build time only: Sentry organisation for the source-map upload. |
 | `SENTRY_PROJECT` | string |  |  | build | hosted | Build time only: Sentry project for the source-map upload. |

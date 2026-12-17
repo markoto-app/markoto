@@ -14,12 +14,13 @@ import { sentryScrubOptions } from '../../shared/utils/security/sentryScrub'
 // child of the app-side transaction. End result: one trace in Sentry's
 // Trace Explorer covers browser → app → renderer → S3.
 
-const dsn = env.observability.dsn
+const { dsn, environment } = env.observability
 
 if (dsn) {
   Sentry.init({
     dsn,
-    environment: process.env.NODE_ENV ?? 'development',
+    // An explicit name tells staging from prod: both run NODE_ENV=production.
+    environment: environment || (process.env.NODE_ENV ?? 'development'),
     // Same prod/dev split as the app, keeps the bill sane in prod,
     // makes every distributed trace visible while debugging locally.
     tracesSampleRate: process.env.NODE_ENV === 'production' ? 0.1 : 1,

@@ -202,6 +202,8 @@ jobs:
           NUXT_OAUTH_GITHUB_CLIENT_ID: ${{ vars.NUXT_OAUTH_GITHUB_CLIENT_ID }}
           NUXT_OAUTH_GOOGLE_CLIENT_ID: ${{ vars.NUXT_OAUTH_GOOGLE_CLIENT_ID }}
           NUXT_PUBLIC_SENTRY_DSN: ${{ vars.NUXT_PUBLIC_SENTRY_DSN }}
+          # Sentry `environment` of every event: the deploy target's name.
+          NUXT_PUBLIC_SENTRY_ENVIRONMENT: ${{ inputs.environment }}
           DOMAIN: ${{ vars.DOMAIN }}
           ACME_EMAIL: ${{ vars.ACME_EMAIL }}
           REGISTRY: ${{ vars.REGISTRY }}

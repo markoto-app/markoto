@@ -6122,6 +6122,28 @@
       "deprecatedNames": []
     },
     {
+      "name": "NUXT_PUBLIC_SENTRY_ENVIRONMENT",
+      "namespace": "observability",
+      "key": "environment",
+      "type": "string",
+      "services": [
+        "app",
+        "sync",
+        "renderer"
+      ],
+      "names": {
+        "app": "NUXT_PUBLIC_SENTRY_ENVIRONMENT",
+        "sync": "SENTRY_ENVIRONMENT",
+        "renderer": "SENTRY_ENVIRONMENT"
+      },
+      "scope": "both",
+      "required": null,
+      "secret": false,
+      "default": null,
+      "passedByCompose": true,
+      "deprecatedNames": []
+    },
+    {
       "name": "SENTRY_AUTH_TOKEN",
       "namespace": "observability",
       "key": "authToken",
