@@ -141,6 +141,14 @@
     background: white;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
   }
+  /* Shown pages outside the viewport skip painting and layout until they
+     scroll near it: a long document's swap and scroll stay cheap. Safe
+     because paged.js gives every page an explicit width and height, so a
+     skipped page keeps its size (and the scroll extent its length).
+     Screen only: printing lays out every page anyway. */
+  @media screen {
+    #mount .pagedjs_page { content-visibility: auto; }
+  }
   /* Off-screen mount paged.js paginates into. Fixed positioning keeps it
      out of body's scroll height; it shares the visible mount's class so
      paged.js's flex centering computes identically. */

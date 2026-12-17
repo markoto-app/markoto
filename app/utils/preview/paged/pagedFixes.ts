@@ -157,3 +157,141 @@ export function patchMultiColumnFootnotes(handlersWith: (method: string) => obje
     return result
   })
 }
+
+/**
+ * PAGES WITHOUT WAITING FOR A FRAME. paged.js's queue (`utils/queue.js`)
+ * starts each task, one per page, on `requestAnimationFrame`: a pass can't
+ * go faster than one page per frame (~16.7 ms at 60 Hz, so 100 pages take
+ * at least 1.7 s), and it stalls while the document isn't painted (a
+ * background tab, an off-screen frame). A MessageChannel message still
+ * yields to the event loop after every page, so typing and clicks get
+ * through between pages, but the next page starts as soon as the last is
+ * done. Returns the function the pagination handler calls with each new
+ * chunker.
+ */
+export function createQueueScheduler(): (chunker: unknown) => void {
+  const channel = new MessageChannel()
+  const waiting: Array<() => void> = []
+  channel.port1.onmessage = () => {
+    waiting.shift()?.()
+  }
+  function tick(task: () => void): void {
+    waiting.push(task)
+    channel.port2.postMessage(0)
+  }
+  return (chunker) => {
+    const queue: unknown = typeof chunker === 'object' && chunker !== null ? Reflect.get(chunker, 'q') : null
+    if (typeof queue === 'object' && queue !== null && typeof Reflect.get(queue, 'tick') === 'function') Reflect.set(queue, 'tick', tick)
+  }
+}
+
+/**
+ * TABLE-OF-CONTENTS PAGE NUMBERS IN LINEAR TIME. paged.js resolves
+ * `target-counter(attr(href), page)` (the TOC, citations, cross-references)
+ * in TargetCounters.afterPageLayout: for every entry it walks all earlier
+ * pages with getComputedStyle, inserts one stylesheet rule
+ * (`[data-…]::after { counter-reset: … }`) and forces a reflow. Every
+ * inserted rule invalidates the styles just read, so a pass grows with
+ * entries × pages. This version reads each page's own counter-reset /
+ * counter-increment once (the same arithmetic as paged.js) and puts the
+ * entry's counter on the entry itself as an inline `counter-reset`, which
+ * its `::after` reads like the inserted rule. The CSS still says
+ * `counter(<var>[, style])`, so counter styles keep working. Only
+ * `#id` targets with plain ids (what markoto's headings, figures and
+ * citations produce) take this path; anything else is left to paged.js.
+ */
+export function patchTargetCounters(handlersWith: (method: string) => object[]): void {
+  interface CounterTarget { func: string, args: string[], counter: string, selector: string, variable: string }
+  const plainTarget = /^#[A-Za-z_][\w-]*$/
+  /** Page element → page number, per pass (the pages are new elements every pass). */
+  const pageNumbers = new WeakMap<Element, number>()
+
+  function attrOf(element: Element, names: string[]): string | null {
+    for (const name of names) {
+      if (element.hasAttribute(name)) return element.getAttribute(name)
+    }
+    return null
+  }
+
+  /** The page counter after `page`, given the counter before it (paged.js's arithmetic). */
+  function counterAfter(page: Element, before: number): number {
+    const styles = getComputedStyle(page)
+    const reset = styles.counterReset.replace('page', '').trim()
+    const increment = styles.counterIncrement.replace('page', '').trim()
+    let pg = before
+    // An unset value reads as '' in some engines and 'none' in others.
+    if (reset !== '' && reset !== 'none') pg = Number.parseInt(reset)
+    if (increment !== '' && increment !== 'none') pg += Number.parseInt(increment)
+    return pg
+  }
+
+  /** Page number of the page holding `element`, as paged.js counts it; null when it can't be read. */
+  function pageNumberOf(area: Element, element: Element): number | null {
+    const target = element.closest('.pagedjs_page')
+    if (!target) return null
+    let pg = 0
+    for (const page of Array.from(area.querySelectorAll('.pagedjs_page'))) {
+      const cached = pageNumbers.get(page)
+      pg = cached ?? counterAfter(page, pg)
+      if (!Number.isFinite(pg)) return null
+      if (cached === undefined) pageNumbers.set(page, pg)
+      if (page === target) return pg
+    }
+    return null
+  }
+
+  /** Resolves one target's plain-`#id` entries; true when some entry is left to paged.js. */
+  function resolveTarget(target: CounterTarget, area: Element): boolean {
+    let leftover = false
+    const query = target.selector.split(/::?/g)[0] ?? ''
+    for (const selected of Array.from(area.querySelectorAll(`${query}:not([data-${target.variable}])`))) {
+      const value = attrOf(selected, target.args)
+      if (value === null || !plainTarget.test(value)) {
+        leftover = true
+        continue
+      }
+      // Not laid out yet (a TOC points ahead): a later page resolves it.
+      const element = area.querySelector(`[id="${value.slice(1)}"]`)
+      if (!element) continue
+      const pg = pageNumberOf(area, element)
+      if (pg === null) {
+        leftover = true
+        continue
+      }
+      selected.setAttribute(`data-${target.variable}`, 'resolved')
+      // Appended to the entry's own counter-reset (a list counter), never replacing it.
+      const own = getComputedStyle(selected).counterReset
+      ;(selected as HTMLElement).style.setProperty('counter-reset', `${own === 'none' ? '' : `${own} `}${target.variable} ${pg}`)
+    }
+    return leftover
+  }
+
+  /** Resolves every page target it can; false when paged.js should handle the rest. */
+  function resolvePageTargets(targets: Record<string, CounterTarget>, area: Element): boolean {
+    let leftover = false
+    for (const target of Object.values(targets)) {
+      const pageAttr = target.counter === 'page' && target.func === 'attr'
+      if (!pageAttr || resolveTarget(target, area)) leftover = true
+    }
+    return !leftover
+  }
+
+  for (const proto of handlersWith('afterPageLayout')) {
+    const onContent: unknown = Reflect.get(proto, 'onContent')
+    const original: unknown = Reflect.get(proto, 'afterPageLayout')
+    if (typeof onContent !== 'function' || typeof original !== 'function' || !String(onContent).includes('target-counter')) continue
+    Reflect.set(proto, 'afterPageLayout', function (this: object, ...args: unknown[]) {
+      const chunker: unknown = args[3]
+      const targets: unknown = Reflect.get(this, 'counterTargets')
+      const area: unknown = typeof chunker === 'object' && chunker !== null ? Reflect.get(chunker, 'pagesArea') : null
+      let done = false
+      try {
+        if (typeof targets === 'object' && targets !== null && area instanceof Element) done = resolvePageTargets(targets as Record<string, CounterTarget>, area)
+      } catch {
+        done = false
+      }
+      // paged.js skips what is already marked, so it only resolves the rest.
+      if (!done) Reflect.apply(original, this, args)
+    })
+  }
+}
