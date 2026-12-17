@@ -107,7 +107,7 @@ export function wantsErrorPage(path: string, headers: { accept?: string, secFetc
 }
 
 /** The registered code (and its params) a 4xx error page may translate; never a 5xx's internals. */
-function errorPageData(payload: SanitizedErrorPayload): string | undefined {
+export function errorPageData(payload: SanitizedErrorPayload): string | undefined {
   const data = payload.data as { code?: unknown } | undefined
   if (payload.statusCode >= 500 || !isApiErrorCode(data?.code)) return undefined
   return JSON.stringify(data)

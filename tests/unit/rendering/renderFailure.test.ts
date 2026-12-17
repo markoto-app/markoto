@@ -33,3 +33,13 @@ describe('renderFailureForModel', () => {
     expect(renderFailureForModel(new Error('Renderer 500'))).toBeNull()
   })
 })
+
+describe('renderFailureForModel: other reasons', () => {
+  it('says a published page is too large', () => {
+    expect(renderFailureForModel(new RenderRejectedError({ reason: 'web-too-large' }, 'Renderer refused'))).toMatch(/too large/)
+  })
+
+  it('says to try again after a timeout', () => {
+    expect(renderFailureForModel(new RenderTimeoutError('slow'))).toMatch(/timed out/)
+  })
+})

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { buildSanitizedErrorPayload, wantsErrorPage, warnUnregisteredCode } from '../../../server/error'
+import { buildSanitizedErrorPayload, errorPageData, wantsErrorPage, warnUnregisteredCode } from '../../../server/error'
 import { captureLogs } from '../../helpers/logs'
 
 // Pin the sanitization policy. The actual handler that calls this
@@ -212,5 +212,18 @@ describe('wantsErrorPage', () => {
     for (const path of ['/mcp', '/scim/v2/Users', '/internal/x', '/_nuxt/a.js', '/__nuxt_error']) {
       expect(wantsErrorPage(path, { accept: 'text/html', secFetchDest: 'document' })).toBe(false)
     }
+  })
+})
+
+describe('errorPageData', () => {
+  it('passes a registered 4xx code and its params to the error page', () => {
+    const data = errorPageData({ statusCode: 422, statusMessage: 'Unprocessable Content', data: { code: 'docs/too-many-pages', pages: 65, max: 50 } })
+    expect(JSON.parse(data ?? '')).toEqual({ code: 'docs/too-many-pages', pages: 65, max: 50 })
+  })
+
+  it('passes nothing for a 5xx, an unregistered code or no data', () => {
+    expect(errorPageData({ statusCode: 502, statusMessage: 'Bad Gateway', data: { code: 'docs/render-failed' } })).toBeUndefined()
+    expect(errorPageData({ statusCode: 400, statusMessage: 'Bad Request', data: { code: 'made/up' } })).toBeUndefined()
+    expect(errorPageData({ statusCode: 404, statusMessage: 'Not Found' })).toBeUndefined()
   })
 })
