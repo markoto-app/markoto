@@ -7,6 +7,7 @@ import { defaultTheme } from '~~/shared/utils/theme/defaultTheme'
 import { documentTexts } from '~~/shared/utils/documents/documentLocale'
 import type { BrandFont } from '~~/shared/config/brandKit'
 import { createCustomCssCache, createFileTokenGate } from './previewRenderInputs'
+import { previewDebounceMs } from '~/utils/preview/previewDebounce'
 import type { PreviewZoomCommand } from '~/composables/preview/usePreviewZoom'
 import type { CitationInputs, ReferenceProblem } from '~/utils/markdown/citationResolve'
 import {
@@ -106,6 +107,10 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
   // finishes first). It reports `paginated` only for the pass that ends
   // with nothing newer waiting.
   let pendingRender = false
+  // When the latest render was posted, and how long the last one took to
+  // come back paginated (the debounce follows it).
+  let renderSentAt = 0
+  let lastPassMs: number | null = null
 
   /** Run the render that was requested while the frame was busy or loading. */
   function drainPendingRender() {
@@ -127,6 +132,7 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
     } else if (data.type === 'paginated') {
       pageCount.value = data.pageCount
       isPaginating.value = false
+      lastPassMs = performance.now() - renderSentAt
     } else if (data.type === 'iframe-error') {
       // The iframe's message is English and technical: show the translated
       // one, keep the detail in the console.
@@ -195,6 +201,7 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
     if (fileToken === null) return
     if (!customCss.ready(rawCustomCss, fileToken)) return
     isPaginating.value = true
+    renderSentAt = performance.now()
     postToFrame(frame, buildRenderMessage({
       html,
       theme,
@@ -221,8 +228,8 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
     if (frame && isReady.value) postToFrame(frame, { type: 'color-mode', dark: appIsDark() })
   }
 
-  // The iframe contains the layout cost, so a short debounce is enough.
-  const debouncedRender = useDebounceFn(render, 250)
+  // Short after cheap (incremental) passes, longer after expensive ones.
+  const debouncedRender = useDebounceFn(render, () => previewDebounceMs(lastPassMs))
 
   let firstRender = true
   watch([opts.html, opts.theme, opts.title, () => opts.language?.value, () => opts.brandFonts?.value, () => opts.citations?.value], () => {
