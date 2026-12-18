@@ -141,9 +141,11 @@
     background: white;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
   }
-  /* Off-screen mount paged.js paginates into. Fixed positioning keeps it
-     out of body's scroll height; it shares the visible mount's class so
-     paged.js's flex centering computes identically. */
+  /* Off-screen mount paged.js paginates into. The laid-out pages stay
+     here (incremental passes build on them); #mount shows a copy. Fixed
+     positioning keeps it out of body's scroll height; it shares the
+     visible mount's class so paged.js's flex centering computes
+     identically. */
   #pending {
     position: fixed;
     left: -10000px;
