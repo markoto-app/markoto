@@ -12,6 +12,7 @@ import { billing, tiers } from './vars/billing'
 import { brand, email, legal } from './vars/legal'
 import { backup, deploy, publish } from './vars/publish'
 import { analytics } from './vars/analytics'
+import { feedback } from './vars/feedback'
 
 export const NAMESPACES = {
   core,
@@ -34,6 +35,7 @@ export const NAMESPACES = {
   brand,
   publish,
   analytics,
+  feedback,
   observability,
   test,
   deploy,

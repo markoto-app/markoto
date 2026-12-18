@@ -71,6 +71,12 @@ nuxt_oauth_github_client_secret: ""
 nuxt_oauth_google_client_id: ""
 nuxt_oauth_google_client_secret: ""
 
+# ─── Feedback ping (optional) ───
+# Telegram bot token (@BotFather) for the "new feedback" message; the chat
+# id is non-secret: nuxt_feedback_telegram_chat_id in group_vars. Both
+# empty = no message.
+nuxt_feedback_telegram_bot_token: ""
+
 # ─── Sentry (optional) ───
 nuxt_public_sentry_dsn: ""
 sentry_dsn: ""

@@ -28,6 +28,9 @@ nuxt_legal_controller_address: ""
 nuxt_legal_represented_by: ""
 # Comma-separated emails promoted to instance admin at their next sign-in.
 nuxt_admin_user_emails: ""
+# Telegram chat that gets the "new feedback" ping (needs the bot token in
+# the vault). Empty = no ping.
+nuxt_feedback_telegram_chat_id: ""
 # Hostname that serves published pages, separate from the app (e.g. pages.example.org). Required.
 nuxt_publish_pages_host: ""
 

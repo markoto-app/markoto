@@ -386,6 +386,15 @@ Cookieless page analytics through a self-hosted Umami on the same origin, and th
 | `UMAMI_APP_SECRET` | secret, ≥ 32 chars |  |  | compose | hosted | Umami's APP_SECRET (signs its login tokens, salts its visitor hashes). Set = the `analytics` compose profile runs Umami. Secret. |
 | `UMAMI_HOST` | hostname |  |  | compose | hosted | Host name of the Umami dashboard (e.g. stats.markoto.app); needs a DNS record. |
 
+## Feedback notifications
+
+A Telegram message to the operators when a user sends feedback (the type only, never the text or who sent it). Both empty = no notification; the feedback is in /admin/feedback either way.
+
+| Variable | Type | Default | Required | Services | Scope | Description |
+|---|---|---|---|---|---|---|
+| `NUXT_FEEDBACK_TELEGRAM_BOT_TOKEN` | a Telegram bot token (<digits>:<letters>) |  |  | app | both | Token of the Telegram bot that posts the feedback ping (from @BotFather). Secret. |
+| `NUXT_FEEDBACK_TELEGRAM_CHAT_ID` | a Telegram chat id (a number) or @channelname |  |  | app | both | Chat, group or channel the bot posts the ping to. |
+
 ## Error reporting (Sentry)
 
 Optional. Empty keeps telemetry off.
@@ -475,3 +484,4 @@ Checked at boot after every value parsed. Rules marked *warning* only log; *rela
 | The hosted shape restricts user-supplied AI provider URLs to an allowlist. | `NUXT_LEGAL_SURFACES_ENABLED`, `NUXT_AI_BYOK_ALLOWED_BASE_URLS` | relaxed |
 | The hosted shape serves published pages from their own host, routed through the token-protected Traefik provider. | `NUXT_LEGAL_SURFACES_ENABLED`, `NUXT_PUBLISH_PAGES_HOST`, `NUXT_PUBLISH_TRAEFIK_TOKEN` | relaxed |
 | The anonymous gate needs its ALTCHA key. | `NUXT_ANON_GATE_ENABLED`, `NUXT_LEGAL_SURFACES_ENABLED`, `NUXT_ALTCHA_HMAC_KEY` | relaxed |
+| The feedback ping needs both the bot token and the chat id (warning at boot). | `NUXT_FEEDBACK_TELEGRAM_BOT_TOKEN`, `NUXT_FEEDBACK_TELEGRAM_CHAT_ID` | warning |
