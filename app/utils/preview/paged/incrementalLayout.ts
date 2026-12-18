@@ -10,9 +10,9 @@ export interface RelayoutJob {
   parsed: DocumentFragment
   root: Element
   runs: BlockRun[]
-  /** The previous pass's page records and its number of top-level blocks. */
+  /** The previous pass's page records, and the number of top-level blocks of both versions. */
   oldRecords: PageRecord[]
-  prevLength: number
+  lengths: { prev: number, next: number }
   /** First page laid out again, where it starts (none for page 1), and the old pages from it on. */
   k: number
   start: TokenLike | null
@@ -88,7 +88,7 @@ export function createRelayout(marks: SourceMarks, plan: PagePlan, state: PagedS
    * change follows, null when no old page can stay (the layout goes on).
    */
   function reuseAfter(job: RelayoutJob, i: number, run: BlockRun): TokenLike | 'end' | null {
-    const resume = plan.reusableUntil(job.oldRecords, run, job.prevLength)
+    const resume = plan.reusableUntil(job.oldRecords, run, job.lengths)
     const moved = resume > i + 1 ? movedRecords(job, i + 1, resume, run) : null
     if (!moved) return null
     const { chunker } = job

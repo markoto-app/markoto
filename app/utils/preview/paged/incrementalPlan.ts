@@ -55,11 +55,14 @@ export function createPagePlan(align: BlockAlignment) {
 
   /**
    * After converging in `run`: the old pages up to the first one the next
-   * change can reach can stay (the page count when no change follows).
+   * change can reach can stay; all of them when the run ends both versions
+   * (blocks added after the old end are a change too: the old last page
+   * ended the document).
    */
-  function reusableUntil(pages: readonly PageMark[], run: BlockRun, prevLength: number): number {
+  function reusableUntil(pages: readonly PageMark[], run: BlockRun, lengths: { prev: number, next: number }): number {
     const nextChange = run.prev + run.length
-    return nextChange >= prevLength ? pages.length : firstPageToRelayout(pages, nextChange)
+    if (nextChange >= lengths.prev && run.next + run.length >= lengths.next) return pages.length
+    return firstPageToRelayout(pages, nextChange)
   }
 
   /** A break shape of the old source in the new numbering of `run`. */

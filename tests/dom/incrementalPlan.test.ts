@@ -171,7 +171,9 @@ describe('createPagePlan', () => {
 
   it('keeps old pages up to the next change, or to the end', () => {
     const pages = [page(3, 3), page(6, 6), page(9, 9), page(12, null)]
-    expect(plan.reusableUntil(pages, { prev: 0, next: 0, length: 6, stable: 0 }, 13)).toBe(1)
-    expect(plan.reusableUntil(pages, { prev: 5, next: 5, length: 8, stable: 5 }, 13)).toBe(4)
+    expect(plan.reusableUntil(pages, { prev: 0, next: 0, length: 6, stable: 0 }, { prev: 13, next: 13 })).toBe(1)
+    expect(plan.reusableUntil(pages, { prev: 5, next: 5, length: 8, stable: 5 }, { prev: 13, next: 13 })).toBe(4)
+    // Blocks added after the old end: the old last page is laid out again.
+    expect(plan.reusableUntil(pages, { prev: 5, next: 5, length: 8, stable: 5 }, { prev: 13, next: 14 })).toBe(3)
   })
 })

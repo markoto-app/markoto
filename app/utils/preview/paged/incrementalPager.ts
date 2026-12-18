@@ -153,7 +153,7 @@ export function createIncrementalPager(parts: IncrementalParts) {
     // Before the first change the new source has the same blocks in the same places.
     const start = startShape ? recorder.tokenAt(next.root, startShape) : null
     if ((first > 0 && !start) || !records[first]) return 'start'
-    return { chunker: k.chunker, parsed: next.parsed, root: next.root, runs: next.runs, oldRecords: records, prevLength: k.fingerprints.length, k: first, start, shouldStop }
+    return { chunker: k.chunker, parsed: next.parsed, root: next.root, runs: next.runs, oldRecords: records, lengths: { prev: k.fingerprints.length, next: next.fingerprints.length }, k: first, start, shouldStop }
   }
 
   /** Takes the pages from `first` on out (they come back where the layout lines up) and resumes paged.js's state there. */
