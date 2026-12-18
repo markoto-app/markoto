@@ -1,5 +1,6 @@
 import { SECTION_HEADING_CLASS } from '~~/shared/utils/theme/themeToCss'
 import { capParagraph } from './dropcapWrap'
+import { parseHtml, serializeHtml } from './htmlTree'
 
 /**
  * Marker classes on the composed body for template CSS (`composeFinalHtml`,
@@ -38,9 +39,7 @@ export interface DocumentMarkerOptions {
 }
 
 export function markDocumentStructure(bodyHtml: string, opts: DocumentMarkerOptions): string {
-  const tpl = document.createElement('template')
-  tpl.innerHTML = bodyHtml
-  const root = tpl.content
+  const root = parseHtml(bodyHtml)
   const lead = findLead(root)
   if (lead) lead.classList.add(LEAD_CLASS)
   const openings = Array.from(root.children)
@@ -49,9 +48,7 @@ export function markDocumentStructure(bodyHtml: string, opts: DocumentMarkerOpti
     .filter((p): p is Element => p !== null)
   if (opts.capChapters) for (const p of openings) capParagraph(p)
   for (const p of new Set([...(lead ? [lead] : []), ...openings])) wrapOpening(p)
-  const wrap = document.createElement('div')
-  wrap.append(root)
-  return wrap.innerHTML
+  return serializeHtml(root)
 }
 
 function findLead(root: DocumentFragment): Element | null {

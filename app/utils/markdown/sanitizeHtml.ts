@@ -196,7 +196,57 @@ function getPurifier(): DOMPurify {
   return purifier
 }
 
-/** Sanitise rendered HTML with the pipeline's allowlist. Browser-only. */
-export function sanitizeRenderedHtml(html: string): string {
-  return getPurifier().sanitize(html, SANITIZE_OPTS)
+/**
+ * Sanitised top-level blocks by their unsanitised markup, newest last
+ * (bounded). The live preview sanitises the whole document on every
+ * keystroke; a block that didn't change gets its earlier result back.
+ */
+const blocks = new Map<string, string>()
+const BLOCK_CACHE_SIZE = 4000
+/**
+ * Elements whose content the parser treats specially (raw text, scripting
+ * dependent): a parse, a serialisation and a second parse can disagree on
+ * them, so markup that has any is sanitised whole. The pipeline never
+ * produces them (markdown-it runs with `html: false`).
+ */
+const RAW_TEXT_TAG = /<(?:noscript|noembed|noframes|template|style|xmp|plaintext|textarea|title|iframe|script|select|option)\b/i
+/** Below this size a document is sanitised in one go. */
+const BLOCKWISE_FROM = 20_000
+
+function sanitizeBlock(piece: string): string {
+  const cached = blocks.get(piece)
+  if (cached !== undefined) {
+    blocks.delete(piece)
+    blocks.set(piece, cached)
+    return cached
+  }
+  const clean = getPurifier().sanitize(piece, SANITIZE_OPTS)
+  blocks.set(piece, clean)
+  if (blocks.size > BLOCK_CACHE_SIZE) blocks.delete(blocks.keys().next().value ?? '')
+  return clean
+}
+
+/**
+ * Sanitise rendered HTML with the pipeline's allowlist. Browser-only.
+ *
+ * A larger document is parsed once (inert, as DOMPurify parses: an HTML
+ * body) and sanitised one top-level node at a time: what DOMPurify keeps
+ * or drops depends only on a node, its attributes and the nodes inside it
+ * (the hooks look at ancestors within KaTeX's own markup), so the joined
+ * pieces equal the document sanitised whole. Every piece still goes
+ * through DOMPurify (or is a piece it returned before for the same input).
+ */
+export function sanitizeRenderedHtml(html: string, blockwiseFrom = BLOCKWISE_FROM): string {
+  if (html.length < blockwiseFrom || RAW_TEXT_TAG.test(html)) return getPurifier().sanitize(html, SANITIZE_OPTS)
+  const body = new DOMParser().parseFromString(html, 'text/html').body
+  let out = ''
+  for (const node of Array.from(body.childNodes)) {
+    if (node instanceof Element) out += sanitizeBlock(node.outerHTML)
+    else if (node.nodeType === Node.TEXT_NODE) out += sanitizeBlock(escapeText(node.textContent ?? ''))
+  }
+  return out
+}
+
+function escapeText(text: string): string {
+  return text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('\u00A0', '&nbsp;')
 }

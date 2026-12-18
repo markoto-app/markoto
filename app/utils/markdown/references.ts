@@ -16,6 +16,7 @@
  * sanitised markup; the composed result is sanitised again. Browser-only.
  */
 import { headingKey } from '~/utils/markdown/trimTrailing'
+import { parseHtml, serializeHtml } from '../preview/htmlTree'
 
 /** Heading texts recognised as a reference list (lower case, trailing colon/period ignored). */
 const REFERENCE_HEADINGS: ReadonlySet<string> = new Set([
@@ -46,9 +47,7 @@ export function isReferencesHeading(el: Element): boolean {
 
 /** Mark the reference sections' lists and paragraphs (top-level children only). */
 export function markReferences(bodyHtml: string): string {
-  const tpl = document.createElement('template')
-  tpl.innerHTML = bodyHtml
-  const root = tpl.content
+  const root = parseHtml(bodyHtml)
   let marked = false
   for (const heading of Array.from(root.children)) {
     const lvl = headingLevel(heading)
@@ -62,7 +61,5 @@ export function markReferences(bodyHtml: string): string {
     }
   }
   if (!marked) return bodyHtml
-  const wrap = document.createElement('div')
-  wrap.append(root)
-  return wrap.innerHTML
+  return serializeHtml(root)
 }

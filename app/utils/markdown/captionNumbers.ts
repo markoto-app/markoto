@@ -1,5 +1,6 @@
 import { UNNUMBERED_CLASS } from '../preview/titleBlock'
 import { CAPTION_NUMBER_ATTR, SECTION_HEADING_CLASS } from '~~/shared/utils/theme/themeToCss'
+import { parseHtml, serializeHtml } from '../preview/htmlTree'
 
 /**
  * `blocks.captionNumbering: 'chapter'`: figures and tables numbered within
@@ -18,9 +19,8 @@ import { CAPTION_NUMBER_ATTR, SECTION_HEADING_CLASS } from '~~/shared/utils/them
  * again afterwards. Browser-only.
  */
 export function numberCaptionsByChapter(bodyHtml: string): string {
-  const tpl = document.createElement('template')
-  tpl.innerHTML = bodyHtml
-  const nodes = tpl.content.querySelectorAll(`.${SECTION_HEADING_CLASS}, table > caption, figcaption`)
+  const root = parseHtml(bodyHtml)
+  const nodes = root.querySelectorAll(`.${SECTION_HEADING_CLASS}, table > caption, figcaption`)
   if (nodes.length === 0) return bodyHtml
   let chapter = 0
   let inChapter = false
@@ -40,7 +40,5 @@ export function numberCaptionsByChapter(bodyHtml: string): string {
     const n = isTable ? ++tables : ++figures
     el.setAttribute(CAPTION_NUMBER_ATTR, inChapter ? `${chapter}.${n}` : String(n))
   }
-  const wrap = document.createElement('div')
-  wrap.append(tpl.content)
-  return wrap.innerHTML
+  return serializeHtml(root)
 }

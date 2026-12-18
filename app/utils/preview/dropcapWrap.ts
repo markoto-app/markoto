@@ -1,3 +1,4 @@
+import { parseHtml, serializeHtml } from './htmlTree'
 /**
  * Wraps the first letter of the first `<p>` in rendered HTML with
  * `<span class="markoto-dropcap">…</span>` so theme CSS can style the
@@ -83,11 +84,10 @@ const NO_CAP_INSIDE = new Set(['b', 'strong', 'code'])
 const LETTER = /^\p{L}$/u
 
 export function wrapFirstLetterAsDropCap(html: string): string {
-  const tpl = document.createElement('template')
-  tpl.innerHTML = html
-  const p = Array.from(tpl.content.querySelectorAll('p')).find(el => !el.closest(NOT_BODY_PROSE)) ?? null
+  const root = parseHtml(html)
+  const p = Array.from(root.querySelectorAll('p')).find(el => !el.closest(NOT_BODY_PROSE)) ?? null
   if (!p || !capParagraph(p)) return html
-  return tpl.innerHTML
+  return serializeHtml(root)
 }
 
 /**
