@@ -199,6 +199,11 @@
       "not-ready": "This export is not ready yet.",
       "rate-limited": "You have already requested an export today. Please try again tomorrow."
     },
+    "feedback": {
+      "invalid": "Please pick a category and write a message (at most 4000 characters).",
+      "not-found": "This feedback no longer exists.",
+      "rate-limited": "You have sent a lot of feedback in the last hour. Please try again later."
+    },
     "files": {
       "access-denied": "Access denied."
     },

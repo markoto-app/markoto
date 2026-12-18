@@ -199,6 +199,11 @@
       "not-ready": "Questa esportazione non è ancora pronta.",
       "rate-limited": "Hai già richiesto un'esportazione oggi. Riprova domani."
     },
+    "feedback": {
+      "invalid": "Scegli una categoria e scrivi un messaggio (al massimo 4000 caratteri).",
+      "not-found": "Questo feedback non esiste più.",
+      "rate-limited": "Hai inviato molti feedback nell’ultima ora. Riprova più tardi."
+    },
     "files": {
       "access-denied": "Accesso negato."
     },
