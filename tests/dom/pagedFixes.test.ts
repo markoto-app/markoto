@@ -7,8 +7,11 @@ import { createQueueScheduler, patchTargetCounters } from '../../app/utils/previ
 /** Stand-in for paged.js's TargetCounters prototype (found by its `target-counter` onContent). */
 function fakeTargetCounters() {
   const original = vi.fn()
+  const style = document.createElement('style')
+  document.head.append(style)
   class TargetCounters {
     counterTargets: Record<string, unknown> = {}
+    styleSheet = style.sheet
     onContent(): string {
       return 'target-counter'
     }
@@ -32,6 +35,11 @@ function pages(entry: string, firstPageReset = 'page 0'): HTMLElement {
   return area
 }
 
+/** The rules the patch inserted into the handler's stylesheet. */
+function rules(handler: { styleSheet: CSSStyleSheet | null }): string[] {
+  return Array.from(handler.styleSheet?.cssRules ?? []).map(r => r.cssText)
+}
+
 const tocTarget = { func: 'attr', args: ['href'], counter: 'page', selector: '.toc a::after', variable: 'target-counter-t1' }
 
 describe('patchTargetCounters', () => {
@@ -43,8 +51,8 @@ describe('patchTargetCounters', () => {
     handler.afterPageLayout(null, null, null, { pagesArea: area })
 
     const link = area.querySelector('.toc a') as HTMLElement
-    expect(link.style.counterReset).toContain('target-counter-t1 3')
-    expect(link.hasAttribute('data-target-counter-t1')).toBe(true)
+    expect(link.getAttribute('data-target-counter-t1')).toBe('3')
+    expect(rules(handler)).toEqual(['[data-target-counter-t1="3"]::after { counter-reset: target-counter-t1 3; }'])
     expect(original).not.toHaveBeenCalled()
   })
 
@@ -55,19 +63,30 @@ describe('patchTargetCounters', () => {
 
     handler.afterPageLayout(null, null, null, { pagesArea: area })
 
-    expect((area.querySelector('.toc a') as HTMLElement).style.counterReset).toContain('target-counter-t1 13')
+    expect(area.querySelector('.toc a')?.getAttribute('data-target-counter-t1')).toBe('13')
   })
 
-  it('keeps a counter-reset the entry already has', () => {
+  it('never touches the entry itself, so a sibling it cannot resolve keeps its own counter', () => {
     const { handler } = fakeTargetCounters()
     handler.counterTargets = { [tocTarget.selector]: tocTarget }
-    const area = pages('<nav class="toc"><a href="#intro" style="counter-reset: item 4">Intro</a></nav>')
+    const area = pages('<nav class="toc"><a href="#intro" style="counter-reset: item 4">Intro</a><a href="#missing">Gone</a></nav>')
 
     handler.afterPageLayout(null, null, null, { pagesArea: area })
 
-    const reset = (area.querySelector('.toc a') as HTMLElement).style.counterReset
-    expect(reset).toContain('item 4')
-    expect(reset).toContain('target-counter-t1 2')
+    const [resolved, missing] = Array.from(area.querySelectorAll('.toc a')) as HTMLElement[]
+    expect(resolved?.style.counterReset).toBe('item 4')
+    expect(resolved?.getAttribute('data-target-counter-t1')).toBe('2')
+    expect(missing?.hasAttribute('data-target-counter-t1')).toBe(false)
+  })
+
+  it('inserts one rule per page number, not per entry', () => {
+    const { handler } = fakeTargetCounters()
+    handler.counterTargets = { [tocTarget.selector]: tocTarget }
+    const area = pages('<nav class="toc"><a href="#intro">A</a><a href="#intro">B</a><a href="#results">C</a></nav>')
+
+    handler.afterPageLayout(null, null, null, { pagesArea: area })
+
+    expect(rules(handler)).toHaveLength(2)
   })
 
   it('leaves targets it does not handle to paged.js, and skips entries already resolved', () => {
@@ -78,7 +97,7 @@ describe('patchTargetCounters', () => {
 
     handler.afterPageLayout(...args)
     expect(original).toHaveBeenCalledWith(...args)
-    expect((area.querySelectorAll('.toc a')[1] as HTMLElement).style.counterReset).toContain('target-counter-t1 2')
+    expect(area.querySelectorAll('.toc a')[1]?.getAttribute('data-target-counter-t1')).toBe('2')
 
     const other = { ...tocTarget, counter: 'figure', selector: '.fig::after', variable: 'target-counter-t2' }
     handler.counterTargets = { [other.selector]: other }

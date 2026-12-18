@@ -193,9 +193,9 @@ export function createQueueScheduler(): (chunker: unknown) => void {
  * (`[data-…]::after { counter-reset: … }`) and forces a reflow. Every
  * inserted rule invalidates the styles just read, so a pass grows with
  * entries × pages. This version reads each page's own counter-reset /
- * counter-increment once (the same arithmetic as paged.js) and puts the
- * entry's counter on the entry itself as an inline `counter-reset`, which
- * its `::after` reads like the inserted rule. The CSS still says
+ * counter-increment once (the same arithmetic as paged.js), writes the page
+ * number into the entry's data attribute and inserts one rule per page
+ * number rather than per entry, on the same pseudo-element. The CSS still says
  * `counter(<var>[, style])`, so counter styles keep working. Only
  * `#id` targets with plain ids (what markoto's headings, figures and
  * citations produce) take this path; anything else is left to paged.js.
@@ -240,10 +240,36 @@ export function patchTargetCounters(handlersWith: (method: string) => object[]):
     return null
   }
 
+  /** Rules already inserted per handler (one pass): `<variable> <page>`. */
+  const insertedRules = new WeakMap<object, Set<string>>()
+
+  /**
+   * Gives `selected` page `pg` of `target`: the entry's own data attribute
+   * carries the number, and one rule per page number resets the counter on
+   * the entry's pseudo-element, as paged.js does. Scoped to the
+   * pseudo-element: a reset on the element itself would also reach the
+   * entry's following siblings, so an unresolved one next to it would
+   * show this number.
+   */
+  function setPage(handler: object, sheet: CSSStyleSheet, target: CounterTarget, pseudo: string, selected: Element, pg: number): void {
+    selected.setAttribute(`data-${target.variable}`, String(pg))
+    let inserted = insertedRules.get(handler)
+    if (!inserted) {
+      inserted = new Set()
+      insertedRules.set(handler, inserted)
+    }
+    const key = `${target.variable} ${pg}${pseudo}`
+    if (inserted.has(key)) return
+    inserted.add(key)
+    sheet.insertRule(`[data-${target.variable}="${pg}"]${pseudo} { counter-reset: ${target.variable} ${pg}; }`, sheet.cssRules.length)
+  }
+
   /** Resolves one target's plain-`#id` entries; true when some entry is left to paged.js. */
-  function resolveTarget(target: CounterTarget, area: Element): boolean {
+  function resolveTarget(handler: object, sheet: CSSStyleSheet, target: CounterTarget, area: Element): boolean {
     let leftover = false
-    const query = target.selector.split(/::?/g)[0] ?? ''
+    const split = target.selector.split(/::?/g)
+    const query = split[0] ?? ''
+    const pseudo = split.length > 1 ? `::${split[1]}` : ''
     for (const selected of Array.from(area.querySelectorAll(`${query}:not([data-${target.variable}])`))) {
       const value = attrOf(selected, target.args)
       if (value === null || !plainTarget.test(value)) {
@@ -258,20 +284,17 @@ export function patchTargetCounters(handlersWith: (method: string) => object[]):
         leftover = true
         continue
       }
-      selected.setAttribute(`data-${target.variable}`, 'resolved')
-      // Appended to the entry's own counter-reset (a list counter), never replacing it.
-      const own = getComputedStyle(selected).counterReset
-      ;(selected as HTMLElement).style.setProperty('counter-reset', `${own === 'none' ? '' : `${own} `}${target.variable} ${pg}`)
+      setPage(handler, sheet, target, pseudo, selected, pg)
     }
     return leftover
   }
 
   /** Resolves every page target it can; false when paged.js should handle the rest. */
-  function resolvePageTargets(targets: Record<string, CounterTarget>, area: Element): boolean {
+  function resolvePageTargets(handler: object, sheet: CSSStyleSheet, targets: Record<string, CounterTarget>, area: Element): boolean {
     let leftover = false
     for (const target of Object.values(targets)) {
       const pageAttr = target.counter === 'page' && target.func === 'attr'
-      if (!pageAttr || resolveTarget(target, area)) leftover = true
+      if (!pageAttr || resolveTarget(handler, sheet, target, area)) leftover = true
     }
     return !leftover
   }
@@ -284,9 +307,10 @@ export function patchTargetCounters(handlersWith: (method: string) => object[]):
       const chunker: unknown = args[3]
       const targets: unknown = Reflect.get(this, 'counterTargets')
       const area: unknown = typeof chunker === 'object' && chunker !== null ? Reflect.get(chunker, 'pagesArea') : null
+      const sheet: unknown = Reflect.get(this, 'styleSheet')
       let done = false
       try {
-        if (typeof targets === 'object' && targets !== null && area instanceof Element) done = resolvePageTargets(targets as Record<string, CounterTarget>, area)
+        if (typeof targets === 'object' && targets !== null && area instanceof Element && sheet instanceof CSSStyleSheet) done = resolvePageTargets(this, sheet, targets as Record<string, CounterTarget>, area)
       } catch {
         done = false
       }
