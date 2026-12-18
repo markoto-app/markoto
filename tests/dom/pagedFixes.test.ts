@@ -106,6 +106,46 @@ describe('patchTargetCounters', () => {
     expect(original).toHaveBeenCalledTimes(1)
   })
 
+  it('resolves every entry again when pages moved (incremental passes)', () => {
+    const { handler } = fakeTargetCounters()
+    handler.counterTargets = { [tocTarget.selector]: tocTarget }
+    const area = pages('<nav class="toc"><a href="#results" style="counter-reset: item 1">Results</a><a href="#intro">Intro</a></nav>')
+    const chunker: Record<string, unknown> = { pagesArea: area }
+    handler.afterPageLayout(null, null, null, chunker)
+    const [results, intro] = Array.from(area.querySelectorAll<HTMLElement>('.toc a'))
+    expect(results?.style.counterReset).toContain('target-counter-t1 3')
+
+    // Results moves to a new page 4, Intro is gone.
+    area.querySelector('#intro')?.remove()
+    const page4 = document.createElement('div')
+    page4.className = 'pagedjs_page'
+    page4.style.counterIncrement = 'page 1'
+    const moved = area.querySelector('#results')
+    if (moved) page4.appendChild(moved)
+    area.appendChild(page4)
+    const refresh = chunker.markotoRefreshTargets as () => boolean
+    expect(refresh()).toBe(true)
+    expect(results?.style.counterReset).toBe('item 1 target-counter-t1 4')
+    expect(intro?.hasAttribute('data-target-counter-t1')).toBe(false)
+    expect(intro?.style.counterReset).toBe('')
+  })
+
+  it('reports entries it cannot resolve again, and marks the chunker when paged.js resolved some', () => {
+    const { handler } = fakeTargetCounters()
+    handler.counterTargets = { [tocTarget.selector]: tocTarget }
+    const area = pages('<nav class="toc"><a href="#intro">Intro</a></nav>')
+    const chunker: Record<string, unknown> = { pagesArea: area }
+    handler.afterPageLayout(null, null, null, chunker)
+    area.querySelector<HTMLElement>('.toc a')?.style.setProperty('counter-reset', 'other 2')
+    expect((chunker.markotoRefreshTargets as () => boolean)()).toBe(false)
+    expect(chunker.markotoTargetsLeftover).toBeUndefined()
+
+    handler.counterTargets = { [tocTarget.selector]: { ...tocTarget, counter: 'figure' } }
+    handler.afterPageLayout(null, null, null, chunker)
+    expect(chunker.markotoTargetsLeftover).toBe(true)
+    expect((chunker.markotoRefreshTargets as () => boolean)()).toBe(false)
+  })
+
   it('patches nothing on a handler without target-counter', () => {
     const afterPageLayout = vi.fn()
     const proto = { onContent: () => 'other', afterPageLayout }
