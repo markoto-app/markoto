@@ -164,7 +164,9 @@ describe('pagedPreviewIframe.html', () => {
     expect(WITHOUT_COMMENT).toContain('if (total === null) total = await fullPass(opts, html, key, mount, pending);')
     // Theme CSS, fonts, code theme, diagrams, locale and the width are the
     // layout key: a change to any of them needs a full pass.
-    expect(WITHOUT_COMMENT).toContain('[opts.themeCss, opts.fontsImport, opts.hljsUrl, opts.mermaidConfig, opts.locale, width, window.devicePixelRatio]')
+    // A web font that finished loading since counts too (pages laid out with a fallback).
+    expect(WITHOUT_COMMENT).toContain('[opts.themeCss, opts.fontsImport, opts.hljsUrl, opts.mermaidConfig, opts.locale, width, window.devicePixelRatio, fontLoads]')
+    expect(WITHOUT_COMMENT).toContain('document.fonts.addEventListener(\'loadingdone\', function () { fontLoads++; });')
   })
 
   it('loads the pagination handlers right after paged.js, as a nonced inline script', () => {

@@ -684,9 +684,18 @@
     // The pages area of the pass the pager builds on, in #pending.
     var laidOut = null;
 
+    // Counts font loads that finished. Pages laid out before a web font
+    // arrived used a fallback; the pager would keep them, so a font that
+    // finished loading since the last full pass makes the next pass full
+    // (it picks the font up, as every render did before).
+    var fontLoads = 0;
+    if (document.fonts && document.fonts.addEventListener) {
+      document.fonts.addEventListener('loadingdone', function () { fontLoads++; });
+    }
+
     /** Everything besides the HTML the layout depends on: a change needs a full pass. */
     function layoutKey(opts, width) {
-      return [opts.themeCss, opts.fontsImport, opts.hljsUrl, opts.mermaidConfig, opts.locale, width, window.devicePixelRatio].join('\u0000');
+      return [opts.themeCss, opts.fontsImport, opts.hljsUrl, opts.mermaidConfig, opts.locale, width, window.devicePixelRatio, fontLoads].join('\u0000');
     }
 
     /** The shown copy of laid-out pages: diagrams become inline SVG (their text uses the web fonts). */
