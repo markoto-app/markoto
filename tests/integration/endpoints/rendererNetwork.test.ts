@@ -116,8 +116,10 @@ describe('renderer network lockdown (SSRF)', () => {
   it('never hands the file-access token to a URL that only contains the doc\'s upload path', async () => {
     const status = await renderPdfWith(docId => `# Doc\n\n![t](http://host.docker.internal:${allowed.port}/api/files/${docId}/AbCdEfGhIjKl.png)\n`)
     expect(status).toBe(200)
-    expect(allowed.hits).toHaveLength(1)
-    expect(allowed.hits[0]).toMatch(/^\/api\/files\/[\w-]+\/AbCdEfGhIjKl\.png$/)
+    // Chromium may fetch one image more than once while paged.js lays out the
+    // pages (Playwright 1.66 does), so every fetch is checked, not a count.
+    expect(allowed.hits.length).toBeGreaterThan(0)
+    for (const hit of allowed.hits) expect(hit).toMatch(/^\/api\/files\/[\w-]+\/AbCdEfGhIjKl\.png$/)
   }, 90_000)
 
   it('does not follow a redirect from an allowed origin to a blocked one', async () => {
