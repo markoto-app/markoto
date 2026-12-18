@@ -478,7 +478,8 @@ export const test = base.extend<{ flow: Flow, editor: EditorFixture }>({
     const locale = (testInfo.project.metadata?.locale as string | undefined) ?? 'en'
     const variant: Variant = (testInfo.project.metadata?.variant as Variant | undefined) ?? 'light-desktop'
     const slug = slugify(testInfo.title)
-    const outDir = path.join('tests/e2e/output/flows', slug, locale, variant)
+    // FLOWS_OUTPUT_ROOT: a run whose frames must not reach the docs (another browser engine).
+    const outDir = path.join(process.env.FLOWS_OUTPUT_ROOT || 'tests/e2e/output/flows', slug, locale, variant)
     await fs.mkdir(outDir, { recursive: true })
     // Wipe any prior `.passed` sentinel so a previously-passing run
     // can't bequeath its OK to a now-failing one. The sentinel only
@@ -879,7 +880,8 @@ export const test = base.extend<{ flow: Flow, editor: EditorFixture }>({
           const newContext = await browser.newContext({
             viewport: primaryViewport,
             colorScheme: theme,
-            permissions: ['clipboard-read', 'clipboard-write']
+            // WebKit knows no clipboard-write permission (its clipboard needs none).
+            permissions: browser.browserType().name() === 'webkit' ? ['clipboard-read'] : ['clipboard-read', 'clipboard-write']
           })
           const newPage = await newContext.newPage()
           // Same init scripts the primary page got, without these

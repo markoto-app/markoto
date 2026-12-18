@@ -113,6 +113,24 @@ Writing a scenario: assert what the app reports through its own endpoints (`/api
 
 See [flow-docs.md](flow-docs.md). `bun run flows:test` starts the test stack itself, builds, serves on port 3001 and tears down afterwards.
 
+### Safari's engine (WebKit)
+
+`bun run flows:test:webkit` runs the core flows (editing, preview, print, comments, suggestions, live collaboration, sharing, export) in Playwright's WebKit, Safari's engine: `FLOWS_ENGINE=webkit` swaps the four Chromium projects in `playwright.config.ts` for one light-desktop WebKit project, and `FLOWS_OUTPUT_ROOT` keeps its frames out of the docs. It needs `playwright install --with-deps webkit`, which works on Debian and Ubuntu.
+
+Playwright doesn't support WebKit on other distributions (Fedora, for one). There, run Playwright from the official image against a flows server on the host:
+
+```sh
+FLOWS_SERVE_ONLY=1 bun run flows:test        # stack + app on markoto.localhost:3001, stays up
+v=$(node -p "require('./node_modules/playwright/package.json').version")
+podman run --rm --network host --security-opt label=disable --add-host markoto.localhost:127.0.0.1 \
+  -w "$PWD" -v "$PWD:$PWD:ro" -v /tmp/webkit:/tmp/webkit \
+  -e FLOWS_ENGINE=webkit -e FLOWS_OUTPUT_ROOT=/tmp/webkit/frames -e PLAYWRIGHT_BASE_URL=http://markoto.localhost:3001 \
+  mcr.microsoft.com/playwright:v$v-noble \
+  node node_modules/@playwright/test/cli.js test --output /tmp/webkit/results tests/e2e/flows/quick-share.spec.ts
+```
+
+Known WebKit differences the flows allow for: no `clipboard-write` permission, `document.cookie` in an opaque-origin frame returns `''` instead of throwing, headless WebKit never fires `afterprint`, and a download name has `_` for spaces. WebKit also cancels a page's in-flight requests when it navigates away; `app/utils/platform/pageUnload.ts` keeps those out of the error toasts.
+
 ## Smoke tests
 
 `tests/smoke/` (`tests/smoke/playwright.config.ts`, `bun run smoke`) runs against a deployed instance, against the instance named by `PLAYWRIGHT_BASE_URL` (the hosted project's staging host by default). If the target sits behind a basic-auth login at the edge, set `EDGE_BASIC_AUTH_USER` and `EDGE_BASIC_AUTH_PASSWORD`. `staging-gate.yml` runs it after each staging deploy.
@@ -125,4 +143,4 @@ SonarCloud reads the same lcov. It counts every source file that is missing from
 
 ## In CI
 
-The pull-request gate (`.github/workflows/ci.yml`) runs unit and dom tests, then unit + dom + nuxt + repos with coverage (`test:coverage:fast`), then the integration tests. Flows run only in `release.yml`, for `release:*`-labelled merges. The `billing-sandbox` job runs the billing-sandbox tier when a pull request changes billing code; it is not a required check, needs the repository secret `STRIPE_SANDBOX_SECRET_KEY` and skips itself (green, with a notice) where the secret is not available, as on forks.
+The pull-request gate (`.github/workflows/ci.yml`) runs unit and dom tests, then unit + dom + nuxt + repos with coverage (`test:coverage:fast`), then the integration tests. Flows run only in `release.yml`, for `release:*`-labelled merges, except the WebKit set: the `webkit-flows` job runs `flows:test:webkit` on every ready-for-review pull request that touches code (not a required check). The `billing-sandbox` job runs the billing-sandbox tier when a pull request changes billing code; it is not a required check, needs the repository secret `STRIPE_SANDBOX_SECRET_KEY` and skips itself (green, with a notice) where the secret is not available, as on forks.

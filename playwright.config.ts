@@ -101,52 +101,69 @@ export default defineConfig({
         reuseExistingServer: !process.env.CI,
         timeout: 120_000
       },
-  projects: [
-    {
-      name: 'en-light-desktop',
-      use: {
-        ...devices['Desktop Chrome'],
-        viewport: DESKTOP_VP,
-        locale: 'en-US',
-        colorScheme: 'light'
-      },
-      metadata: { locale: 'en', variant: 'light-desktop' }
-    },
-    {
-      name: 'en-dark-desktop',
-      use: {
-        ...devices['Desktop Chrome'],
-        viewport: DESKTOP_VP,
-        locale: 'en-US',
-        colorScheme: 'dark'
-      },
-      metadata: { locale: 'en', variant: 'dark-desktop' }
-    },
-    {
-      name: 'en-light-mobile',
-      use: {
-        ...devices['Desktop Chrome'],
-        viewport: MOBILE_VP,
-        isMobile: true,
-        hasTouch: true,
-        locale: 'en-US',
-        colorScheme: 'light'
-      },
-      metadata: { locale: 'en', variant: 'light-mobile' }
-    },
-    {
-      name: 'en-dark-mobile',
-      use: {
-        ...devices['Desktop Chrome'],
-        viewport: MOBILE_VP,
-        isMobile: true,
-        hasTouch: true,
-        locale: 'en-US',
-        colorScheme: 'dark'
-      },
-      metadata: { locale: 'en', variant: 'dark-mobile' }
-    }
-    // Add a new locale by duplicating all four blocks, each writes
-    // to its own tests/e2e/output/flows/<slug>/<locale>/<variant>/.
-  ]
+  // FLOWS_ENGINE=webkit: the same flows in Safari's engine, light desktop
+  // only (pair it with FLOWS_OUTPUT_ROOT so no frame reaches the docs).
+  projects: process.env.FLOWS_ENGINE === 'webkit'
+    ? [{
+        name: 'en-light-desktop-webkit',
+        use: {
+          ...devices['Desktop Safari'],
+          // The fake-media flags above are Chromium switches, and WebKit
+          // knows no clipboard-write permission (its clipboard needs none).
+          launchOptions: { args: [] },
+          permissions: ['clipboard-read'],
+          viewport: DESKTOP_VP,
+          locale: 'en-US',
+          colorScheme: 'light'
+        },
+        metadata: { locale: 'en', variant: 'light-desktop' }
+      }]
+    : [
+        {
+          name: 'en-light-desktop',
+          use: {
+            ...devices['Desktop Chrome'],
+            viewport: DESKTOP_VP,
+            locale: 'en-US',
+            colorScheme: 'light'
+          },
+          metadata: { locale: 'en', variant: 'light-desktop' }
+        },
+        {
+          name: 'en-dark-desktop',
+          use: {
+            ...devices['Desktop Chrome'],
+            viewport: DESKTOP_VP,
+            locale: 'en-US',
+            colorScheme: 'dark'
+          },
+          metadata: { locale: 'en', variant: 'dark-desktop' }
+        },
+        {
+          name: 'en-light-mobile',
+          use: {
+            ...devices['Desktop Chrome'],
+            viewport: MOBILE_VP,
+            isMobile: true,
+            hasTouch: true,
+            locale: 'en-US',
+            colorScheme: 'light'
+          },
+          metadata: { locale: 'en', variant: 'light-mobile' }
+        },
+        {
+          name: 'en-dark-mobile',
+          use: {
+            ...devices['Desktop Chrome'],
+            viewport: MOBILE_VP,
+            isMobile: true,
+            hasTouch: true,
+            locale: 'en-US',
+            colorScheme: 'dark'
+          },
+          metadata: { locale: 'en', variant: 'dark-mobile' }
+        }
+        // Add a new locale by duplicating all four blocks, each writes
+        // to its own tests/e2e/output/flows/<slug>/<locale>/<variant>/.
+      ]
 })

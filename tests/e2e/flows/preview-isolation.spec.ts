@@ -65,7 +65,7 @@ test.describe('preview isolation + CSP', () => {
     test.skip(isMobile, 'the preview iframe is not mounted in the mobile edit view')
   })
 
-  test('preview content is isolated from the app and still renders everything', async ({ page }) => {
+  test('preview content is isolated from the app and still renders everything', async ({ page, browserName }) => {
     test.setTimeout(120_000)
     const violations = cspViolations(page)
     const requests = recordRequests(page)
@@ -137,7 +137,9 @@ test.describe('preview isolation + CSP', () => {
     const frame = await previewFrame(page)
     await frame.waitForFunction(() => (document.getElementById('mount')?.textContent ?? '').includes('Done.'), null, { timeout: 60_000 })
 
-    // Isolation
+    // Isolation. The probe's own fetch is meant to be blocked; WebKit reports
+    // that block on the page console (Chromium doesn't): leave it out.
+    const violationsBeforeProbe = violations.length
     const probe = await frame.evaluate(async () => {
       const attempt = (fn: () => unknown): string => {
         try {
@@ -156,8 +158,11 @@ test.describe('preview isolation + CSP', () => {
         apiWithSession: me
       }
     })
+    violations.splice(violationsBeforeProbe)
     expect(probe.origin).toBe('null')
-    expect(probe.cookie).toMatch(/^blocked:/)
+    // Chromium throws on an opaque origin's document.cookie; WebKit returns
+    // ''. Either way no cookie is readable.
+    expect(probe.cookie).toMatch(/^(blocked:|ok:$)/)
     expect(probe.localStorage).toMatch(/^blocked:/)
     expect(probe.parentDom).toMatch(/^blocked:/)
     expect(probe.parentLocation).toMatch(/^blocked:/)
@@ -244,13 +249,16 @@ test.describe('preview isolation + CSP', () => {
     })
     await page.locator('.cm-content').click()
     await page.keyboard.press(`${ACCEL}+p`)
-    await page.waitForFunction(() => (window as unknown as { __printLog: string[] }).__printLog.includes('print-done'), null, { timeout: 45_000 })
+    // Headless WebKit calls print() but never fires `afterprint` (no dialog),
+    // so it never answers print-done; its hidden iframe goes on the lifetime timer.
+    const lastStep = browserName === 'webkit' ? 'paginated' : 'print-done'
+    await page.waitForFunction(step => (window as unknown as { __printLog: string[] }).__printLog.includes(step), lastStep, { timeout: 45_000 })
     const printLog = await page.evaluate(() => (window as unknown as { __printLog: string[] }).__printLog)
     expect(printLog).toContain('sandbox:allow-scripts allow-modals')
     expect(printLog).toContain('paginated')
     expect(printLog).not.toContain('iframe-error')
     // Cleaned up after printing.
-    await expect(page.locator('iframe[aria-hidden="true"]')).toHaveCount(0)
+    if (browserName !== 'webkit') await expect(page.locator('iframe[aria-hidden="true"]')).toHaveCount(0)
 
     expect(violations).toEqual([])
     // Fonts, KaTeX, highlight.js, Mermaid, paged.js all came from /vendor/.
