@@ -4,8 +4,8 @@ import { useAdminStatsQuery } from '~/queries/adminStats'
 import { ADMIN_SECTIONS } from '~/utils/admin/adminSections'
 
 // The admin hub: one card per admin page, each with the number that
-// says whether it needs a look (open abuse reports, this month's AI
-// cost …). The numbers come from the 30-day overview and operations
+// says whether it needs a look (open abuse reports, new feedback, this
+// month's AI cost …). The numbers come from the 30-day overview and operations
 // stats, which the stats page shares through the query cache.
 
 definePageMeta({ layout: 'admin' })
@@ -31,7 +31,8 @@ const figures = computed<Record<string, HubFigure | null>>(() => {
     stats: o ? { value: n(o.users.registered), label: t('adminStats.kpi.registered') } : null,
     investor: o ? { value: statsMoney(o.revenue.combinedChf.mrr, 'chf', locale.value), label: t('adminStats.kpi.mrrTotal') } : null,
     aiSpend: o ? { value: statsMoney(o.ai.spendUsd.value, 'usd', locale.value), label: t('admin.hub.aiSpend30') } : null,
-    abuseReports: p ? { value: n(p.abuse.open + p.abuse.acknowledged), label: t('admin.hub.abuseActive'), alert: p.abuse.open > 0 } : null
+    abuseReports: p ? { value: n(p.abuse.open + p.abuse.acknowledged), label: t('admin.hub.abuseActive'), alert: p.abuse.open > 0 } : null,
+    feedback: p ? { value: n(p.feedbackNew), label: t('admin.hub.feedbackNew') } : null
   }
 })
 

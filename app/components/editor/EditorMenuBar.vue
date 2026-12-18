@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { EditorView } from '@codemirror/view'
 import type { TabName } from './tabBarTypes'
-import { SOURCE_REPO_NEW_ISSUE_URL, SOURCE_REPO_URL } from '~~/shared/config/links'
+import { SOURCE_REPO_URL } from '~~/shared/config/links'
 import {
   toggleWrap, toggleHeading, toggleLinePrefix, toggleOrderedList, toggleCode, toggleComment,
   insertBlock, insertFootnote, insertAlert, insertMath, insertDiagram,
@@ -78,6 +78,7 @@ const emit = defineEmits<{
 }>()
 
 const { t, locale, locales, setLocale } = useI18n()
+const { openFeedback } = useFeedback()
 // Defer the color-mode read to onMounted: useColorMode() returns 'light' on
 // SSR, so a top-level read mismatches on hydration for dark-mode users (see
 // app/AGENTS.md "Common Vue conventions").
@@ -416,11 +417,14 @@ const helpItems = computed(() => [[
     onSelect: () => emit('start-tour')
   },
   { type: 'separator' as const },
-  {
-    label: t('menubar.help.feedback'),
-    icon: 'i-lucide-message-circle',
-    onSelect: () => window.open(SOURCE_REPO_NEW_ISSUE_URL, '_blank', 'noopener,noreferrer')
-  },
+  // Feedback is stored with the account, so only signed-in users get the form.
+  ...(props.loggedIn
+    ? [{
+        label: t('menubar.help.feedback'),
+        icon: 'i-lucide-message-circle',
+        onSelect: () => openFeedback()
+      }]
+    : []),
   {
     label: t('menubar.help.github'),
     icon: 'i-simple-icons-github',

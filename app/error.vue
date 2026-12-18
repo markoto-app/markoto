@@ -10,6 +10,8 @@
 import type { NuxtError } from '#app'
 import { uiFontStylesheetUrls } from '~~/shared/utils/theme/themeFonts'
 import { de, en, es, fr, it, ja, zh_cn } from '@nuxt/ui/locale'
+import { isApiErrorCode } from '~~/shared/api/errors'
+import { apiErrorData } from '~/utils/api/errors'
 
 const props = defineProps<{ error: NuxtError }>()
 
@@ -35,6 +37,30 @@ useHead({
     ...uiFontStylesheetUrls(['Inter', 'JetBrains Mono', 'Fraunces']).map(href => ({ rel: 'stylesheet' as const, href }))
   ]
 })
+
+// "Tell us what happened": the feedback form as a bug report, with the
+// error's registered code when it carries one. This page replaces app.vue,
+// so it mounts the form itself. Signed-in users only (the API refuses
+// others).
+const { loggedIn } = useUserSession()
+const { state: feedbackForm, openFeedback } = useFeedback()
+const errorCode = computed(() => {
+  // A server-rendered error arrives with `data` as a JSON string.
+  const raw = props.error.data
+  let data: unknown = raw
+  if (typeof raw === 'string') {
+    try {
+      data = JSON.parse(raw)
+    } catch {
+      data = null
+    }
+  }
+  const code = apiErrorData({ data })?.code
+  return isApiErrorCode(code) ? code : null
+})
+function tellUs(): void {
+  openFeedback({ category: 'bug', errorCode: errorCode.value })
+}
 
 // `clearError` with a redirect leaves the error state and navigates in one
 // step; going home by link alone would keep rendering this page.
@@ -80,7 +106,22 @@ function goHome(): void {
         >
           {{ t('error.page.backHome') }}
         </UButton>
+        <p
+          v-if="loggedIn"
+          class="mt-6 text-sm text-muted"
+        >
+          <UButton
+            variant="link"
+            color="neutral"
+            class="p-0"
+            data-testid="error-page-feedback"
+            @click="tellUs"
+          >
+            {{ t('feedback.tellUs') }}
+          </UButton>
+        </p>
       </main>
+      <LazyFeedbackModal v-if="loggedIn && feedbackForm.opened > 0" />
     </div>
   </UApp>
 </template>

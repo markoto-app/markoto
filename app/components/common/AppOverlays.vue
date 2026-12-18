@@ -16,6 +16,12 @@ const anonGateMounted = ref(false)
 watch(() => anonTermsPrompt.value.open, (open) => {
   if (open) anonGateMounted.value = true
 }, { immediate: true })
+// The feedback form (useFeedback().openFeedback()): mounted on first open.
+const { state: feedbackForm } = useFeedback()
+const feedbackMounted = ref(false)
+watch(() => feedbackForm.value.open, (open) => {
+  if (open) feedbackMounted.value = true
+}, { immediate: true })
 // The server-render page (/_internal/render/*) is loaded by the Playwright
 // sidecar and captured as PDF/PNG, no overlay may paint over it.
 const route = useRoute()
@@ -39,5 +45,7 @@ const showOverlays = computed(() => !route.path.startsWith('/_internal/'))
     <!-- Accept-terms step before an anonymous visitor's first document
          (opened by useAnonDocCreate; shared/config/anonGate.ts). -->
     <LazyDocumentAnonGateDialog v-if="anonGate && anonGateMounted" />
+    <!-- Feedback form, signed-in users only (the API refuses others). -->
+    <LazyFeedbackModal v-if="loggedIn && feedbackMounted" />
   </template>
 </template>

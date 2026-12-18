@@ -667,7 +667,7 @@
     "help": {
       "title": "Hilfe",
       "shortcuts": "Tastenkürzel",
-      "feedback": "Problem melden",
+      "feedback": "Feedback senden",
       "github": "Auf GitHub ansehen",
       "docs": "Dokumentation",
       "tour": "Rundgang starten"
@@ -3411,19 +3411,22 @@
       "investor": "Investorenübersicht",
       "aiSpend": "KI-Kosten",
       "billingConsistency": "Abrechnungsprüfung",
-      "abuseReports": "Missbrauchsmeldungen"
+      "abuseReports": "Missbrauchsmeldungen",
+      "feedback": "Feedback"
     },
     "hub": {
       "title": "Admin",
       "intro": "Betreibe diese Instanz: Zahlen, KI-Kosten und die Moderationswarteschlange.",
       "aiSpend30": "KI-Kosten, 30 Tage",
       "abuseActive": "offen oder in Prüfung",
+      "feedbackNew": "neu",
       "description": {
         "stats": "Nutzer, Inhalte, KI, Umsatz und Betrieb, mit Verläufen und CSV-Downloads.",
         "investor": "Die wichtigsten Zahlen und 12 Monate Wachstum auf einer druckbaren Seite.",
         "aiSpend": "KI-Kosten pro Funktion für jeden Zeitraum, aus den Protokollen des KI-Proxys.",
         "billingConsistency": "Die laufenden Abos in Stripe im Vergleich mit den Daten von markoto, damit Abweichungen auffallen.",
-        "abuseReports": "Meldungen aus dem Meldeformular: prüfen und entscheiden."
+        "abuseReports": "Meldungen aus dem Meldeformular: prüfen und entscheiden.",
+        "feedback": "Was Nutzer über das Feedback-Formular geschrieben haben: lesen und als erledigt markieren."
       }
     },
     "abuse": {
@@ -3501,6 +3504,30 @@
       "acknowledge": "Bestätigen",
       "dismiss": "Ablehnen",
       "takeAction": "Massnahme ergreifen"
+    },
+    "feedback": {
+      "title": "Feedback",
+      "intro": "Was angemeldete Nutzer über das Feedback-Formular gesendet haben. Die E-Mail-Adresse erscheint nur, wo die Person einer Kontaktaufnahme zugestimmt hat.",
+      "filterLabel": "Anzeigen",
+      "filterAll": "Alle",
+      "status": {
+        "new": "Neu",
+        "done": "Erledigt"
+      },
+      "refresh": "Aktualisieren",
+      "loading": "Feedback wird geladen…",
+      "empty": "Hier gibt es kein Feedback.",
+      "loadFailed": "Das Feedback konnte nicht geladen werden",
+      "updateFailed": "Das Feedback konnte nicht aktualisiert werden",
+      "mailSubject": "Dein markoto-Feedback ({id})",
+      "author": "Von",
+      "noName": "Kein Name",
+      "noContact": "kein Kontakt gewünscht",
+      "page": "Seite",
+      "errorCode": "Fehler",
+      "language": "Sprache",
+      "markDone": "Als erledigt markieren",
+      "reopen": "Wieder öffnen"
     },
     "aiSpend": {
       "title": "KI-Kosten",
@@ -3790,5 +3817,34 @@
     "emptyLink": "Link ohne Text",
     "headingSkip": "Überschrift der Ebene {level} folgt auf Ebene {previous}: eine Ebene fehlt",
     "line": "Zeile {line}"
+  },
+  "feedback": {
+    "title": "Feedback senden",
+    "description": "Sag uns, was funktioniert, was nicht oder was dir fehlt. Das Team liest jede Nachricht.",
+    "sentimentLabel": "Gesamteindruck",
+    "positive": "Daumen hoch",
+    "negative": "Daumen runter",
+    "categoryLabel": "Worum geht es?",
+    "category": {
+      "bug": "Fehler",
+      "idea": "Idee",
+      "other": "Etwas anderes"
+    },
+    "messageLabel": "Deine Nachricht",
+    "counter": "{n} / {max}",
+    "tooLong": "Höchstens {max} Zeichen.",
+    "placeholder": {
+      "bug": "Was ist passiert, und was hast du erwartet?",
+      "idea": "Was würde markoto für dich besser machen?",
+      "other": "Was möchtest du uns sagen?"
+    },
+    "contactOk": "Ihr dürft mich dazu kontaktieren",
+    "contactOkHint": "Dann sehen wir deine E-Mail-Adresse bei dieser Nachricht. Sonst nur deinen Namen.",
+    "send": "Senden",
+    "sent": "Danke für dein Feedback",
+    "sentDescription": "Das Team wird es lesen.",
+    "failed": "Dein Feedback konnte nicht gesendet werden",
+    "tellUs": "Erzähl uns, was passiert ist",
+    "menu": "Feedback senden"
   }
 }

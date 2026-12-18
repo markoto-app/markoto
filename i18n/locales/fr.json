@@ -667,7 +667,7 @@
     "help": {
       "title": "Aide",
       "shortcuts": "Raccourcis clavier",
-      "feedback": "Signaler un problème",
+      "feedback": "Envoyer un retour",
       "github": "Voir sur GitHub",
       "docs": "Documentation",
       "tour": "Visite guidée"
@@ -3411,19 +3411,22 @@
       "investor": "Synthèse investisseurs",
       "aiSpend": "Coût de l’IA",
       "billingConsistency": "Contrôle de facturation",
-      "abuseReports": "Signalements d’abus"
+      "abuseReports": "Signalements d’abus",
+      "feedback": "Retours"
     },
     "hub": {
       "title": "Administration",
       "intro": "Pilotez cette instance : chiffres, coût de l’IA et file de modération.",
       "aiSpend30": "Coût de l’IA, 30 jours",
       "abuseActive": "ouverts ou en cours d’examen",
+      "feedbackNew": "nouveaux",
       "description": {
         "stats": "Utilisateurs, contenu, IA, revenus et exploitation, avec tendances et téléchargements CSV.",
         "investor": "Les chiffres clés et 12 mois de croissance sur une page imprimable.",
         "aiSpend": "Coût de l’IA par fonction sur toute période, d’après les journaux du proxy IA.",
         "billingConsistency": "Les abonnements actifs dans Stripe comparés aux données de markoto, pour repérer les écarts de facturation.",
-        "abuseReports": "Signalements envoyés via le formulaire : examinez-les et décidez."
+        "abuseReports": "Signalements envoyés via le formulaire : examinez-les et décidez.",
+        "feedback": "Ce que les utilisateurs nous ont écrit via le formulaire de retour : à lire et à marquer comme traité."
       }
     },
     "abuse": {
@@ -3501,6 +3504,30 @@
       "acknowledge": "Accuser réception",
       "dismiss": "Rejeter",
       "takeAction": "Agir"
+    },
+    "feedback": {
+      "title": "Retours",
+      "intro": "Ce que les utilisateurs connectés ont envoyé via le formulaire de retour. L’adresse e-mail n’apparaît que si la personne a accepté d’être contactée.",
+      "filterLabel": "Afficher",
+      "filterAll": "Tous",
+      "status": {
+        "new": "Nouveau",
+        "done": "Traité"
+      },
+      "refresh": "Actualiser",
+      "loading": "Chargement des retours…",
+      "empty": "Aucun retour ici.",
+      "loadFailed": "Impossible de charger les retours",
+      "updateFailed": "Impossible de mettre à jour le retour",
+      "mailSubject": "Votre retour sur markoto ({id})",
+      "author": "De",
+      "noName": "Sans nom",
+      "noContact": "pas de contact souhaité",
+      "page": "Page",
+      "errorCode": "Erreur",
+      "language": "Langue",
+      "markDone": "Marquer comme traité",
+      "reopen": "Rouvrir"
     },
     "aiSpend": {
       "title": "Coût de l’IA",
@@ -3790,5 +3817,34 @@
     "emptyLink": "Lien sans texte",
     "headingSkip": "Un titre de niveau {level} suit un niveau {previous} : un niveau est sauté",
     "line": "Ligne {line}"
+  },
+  "feedback": {
+    "title": "Envoyer un retour",
+    "description": "Dites-nous ce qui fonctionne, ce qui ne fonctionne pas ou ce qui vous manque. L’équipe lit chaque message.",
+    "sentimentLabel": "Impression générale",
+    "positive": "Pouce levé",
+    "negative": "Pouce baissé",
+    "categoryLabel": "De quoi s’agit-il ?",
+    "category": {
+      "bug": "Bug",
+      "idea": "Idée",
+      "other": "Autre chose"
+    },
+    "messageLabel": "Votre message",
+    "counter": "{n} / {max}",
+    "tooLong": "{max} caractères au maximum.",
+    "placeholder": {
+      "bug": "Que s’est-il passé, et à quoi vous attendiez-vous ?",
+      "idea": "Qu’est-ce qui rendrait markoto meilleur pour vous ?",
+      "other": "Que souhaitez-vous nous dire ?"
+    },
+    "contactOk": "Vous pouvez me contacter à ce sujet",
+    "contactOkHint": "Nous voyons alors votre adresse e-mail avec ce message. Sinon, seulement votre nom.",
+    "send": "Envoyer",
+    "sent": "Merci pour votre retour",
+    "sentDescription": "L’équipe va le lire.",
+    "failed": "Impossible d’envoyer votre retour",
+    "tellUs": "Dites-nous ce qui s’est passé",
+    "menu": "Envoyer un retour"
   }
 }

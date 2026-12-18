@@ -125,7 +125,8 @@ const ops: OpsStats = {
   knowledgeFailed: 4,
   restrictedDocuments: 0,
   openInvites: 6,
-  pendingStripeEvents: 0
+  pendingStripeEvents: 0,
+  feedbackNew: 2
 }
 
 const funnelCounts = funnelRows({
@@ -306,13 +307,17 @@ describe('admin hub', () => {
   it('links every admin page and shows the numbers that need a look', async () => {
     const w = await mountSuspended(AdminHubPage, { route: '/admin' })
     await vi.waitFor(() => expect(w.text()).toContain('1,234'))
-    for (const [key, to] of [['stats', '/admin/stats'], ['investor', '/admin/stats/investor'], ['aiSpend', '/admin/ai-spend'], ['abuseReports', '/admin/abuse-reports']]) {
+    for (const [key, to] of [['stats', '/admin/stats'], ['investor', '/admin/stats/investor'], ['aiSpend', '/admin/ai-spend'], ['abuseReports', '/admin/abuse-reports'], ['feedback', '/admin/feedback']]) {
       expect(w.get(`[data-testid="admin-hub-${key}"]`).attributes('href')).toBe(to)
     }
     // One open report: shown as needing attention.
     const abuse = w.get('[data-testid="admin-hub-abuseReports"]')
     expect(abuse.text()).toContain('open or in review')
     expect(abuse.find('.text-error').text()).toBe('1')
+    // New feedback is a to-do, not an alarm: counted, never red.
+    const feedback = w.get('[data-testid="admin-hub-feedback"]')
+    expect(feedback.text()).toContain('2')
+    expect(feedback.find('.text-error').exists()).toBe(false)
     expect(w.text()).toContain('$12.50')
   })
 })

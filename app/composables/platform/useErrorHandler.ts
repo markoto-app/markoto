@@ -118,9 +118,32 @@ function useErrorHandlerImpl() {
     }
   }
 
+  const { user, loggedIn } = useUserSession()
+  const { openFeedback } = useFeedback()
+
+  /**
+   * "Tell us what happened" for a signed-in user, opening the feedback form
+   * as a bug report with the error's code. Left out where the toast itself
+   * says what to do: sign in (401), the AI budget (402), a rate limit
+   * (429), a plan limit, and input the user can fix (400, 413, 422).
+   */
+  function feedbackAction(extracted: ExtractedError): ToastAction | undefined {
+    if (!loggedIn.value) return undefined
+    const sc = extracted.statusCode
+    if (sc === 400 || sc === 401 || sc === 402 || sc === 413 || sc === 422 || sc === 429) return undefined
+    if (isPlanErrorCode(extracted.code)) return undefined
+    const errorCode = extracted.code
+    return {
+      label: t('feedback.tellUs'),
+      color: 'neutral',
+      onClick: () => openFeedback({ category: 'bug', errorCode })
+    }
+  }
+
   /**
    * The optional action adds a button (e.g. "Upgrade" linking to /pricing);
-   * without one, a pending payment's "Complete payment" link is the button.
+   * without one, a pending payment's "Complete payment" link is the button,
+   * else the feedback form (`feedbackAction`).
    */
   function showError(
     titleKey: string,
@@ -128,7 +151,7 @@ function useErrorHandlerImpl() {
     action?: ToastAction
   ): ExtractedError {
     const extracted = extractError(err)
-    const button = action ?? pendingPaymentAction(extracted)
+    const button = action ?? pendingPaymentAction(extracted) ?? feedbackAction(extracted)
     toast.add({
       title: t(titleKey),
       description: extracted.message,
@@ -166,7 +189,6 @@ function useErrorHandlerImpl() {
     return showError(defaultTitleKey, err, recoveryAction(err))
   }
 
-  const { user } = useUserSession()
   const { primaryLoginPath } = useInstanceConfig()
   const errorRouter = useRouter()
 

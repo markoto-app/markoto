@@ -667,7 +667,7 @@
     "help": {
       "title": "帮助",
       "shortcuts": "键盘快捷键",
-      "feedback": "反馈问题",
+      "feedback": "发送反馈",
       "github": "在 GitHub 上查看",
       "docs": "使用文档",
       "tour": "开始导览"
@@ -3411,19 +3411,22 @@
       "investor": "投资者摘要",
       "aiSpend": "AI 成本",
       "billingConsistency": "账单核对",
-      "abuseReports": "滥用举报"
+      "abuseReports": "滥用举报",
+      "feedback": "反馈"
     },
     "hub": {
       "title": "管理",
       "intro": "管理此实例：数据、AI 成本和审核队列。",
       "aiSpend30": "AI 成本，30 天",
       "abuseActive": "待处理或审核中",
+      "feedbackNew": "新的",
       "description": {
         "stats": "用户、内容、AI、收入和运营，含趋势与 CSV 下载。",
         "investor": "关键数据和 12 个月的增长，集中在一个可打印的页面上。",
         "aiSpend": "按功能统计任意日期范围内的 AI 成本，数据来自 AI 代理的日志。",
         "billingConsistency": "将 Stripe 中的有效订阅与 markoto 的记录进行比对，发现账单偏差。",
-        "abuseReports": "来自举报表单的举报：审核并作出决定。"
+        "abuseReports": "来自举报表单的举报：审核并作出决定。",
+        "feedback": "用户通过反馈表单告诉我们的内容：阅读并标记为已处理。"
       }
     },
     "abuse": {
@@ -3501,6 +3504,30 @@
       "acknowledge": "确认",
       "dismiss": "驳回",
       "takeAction": "采取措施"
+    },
+    "feedback": {
+      "title": "反馈",
+      "intro": "已登录用户通过反馈表单发送的内容。只有在对方允许联系时才显示邮箱地址。",
+      "filterLabel": "显示",
+      "filterAll": "全部",
+      "status": {
+        "new": "新的",
+        "done": "已处理"
+      },
+      "refresh": "刷新",
+      "loading": "正在加载反馈…",
+      "empty": "这里没有反馈。",
+      "loadFailed": "无法加载反馈",
+      "updateFailed": "无法更新反馈",
+      "mailSubject": "你对 markoto 的反馈（{id}）",
+      "author": "来自",
+      "noName": "无名字",
+      "noContact": "不希望被联系",
+      "page": "页面",
+      "errorCode": "错误",
+      "language": "语言",
+      "markDone": "标记为已处理",
+      "reopen": "重新打开"
     },
     "aiSpend": {
       "title": "AI 成本",
@@ -3790,5 +3817,34 @@
     "emptyLink": "链接没有文字",
     "headingSkip": "{level} 级标题紧跟在 {previous} 级标题之后：跳过了一个级别",
     "line": "第 {line} 行"
+  },
+  "feedback": {
+    "title": "发送反馈",
+    "description": "告诉我们哪些好用、哪些不好用，或者你还缺少什么。团队会阅读每一条消息。",
+    "sentimentLabel": "总体评价",
+    "positive": "赞",
+    "negative": "踩",
+    "categoryLabel": "关于什么？",
+    "category": {
+      "bug": "问题",
+      "idea": "想法",
+      "other": "其他"
+    },
+    "messageLabel": "你的留言",
+    "counter": "{n} / {max}",
+    "tooLong": "最多 {max} 个字符。",
+    "placeholder": {
+      "bug": "发生了什么？你原本期望怎样？",
+      "idea": "怎样能让 markoto 对你更好用？",
+      "other": "你想告诉我们什么？"
+    },
+    "contactOk": "可以就此联系我",
+    "contactOkHint": "这样我们会在这条留言旁看到你的邮箱地址，否则只看到你的名字。",
+    "send": "发送",
+    "sent": "感谢你的反馈",
+    "sentDescription": "团队会阅读它。",
+    "failed": "无法发送你的反馈",
+    "tellUs": "告诉我们发生了什么",
+    "menu": "发送反馈"
   }
 }

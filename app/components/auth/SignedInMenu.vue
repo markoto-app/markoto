@@ -15,6 +15,7 @@ const { pricingVisible } = useBillingMode()
 const marketingPath = useMarketingPath()
 const { customDomains } = useInstanceConfig()
 const { supportHref } = useInstanceSupport()
+const { openFeedback } = useFeedback()
 const menuItems = computed<MenuItem[]>(() => {
   const items: MenuItem[] = []
   // Pricing only when there's something to show: live plans, or the
@@ -59,6 +60,11 @@ const menuItems = computed<MenuItem[]>(() => {
       to: supportHref.value
     })
   }
+  items.push({
+    label: t('feedback.menu'),
+    icon: 'i-lucide-message-circle',
+    onSelect: () => openFeedback()
+  })
   items.push({
     label: t('common.documentation'),
     icon: 'i-lucide-book-open',
