@@ -7,6 +7,7 @@ import { buildAllowedOrigins, hostForLog, isAllowedUrl } from './allowlist'
 import { env } from './env'
 import { useLogger } from './logger'
 import { Semaphore } from './semaphore'
+import { RenderRejected } from './rejection'
 
 const log = useLogger('render')
 
@@ -32,7 +33,7 @@ const RENDER_TIMEOUT_MS = 60_000
 export const MAX_RENDER_REQUEST_MS = POOL_WAIT_MS + RENDER_TIMEOUT_MS
 const NAV_TIMEOUT_MS = 30_000
 const PAGED_READY_TIMEOUT_MS = 45_000
-const MAX_PAGES = 50
+const MAX_PAGES = env.renderer.maxPages
 
 const APP_URL = env.renderer.appUrl
 const INTERNAL_SECRET = env.auth.internalApiSecret
@@ -191,7 +192,7 @@ async function readWebSnapshot(page: Page): Promise<WebSnapshot> {
     language: str(snap?.language)
   }
   if (web.html.length + web.css.length + web.fontsImport.length > MAX_WEB_SNAPSHOT_CHARS) {
-    throw Object.assign(new Error('Document too large to publish'), { statusCode: 413 })
+    throw new RenderRejected({ reason: 'web-too-large' }, 'Document too large to publish')
   }
   return web
 }
@@ -239,9 +240,9 @@ async function doRender(
   )
   if (pageCount === 0) throw new Error('Paginated to zero pages, empty doc?')
   if (pageCount > MAX_PAGES) {
-    throw Object.assign(
-      new Error(`Doc has ${pageCount} pages; max allowed is ${MAX_PAGES}`),
-      { statusCode: 413 }
+    throw new RenderRejected(
+      { reason: 'too-many-pages', pages: pageCount, max: MAX_PAGES },
+      `Doc has ${pageCount} pages; max allowed is ${MAX_PAGES}`
     )
   }
 

@@ -187,7 +187,8 @@
       "render-failed": "Le PDF n’a pas pu être généré. Veuillez réessayer.",
       "render-timeout": "La création du PDF a pris trop de temps. Réessayez dans un instant.",
       "restore-compacted": "Ce point de restauration est trop ancien : son historique a été compacté et ne peut plus être restauré. Restaurez plutôt un point plus récent.",
-      "restore-unavailable": "Impossible de restaurer depuis cette entrée : elle est antérieure à la fonctionnalité de restauration."
+      "restore-unavailable": "Impossible de restaurer depuis cette entrée : elle est antérieure à la fonctionnalité de restauration.",
+      "too-many-pages": "Ce document compte {pages} pages, et l’export PDF est limité à {max} pages. Utilisez plutôt Fichier → Imprimer pour l’enregistrer en PDF, ou divisez le document."
     },
     "dpa": {
       "version-stale": "L’accord de traitement des données (DPA) a changé depuis l’ouverture de cette fenêtre. Veuillez le relire."

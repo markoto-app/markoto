@@ -187,7 +187,8 @@
       "render-failed": "No se pudo generar el PDF. Inténtalo de nuevo.",
       "render-timeout": "La creación del PDF ha tardado demasiado. Inténtalo de nuevo en un momento.",
       "restore-compacted": "Este punto de restauración es demasiado antiguo: su historial se ha compactado y ya no se puede restaurar. Restaura a un punto más reciente.",
-      "restore-unavailable": "No se puede restaurar desde esta fila: es anterior a la función de restauración."
+      "restore-unavailable": "No se puede restaurar desde esta fila: es anterior a la función de restauración.",
+      "too-many-pages": "Este documento tiene {pages} páginas y la exportación a PDF está limitada a {max} páginas. Usa Archivo → Imprimir para guardarlo como PDF o divide el documento."
     },
     "dpa": {
       "version-stale": "La Adenda de tratamiento de datos ha cambiado desde que abriste este aviso. Revísala de nuevo."

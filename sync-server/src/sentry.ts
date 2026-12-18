@@ -7,12 +7,13 @@ import { sentryScrubOptions } from '../../shared/utils/security/sentryScrub'
 // stdlib targets before they're referenced. Init is a no-op when
 // SENTRY_DSN is empty: dev/local don't need a telemetry sink.
 
-const dsn = syncEnv().observability.dsn
+const { dsn, environment } = syncEnv().observability
 
 if (dsn) {
   Sentry.init({
     dsn,
-    environment: process.env.NODE_ENV,
+    // An explicit name tells staging from prod: both run NODE_ENV=production.
+    environment: environment || process.env.NODE_ENV,
     // Dev: full sampling so distributed traces (browser → app → sync-server
     // for activity logs / comments mirror) are visible while debugging.
     // Prod: 10% to keep the Sentry bill sane.

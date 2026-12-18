@@ -32,7 +32,8 @@ export default defineNuxtPlugin({
   name: 'markoto:sentry',
   parallel: true,
   setup(nuxtApp) {
-    const dsn = useRuntimeConfig().public.sentry?.dsn
+    const sentryConfig = useRuntimeConfig().public.sentry
+    const dsn = sentryConfig?.dsn
     if (!dsn) return
 
     let client: SentryClient | null = null
@@ -46,7 +47,7 @@ export default defineNuxtPlugin({
 
     function load(): Promise<void> {
       loading ??= import('~/utils/platform/sentryClient').then((m) => {
-        const started = m.startSentry({ dsn, router: nuxtApp.$router, production: !import.meta.dev })
+        const started = m.startSentry({ dsn, environment: sentryConfig?.environment, router: nuxtApp.$router, production: !import.meta.dev })
         client = started
         for (const r of queue.splice(0)) started.report(r)
         const { loggedIn, user } = useUserSession()

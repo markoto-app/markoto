@@ -5,6 +5,7 @@ import type { ShapeOutput } from '@modelcontextprotocol/sdk/server/zod-compat.js
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js'
 import { defineMcpTool, type McpRequestExtra } from '@nuxtjs/mcp-toolkit/server'
 import { renderDocument } from '../../utils/rendering/renderClient'
+import { renderFailureForModel } from '../../utils/rendering/renderFailure'
 import { useS3Client } from '../../utils/storage/s3'
 import { proveDocMembership } from '../../utils/access/docProof'
 import { toolEnabled } from '../lib/mcpToolContext'
@@ -72,7 +73,7 @@ export default defineMcpTool({
     try {
       result = await renderDocument(proven.access, { format: 'pdf' })
     } catch (e) {
-      const msg = e instanceof Error ? e.message : 'render failed'
+      const msg = renderFailureForModel(e) ?? (e instanceof Error ? e.message : 'render failed')
       // Tool-level error (not 5xx) so the model sees `isError: true`
       // and can wrap up gracefully, same treatment as a missing
       // page in view_pages.

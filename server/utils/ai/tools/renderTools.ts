@@ -4,6 +4,7 @@ import { GetObjectCommand } from '@aws-sdk/client-s3'
 import { defineMetaTool, toolError, toolOk, type ToolResult } from './toolDefinition'
 import type { MetaToolContext } from '../../agentic/toolContext'
 import { renderDocument } from '../../rendering/renderClient'
+import { renderFailureForModel } from '../../rendering/renderFailure'
 import { useS3Client } from '../../storage/s3'
 import { useEnv } from '~~/shared/env/load'
 
@@ -51,6 +52,8 @@ async function handleGetPageCount(
     const result = await renderDocument(session.docAccess, { format: 'png' })
     return toolOk(`Document has ${result.manifest.pageCount} page(s) under the current theme. Use view_pages to inspect specific pages by 1-indexed number.`)
   } catch (e) {
+    const known = renderFailureForModel(e)
+    if (known) return toolError(`Error: ${known}`)
     const msg = e instanceof Error ? e.message : 'unknown error'
     return toolError(`Error: failed to render document for page count: ${msg}`)
   }
@@ -80,6 +83,8 @@ async function handleViewPages(
     const result = await renderDocument(docAccess, { format: 'png' })
     manifest = result.manifest
   } catch (e) {
+    const known = renderFailureForModel(e)
+    if (known) return toolError(`Error: ${known}`)
     const msg = e instanceof Error ? e.message : 'unknown error'
     return toolError(`Error: failed to render document: ${msg}`)
   }

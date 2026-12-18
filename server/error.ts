@@ -95,12 +95,22 @@ export function buildSanitizedErrorPayload(error: {
   return payload
 }
 
-/** A browser navigating to a page, as opposed to an API or asset request. */
-function wantsErrorPage(event: H3Event): boolean {
-  if (event.context.nuxt?.['~rendering-error']) return false
-  const path = event.path
-  if (/^\/(api|mcp|scim|internal|_nuxt|__nuxt_error)(\/|$|\?)/.test(path)) return false
-  return (getRequestHeader(event, 'accept') ?? '').includes('text/html')
+/**
+ * A browser navigating to a page, as opposed to an API or asset request. An
+ * API URL opened as a tab (the PDF download, a file link) counts too: the
+ * person would otherwise read the raw JSON payload.
+ */
+export function wantsErrorPage(path: string, headers: { accept?: string, secFetchDest?: string }): boolean {
+  if (/^\/(mcp|scim|internal|_nuxt|__nuxt_error)(\/|$|\?)/.test(path)) return false
+  if (/^\/api(\/|$|\?)/.test(path)) return headers.secFetchDest === 'document'
+  return (headers.accept ?? '').includes('text/html')
+}
+
+/** The registered code (and its params) a 4xx error page may translate; never a 5xx's internals. */
+export function errorPageData(payload: SanitizedErrorPayload): string | undefined {
+  const data = payload.data as { code?: unknown } | undefined
+  if (payload.statusCode >= 500 || !isApiErrorCode(data?.code)) return undefined
+  return JSON.stringify(data)
 }
 
 /**
@@ -117,7 +127,8 @@ async function sendErrorPage(event: H3Event, payload: SanitizedErrorPayload): Pr
     url: payload.url ?? '/',
     statusCode: String(payload.statusCode),
     statusMessage: payload.statusMessage,
-    message: payload.statusMessage
+    message: payload.statusMessage,
+    ...(errorPageData(payload) ? { data: errorPageData(payload) } : {})
   }).toString()}`
   const res = await useNitroApp().localFetch(target, {
     headers: event.headers,
@@ -171,7 +182,11 @@ const handler: NitroErrorHandler = async (error, event) => {
   if (!isServerError) warnUnregisteredCode(error.data, statusCode, url)
 
   const payload = buildSanitizedErrorPayload(error, url)
-  if (wantsErrorPage(event) && await sendErrorPage(event, payload)) return
+  const wantsPage = !event.context.nuxt?.['~rendering-error'] && wantsErrorPage(event.path, {
+    accept: getRequestHeader(event, 'accept'),
+    secFetchDest: getRequestHeader(event, 'sec-fetch-dest')
+  })
+  if (wantsPage && await sendErrorPage(event, payload)) return
   setResponseStatus(event, payload.statusCode, payload.statusMessage)
   setResponseHeader(event, 'content-type', 'application/json')
   // Error answers skip `beforeResponse`; same rule as plugins/session-cookie.ts.

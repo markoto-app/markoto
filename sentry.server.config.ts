@@ -14,7 +14,8 @@ const dsn = process.env.SENTRY_DSN || process.env.NUXT_PUBLIC_SENTRY_DSN
 if (dsn) {
   Sentry.init({
     dsn,
-    environment: process.env.NODE_ENV,
+    // An explicit name tells staging from prod: both run NODE_ENV=production.
+    environment: process.env.NUXT_PUBLIC_SENTRY_ENVIRONMENT || process.env.NODE_ENV,
     // Dev: full sampling so distributed traces are visible end-to-end.
     // Prod: 10% to keep the Sentry bill sane. Sentry's auto-instrumentation
     // reads inbound `sentry-trace` + `baggage` headers via the default

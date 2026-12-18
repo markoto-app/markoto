@@ -194,6 +194,14 @@ export const observability = defineNamespace({
       services: ['app', 'sync', 'renderer'],
       scope: 'both'
     }),
+    environment: v({
+      name: 'NUXT_PUBLIC_SENTRY_ENVIRONMENT',
+      type: string,
+      doc: 'Sentry `environment` of every event (browser, app, sync server, renderer), e.g. `prod` or `staging`. Empty = `production` / `development` from NODE_ENV, which cannot tell two production deployments apart.',
+      services: ['app', 'sync', 'renderer'],
+      aliases: { sync: 'SENTRY_ENVIRONMENT', renderer: 'SENTRY_ENVIRONMENT' },
+      scope: 'both'
+    }),
     authToken: v({
       name: 'SENTRY_AUTH_TOKEN',
       type: string,

@@ -16,5 +16,7 @@ export const docsErrors = defineErrors('docs', {
   'not-a-comment': { status: 410 },
   'comment-thread-gone': { status: 410 },
   'render-failed': { status: 502 },
-  'render-timeout': { status: 504 }
+  'render-timeout': { status: 504 },
+  // A product limit, not a fault: the text names the way out (print from the browser).
+  'too-many-pages': { status: 422, params: z.object({ pages: z.number(), max: z.number() }) }
 })

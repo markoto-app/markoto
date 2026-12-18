@@ -163,7 +163,8 @@ export default defineNuxtConfig({
       // of its sync connection after this long (0 = never).
       syncHiddenDisconnectMs: sync.vars.hiddenDisconnectMs.default,
       sentry: {
-        dsn: '' // NUXT_PUBLIC_SENTRY_DSN
+        dsn: '', // NUXT_PUBLIC_SENTRY_DSN
+        environment: '' // NUXT_PUBLIC_SENTRY_ENVIRONMENT
       },
       docs: {
         // NUXT_PUBLIC_DOCS_CHROME_DOMAIN: fake browser bar above the docs'
