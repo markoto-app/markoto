@@ -766,7 +766,12 @@
         throw e;
       }
       laidOut = previewer.chunker.pagesArea;
-      pager.adopt(previewer, key);
+      try {
+        pager.adopt(previewer, key);
+      } catch (e) {
+        // The pass is shown anyway; the next render is a full pass again.
+        console.error('[paged-iframe] could not keep the pass for incremental updates:', e);
+      }
 
       var stylesAfter = Array.prototype.slice.call(document.head.querySelectorAll('style'));
       var newStyles = stylesAfter.filter(function(s) { return !stylesBefore.has(s); });
@@ -798,16 +803,34 @@
     async function incrementalPass(html, key, mount) {
       var shown = mount.querySelector(':scope > .pagedjs_pages');
       if (!shown) return null;
-      var result = await pager.update(html, key, function () { return queuedRender !== null; });
-      if (result.status === 'canceled') return 'canceled';
-      if (result.status === 'fallback') return null;
-      if (result.status === 'done') {
-        var scroll = captureScroll();
-        pager.syncMirror(shown, result, shownCopy);
-        previewZoom.reapply(true);
-        restoreScroll(scroll);
+      var started = performance.now();
+      // A newer render stops this pass only right after it started, and
+      // never twice in a row: while someone types steadily, passes would
+      // otherwise keep giving way and the preview would never update.
+      var stoppable = cancelsInARow === 0;
+      try {
+        var result = await pager.update(html, key, function () {
+          return stoppable && queuedRender !== null && performance.now() - started < CANCEL_WINDOW_MS;
+        });
+        if (result.status === 'canceled') {
+          cancelsInARow++;
+          return 'canceled';
+        }
+        cancelsInARow = 0;
+        if (result.status === 'fallback') return null;
+        if (result.status === 'done') {
+          var scroll = captureScroll();
+          pager.syncMirror(shown, result, shownCopy);
+          previewZoom.reapply(true);
+          restoreScroll(scroll);
+        }
+        return result.total;
+      } catch (e) {
+        // Whatever went wrong, a full pass shows the document.
+        console.error('[paged-iframe] incremental pass failed:', e);
+        cancelsInARow = 0;
+        return null;
       }
-      return result.total;
     }
 
     async function renderDoc(opts) {
@@ -849,6 +872,9 @@
     // next page (the pager undoes its partial work); a full pass finishes.
     var rendering = false;
     var queuedRender = null;
+    // How long after its start an incremental pass may still give way to a newer render.
+    var CANCEL_WINDOW_MS = 300;
+    var cancelsInARow = 0;
     async function requestRender(msg) {
       queuedRender = msg;
       if (rendering) return;

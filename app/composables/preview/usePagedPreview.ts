@@ -200,8 +200,10 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
     const fileToken = fileTokens.tokenFor(docId !== '' && mayReferenceOwnUploads({ html, theme, rawCustomCss, docId, brandFonts }))
     if (fileToken === null) return
     if (!customCss.ready(rawCustomCss, fileToken)) return
+    // From the first render the frame hasn't answered yet: passes a newer
+    // render canceled count towards the cost the debounce follows.
+    if (!isPaginating.value) renderSentAt = performance.now()
     isPaginating.value = true
-    renderSentAt = performance.now()
     postToFrame(frame, buildRenderMessage({
       html,
       theme,

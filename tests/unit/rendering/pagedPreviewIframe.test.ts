@@ -169,6 +169,17 @@ describe('pagedPreviewIframe.html', () => {
     expect(WITHOUT_COMMENT).toContain('document.fonts.addEventListener(\'loadingdone\', function () { fontLoads++; });')
   })
 
+  it('lets a newer render stop an incremental pass only early and never twice in a row', () => {
+    expect(WITHOUT_COMMENT).toContain('var stoppable = cancelsInARow === 0;')
+    expect(WITHOUT_COMMENT).toContain('return stoppable && queuedRender !== null && performance.now() - started < CANCEL_WINDOW_MS;')
+  })
+
+  it('falls back to a full pass when the incremental path throws, and shows a pass the pager could not keep', () => {
+    const incremental = WITHOUT_COMMENT.slice(WITHOUT_COMMENT.indexOf('async function incrementalPass('), WITHOUT_COMMENT.indexOf('async function renderDoc('))
+    expect(incremental).toMatch(/\} catch \(e\) \{[^}]*return null;/)
+    expect(WITHOUT_COMMENT).toMatch(/try \{\s*pager\.adopt\(previewer, key\);\s*\} catch/)
+  })
+
   it('loads the pagination handlers right after paged.js, as a nonced inline script', () => {
     const polyfill = BOOTSTRAP_HTML.indexOf('__PAGEDJS_POLYFILL_URL__" integrity')
     const handlers = BOOTSTRAP_HTML.indexOf('<script nonce="__CSP_NONCE__">__PAGED_HANDLERS_SCRIPT__</script>')
