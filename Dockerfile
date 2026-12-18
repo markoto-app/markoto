@@ -53,6 +53,13 @@ RUN bun build scripts/cancel-sandbox-subscriptions.ts --target=bun --outfile=cli
 FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b
 
 USER root
+# oven/bun rebuilds its images only on a Bun release, so the pinned base
+# trails Alpine's security fixes (OpenSSL, BusyBox), which the image scan
+# gates on. OS_PACKAGES_REFRESH (CI passes the build date) is the cache key
+# of this layer: a cached `apk upgrade` would keep the old packages forever.
+ARG OS_PACKAGES_REFRESH=
+# hadolint ignore=DL3017
+RUN apk upgrade --no-cache
 RUN mkdir -p /app && chown bun:bun /app
 WORKDIR /app
 COPY --from=builder --chown=bun:bun /app/.output .output

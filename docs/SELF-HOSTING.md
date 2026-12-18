@@ -96,7 +96,7 @@ Prefer a pinned `vX.Y.Z` tag over `latest`, which moves with every release.
 
 | Service | Image | Purpose |
 |---|---|---|
-| `traefik` | `traefik:v3.7` | The only service with a published port. Routes `/` to the app, `/sync` to Hocuspocus and `/<bucket>/…` to SeaweedFS, all on one origin. Let's Encrypt in HTTPS mode. |
+| `traefik` | `traefik:v3.8` | The only service with a published port. Routes `/` to the app, `/sync` to Hocuspocus and `/<bucket>/…` to SeaweedFS, all on one origin. Let's Encrypt in HTTPS mode. |
 | `socket-proxy` | `tecnativa/docker-socket-proxy` | Read-only Docker API for Traefik (container list and events only); Traefik never gets the Docker socket itself. |
 | `app` | `markoto-app` | Nuxt (SSR + API + OAuth). Runs database migrations on start. |
 | `sync` | `markoto-sync` | Hocuspocus (real-time collaboration over WebSocket). |

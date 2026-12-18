@@ -79,7 +79,7 @@ services:
   # Read-only Docker API for Traefik (container list / inspect / events;
   # every write endpoint answers 403), so Traefik never holds the socket.
   socket-proxy:
-    image: tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab
+    image: tecnativa/docker-socket-proxy:3.4@sha256:0467aabfeed03217eda01a041ac7b207d764370658c6f3e1d48a08cbe2d8204d
     restart: unless-stopped
     mem_limit: 64m
     environment:
@@ -117,7 +117,7 @@ services:
   # never sees plaintext). Needs net.ipv4.ip_unprivileged_port_start <= 80
   # on the host (infra/roles/podman_host). Logs no connections.
   edge-proxy:
-    image: haproxy:3.4.8-alpine@sha256:8aa6458a9d22a8364a2d2ee9ce93de0cc4a2789e3cf63f0b44adc972863724d7
+    image: haproxy:3.4.9-alpine@sha256:8f7c50f006092838b784e8a959072202bcff7b79291074134d46d12859b5e66b
     restart: unless-stopped
     # Sizing: deploy/config/edge/haproxy.cfg (`maxconn 8000`). `-m 320`
     # caps HAProxy's own memory (about 300 MiB at 8000 connections with
@@ -137,7 +137,7 @@ services:
     <<: *hardening
 
   traefik:
-    image: traefik:v3.7.19@sha256:a6c0194dda77bcb804824580f36fa7edc56e315b1acfe933366c8b52844a78a4
+    image: traefik:v3.8.3@sha256:06107e29a84b949f5c194b49407c5d09370ebc7e43d4fb1ae2b4652231cf7fb7
     restart: unless-stopped
     # Every client connection passes through Traefik, and a proxied
     # WebSocket costs it about 320 KiB (TLS state, copy buffers of both
@@ -762,7 +762,7 @@ services:
   umami:
     profiles:
       - analytics
-    image: ghcr.io/umami-software/umami:3.5.0@sha256:b64f40400d77bcadd39cf5c62a1e368c99524ca442024f96e1133355a19a5dbc
+    image: ghcr.io/umami-software/umami:3.5.1@sha256:3a7d6bc4a873db874c0674fd38cddb2507d416dc7beccacd19e2d196d02222a0
     restart: unless-stopped
     # Next.js server + Prisma (migrations at start); ~250 MiB steady.
     mem_limit: 768m

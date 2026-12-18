@@ -10,7 +10,7 @@
 # tag + digest together. Dependabot does NOT bump the npm side (ignored in
 # .github/dependabot.yml): its image PR must also set `playwright` and
 # `@playwright/test` in package.json and renderer/package.json (+ bun.lock).
-FROM mcr.microsoft.com/playwright:v1.65.1-jammy@sha256:b0ee5ce5e14ac42c394c0564a0a30adbda052153c611561bb2d31263593d6dd8
+FROM mcr.microsoft.com/playwright:v1.66.1-jammy@sha256:5998689d6e9096a1dcf8340e960a35fe4369b933bc0746d0e1ec83348e084673
 
 # pipefail so a failed `curl` in the `curl | bash` below fails the build
 # instead of being masked by the last stage's exit code.
@@ -29,14 +29,19 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 # The base image's global npm (+ npx) is removed: nothing here uses it
 # (deps install with bun), and its vendored node_modules carry fixable
 # HIGH CVEs that the CI image scan would otherwise flag on every build.
+# Playwright images have shipped it under /usr/lib and under /usr/local/lib;
+# both are removed so a base bump that moves it cannot bring it back.
 # `apt` itself is upgraded: the pinned base image trails a fixed HIGH CVE
 # in it that the image scan gates on.
 # Firefox and WebKit are removed too: only Chromium is ever launched, and
 # every browser left in the image is attack surface and image weight.
+# OS_PACKAGES_REFRESH (CI passes the build date) is the cache key of this
+# layer: a cached `apt-get` layer would keep the old packages forever.
 ARG TARGETARCH=amd64
 ARG BUN_VERSION=1.4.4
 ARG BUN_SHA256_AMD64=bf8ccbfb2b0b80159e0f9a6d15c55317add8077534dbc6130a3edb52fccb395c
 ARG BUN_SHA256_ARM64=baa6bb36f51d6e58561e02bbea825038a9df454f673d6d776e8bbf86f8c7850e
+ARG OS_PACKAGES_REFRESH=
 RUN apt-get update \
  && apt-get install -y --no-install-recommends unzip \
  && apt-get install -y --no-install-recommends --only-upgrade apt libapt-pkg6.0 \
@@ -55,6 +60,7 @@ RUN apt-get update \
  && rm -f /tmp/bun.zip \
  && ln -s /opt/bun/bin/bun /usr/local/bin/bun \
  && rm -rf /usr/lib/node_modules/npm /usr/bin/npm /usr/bin/npx \
+      /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
  && rm -rf /ms-playwright/firefox-* /ms-playwright/webkit-*
 
 WORKDIR /app

@@ -8,10 +8,13 @@
 # To bump: resolve the new tag's multi-arch index digest, update below, rebuild,
 # run the Python unit tests in the image (ci.yml) and verify a docx + pdf import
 # smoke-converts end-to-end via /api/import.
-FROM python:3.14.10-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+FROM python:3.14.11-slim@sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e
 
 # Debian security fixes that landed after the base image was built (the
 # CI image scan flags fixable HIGH CVEs in base packages such as zlib1g).
+# OS_PACKAGES_REFRESH (CI passes the build date) is the cache key of this
+# layer: a cached `apt-get upgrade` would keep the old packages forever.
+ARG OS_PACKAGES_REFRESH=
 RUN apt-get update \
  && apt-get -y --no-install-recommends upgrade \
  && rm -rf /var/lib/apt/lists/*
