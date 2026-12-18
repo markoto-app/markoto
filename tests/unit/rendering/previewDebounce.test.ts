@@ -9,7 +9,7 @@ describe('previewDebounceMs', () => {
 
   it('follows the cost of the last render between the bounds', () => {
     expect(previewDebounceMs(30)).toBe(PREVIEW_DEBOUNCE_MIN_MS)
-    expect(previewDebounceMs(180.4)).toBe(180)
+    expect(previewDebounceMs(400.4)).toBe(100)
     expect(previewDebounceMs(3200)).toBe(PREVIEW_DEBOUNCE_MAX_MS)
   })
 })
