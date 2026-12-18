@@ -41,7 +41,9 @@ export function createSourceMarks() {
    */
   function counterStates(root: Element): string[] {
     const counts = new Map<string, number>()
-    const state = (): string => Array.from(counts, ([name, value]) => `${name}=${value}`).sort().join(',')
+    // Code-unit order, not localeCompare: a fingerprint must not depend on the locale.
+    const byCodeUnit = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0)
+    const state = (): string => Array.from(counts, ([name, value]) => `${name}=${value}`).sort(byCodeUnit).join(',')
     function apply(el: Element): void {
       for (const name of (el.getAttribute('data-counter-reset') ?? '').split(' ').filter(Boolean)) {
         counts.set(name, Number.parseInt(el.getAttribute(`data-counter-${name}-reset`) ?? '0', 10) || 0)
