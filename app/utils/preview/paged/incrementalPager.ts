@@ -242,5 +242,3 @@ export function createIncrementalPager(parts: IncrementalParts) {
 
   return { track: recorder.track, adopt, update, syncMirror }
 }
-
-export type IncrementalPager = ReturnType<typeof createIncrementalPager>
