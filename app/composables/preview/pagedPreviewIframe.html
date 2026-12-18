@@ -230,6 +230,11 @@
   // inlined by buildPreviewSrcdoc; talks to the parent through toParent.
   var previewZoom = (__PREVIEW_ZOOM_SCRIPT__)(toParent);
 
+  // Incremental re-pagination: source app/utils/preview/incrementalPagination.ts,
+  // self-contained and inlined by buildPreviewSrcdoc; installed with the
+  // paged.js global once that is loaded.
+  var installIncrementalPagination = (__INCREMENTAL_PAGINATION_SCRIPT__);
+
   function whenPagedReady(cb) {
     if (globalThis.Paged && globalThis.Paged.Previewer) { cb(); return; }
     if (Date.now() - pollStart > POLL_TIMEOUT) {
@@ -444,41 +449,66 @@
   }
 
   /**
+   * Finished diagrams by locale + config + source. A diagram that did not
+   * change keeps its exact markup (mermaid puts a random id into every
+   * SVG), so incremental passes see its block as unchanged, and isn't
+   * drawn again. Bounded; the oldest entries go first.
+   */
+  var mermaidCache = new Map();
+  var MERMAID_CACHE_SIZE = 200;
+
+  /** The rendered wrapper for a cached or new diagram (an error placeholder when mermaid threw). */
+  function mermaidElement(entry) {
+    if (entry.error !== undefined) {
+      var errEl = document.createElement('div');
+      errEl.className = 'mermaid-error';
+      errEl.textContent = 'Mermaid error: ' + entry.error;
+      return errEl;
+    }
+    var wrap = document.createElement('div');
+    wrap.className = entry.kind ? 'mermaid mermaid-' + entry.kind : 'mermaid';
+    var img = document.createElement('img');
+    img.src = entry.src;
+    img.alt = '';
+    if (entry.width) img.setAttribute('width', entry.width);
+    if (entry.height) img.setAttribute('height', entry.height);
+    wrap.appendChild(img);
+    return wrap;
+  }
+
+  /**
    * Render one mermaid source string and replace its <pre> with an
    * <img data-uri> wrapper, or an inline error placeholder if mermaid
    * threw. An <img> is atomic for paged.js (inline SVGs get split across
    * page breaks despite break-inside:avoid), so the SVG is inlined only
    * after pagination (inlineMermaidSvgs).
    */
-  async function renderMermaidBlock(mer, codeEl, locale) {
+  async function renderMermaidBlock(mer, codeEl, locale, configJson) {
     var preEl = codeEl.parentElement;
     var source = codeEl.textContent || '';
-    // crypto.randomUUID() needs a secure context; fall back to
-    // getRandomValues for plain-HTTP self-hosts.
-    var renderId = 'mmd-' + (self.crypto.randomUUID
-      ? self.crypto.randomUUID()
-      : (Date.now().toString(36) + Array.from(
-          self.crypto.getRandomValues(new Uint32Array(2)),
-          function (n) { return n.toString(36); }
-        ).join('')));
-    try {
-      var rendered = await mer.render(renderId, source);
-      var finished = finishMermaidSvg(rendered.svg, locale);
-      var wrap = document.createElement('div');
-      wrap.className = finished.kind ? 'mermaid mermaid-' + finished.kind : 'mermaid';
-      var img = document.createElement('img');
-      img.src = SVG_DATA_PREFIX + utf8ToBase64(finished.svg);
-      img.alt = '';
-      if (finished.width) img.setAttribute('width', finished.width);
-      if (finished.height) img.setAttribute('height', finished.height);
-      wrap.appendChild(img);
-      preEl.replaceWith(wrap);
-    } catch (err) {
-      var errEl = document.createElement('div');
-      errEl.className = 'mermaid-error';
-      errEl.textContent = 'Mermaid error: ' + (err && err.message ? err.message : 'invalid diagram');
-      preEl.replaceWith(errEl);
+    var cacheKey = locale + '\u0000' + configJson + '\u0000' + source;
+    var entry = mermaidCache.get(cacheKey);
+    if (!entry) {
+      // crypto.randomUUID() needs a secure context; fall back to
+      // getRandomValues for plain-HTTP self-hosts.
+      var renderId = 'mmd-' + (self.crypto.randomUUID
+        ? self.crypto.randomUUID()
+        : (Date.now().toString(36) + Array.from(
+            self.crypto.getRandomValues(new Uint32Array(2)),
+            function (n) { return n.toString(36); }
+          ).join('')));
+      try {
+        var rendered = await mer.render(renderId, source);
+        var finished = finishMermaidSvg(rendered.svg, locale);
+        entry = { src: SVG_DATA_PREFIX + utf8ToBase64(finished.svg), width: finished.width, height: finished.height, kind: finished.kind };
+      } catch (err) {
+        entry = { error: err && err.message ? err.message : 'invalid diagram' };
+      }
     }
+    mermaidCache.delete(cacheKey);
+    mermaidCache.set(cacheKey, entry);
+    if (mermaidCache.size > MERMAID_CACHE_SIZE) mermaidCache.delete(mermaidCache.keys().next().value);
+    preEl.replaceWith(mermaidElement(entry));
   }
 
   /** Validates a parent → iframe message; returns it or null. */
@@ -631,7 +661,7 @@
         return scratch.innerHTML;
       }
       for (var codeEl of mermaidBlocks) {
-        await renderMermaidBlock(mer, codeEl, locale);
+        await renderMermaidBlock(mer, codeEl, locale, mermaidConfig);
       }
       return scratch.innerHTML;
     }
@@ -643,6 +673,132 @@
       requestAnimationFrame(function () { window.print(); });
     }
 
+    // Pages are laid out in #pending and stay there; #mount shows a copy.
+    // A full pass lays out the whole document (first render, theme or
+    // width changes, print, anything incremental passes can't carry over);
+    // after an edit the pager lays out only the pages from the first one
+    // the edit changes (app/utils/preview/incrementalPagination.ts) and
+    // the copy takes over just those pages. Both run in the same place
+    // under the same conditions, so they produce the same pages.
+    var pager = installIncrementalPagination(globalThis.Paged);
+    // The pages area of the pass the pager builds on, in #pending.
+    var laidOut = null;
+
+    /** Everything besides the HTML the layout depends on: a change needs a full pass. */
+    function layoutKey(opts, width) {
+      return [opts.themeCss, opts.fontsImport, opts.hljsUrl, opts.mermaidConfig, opts.locale, width, window.devicePixelRatio].join('\u0000');
+    }
+
+    /** The shown copy of laid-out pages: diagrams become inline SVG (their text uses the web fonts). */
+    function shownCopy(node) {
+      var copy = node.cloneNode(true);
+      inlineMermaidSvgs(copy);
+      return copy;
+    }
+
+    /**
+     * Where to scroll after the shown pages change: the same offset, or
+     * the bottom if the user was within 50px of it (only when the previous
+     * document was scrollable; before the first render scrollHeight equals
+     * the viewport and would false-positive).
+     */
+    function captureScroll() {
+      var scrollY = window.scrollY;
+      var prevScrollHeight = document.documentElement.scrollHeight;
+      var hadScrollableContent = prevScrollHeight > window.innerHeight + 100;
+      return { y: scrollY, nearBottom: hadScrollableContent && (scrollY + window.innerHeight >= prevScrollHeight - 50) };
+    }
+    function restoreScroll(scroll) {
+      window.scrollTo(0, scroll.nearBottom ? document.documentElement.scrollHeight : scroll.y);
+    }
+
+    /** The document HTML with images decoded and mermaid drawn, in an off-screen scratch container. */
+    async function prepareHtml(opts) {
+      var html = opts.html;
+      var scratch = document.createElement('div');
+      scratch.style.cssText = 'position:fixed;left:-20000px;top:0;visibility:hidden;';
+      scratch.innerHTML = html;
+      document.body.appendChild(scratch);
+      try {
+        await decodeImagesIn(scratch);
+        var processedHtml = await preprocessMermaid(scratch, opts.mermaidConfig, opts.locale);
+        if (processedHtml !== null) html = processedHtml;
+      } finally {
+        scratch.remove();
+      }
+      return html;
+    }
+
+    /** A full paged.js pass into #pending; the shown copy is replaced once it is done. */
+    async function fullPass(opts, html, key, mount, pending) {
+      // Same width as the visible mount so flex centering gives the same
+      // column offsets in both.
+      pending.style.width = mount.clientWidth + 'px';
+      // Every pass starts at the top of an empty #pending.
+      var previous = laidOut;
+      if (previous) previous.remove();
+      var stylesBefore = new Set(document.head.querySelectorAll('style'));
+      var previewer = new Previewer();
+      pager.track(previewer.chunker);
+      var result;
+      try {
+        result = await previewer.preview(
+          '<div class="paged-doc">' + html + '</div>',
+          [{ 'theme.css': opts.themeCss }],
+          pending
+        );
+      } catch (e) {
+        // The previous pages stay shown and stay the base for the next edit.
+        if (previewer.chunker.pagesArea) previewer.chunker.pagesArea.remove();
+        document.head.querySelectorAll('style').forEach(function (s) { if (!stylesBefore.has(s)) s.remove(); });
+        if (previous) pending.appendChild(previous);
+        throw e;
+      }
+      laidOut = previewer.chunker.pagesArea;
+      pager.adopt(previewer, key);
+
+      var stylesAfter = Array.prototype.slice.call(document.head.querySelectorAll('style'));
+      var newStyles = stylesAfter.filter(function(s) { return !stylesBefore.has(s); });
+
+      var scroll = captureScroll();
+      // replaceChildren is a single mutation, so the browser can't lay
+      // out an empty mount between clearing and refilling.
+      mount.replaceChildren(shownCopy(laidOut));
+      // paged.js sets the page count when a pass ends; the laid-out pages
+      // drop it again so the next (incremental) pass lays out under the
+      // same conditions as this one did. The shown copy keeps it.
+      laidOut.style.removeProperty('--pagedjs-page-count');
+      // Remove the previous render's paged.js stylesheets only AFTER
+      // the new pages are in place.
+      for (var oldStyle of stylesFromLastRender) {
+        oldStyle.remove();
+      }
+      stylesFromLastRender = newStyles;
+      previewZoom.reapply(true);
+      restoreScroll(scroll);
+      return (result && result.total) || 0;
+    }
+
+    /**
+     * Re-paginates from the first page the edit changes. Null when a full
+     * pass is needed, 'canceled' when a newer render arrived meanwhile,
+     * else the page count.
+     */
+    async function incrementalPass(html, key, mount) {
+      var shown = mount.querySelector(':scope > .pagedjs_pages');
+      if (!shown) return null;
+      var result = await pager.update(html, key, function () { return queuedRender !== null; });
+      if (result.status === 'canceled') return 'canceled';
+      if (result.status === 'fallback') return null;
+      if (result.status === 'done') {
+        var scroll = captureScroll();
+        pager.syncMirror(shown, result, shownCopy);
+        previewZoom.reapply(true);
+        restoreScroll(scroll);
+      }
+      return result.total;
+    }
+
     async function renderDoc(opts) {
       try {
         applyFontsImport(opts);
@@ -651,70 +807,16 @@
 
         var mount = document.getElementById('mount');
         var pending = document.getElementById('pending');
-        // Same width as the visible mount so flex centering gives the same
-        // column offsets in both.
-        pending.style.width = mount.clientWidth + 'px';
-        pending.innerHTML = '';
+        var html = await prepareHtml(opts);
+        var key = layoutKey(opts, mount.clientWidth);
+        // Print always runs a full pass (printPdf.ts uses a frame of its own).
+        var total = opts.print ? null : await incrementalPass(html, key, mount);
+        if (total === 'canceled') return;
+        document.documentElement.setAttribute('data-preview-pass', total === null ? 'full' : 'incremental');
+        if (total === null) total = await fullPass(opts, html, key, mount, pending);
 
-        // Decode images and render mermaid in an off-screen scratch
-        // container; `pending` must stay empty for paged.js's pages.
-        var html = opts.html;
-        var scratch = document.createElement('div');
-        scratch.style.cssText = 'position:fixed;left:-20000px;top:0;visibility:hidden;';
-        scratch.innerHTML = html;
-        document.body.appendChild(scratch);
-        try {
-          await decodeImagesIn(scratch);
-          var processedHtml = await preprocessMermaid(scratch, opts.mermaidConfig, opts.locale);
-          if (processedHtml !== null) html = processedHtml;
-        } finally {
-          scratch.remove();
-        }
-
-        var stylesBefore = new Set(document.head.querySelectorAll('style'));
-
-        var previewer = new Previewer();
-        var result = await previewer.preview(
-          '<div class="paged-doc">' + html + '</div>',
-          [{ 'theme.css': opts.themeCss }],
-          pending
-        );
-
-        // Diagrams were atomic <img>s for pagination; inline them now so
-        // their text uses the document's web fonts.
-        inlineMermaidSvgs(pending);
-
-        var stylesAfter = Array.prototype.slice.call(document.head.querySelectorAll('style'));
-        var newStyles = stylesAfter.filter(function(s) { return !stylesBefore.has(s); });
-
-        // replaceChildren is a single mutation, so the browser can't lay
-        // out an empty mount between clearing and refilling.
-        var scrollY = window.scrollY;
-        // Snap to the bottom only if the previous doc was scrollable
-        // (before the first render scrollHeight equals the viewport and
-        // would false-positive).
-        var prevScrollHeight = document.documentElement.scrollHeight;
-        var hadScrollableContent = prevScrollHeight > window.innerHeight + 100;
-        var wasNearBottom = hadScrollableContent
-          && (scrollY + window.innerHeight >= prevScrollHeight - 50);
-        mount.replaceChildren(...pending.children);
-
-        // Remove the previous render's paged.js stylesheets only AFTER
-        // the new pages are in place.
-        for (var oldStyle of stylesFromLastRender) {
-          oldStyle.remove();
-        }
-        stylesFromLastRender = newStyles;
-
-        previewZoom.reapply(true);
-
-        if (wasNearBottom) {
-          window.scrollTo(0, document.documentElement.scrollHeight);
-        } else {
-          window.scrollTo(0, scrollY);
-        }
-
-        toParent({ type: 'paginated', pageCount: (result && result.total) || 0 });
+        // A newer render is already waiting: it reports when it is done.
+        if (queuedRender === null) toParent({ type: 'paginated', pageCount: total });
         if (opts.print) {
           // paged.js clones images into the pages; wait for the clones
           // before printing.
@@ -725,9 +827,29 @@
         console.error('[paged-iframe] render failed:', e);
         if (opts.print) {
           toParent({ type: 'iframe-error', message: 'Could not prepare the document for printing.' });
-        } else {
+        } else if (queuedRender === null) {
           toParent({ type: 'paginated', pageCount: 0 });
         }
+      }
+    }
+
+    // One render at a time; of the renders that arrive meanwhile only the
+    // latest runs. An incremental pass in progress gives way to it at the
+    // next page (the pager undoes its partial work); a full pass finishes.
+    var rendering = false;
+    var queuedRender = null;
+    async function requestRender(msg) {
+      queuedRender = msg;
+      if (rendering) return;
+      rendering = true;
+      try {
+        while (queuedRender) {
+          var next = queuedRender;
+          queuedRender = null;
+          await renderDoc(next);
+        }
+      } finally {
+        rendering = false;
       }
     }
 
@@ -736,7 +858,7 @@
       if (!msg) return;
       if (msg.type === 'color-mode') applyColorMode(msg.dark);
       else if (msg.type === 'zoom') previewZoom.set(msg);
-      else if (msg.type === 'render') renderDoc(msg);
+      else if (msg.type === 'render') requestRender(msg);
       else if (msg.type === 'scroll-to-heading') scrollToHeading(msg.id);
     });
 

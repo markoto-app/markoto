@@ -12,6 +12,7 @@ import { documentTexts } from '~~/shared/utils/documents/documentLocale'
 import type { DocTheme } from '~~/shared/types/theme'
 import { PAGED_HANDLERS_SCRIPT } from './pagedHandlers'
 import { PREVIEW_ZOOM_SCRIPT } from './previewZoomFrame'
+import { INCREMENTAL_PAGINATION_SCRIPT } from './incrementalPagination'
 import type { FrameZoomMode } from './previewZoomFrame'
 import type { CustomCssResult } from '~~/shared/types/customCss'
 // Iframe bootstrap document, a separate .html file loaded as a raw string.
@@ -218,6 +219,7 @@ export function buildPreviewSrcdoc(opts: { parentOrigin: string, nonce: string, 
     // replacement pattern (`$&`, `$1`, …).
     .replaceAll('__PAGED_HANDLERS_SCRIPT__', () => pagedHandlersInline())
     .replaceAll('__PREVIEW_ZOOM_SCRIPT__', () => previewZoomInline())
+    .replaceAll('__INCREMENTAL_PAGINATION_SCRIPT__', () => INCREMENTAL_PAGINATION_SCRIPT.replaceAll(/<\/(script)/gi, String.raw`<\/$1`))
 }
 
 /** previewZoomFrame.ts function source for the bootstrap script (never closes the tag). */
