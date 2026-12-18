@@ -530,8 +530,12 @@
       }
     }
     mermaidCache.delete(cacheKey);
-    mermaidCache.set(cacheKey, entry);
-    if (mermaidCache.size > MERMAID_CACHE_SIZE) mermaidCache.delete(mermaidCache.keys().next().value);
+    // Only drawn diagrams are kept: an error may be passing (a mermaid
+    // chunk that failed to load), the next render tries again.
+    if (entry.error === undefined) {
+      mermaidCache.set(cacheKey, entry);
+      if (mermaidCache.size > MERMAID_CACHE_SIZE) mermaidCache.delete(mermaidCache.keys().next().value);
+    }
     preEl.replaceWith(mermaidElement(entry));
   }
 

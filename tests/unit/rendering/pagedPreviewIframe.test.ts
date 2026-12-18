@@ -180,6 +180,12 @@ describe('pagedPreviewIframe.html', () => {
     expect(WITHOUT_COMMENT).toMatch(/try \{\s*pager\.adopt\(previewer, key\);\s*\} catch/)
   })
 
+  it('caches drawn diagrams only, so a failed render is tried again', () => {
+    const block = WITHOUT_COMMENT.slice(WITHOUT_COMMENT.indexOf('async function renderMermaidBlock('), WITHOUT_COMMENT.indexOf('/** Validates a parent'))
+    expect(block).toMatch(/if \(entry\.error === undefined\) \{\s*mermaidCache\.set\(cacheKey, entry\);/)
+    expect(block.match(/mermaidCache\.set\(/g)).toHaveLength(1)
+  })
+
   it('loads the pagination handlers right after paged.js, as a nonced inline script', () => {
     const polyfill = BOOTSTRAP_HTML.indexOf('__PAGEDJS_POLYFILL_URL__" integrity')
     const handlers = BOOTSTRAP_HTML.indexOf('<script nonce="__CSP_NONCE__">__PAGED_HANDLERS_SCRIPT__</script>')
