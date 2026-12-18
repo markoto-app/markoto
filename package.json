@@ -82,6 +82,7 @@
     "typecheck:services": "bun --bun run --filter markoto-sync-server --filter markoto-renderer typecheck",
     "check:env": "bun scripts/env-gen.ts --check",
     "check:md-paths": "bun scripts/checks/md-paths.mjs",
+    "check:sanitizer": "bun scripts/checks/sanitizer-blockwise.ts",
     "check:vocab": "bun scripts/checks/internal-vocabulary.mjs",
     "check:em-dash": "bun scripts/checks/no-em-dash.mjs",
     "check:i18n-unused": "bun scripts/checks/i18n-unused-keys.mjs --check",

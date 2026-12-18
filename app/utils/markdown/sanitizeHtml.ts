@@ -190,6 +190,10 @@ function getPurifier(): DOMPurify {
     // Private instance so the hooks can't leak into (or be removed by)
     // any other DOMPurify user.
     purifier = createDOMPurify(globalThis.window)
+    // Hooks may look at a node, its attributes and its ancestors only,
+    // never at siblings or the rest of the document: `sanitizeRenderedHtml`
+    // sanitises a large document one top-level node at a time and relies
+    // on the result being the same as for the whole document.
     purifier.addHook('uponSanitizeElement', onElement)
     purifier.addHook('uponSanitizeAttribute', onAttribute)
   }
@@ -198,18 +202,23 @@ function getPurifier(): DOMPurify {
 
 /**
  * Sanitised top-level blocks by their unsanitised markup, newest last
- * (bounded). The live preview sanitises the whole document on every
- * keystroke; a block that didn't change gets its earlier result back.
+ * (bounded by entries and by characters held, so a few huge blocks can't
+ * keep much memory). The live preview sanitises the whole document on
+ * every keystroke; a block that didn't change gets its earlier result back.
  */
 const blocks = new Map<string, string>()
 const BLOCK_CACHE_SIZE = 4000
+const BLOCK_CACHE_CHARS = 8_000_000
+let blockChars = 0
+/** A block larger than this is not kept. */
+const BLOCK_MAX_CHARS = 500_000
 /**
  * Elements whose content the parser treats specially (raw text, scripting
  * dependent): a parse, a serialisation and a second parse can disagree on
  * them, so markup that has any is sanitised whole. The pipeline never
  * produces them (markdown-it runs with `html: false`).
  */
-const RAW_TEXT_TAG = /<(?:noscript|noembed|noframes|template|style|xmp|plaintext|textarea|title|iframe|script|select|option)\b/i
+const RAW_TEXT_TAG = /<(?:noscript|noembed|noframes|template|style|xmp|plaintext|listing|textarea|title|iframe|frameset|script|select|option)\b/i
 /** Below this size a document is sanitised in one go. */
 const BLOCKWISE_FROM = 20_000
 
@@ -221,8 +230,15 @@ function sanitizeBlock(piece: string): string {
     return cached
   }
   const clean = getPurifier().sanitize(piece, SANITIZE_OPTS)
+  const size = piece.length + clean.length
+  if (size > BLOCK_MAX_CHARS) return clean
   blocks.set(piece, clean)
-  if (blocks.size > BLOCK_CACHE_SIZE) blocks.delete(blocks.keys().next().value ?? '')
+  blockChars += size
+  while (blocks.size > BLOCK_CACHE_SIZE || blockChars > BLOCK_CACHE_CHARS) {
+    const [oldest, value] = blocks.entries().next().value ?? ['', '']
+    blocks.delete(oldest)
+    blockChars -= oldest.length + value.length
+  }
   return clean
 }
 
