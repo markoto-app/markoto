@@ -448,11 +448,20 @@
     });
   }
 
+  // Counts font loads that finished. Pages laid out (and diagrams drawn:
+  // mermaid measures its labels) before a web font arrived used a
+  // fallback. A finished load makes the next pass full and draws diagrams
+  // again, as every render did before passes became incremental.
+  var fontLoads = 0;
+  if (document.fonts && document.fonts.addEventListener) {
+    document.fonts.addEventListener('loadingdone', function () { fontLoads++; });
+  }
+
   /**
-   * Finished diagrams by locale + config + source. A diagram that did not
-   * change keeps its exact markup (mermaid puts a random id into every
-   * SVG), so incremental passes see its block as unchanged, and isn't
-   * drawn again. Bounded; the oldest entries go first.
+   * Finished diagrams by fonts + locale + config + source. A diagram that
+   * did not change keeps its exact markup (mermaid puts a random id into
+   * every SVG), so incremental passes see its block as unchanged, and
+   * isn't drawn again. Bounded; the oldest entries go first.
    */
   var mermaidCache = new Map();
   var MERMAID_CACHE_SIZE = 200;
@@ -486,7 +495,7 @@
   async function renderMermaidBlock(mer, codeEl, locale, configJson) {
     var preEl = codeEl.parentElement;
     var source = codeEl.textContent || '';
-    var cacheKey = locale + '\u0000' + configJson + '\u0000' + source;
+    var cacheKey = fontLoads + '\u0000' + locale + '\u0000' + configJson + '\u0000' + source;
     var entry = mermaidCache.get(cacheKey);
     if (!entry) {
       // crypto.randomUUID() needs a secure context; fall back to
@@ -683,15 +692,6 @@
     var pager = installIncrementalPagination(globalThis.Paged);
     // The pages area of the pass the pager builds on, in #pending.
     var laidOut = null;
-
-    // Counts font loads that finished. Pages laid out before a web font
-    // arrived used a fallback; the pager would keep them, so a font that
-    // finished loading since the last full pass makes the next pass full
-    // (it picks the font up, as every render did before).
-    var fontLoads = 0;
-    if (document.fonts && document.fonts.addEventListener) {
-      document.fonts.addEventListener('loadingdone', function () { fontLoads++; });
-    }
 
     /** Everything besides the HTML the layout depends on: a change needs a full pass. */
     function layoutKey(opts, width) {
