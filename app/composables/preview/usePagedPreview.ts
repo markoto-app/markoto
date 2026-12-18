@@ -98,14 +98,13 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
   const error = ref<string | null>(null)
 
   let iframe: HTMLIFrameElement | null = null
-  // A render requested before the iframe is ready or while another is in
-  // flight is queued; only the latest matters, earlier ones coalesce.
-  //
-  // Serialising is required despite the iframe-side `mount` / `pending`
-  // swap: paged.js's async `previewer.preview(...)` renders INTO
-  // `#pending`, so a second render firing before the first's
-  // `replaceChildren` swap clears `#pending` mid-render and the last swap
-  // can leave `#mount` empty even though both renders "succeeded".
+  // A render requested before the iframe is ready waits for
+  // `iframe-ready`; only the latest matters. Once the frame is ready every
+  // render goes out at once: the frame runs one pass at a time, keeps
+  // only the newest waiting render, and stops an incremental pass in
+  // progress at the next page when a newer one arrives (a full pass
+  // finishes first). It reports `paginated` only for the pass that ends
+  // with nothing newer waiting.
   let pendingRender = false
 
   /** Run the render that was requested while the frame was busy or loading. */
@@ -128,15 +127,12 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
     } else if (data.type === 'paginated') {
       pageCount.value = data.pageCount
       isPaginating.value = false
-      // Drain a render request that arrived while busy.
-      drainPendingRender()
     } else if (data.type === 'iframe-error') {
       // The iframe's message is English and technical: show the translated
       // one, keep the detail in the console.
       if (data.message) console.warn('[preview]', data.message)
       error.value = t('editor.previewFailed')
       isPaginating.value = false
-      drainPendingRender()
     } else if (data.type === 'print-shortcut') {
       opts.onPrintShortcut?.()
     } else if (data.type === 'zoom-request') {
@@ -170,12 +166,6 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
   function render() {
     const frame = iframe?.contentWindow
     if (!isReady.value || !frame) {
-      pendingRender = true
-      return
-    }
-    // Serialize against in-flight pagination (see `pendingRender`); the
-    // 'paginated' / 'iframe-error' handlers drain it when the run ends.
-    if (isPaginating.value) {
       pendingRender = true
       return
     }
