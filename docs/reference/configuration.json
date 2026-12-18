@@ -6082,37 +6082,19 @@
       "deprecatedNames": []
     },
     {
-      "name": "NUXT_FEEDBACK_TELEGRAM_BOT_TOKEN",
-      "namespace": "feedback",
-      "key": "telegramBotToken",
-      "type": "a Telegram bot token (<digits>:<letters>)",
+      "name": "NUXT_OPS_APPRISE_URLS",
+      "namespace": "ops",
+      "key": "appriseUrls",
+      "type": "string",
       "services": [
         "app"
       ],
       "names": {
-        "app": "NUXT_FEEDBACK_TELEGRAM_BOT_TOKEN"
+        "app": "NUXT_OPS_APPRISE_URLS"
       },
       "scope": "both",
       "required": null,
       "secret": true,
-      "default": null,
-      "passedByCompose": true,
-      "deprecatedNames": []
-    },
-    {
-      "name": "NUXT_FEEDBACK_TELEGRAM_CHAT_ID",
-      "namespace": "feedback",
-      "key": "telegramChatId",
-      "type": "a Telegram chat id (a number) or @channelname",
-      "services": [
-        "app"
-      ],
-      "names": {
-        "app": "NUXT_FEEDBACK_TELEGRAM_CHAT_ID"
-      },
-      "scope": "both",
-      "required": null,
-      "secret": false,
       "default": null,
       "passedByCompose": true,
       "deprecatedNames": []

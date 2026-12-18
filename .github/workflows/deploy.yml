@@ -169,7 +169,8 @@ jobs:
           NUXT_OAUTH_GOOGLE_CLIENT_SECRET: ${{ secrets.NUXT_OAUTH_GOOGLE_CLIENT_SECRET }}
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          NUXT_FEEDBACK_TELEGRAM_BOT_TOKEN: ${{ secrets.NUXT_FEEDBACK_TELEGRAM_BOT_TOKEN }}
+          # Also the app's operator notifications (NUXT_OPS_APPRISE_URLS).
+          APPRISE_URLS: ${{ secrets.APPRISE_URLS }}
           # provider keys (Environment-scoped, like the rest)
           STAAN_API_KEY: ${{ secrets.STAAN_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
@@ -203,7 +204,6 @@ jobs:
           NUXT_OAUTH_GITHUB_CLIENT_ID: ${{ vars.NUXT_OAUTH_GITHUB_CLIENT_ID }}
           NUXT_OAUTH_GOOGLE_CLIENT_ID: ${{ vars.NUXT_OAUTH_GOOGLE_CLIENT_ID }}
           NUXT_PUBLIC_SENTRY_DSN: ${{ vars.NUXT_PUBLIC_SENTRY_DSN }}
-          NUXT_FEEDBACK_TELEGRAM_CHAT_ID: ${{ vars.NUXT_FEEDBACK_TELEGRAM_CHAT_ID }}
           DOMAIN: ${{ vars.DOMAIN }}
           ACME_EMAIL: ${{ vars.ACME_EMAIL }}
           REGISTRY: ${{ vars.REGISTRY }}

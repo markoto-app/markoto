@@ -9,7 +9,6 @@ import { authRules } from './rules/auth'
 import { aiRules } from './rules/ai'
 import { billingRules } from './rules/billing'
 import { legalRules } from './rules/legal'
-import { feedbackRules } from './rules/feedback'
 
 export { NAMESPACES }
 export type { AppEnv, Registry, RendererEnv, ServiceEnv, SyncEnv } from './namespaces'
@@ -20,8 +19,7 @@ export const RULES: readonly Rule<AppEnv>[] = [
   ...authRules,
   ...aiRules,
   ...billingRules,
-  ...legalRules,
-  ...feedbackRules
+  ...legalRules
 ]
 
 export interface RegisteredVar {
