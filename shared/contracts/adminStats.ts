@@ -308,6 +308,8 @@ export interface OpsStats {
   storage: { databaseBytes: number, imageBytes: number, knowledgeBytes: number, publishedPages: number }
   exports: Record<'queued' | 'running' | 'ready' | 'failed' | 'expired', number>
   abuse: { open: number, acknowledged: number, actioned: number, dismissed: number, received: Kpi }
+  /** Product feedback not yet marked done (/admin/feedback). */
+  feedbackNew: number
   pendingDeletion: number
   knowledgeFailed: number
   restrictedDocuments: number
