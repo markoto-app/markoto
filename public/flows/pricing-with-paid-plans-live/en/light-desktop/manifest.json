@@ -32,7 +32,7 @@
           "label": "you are here · Free",
           "kind": "box",
           "x": 80,
-          "y": 301,
+          "y": 325,
           "w": 362.65625,
           "h": 434.5
         },
@@ -40,7 +40,7 @@
           "label": "a workspace plan, per seat",
           "kind": "box",
           "x": 837.328125,
-          "y": 301,
+          "y": 325,
           "w": 362.65625,
           "h": 434.5
         }

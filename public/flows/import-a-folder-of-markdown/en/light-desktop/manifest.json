@@ -173,7 +173,7 @@
       "file": "14.webp",
       "caption": "Both files are documents now, titled by their first heading.",
       "cursor": null,
-      "path": "/f/peIfUHpfXPCi"
+      "path": "/f/ZXck5ktI5ONq"
     },
     {
       "kind": "approach",
@@ -181,9 +181,9 @@
       "caption": "Double-click \"Team handbook\"",
       "cursor": {
         "x": 764,
-        "y": 562
+        "y": 602
       },
-      "path": "/f/peIfUHpfXPCi"
+      "path": "/f/ZXck5ktI5ONq"
     },
     {
       "kind": "outcome",
@@ -193,7 +193,7 @@
         "x": 640,
         "y": 26
       },
-      "path": "/d/rPEz8CegJi",
+      "path": "/d/I_aU_1n7X4",
       "highlights": [
         {
           "label": "Imported image",

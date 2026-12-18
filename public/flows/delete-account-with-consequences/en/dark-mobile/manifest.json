@@ -134,16 +134,16 @@
       "highlights": [
         {
           "label": "deleted with you",
-          "x": 40.0286979675293,
-          "y": 366.9986877441406,
-          "w": 305.9433479309082,
-          "h": 137.97445678710938
+          "x": 40.118995666503906,
+          "y": 366.99462890625,
+          "w": 305.7650680541992,
+          "h": 137.89407348632812
         },
         {
           "label": "gets a new admin",
-          "x": 40.0286979675293,
-          "y": 516.970947265625,
-          "w": 305.9433479309082,
+          "x": 40.028751373291016,
+          "y": 516.9708862304688,
+          "w": 305.94323348999023,
           "h": 157.970703125
         }
       ]
@@ -261,7 +261,7 @@
     {
       "kind": "narration",
       "text": "During the grace window you can cancel from any page, click \"Cancel deletion\" in the banner and the deletion request is cleared on the spot. No data lost, no collaborators surprised. Your account is back to the state it was in before the click.",
-      "file": "11.webp",
+      "file": "10.webp",
       "cursor": {
         "x": 348,
         "y": 42
@@ -280,7 +280,7 @@
     },
     {
       "kind": "outcome",
-      "file": "12.webp",
+      "file": "11.webp",
       "caption": "The banner disappears and your account is back to normal, nothing was deleted.",
       "cursor": {
         "x": 235,

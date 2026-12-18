@@ -134,17 +134,17 @@
       "highlights": [
         {
           "label": "deleted with you",
-          "x": 328.057861328125,
-          "y": 285.0213317871094,
-          "w": 619.885009765625,
-          "h": 105.9803466796875
+          "x": 328.2388610839844,
+          "y": 285.0880126953125,
+          "w": 619.5252990722656,
+          "h": 105.91888427734375
         },
         {
           "label": "gets a new admin",
-          "x": 328.057861328125,
-          "y": 402.99945068359375,
-          "w": 619.885009765625,
-          "h": 105.9803466796875
+          "x": 328.2388610839844,
+          "y": 402.9977111816406,
+          "w": 619.5252990722656,
+          "h": 105.9188232421875
         }
       ]
     },
@@ -273,7 +273,7 @@
       "file": "12.webp",
       "caption": "Click \"Cancel deletion\" in the banner",
       "cursor": {
-        "x": 847,
+        "x": 843,
         "y": 20
       },
       "path": "/settings/profile"
@@ -283,7 +283,7 @@
       "file": "13.webp",
       "caption": "The banner disappears and your account is back to normal, nothing was deleted.",
       "cursor": {
-        "x": 847,
+        "x": 843,
         "y": 20
       },
       "path": "/settings/profile"
