@@ -849,8 +849,9 @@
         document.documentElement.setAttribute('data-preview-pass', total === null ? 'full' : 'incremental');
         if (total === null) total = await fullPass(opts, html, key, mount, pending);
 
-        // A newer render is already waiting: it reports when it is done.
-        if (queuedRender === null) toParent({ type: 'paginated', pageCount: total });
+        // Every pass that shows new pages reports, also while a newer render
+        // waits: during steady typing that is the only news the editor gets.
+        toParent({ type: 'paginated', pageCount: total });
         if (opts.print) {
           // paged.js clones images into the pages; wait for the clones
           // before printing.

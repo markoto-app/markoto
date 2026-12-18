@@ -103,9 +103,8 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
   // `iframe-ready`; only the latest matters. Once the frame is ready every
   // render goes out at once: the frame runs one pass at a time, keeps
   // only the newest waiting render, and stops an incremental pass in
-  // progress at the next page when a newer one arrives (a full pass
-  // finishes first). It reports `paginated` only for the pass that ends
-  // with nothing newer waiting.
+  // progress right after it started when a newer one arrives (a full pass
+  // finishes first). It reports `paginated` for every pass it completes.
   let pendingRender = false
   // When the latest render was posted, and how long the last one took to
   // come back paginated (the debounce follows it).

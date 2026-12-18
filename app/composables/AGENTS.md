@@ -22,7 +22,7 @@ Grouped by domain (`account/`, `admin/`, `ai/`, `billing/`, `comments/`, `docs/`
 
 ## Other rules
 
-- **The preview iframe serialises renders, not `usePagedPreview`.** Once the frame is ready every render is posted at once; the frame runs one pass at a time, keeps only the newest waiting render, stops an incremental pass at the next page for it, and posts `paginated` only when nothing newer waits. Never paginate into `#pending` / `#mount` outside `requestRender` in `pagedPreviewIframe.html`.
+- **The preview iframe serialises renders, not `usePagedPreview`.** Once the frame is ready every render is posted at once; the frame runs one pass at a time, keeps only the newest waiting render, may stop an incremental pass that just started for it (never twice in a row), and posts `paginated` for every completed pass. Never paginate into `#pending` / `#mount` outside `requestRender` in `pagedPreviewIframe.html`.
 - **`useErrorHandler` lets 402 through** so the AI budget call-to-action can render; don't add a generic 402 toast.
 - **`useLogout` posts to the `markoto-auth` BroadcastChannel; `app/plugins/auth-broadcast.client.ts` reloads the other tabs.** Keep it a full reload, never an in-place state reset.
 - **Version skew:** `app/plugins/version-check.client.ts` (glue) + `app/utils/platform/versionCheckController.ts` (pure, unit-tested) compare the bundle's build id with `GET /api/version` and watch the PWA's `needRefresh`; one toast, 30 s auto-reload, 5 min snooze. Keep the logic in the controller, not in the plugin.
