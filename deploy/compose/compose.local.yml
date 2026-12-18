@@ -61,7 +61,7 @@ x-hardening: &hardening
 services:
   # Read-only Docker API for Traefik: see deploy/compose/compose.prod.yml.
   socket-proxy:
-    image: tecnativa/docker-socket-proxy:3.4@sha256:027f9fa5ee70be5836eeaa10ce889d7a83f34a8db16a7f412818b92997e0beab
+    image: tecnativa/docker-socket-proxy:3.4@sha256:0467aabfeed03217eda01a041ac7b207d764370658c6f3e1d48a08cbe2d8204d
     restart: unless-stopped
     mem_limit: 64m
     environment:
@@ -88,7 +88,7 @@ services:
       - docker-api
 
   traefik:
-    image: traefik:v3.7.19@sha256:a6c0194dda77bcb804824580f36fa7edc56e315b1acfe933366c8b52844a78a4
+    image: traefik:v3.8.3@sha256:06107e29a84b949f5c194b49407c5d09370ebc7e43d4fb1ae2b4652231cf7fb7
     restart: unless-stopped
     command:
       - "--global.sendAnonymousUsage=false"
@@ -152,7 +152,7 @@ services:
   # Defined inline (not in base): prod uses external S3 and `include:`
   # has no "drop service" mechanic. See header in deploy/compose/compose.base.yml.
   seaweedfs:
-    image: chrislusf/seaweedfs:4.55@sha256:7ca46aeae2f223b37e5d91593c17ab37738eec6df6ab69b48a0487f7643342b9
+    image: chrislusf/seaweedfs:4.57@sha256:ac75168c58bd25cb9a01ae7e41647373c53a20894ed5696f3aa2d17f12a29e6f
     restart: unless-stopped
     # `-master.volumeSizeLimitMB=256`: recent SeaweedFS derives how many
     # volumes a server may hold from free disk / volume size limit (default

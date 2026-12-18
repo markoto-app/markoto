@@ -132,7 +132,7 @@ services:
     entrypoint: ["/bin/sh", "/db-init.sh"]
 
   litellm:
-    image: ghcr.io/berriai/litellm:1.108.21@sha256:3feea1510aece7a1a867268a802559a800d3eaad56bd658fd4f917c15cac70e1
+    image: ghcr.io/berriai/litellm:1.108.31@sha256:db9120fe865a58519ec17dc3315e6149601bc86731e3e97b24dc248b283cc205
     restart: unless-stopped
     # Since 1.108 the proxy drains open requests for up to 30 s
     # (GRACEFUL_SHUTDOWN_TIMEOUT) on SIGTERM; compose's 10 s default would
@@ -217,7 +217,7 @@ services:
       start_period: 60s   # cold start runs 118 prisma migrations on a fresh DB
 
   valkey:
-    image: valkey/valkey:9.2.0-alpine@sha256:c8e2d17498838af5d91e12eb7c11220b3434a7b7131a333e3af52ad5e0b80882
+    image: valkey/valkey:9.2.2-alpine@sha256:ae04a5023e8dcdcf6aee74542ca38e1e55769bad888e7b2fb99c232b6a63b21a
     restart: unless-stopped
     # Cap set ABOVE the 1 GB `--maxmemory` below: an AOF rewrite forks the
     # process and copy-on-write can transiently push RSS past the dataset
