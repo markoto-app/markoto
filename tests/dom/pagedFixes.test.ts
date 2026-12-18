@@ -106,40 +106,62 @@ describe('patchTargetCounters', () => {
     expect(original).toHaveBeenCalledTimes(1)
   })
 
-  it('resolves every entry again when pages moved (incremental passes)', () => {
+  it('refresh moves an entry to its new page number and adds that page\'s rule (incremental passes)', () => {
     const { handler } = fakeTargetCounters()
     handler.counterTargets = { [tocTarget.selector]: tocTarget }
-    const area = pages('<nav class="toc"><a href="#results" style="counter-reset: item 1">Results</a><a href="#intro">Intro</a></nav>')
+    const area = pages('<nav class="toc"><a href="#results">Results</a></nav>')
     const chunker: Record<string, unknown> = { pagesArea: area }
     handler.afterPageLayout(null, null, null, chunker)
-    const [results, intro] = Array.from(area.querySelectorAll<HTMLElement>('.toc a'))
-    expect(results?.style.counterReset).toContain('target-counter-t1 3')
+    const results = area.querySelector('.toc a')
+    expect(results?.getAttribute('data-target-counter-t1')).toBe('3')
 
-    // Results moves to a new page 4, Intro is gone.
-    area.querySelector('#intro')?.remove()
+    // Results moves to a new page 4.
     const page4 = document.createElement('div')
     page4.className = 'pagedjs_page'
     page4.style.counterIncrement = 'page 1'
     const moved = area.querySelector('#results')
     if (moved) page4.appendChild(moved)
     area.appendChild(page4)
-    const refresh = chunker.markotoRefreshTargets as () => boolean
-    expect(refresh()).toBe(true)
-    expect(results?.style.counterReset).toBe('item 1 target-counter-t1 4')
-    expect(intro?.hasAttribute('data-target-counter-t1')).toBe(false)
-    expect(intro?.style.counterReset).toBe('')
+    expect((chunker.markotoRefreshTargets as () => boolean)()).toBe(true)
+    expect(results?.getAttribute('data-target-counter-t1')).toBe('4')
+    expect(rules(handler)).toContain('[data-target-counter-t1="4"]::after { counter-reset: target-counter-t1 4; }')
   })
 
-  it('reports entries it cannot resolve again, and marks the chunker when paged.js resolved some', () => {
+  it('refresh leaves an entry whose target is gone unresolved', () => {
     const { handler } = fakeTargetCounters()
     handler.counterTargets = { [tocTarget.selector]: tocTarget }
     const area = pages('<nav class="toc"><a href="#intro">Intro</a></nav>')
     const chunker: Record<string, unknown> = { pagesArea: area }
     handler.afterPageLayout(null, null, null, chunker)
-    area.querySelector<HTMLElement>('.toc a')?.style.setProperty('counter-reset', 'other 2')
-    expect((chunker.markotoRefreshTargets as () => boolean)()).toBe(false)
-    expect(chunker.markotoTargetsLeftover).toBeUndefined()
+    const intro = area.querySelector('.toc a')
+    expect(intro?.getAttribute('data-target-counter-t1')).toBe('2')
+    area.querySelector('#intro')?.remove()
+    expect((chunker.markotoRefreshTargets as () => boolean)()).toBe(true)
+    expect(intro?.hasAttribute('data-target-counter-t1')).toBe(false)
+  })
 
+  it('gives an unresolved entry after a resolved sibling no number', () => {
+    const { handler } = fakeTargetCounters()
+    handler.counterTargets = { [tocTarget.selector]: tocTarget }
+    const area = pages('<nav class="toc"><a href="#results">Results</a><a href="#later">Later</a></nav>')
+    const chunker: Record<string, unknown> = { pagesArea: area }
+    handler.afterPageLayout(null, null, null, chunker)
+    expect((chunker.markotoRefreshTargets as () => boolean)()).toBe(true)
+    const [results, later] = Array.from(area.querySelectorAll('.toc a'))
+    expect(results?.getAttribute('data-target-counter-t1')).toBe('3')
+    expect(later?.hasAttribute('data-target-counter-t1')).toBe(false)
+    // The page number lives on the resolved entry's pseudo-element only, never on the element (where siblings would inherit it).
+    expect(rules(handler).every(r => r.startsWith('[data-target-counter-t1="') && r.includes('::after'))).toBe(true)
+    expect((later as HTMLElement | undefined)?.style.counterReset ?? '').toBe('')
+  })
+
+  it('marks the chunker when paged.js had to resolve entries itself', () => {
+    const { handler } = fakeTargetCounters()
+    const area = pages('<nav class="toc"><a href="#intro">Intro</a></nav>')
+    const chunker: Record<string, unknown> = { pagesArea: area }
+    handler.counterTargets = { [tocTarget.selector]: tocTarget }
+    handler.afterPageLayout(null, null, null, chunker)
+    expect(chunker.markotoTargetsLeftover).toBeUndefined()
     handler.counterTargets = { [tocTarget.selector]: { ...tocTarget, counter: 'figure' } }
     handler.afterPageLayout(null, null, null, chunker)
     expect(chunker.markotoTargetsLeftover).toBe(true)
@@ -150,15 +172,13 @@ describe('patchTargetCounters', () => {
     const { handler, original } = fakeTargetCounters()
     handler.counterTargets = { [tocTarget.selector]: tocTarget }
     const area = pages('<nav class="toc"><a href="#übersicht">Übersicht</a><a href="#résumé">Résumé</a></nav>')
-    const second = area.querySelectorAll('.pagedjs_page')[1]
-    const third = area.querySelectorAll('.pagedjs_page')[2]
-    second?.insertAdjacentHTML('beforeend', '<h2 id="übersicht">Übersicht</h2>')
-    third?.insertAdjacentHTML('beforeend', '<h2 id="résumé">Résumé</h2>')
+    area.querySelectorAll('.pagedjs_page')[1]?.insertAdjacentHTML('beforeend', '<h2 id="übersicht">Übersicht</h2>')
+    area.querySelectorAll('.pagedjs_page')[2]?.insertAdjacentHTML('beforeend', '<h2 id="résumé">Résumé</h2>')
     const chunker: Record<string, unknown> = { pagesArea: area }
     handler.afterPageLayout(null, null, null, chunker)
-    const [a, b] = Array.from(area.querySelectorAll<HTMLElement>('.toc a'))
-    expect(a?.style.counterReset).toContain('target-counter-t1 2')
-    expect(b?.style.counterReset).toContain('target-counter-t1 3')
+    const [a, b] = Array.from(area.querySelectorAll('.toc a'))
+    expect(a?.getAttribute('data-target-counter-t1')).toBe('2')
+    expect(b?.getAttribute('data-target-counter-t1')).toBe('3')
     expect(original).not.toHaveBeenCalled()
     expect(chunker.markotoTargetsLeftover).toBeUndefined()
   })

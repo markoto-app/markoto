@@ -196,15 +196,30 @@ export function createQueueScheduler(): (chunker: unknown) => void {
  * counter-increment once (the same arithmetic as paged.js), writes the page
  * number into the entry's data attribute and inserts one rule per page
  * number rather than per entry, on the same pseudo-element. The CSS still says
- * `counter(<var>[, style])`, so counter styles keep working. Only
- * `#id` targets with plain ids (what markoto's headings, figures and
- * citations produce) take this path; anything else is left to paged.js.
+ * `counter(<var>[, style])`, so counter styles keep working. Only `#id`
+ * targets take this path (any characters but `.`, `#` and spaces, which
+ * paged.js would read as selector syntax; headings in German or French
+ * have ids like `übersicht`); the target is the element with exactly that
+ * id, as paged.js's escaped query finds it. Anything else is left to
+ * paged.js.
+ *
+ * Incremental passes (`incrementalPager.ts`) lay out only some pages, so
+ * entries on kept pages can point at a target that moved. The patched
+ * hook leaves `markotoRefreshTargets()` on the chunker: it resolves every
+ * entry again from the current pages (a new number gets its rule, an entry
+ * whose target is gone loses its number; false when an entry can't be
+ * resolved this way), and sets `markotoTargetsLeftover` when paged.js had
+ * to resolve some itself.
  */
 export function patchTargetCounters(handlersWith: (method: string) => object[]): void {
   interface CounterTarget { func: string, args: string[], counter: string, selector: string, variable: string }
-  const plainTarget = /^#[A-Za-z_][\w-]*$/
-  /** Page element → page number, per pass (the pages are new elements every pass). */
-  const pageNumbers = new WeakMap<Element, number>()
+  const plainTarget = /^#[^\s#.]+$/u
+  /**
+   * Page element → its own page counter-reset / increment (null = none),
+   * read once: a page keeps its classes once laid out, and incremental
+   * passes keep pages, so the numbers are summed again each time instead.
+   */
+  const pageCounters = new WeakMap<Element, { reset: number | null, increment: number | null }>()
 
   function attrOf(element: Element, names: string[]): string | null {
     for (const name of names) {
@@ -215,29 +230,43 @@ export function patchTargetCounters(handlersWith: (method: string) => object[]):
 
   /** The page counter after `page`, given the counter before it (paged.js's arithmetic). */
   function counterAfter(page: Element, before: number): number {
-    const styles = getComputedStyle(page)
-    const reset = styles.counterReset.replace('page', '').trim()
-    const increment = styles.counterIncrement.replace('page', '').trim()
+    let own = pageCounters.get(page)
+    if (!own) {
+      const styles = getComputedStyle(page)
+      const reset = styles.counterReset.replace('page', '').trim()
+      const increment = styles.counterIncrement.replace('page', '').trim()
+      // An unset value reads as '' in some engines and 'none' in others.
+      own = {
+        reset: reset !== '' && reset !== 'none' ? Number.parseInt(reset) : null,
+        increment: increment !== '' && increment !== 'none' ? Number.parseInt(increment) : null
+      }
+      pageCounters.set(page, own)
+    }
     let pg = before
-    // An unset value reads as '' in some engines and 'none' in others.
-    if (reset !== '' && reset !== 'none') pg = Number.parseInt(reset)
-    if (increment !== '' && increment !== 'none') pg += Number.parseInt(increment)
+    if (own.reset !== null) pg = own.reset
+    if (own.increment !== null) pg += own.increment
     return pg
   }
+
+  /** Page numbers of the pages in the area, summed again when the pages changed. */
+  let numbered: { area: Element, pages: Element[], numbers: Map<Element, number> } | null = null
 
   /** Page number of the page holding `element`, as paged.js counts it; null when it can't be read. */
   function pageNumberOf(area: Element, element: Element): number | null {
     const target = element.closest('.pagedjs_page')
     if (!target) return null
-    let pg = 0
-    for (const page of Array.from(area.querySelectorAll('.pagedjs_page'))) {
-      const cached = pageNumbers.get(page)
-      pg = cached ?? counterAfter(page, pg)
-      if (!Number.isFinite(pg)) return null
-      if (cached === undefined) pageNumbers.set(page, pg)
-      if (page === target) return pg
+    const pages = Array.from(area.querySelectorAll(':scope > .pagedjs_page'))
+    if (numbered?.area !== area || numbered.pages.length !== pages.length || numbered.pages.some((p, i) => p !== pages[i])) {
+      const numbers = new Map<Element, number>()
+      let pg = 0
+      for (const page of pages) {
+        pg = counterAfter(page, pg)
+        if (!Number.isFinite(pg)) break
+        numbers.set(page, pg)
+      }
+      numbered = { area, pages, numbers }
     }
-    return null
+    return numbered.numbers.get(target) ?? null
   }
 
   /** Rules already inserted per handler (one pass): `<variable> <page>`. */
@@ -277,7 +306,7 @@ export function patchTargetCounters(handlersWith: (method: string) => object[]):
         continue
       }
       // Not laid out yet (a TOC points ahead): a later page resolves it.
-      const element = area.querySelector(`[id="${value.slice(1)}"]`)
+      const element = area.querySelector(`#${CSS.escape(value.slice(1))}`)
       if (!element) continue
       const pg = pageNumberOf(area, element)
       if (pg === null) {
@@ -287,6 +316,44 @@ export function patchTargetCounters(handlersWith: (method: string) => object[]):
       setPage(handler, sheet, target, pseudo, selected, pg)
     }
     return leftover
+  }
+
+  /**
+   * Resolves the already resolved entries of one target again; false when
+   * an entry's target or page number can't be read this way.
+   */
+  function refreshTarget(handler: object, sheet: CSSStyleSheet, target: CounterTarget, area: Element, ids: Map<string, Element>): boolean {
+    const split = target.selector.split(/::?/g)
+    const query = split[0] ?? ''
+    const pseudo = split.length > 1 ? `::${split[1]}` : ''
+    for (const selected of Array.from(area.querySelectorAll(`${query}[data-${target.variable}]`))) {
+      const value = attrOf(selected, target.args)
+      if (value === null || !plainTarget.test(value)) return false
+      const element = ids.get(value.slice(1))
+      if (!element) {
+        // The target is gone: unresolved, as a full pass leaves it.
+        selected.removeAttribute(`data-${target.variable}`)
+        continue
+      }
+      const pg = pageNumberOf(area, element)
+      if (pg === null) return false
+      if (selected.getAttribute(`data-${target.variable}`) !== String(pg)) setPage(handler, sheet, target, pseudo, selected, pg)
+    }
+    return true
+  }
+
+  /** Every page target resolved again from the pages as they are now; false when one can't be. */
+  function refreshPageTargets(handler: object, sheet: CSSStyleSheet, targets: Record<string, CounterTarget>, area: Element): boolean {
+    // First element per id, as an id query finds it.
+    const ids = new Map<string, Element>()
+    for (const el of Array.from(area.querySelectorAll('[id]'))) {
+      if (!ids.has(el.id)) ids.set(el.id, el)
+    }
+    for (const target of Object.values(targets)) {
+      if (target.counter !== 'page' || target.func !== 'attr') return false
+      if (!refreshTarget(handler, sheet, target, area, ids)) return false
+    }
+    return resolvePageTargets(handler, sheet, targets, area)
   }
 
   /** Resolves every page target it can; false when paged.js should handle the rest. */
@@ -310,12 +377,25 @@ export function patchTargetCounters(handlersWith: (method: string) => object[]):
       const sheet: unknown = Reflect.get(this, 'styleSheet')
       let done = false
       try {
-        if (typeof targets === 'object' && targets !== null && area instanceof Element && sheet instanceof CSSStyleSheet) done = resolvePageTargets(this, sheet, targets as Record<string, CounterTarget>, area)
+        if (typeof targets === 'object' && targets !== null && area instanceof Element && sheet instanceof CSSStyleSheet) {
+          const pageTargets = targets as Record<string, CounterTarget>
+          done = resolvePageTargets(this, sheet, pageTargets, area)
+          Reflect.set(chunker as object, 'markotoRefreshTargets', () => {
+            try {
+              return refreshPageTargets(this, sheet, pageTargets, area)
+            } catch {
+              return false
+            }
+          })
+        }
       } catch {
         done = false
       }
       // paged.js skips what is already marked, so it only resolves the rest.
-      if (!done) Reflect.apply(original, this, args)
+      if (!done) {
+        if (typeof chunker === 'object' && chunker !== null) Reflect.set(chunker, 'markotoTargetsLeftover', true)
+        Reflect.apply(original, this, args)
+      }
     })
   }
 }
