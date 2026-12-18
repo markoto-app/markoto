@@ -52,7 +52,7 @@ services:
     # pgvector/pgvector is the official Postgres 18 image with the
     # `vector` extension pre-built. CREATE EXTENSION vector runs in the
     # first migration.
-    image: pgvector/pgvector:0.8.7-pg18-trixie@sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa
+    image: pgvector/pgvector:1.0.0-pg18-trixie@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
     restart: unless-stopped
     # Hard memory cap so a runaway query (big sort, pathological join) can't
     # starve the box and take every other service down with it. 1 GB is
@@ -107,7 +107,7 @@ services:
   # (/docker-entrypoint-initdb.d/ only fires on a *fresh* volume, so it
   # can't carry this for existing installs.)
   db-init:
-    image: pgvector/pgvector:0.8.7-pg18-trixie@sha256:ab49524d18df7200b74ac9a475e1db6297fc1eb57da4c214c63d10ecc4b754fa
+    image: pgvector/pgvector:1.0.0-pg18-trixie@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
     restart: "no"
     depends_on:
       postgres:
@@ -132,7 +132,7 @@ services:
     entrypoint: ["/bin/sh", "/db-init.sh"]
 
   litellm:
-    image: ghcr.io/berriai/litellm:1.108.31@sha256:db9120fe865a58519ec17dc3315e6149601bc86731e3e97b24dc248b283cc205
+    image: ghcr.io/berriai/litellm:1.108.33@sha256:3cb4df70b7ef8029c6b8cbf7421b11b96e4eee9636bb8e49bdf47f4737eef35c
     restart: unless-stopped
     # Since 1.108 the proxy drains open requests for up to 30 s
     # (GRACEFUL_SHUTDOWN_TIMEOUT) on SIGTERM; compose's 10 s default would
