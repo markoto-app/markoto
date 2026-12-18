@@ -151,6 +151,12 @@ describe('pagedPreviewIframe.html', () => {
     for (const field of ['mermaidConfig', 'locale']) expect(WITHOUT_COMMENT).toContain('\'' + field + '\'')
   })
 
+  it('keeps CSS counters flowing across the shown pages', () => {
+    // content-visibility (and contain: style) scopes counters to each page:
+    // heading numbers and caption numbers restart on every page on screen.
+    expect(WITHOUT_COMMENT).not.toMatch(/content-visibility|contain:\s*(style|strict|content)/)
+  })
+
   it('loads the pagination handlers right after paged.js, as a nonced inline script', () => {
     const polyfill = BOOTSTRAP_HTML.indexOf('__PAGEDJS_POLYFILL_URL__" integrity')
     const handlers = BOOTSTRAP_HTML.indexOf('<script nonce="__CSP_NONCE__">__PAGED_HANDLERS_SCRIPT__</script>')
