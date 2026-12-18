@@ -141,6 +141,15 @@
     background: white;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
   }
+  /* Every shown page is its own layout root with the size paged.js gives
+     it: replacing a few pages after an edit lays out those pages, not the
+     whole column, and hit testing (on every mouse move) skips the pages
+     away from the pointer. Layout, size and paint only: style
+     containment would scope CSS counters to each page (heading and
+     caption numbers restart). */
+  @media screen {
+    #mount .pagedjs_page { contain: layout size paint; }
+  }
   /* Off-screen mount paged.js paginates into. The laid-out pages stay
      here (incremental passes build on them); #mount shows a copy. Fixed
      positioning keeps it out of body's scroll height; it shares the
@@ -152,6 +161,10 @@
     top: 0;
     visibility: hidden;
     pointer-events: none;
+    /* Clipped to its own (empty) box: hit testing and painting skip the
+       laid-out pages kept here. No style containment, so counters still
+       run across all pages inside. */
+    contain: layout size paint;
   }
 
   /* Dark mode flips only the chrome behind the pages; the pages render
@@ -726,6 +739,8 @@
     /** The document HTML with images decoded and mermaid drawn, in an off-screen scratch container. */
     async function prepareHtml(opts) {
       var html = opts.html;
+      // Nothing to decode or draw: skip parsing the whole document once more.
+      if (html.indexOf('<img') < 0 && html.indexOf('language-mermaid') < 0) return html;
       var scratch = document.createElement('div');
       scratch.style.cssText = 'position:fixed;left:-20000px;top:0;visibility:hidden;';
       scratch.innerHTML = html;
@@ -819,10 +834,17 @@
         cancelsInARow = 0;
         if (result.status === 'fallback') return null;
         if (result.status === 'done') {
-          var scroll = captureScroll();
+          // Pages keep their size, so with the same page count nothing
+          // moves: no scroll to restore, no zoom to apply (reading either
+          // would lay out the whole column now).
+          var sameCount = shown.querySelectorAll(':scope > .pagedjs_page').length === result.total;
+          var scroll = sameCount ? null : captureScroll();
           pager.syncMirror(shown, result, shownCopy);
-          previewZoom.reapply(true);
-          restoreScroll(scroll);
+          if (!sameCount) {
+            // Same layout key, same page size: the pages need no new measure.
+            previewZoom.reapply(false);
+            restoreScroll(scroll);
+          }
         }
         return result.total;
       } catch (e) {
