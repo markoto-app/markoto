@@ -17,9 +17,11 @@ const log = useLogger('render')
 // the next queued render or back to the pool when it ends. POOL_WAIT_MS
 // bounds how long a render queues before the renderer answers 503.
 //
-// Sizing: ~80MB/context × 5 = 400MB peak + ~250MB Chromium baseline =
-// ~650MB worst case, well under the renderer service's mem_limit: 2g
-// (set in deploy/compose/compose.prod.yml). A 3-slot pool queues most of 50
+// Sizing: memory grows with the page count (about 2 MB per laid-out page).
+// Five parallel renders of documents with code and tables on every page
+// peak at about 1.65 GB at 52 pages and 2.2 GB at 104 pages (measured on
+// 1 CPU), so the default RENDERER_MAX_PAGES (50) fits the 2 GB mem_limit of
+// compose.base.yml and compose.prod.yml pairs 100 pages with 3 GB. A 3-slot pool queues most of 50
 // concurrent PDF requests past POOL_WAIT_MS (30 s); 5 slots raise throughput
 // without approaching the memory cap.
 const POOL_SIZE = 5

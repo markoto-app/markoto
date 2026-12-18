@@ -365,7 +365,7 @@ export const renderer = defineNamespace({
       doc: 'Longest document (in pages) the renderer turns into a PDF or page images; longer ones get a "too many pages" message. Render time and memory grow with the page count.',
       services: ['renderer'],
       scope: 'both',
-      notPassed: 'the default fits the hosted stack; an operator who changes it adds it to the renderer environment'
+      notPassed: 'self-host keeps the default, which fits the 2 GB renderer limit; compose.prod.yml sets 100 together with 3 GB'
     }),
     port: v({
       name: 'PORT',
