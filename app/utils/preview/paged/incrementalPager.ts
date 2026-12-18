@@ -110,14 +110,18 @@ export function createIncrementalPager(parts: IncrementalParts) {
     chunker.total = chunker.pages.length
     chunker.source = source
     recorder.setRecords(chunker, records)
-    // None of the new source's own ids are used now.
+    discard(k, next)
+    if (!refreshTargets(chunker)) kept = null
+  }
+
+  /** The new version is not used: drop the counter rules of its own element ids. */
+  function discard(k: Kept, next: Prepared): void {
     const unused = new Set(next.replaced)
     const live = new Set<string>()
     marks.refsIn(next.root, unused)
     marks.refsIn(k.root, live)
     for (const ref of live) unused.delete(ref)
     counters.prune(k.sheet, unused)
-    if (!refreshTargets(chunker)) kept = null
   }
 
   /** Pages (by index) whose attributes changed during the pass, other than the ones laid out. */
@@ -183,13 +187,8 @@ export function createIncrementalPager(parts: IncrementalParts) {
     return refreshed
   }
 
-  /**
-   * Re-paginates `html` from the first page it changes. `key` names
-   * everything else the layout depends on (theme CSS, fonts, width); a
-   * different key needs a full pass. `shouldStop` is asked between pages;
-   * when it says yes the pass is undone and answers `canceled`.
-   */
-  async function update(html: string, key: string, shouldStop: () => boolean): Promise<IncrementalResult> {
+  /** Checks, parses and plans an update; a result instead when there is nothing to lay out. */
+  async function begin(html: string, key: string, shouldStop: () => boolean): Promise<IncrementalResult | { k: Kept, records: PageRecord[], next: Prepared, planned: Omit<RelayoutJob, 'tail'> }> {
     const k = kept
     if (!k || k.key !== key) return fallback(k ? 'inputs' : 'no previous pass')
     const records = recorder.recordsOf(k.chunker)
@@ -198,10 +197,22 @@ export function createIncrementalPager(parts: IncrementalParts) {
     if (k.sheet && k.sheet.cssRules.length > k.baseRules * 4 + 4000) return fallback('stylesheet')
     const next = await sourceUpdate.prepare(k, html)
     if (typeof next === 'string') return fallback(next)
-    if (align.unchanged(next.runs, k.fingerprints.length, next.fingerprints.length)) return { status: 'unchanged', total: k.chunker.pages.length }
-    const planned = jobFor(k, records, next, shouldStop)
-    if (typeof planned === 'string') return fallback(planned)
+    const planned = align.unchanged(next.runs, k.fingerprints.length, next.fingerprints.length) ? 'unchanged' : jobFor(k, records, next, shouldStop)
+    if (typeof planned !== 'string') return { k, records, next, planned }
+    discard(k, next)
+    return planned === 'unchanged' ? { status: 'unchanged', total: k.chunker.pages.length } : fallback(planned)
+  }
 
+  /**
+   * Re-paginates `html` from the first page it changes. `key` names
+   * everything else the layout depends on (theme CSS, fonts, width); a
+   * different key needs a full pass. `shouldStop` is asked between pages;
+   * when it says yes the pass is undone and answers `canceled`.
+   */
+  async function update(html: string, key: string, shouldStop: () => boolean): Promise<IncrementalResult> {
+    const begun = await begin(html, key, shouldStop)
+    if ('status' in begun) return begun
+    const { k, records, next, planned } = begun
     const { chunker } = k
     const source = chunker.source
     const job: RelayoutJob = { ...planned, tail: setAside(k, records, next, planned.k) }
