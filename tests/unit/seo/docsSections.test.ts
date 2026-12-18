@@ -108,7 +108,7 @@ describe('docs reading order (prev / next pager)', () => {
     expect(paths('/docs/collaborate/comment-replay')).toEqual(['/docs/collaborate/comments', '/docs/collaborate/suggestions'])
     expect(paths('/docs/collaborate/suggestions')).toEqual(['/docs/collaborate/comment-replay', '/docs/sharing'])
     expect(paths('/docs/getting-started')).toEqual([null, '/docs/getting-started/quick-share'])
-    expect(paths('/docs/self-hosting')).toEqual(['/docs/account/delete-account', null])
+    expect(paths('/docs/self-hosting')).toEqual(['/docs/account/feedback', null])
     expect(paths('/docs/nowhere')).toEqual([null, null])
     expect(docsPagerNeighbours(sections, '/docs/ai/overview')[0]?.title).toBe('AI assistant')
   })

@@ -52,6 +52,7 @@ The request limits the app and the sync server enforce, with the file each value
 | AI provider save / verify | 20 per user per 10 minutes | `server/api/user/ai-providers/[capability].put.ts` |
 | Custom domain add / verify | 20 / 60 per user per hour | `server/api/user/custom-domains/` |
 | Abuse report | signed in: 10 per user per hour; anonymous: 5 per client per hour and 20 per day | `shared/config/anonLimits.ts` |
+| Feedback | 10 per user per hour | `shared/config/feedback.ts` |
 | Waitlist sign-up | 5 per client per hour; 3 confirmation emails per address per day; confirm / unsubscribe 30 per client per 10 minutes | `server/api/waitlist/` |
 | Billing checkout, top-up, portal, seats, resume | 10 per user per minute | `server/api/billing/`, `server/api/workspaces/[wsId]/billing/` |
 | Workspace audit export | 10 per user per hour | `server/api/workspaces/[wsId]/audit/export.get.ts` |

@@ -379,6 +379,7 @@ Without email configuration, transactional emails (account-deletion confirmation
 | `NUXT_LEGAL_CONTROLLER_NAME` | | Shown in the footer ("© 2026 …"). |
 | `NUXT_LEGAL_CONTROLLER_ADDRESS` / `NUXT_LEGAL_REPRESENTED_BY` | | Postal address and authorised representative on the legal pages. Required (the app refuses to start without them) once `NUXT_LEGAL_SURFACES_ENABLED=true`. |
 | `NUXT_LEGAL_ABUSE_CONTACT_EMAIL` | | Receives a notification for each in-app abuse report (needs email delivery). Reports are always listed under `/admin/abuse-reports`. |
+| `NUXT_FEEDBACK_TELEGRAM_BOT_TOKEN` / `NUXT_FEEDBACK_TELEGRAM_CHAT_ID` | empty | A Telegram message to this chat whenever a signed-in user sends feedback from the app ("Send feedback" in the Help and account menus): its topic, thumbs up or down and a link to `/admin/feedback`, never the text or who sent it. Create a bot with @BotFather, add it to the chat and use the chat's id (a number, negative for groups) or `@channelname`. Both empty = no message; the feedback is always listed under `/admin/feedback`. |
 
 ### Analytics (optional)
 
