@@ -425,6 +425,29 @@ export const PROCESSING_PURPOSES: readonly ProcessingPurpose[] = [
     subProcessors: ['ovh_postgres']
   },
   {
+    // In-app product feedback (`feedback`, server/db/schema/feedback.ts):
+    // what a signed-in user chooses to send through the feedback form (the
+    // message, an optional thumbs up / down, the category), the app page the
+    // form was opened on (path only, no query string), the error code when
+    // it was opened from an error, the UI language, and whether the person
+    // allows us to contact them about it. Stored with the account; the
+    // admins see the author's name, and the email address only when
+    // contact was allowed. Basis: our legitimate interest in fixing bugs and
+    // improving the product from what users volunteer, with no effect on
+    // the person beyond a possible reply they asked for. Kept until the
+    // account is deleted (FK cascade, no sweeper).
+    // The operators get a Telegram message per feedback that says only the
+    // category and thumbs and links to /admin/feedback: no message, page,
+    // error code, name, email or id. Telegram therefore receives no
+    // personal data and is not a sub-processor of this purpose.
+    id: 'product_feedback',
+    label: 'Feedback you send us from the app',
+    basis: 'legitimate_interest',
+    dataCategories: ['feedback_message', 'feedback_rating_and_category', 'page_path', 'error_code', 'locale', 'contact_permission', 'account_id'],
+    retention: 'until_deletion',
+    subProcessors: ['ovh_postgres']
+  },
+  {
     id: 'error_monitoring',
     label: 'Error monitoring',
     basis: 'legitimate_interest',

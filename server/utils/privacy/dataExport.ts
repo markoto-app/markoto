@@ -26,6 +26,7 @@ import { listAiSessionProvenanceForUser } from '../../repos/aiSessionProvenance'
 import { listAiJobsForUser } from '../../repos/aiJobs'
 import { listContextLinks } from '../../repos/projectContext'
 import { listMcpSessionsForExport, listMcpTokensForExport } from '../../repos/mcpTokens'
+import { listFeedbackForExport } from '../../repos/feedback'
 import { ZIP_README } from './dataExportReadme'
 import {
   addAdConversionsEntry,
@@ -65,6 +66,7 @@ import {
 //   ai/jobs.ndjson                  ← delegated AI edits you started (settings, counts, cost)
 //   ai/providers.json               ← BYOK provider configs (never the key)
 //   mcp_access.json                 ← personal access tokens (metadata, never the hash) + MCP client sessions
+//   feedback.ndjson                 ← feedback the user sent from the app
 //   activity.ndjson                 ← rows where user_id = $userId
 //   audit.ndjson                    ← rows scoped to or by the user
 //   consent.ndjson
@@ -105,6 +107,7 @@ export interface BuildExportZipResult {
     aiProviders: number
     invoices: number
     workspaceSubscriptions: number
+    feedback: number
   }
 }
 
@@ -157,6 +160,7 @@ export async function buildExportZip(by: SystemActor, userId: number): Promise<B
   await addAdConversionsEntry(entries, user)
   await addImportJobsEntry(entries, user)
   await addMcpAccessEntry(entries, user)
+  const feedbackCount = await addFeedbackEntry(entries, user)
 
   return {
     bytes: zipSync(entries, { level: 6 }),
@@ -176,7 +180,8 @@ export async function buildExportZip(by: SystemActor, userId: number): Promise<B
       moderationNotices: ownerNoticesCount,
       aiProviders: aiProvidersCount,
       invoices: invoicesCount,
-      workspaceSubscriptions: workspaceSubscriptionsCount
+      workspaceSubscriptions: workspaceSubscriptionsCount,
+      feedback: feedbackCount
     }
   }
 }
@@ -514,4 +519,15 @@ async function addMcpAccessEntry(entries: Entries, user: UserScope): Promise<voi
     tokens: tokens.map(t => ({ ...t, createdAt: t.createdAt.toISOString(), lastUsedAt: iso(t.lastUsedAt), expiresAt: iso(t.expiresAt), revokedAt: iso(t.revokedAt) })),
     sessions: sessions.map(s => ({ ...s, startedAt: s.startedAt.toISOString(), lastActiveAt: s.lastActiveAt.toISOString() }))
   }, null, 2))
+}
+
+/** Feedback the user sent from the app, as stored (the admins' status included). */
+async function addFeedbackEntry(entries: Entries, user: UserScope): Promise<number> {
+  const rows = await listFeedbackForExport(user)
+  entries['feedback.ndjson'] = strToU8(toNdjson(rows.map(r => ({
+    ...r,
+    createdAt: r.createdAt.toISOString(),
+    handledAt: r.handledAt?.toISOString() ?? null
+  }))))
+  return rows.length
 }

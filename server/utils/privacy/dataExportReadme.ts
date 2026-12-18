@@ -56,6 +56,10 @@ Contents:
                          and the client connections made with them in
                          the last 90 days (client name, user agent,
                          start, last activity).
+  feedback.ndjson        feedback you sent from the app: your message,
+                         thumbs, topic, the page and error code it was
+                         sent from, language, whether we may contact you,
+                         and whether the team marked it done.
   activity.ndjson        activity-log rows attributed to you.
   audit.ndjson           audit-log rows actioned by you OR scoped to
                          your user id.

@@ -132,6 +132,16 @@ describe('paid_plans_waitlist purpose', () => {
   })
 })
 
+describe('product_feedback purpose', () => {
+  it('is kept with the account and stored in-house only (the Telegram ping carries no personal data)', () => {
+    const purpose = PROCESSING_PURPOSES.find(p => p.id === 'product_feedback')
+    expect(purpose?.basis).toBe('legitimate_interest')
+    expect(purpose?.retention).toBe('until_deletion')
+    expect(purpose?.subProcessors).toEqual(['ovh_postgres'])
+    expect(SUB_PROCESSORS.some(s => s.id.includes('telegram'))).toBe(false)
+  })
+})
+
 describe('AUDIT action constants', () => {
   it('every exported AUDIT_* constant has a unique value', () => {
     const constants = Object.entries(auditActions)

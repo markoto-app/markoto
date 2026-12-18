@@ -91,6 +91,7 @@ export async function resetDb(): Promise<void> {
       user_ai_providers,
       moderation_notices,
       abuse_reports,
+      feedback,
       users
     RESTART IDENTITY CASCADE
   `)
