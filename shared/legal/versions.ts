@@ -73,8 +73,13 @@
 // single sign-on named for sign-in; SSO is a Business feature on
 // markoto.app; the aggregate published-page view count; web-tool limits
 // per plan; the leftover `markoto-anon` cookie is no longer set.
-export const PRIVACY_VERSION = 17
-export const PRIVACY_EFFECTIVE_DATE = '2026-12-15'
+// v18 (2026-12-18): in-app product feedback (new purpose
+// `product_feedback`): the message, thumbs and category, the page path and
+// error code it was sent from, language and the contact permission, kept
+// with the account until it is deleted; in the data export. The operators'
+// Telegram ping carries none of it.
+export const PRIVACY_VERSION = 18
+export const PRIVACY_EFFECTIVE_DATE = '2026-12-18'
 
 // v2 (2026-10-26): free-only service, BYOK responsibilities, as-is/discontinuation clauses.
 // v3 (2026-11-03): anonymous documents, acceptable-use section, DSA

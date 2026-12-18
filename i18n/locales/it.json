@@ -667,7 +667,7 @@
     "help": {
       "title": "Guida",
       "shortcuts": "Scorciatoie da tastiera",
-      "feedback": "Segnala un problema",
+      "feedback": "Invia feedback",
       "github": "Vedi su GitHub",
       "docs": "Documentazione",
       "tour": "Fai il tour"
@@ -3411,19 +3411,22 @@
       "investor": "Riepilogo per investitori",
       "aiSpend": "Costo IA",
       "billingConsistency": "Verifica fatturazione",
-      "abuseReports": "Segnalazioni di abuso"
+      "abuseReports": "Segnalazioni di abuso",
+      "feedback": "Feedback"
     },
     "hub": {
       "title": "Admin",
       "intro": "Gestisci questa istanza: numeri, costo IA e coda di moderazione.",
       "aiSpend30": "Costo IA, 30 giorni",
       "abuseActive": "aperte o in revisione",
+      "feedbackNew": "nuovi",
       "description": {
         "stats": "Utenti, contenuti, IA, ricavi e operatività, con tendenze e file CSV da scaricare.",
         "investor": "I numeri chiave e 12 mesi di crescita in un'unica pagina stampabile.",
         "aiSpend": "Costo IA per funzione in qualsiasi intervallo di date, dai log del proxy IA.",
         "billingConsistency": "Gli abbonamenti attivi in Stripe confrontati con i dati di markoto, per individuare scostamenti nella fatturazione.",
-        "abuseReports": "Segnalazioni dal modulo di segnalazione: esaminale e decidi."
+        "abuseReports": "Segnalazioni dal modulo di segnalazione: esaminale e decidi.",
+        "feedback": "Quello che gli utenti ci hanno scritto con il modulo di feedback: leggerlo e segnarlo come fatto."
       }
     },
     "abuse": {
@@ -3501,6 +3504,30 @@
       "acknowledge": "Conferma ricezione",
       "dismiss": "Respingi",
       "takeAction": "Adotta un provvedimento"
+    },
+    "feedback": {
+      "title": "Feedback",
+      "intro": "Quello che gli utenti con accesso hanno inviato con il modulo di feedback. L’indirizzo email compare solo se la persona ha accettato di essere contattata.",
+      "filterLabel": "Mostra",
+      "filterAll": "Tutti",
+      "status": {
+        "new": "Nuovo",
+        "done": "Fatto"
+      },
+      "refresh": "Aggiorna",
+      "loading": "Caricamento del feedback…",
+      "empty": "Nessun feedback qui.",
+      "loadFailed": "Impossibile caricare il feedback",
+      "updateFailed": "Impossibile aggiornare il feedback",
+      "mailSubject": "Il tuo feedback su markoto ({id})",
+      "author": "Da",
+      "noName": "Nessun nome",
+      "noContact": "nessun contatto richiesto",
+      "page": "Pagina",
+      "errorCode": "Errore",
+      "language": "Lingua",
+      "markDone": "Segna come fatto",
+      "reopen": "Riapri"
     },
     "aiSpend": {
       "title": "Costo IA",
@@ -3790,5 +3817,34 @@
     "emptyLink": "Link senza testo",
     "headingSkip": "Il titolo di livello {level} segue il livello {previous}: è stato saltato un livello",
     "line": "Riga {line}"
+  },
+  "feedback": {
+    "title": "Invia feedback",
+    "description": "Dicci cosa funziona, cosa no o cosa ti manca. Il team legge ogni messaggio.",
+    "sentimentLabel": "Impressione generale",
+    "positive": "Pollice su",
+    "negative": "Pollice giù",
+    "categoryLabel": "Di cosa si tratta?",
+    "category": {
+      "bug": "Bug",
+      "idea": "Idea",
+      "other": "Altro"
+    },
+    "messageLabel": "Il tuo messaggio",
+    "counter": "{n} / {max}",
+    "tooLong": "Al massimo {max} caratteri.",
+    "placeholder": {
+      "bug": "Cosa è successo e cosa ti aspettavi?",
+      "idea": "Cosa renderebbe markoto migliore per te?",
+      "other": "Cosa vuoi dirci?"
+    },
+    "contactOk": "Potete contattarmi in merito",
+    "contactOkHint": "Così vediamo il tuo indirizzo email insieme a questo messaggio. Altrimenti solo il tuo nome.",
+    "send": "Invia",
+    "sent": "Grazie per il tuo feedback",
+    "sentDescription": "Il team lo leggerà.",
+    "failed": "Impossibile inviare il tuo feedback",
+    "tellUs": "Raccontaci cosa è successo",
+    "menu": "Invia feedback"
   }
 }

@@ -162,6 +162,7 @@ The AI cost is all spend-log cost of the last 30 days. Calls on a user's own key
 | Knowledge size | Sum of `workspace_knowledge.size_bytes`. |
 | Data exports | `data_export_jobs` per status. |
 | Abuse reports | `abuse_reports` per status; received = `created_at` in the window. |
+| New feedback | `feedback` rows with status `new` (the admin hub's figure for `/admin/feedback`). |
 | Other | Accounts pending deletion, failed knowledge files, moderation-restricted documents, open workspace invitations (not expired), Stripe events waiting for their customer (`pending_stripe_events`). |
 
 ## Privacy

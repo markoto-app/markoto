@@ -3,6 +3,7 @@ import {
   retentionCohorts, revenueCounts, signups, storedContentStats, subscriptionGroups, subscriptionStepSeries, subscriptionSteps,
   userTotals, workspaceStats, type SubscriptionStep
 } from '../../repos/productStats'
+import { countNewFeedback } from '../../repos/feedback'
 import { aiSpendDailyByBucket, earliestAiSpendDay } from '../../repos/aiSpendDaily'
 import { ROLLUP_DAYS } from '../litellm/aiSpendRollup'
 import { useEnv } from '~~/shared/env/load'
@@ -325,12 +326,13 @@ export async function buildRevenueStats(by: AdminActor, w: StatsWindow, now: Dat
 }
 
 export async function buildOpsStats(by: AdminActor, w: StatsWindow): Promise<OpsStats> {
-  const o = await opsCounts(by, w)
+  const [o, feedbackNew] = await Promise.all([opsCounts(by, w), countNewFeedback(by)])
   return {
     window: w,
     storage: { databaseBytes: o.databaseBytes, imageBytes: o.imageBytes, knowledgeBytes: o.knowledgeBytes, publishedPages: o.publishedPages },
     exports: o.exports,
     abuse: o.abuse,
+    feedbackNew,
     pendingDeletion: o.pendingDeletion,
     knowledgeFailed: o.knowledgeFailed,
     restrictedDocuments: o.restrictedDocuments,

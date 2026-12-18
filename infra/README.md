@@ -252,7 +252,7 @@ in `group_vars/all.yml`).
 
 ## Apprise notification wrapper (`/usr/local/bin/markoto-notify`)
 
-A single entry point for "something noteworthy happened on the box, ping me." Dropped onto the VPS by `roles/base/`; reads its config from `/etc/markoto/apprise.env` (`root:markoto`, mode `0640`, so the stack owner's backup timer can notify) which contains semicolon-separated Apprise URLs (`apprise_urls` from the vault). Supports any of Apprise's 100+ services, Telegram is the working default, but the env variable is the only thing that pins it to one provider.
+A single entry point for "something noteworthy happened on the box, ping me." Dropped onto the VPS by `roles/base/`; reads its config from `/etc/markoto/apprise.env` (`root:markoto`, mode `0640`, so the stack owner's backup timer can notify) which contains semicolon-separated Apprise URLs (`apprise_urls` from the vault). Supports any of Apprise's 100+ services, Telegram is the working default, but the env variable is the only thing that pins it to one provider. The app reuses the same list: `render-env.sh` writes `apprise_urls` (in CI the `APPRISE_URLS` secret) into the stack's `.env` as `NUXT_OPS_APPRISE_URLS`, and the app sends its "new feedback" ping to the `tgram://` entries itself (it cannot run the host's CLI; other schemes are ignored there).
 
 **Call sites:**
 

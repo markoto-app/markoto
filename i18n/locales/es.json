@@ -667,7 +667,7 @@
     "help": {
       "title": "Ayuda",
       "shortcuts": "Atajos de teclado",
-      "feedback": "Informar de un problema",
+      "feedback": "Enviar comentarios",
       "github": "Ver en GitHub",
       "docs": "Documentación",
       "tour": "Hacer el recorrido"
@@ -3411,19 +3411,22 @@
       "investor": "Resumen para inversores",
       "aiSpend": "Coste de IA",
       "billingConsistency": "Control de facturación",
-      "abuseReports": "Denuncias de abuso"
+      "abuseReports": "Denuncias de abuso",
+      "feedback": "Comentarios"
     },
     "hub": {
       "title": "Administración",
       "intro": "Gestiona esta instancia: cifras, coste de IA y la cola de moderación.",
       "aiSpend30": "Coste de IA, 30 días",
       "abuseActive": "abiertas o en revisión",
+      "feedbackNew": "nuevos",
       "description": {
         "stats": "Usuarios, contenido, IA, ingresos y operaciones, con tendencias y descargas en CSV.",
         "investor": "Las cifras clave y 12 meses de crecimiento en una página imprimible.",
         "aiSpend": "Coste de IA por función para cualquier rango de fechas, según los registros del proxy de IA.",
         "billingConsistency": "Las suscripciones activas en Stripe comparadas con los registros de markoto, para detectar desajustes de facturación.",
-        "abuseReports": "Denuncias del formulario: revísalas y decide."
+        "abuseReports": "Denuncias del formulario: revísalas y decide.",
+        "feedback": "Lo que los usuarios nos han escrito con el formulario de comentarios: leerlo y marcarlo como hecho."
       }
     },
     "abuse": {
@@ -3501,6 +3504,30 @@
       "acknowledge": "Acusar recibo",
       "dismiss": "Desestimar",
       "takeAction": "Adoptar medida"
+    },
+    "feedback": {
+      "title": "Comentarios",
+      "intro": "Lo que los usuarios con sesión iniciada han enviado con el formulario de comentarios. La dirección de correo solo aparece si la persona aceptó que la contactemos.",
+      "filterLabel": "Mostrar",
+      "filterAll": "Todos",
+      "status": {
+        "new": "Nuevo",
+        "done": "Hecho"
+      },
+      "refresh": "Actualizar",
+      "loading": "Cargando comentarios…",
+      "empty": "No hay comentarios aquí.",
+      "loadFailed": "No se han podido cargar los comentarios",
+      "updateFailed": "No se ha podido actualizar el comentario",
+      "mailSubject": "Tus comentarios sobre markoto ({id})",
+      "author": "De",
+      "noName": "Sin nombre",
+      "noContact": "no desea contacto",
+      "page": "Página",
+      "errorCode": "Error",
+      "language": "Idioma",
+      "markDone": "Marcar como hecho",
+      "reopen": "Reabrir"
     },
     "aiSpend": {
       "title": "Coste de IA",
@@ -3790,5 +3817,34 @@
     "emptyLink": "Enlace sin texto",
     "headingSkip": "Un encabezado de nivel {level} sigue a uno de nivel {previous}: se salta un nivel",
     "line": "Línea {line}"
+  },
+  "feedback": {
+    "title": "Enviar comentarios",
+    "description": "Cuéntanos qué funciona, qué no o qué echas de menos. El equipo lee cada mensaje.",
+    "sentimentLabel": "Valoración general",
+    "positive": "Pulgar arriba",
+    "negative": "Pulgar abajo",
+    "categoryLabel": "¿De qué se trata?",
+    "category": {
+      "bug": "Error",
+      "idea": "Idea",
+      "other": "Otra cosa"
+    },
+    "messageLabel": "Tu mensaje",
+    "counter": "{n} / {max}",
+    "tooLong": "Como máximo {max} caracteres.",
+    "placeholder": {
+      "bug": "¿Qué ha pasado y qué esperabas?",
+      "idea": "¿Qué haría que markoto fuera mejor para ti?",
+      "other": "¿Qué quieres contarnos?"
+    },
+    "contactOk": "Se me puede contactar sobre esto",
+    "contactOkHint": "Así vemos tu dirección de correo con este mensaje. Si no, solo tu nombre.",
+    "send": "Enviar",
+    "sent": "Gracias por tus comentarios",
+    "sentDescription": "El equipo los leerá.",
+    "failed": "No se han podido enviar tus comentarios",
+    "tellUs": "Cuéntanos qué ha pasado",
+    "menu": "Enviar comentarios"
   }
 }

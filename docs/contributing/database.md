@@ -1,6 +1,6 @@
 # Database schema and migrations
 
-markoto keeps all application data in PostgreSQL. The schema is defined with Drizzle in `server/db/schema/`, one file per domain (users, workspaces, documents, folders, imports, sync, collab, brand kit, billing, ads, ai, knowledge, privacy, sso, publish, mcp) re-exported from `server/db/schema/index.ts`, which is what drizzle-kit reads and what `server/db/schema` imports resolve to. Domain files import each other's tables only downwards (a table's file imports the files of the tables it references), never in a cycle; `drizzle-kit` generates SQL migrations into `drizzle/` (committed together with the snapshots in `drizzle/meta/`). Agent rules for this area: `server/db/AGENTS.md`.
+markoto keeps all application data in PostgreSQL. The schema is defined with Drizzle in `server/db/schema/`, one file per domain (users, workspaces, documents, folders, imports, sync, collab, brand kit, billing, ads, ai, knowledge, privacy, sso, publish, mcp, feedback) re-exported from `server/db/schema/index.ts`, which is what drizzle-kit reads and what `server/db/schema` imports resolve to. Domain files import each other's tables only downwards (a table's file imports the files of the tables it references), never in a cycle; `drizzle-kit` generates SQL migrations into `drizzle/` (committed together with the snapshots in `drizzle/meta/`). Agent rules for this area: `server/db/AGENTS.md`.
 
 ## How migrations run
 

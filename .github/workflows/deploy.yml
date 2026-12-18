@@ -169,6 +169,8 @@ jobs:
           NUXT_OAUTH_GOOGLE_CLIENT_SECRET: ${{ secrets.NUXT_OAUTH_GOOGLE_CLIENT_SECRET }}
           SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          # Also the app's operator notifications (NUXT_OPS_APPRISE_URLS).
+          APPRISE_URLS: ${{ secrets.APPRISE_URLS }}
           # provider keys (Environment-scoped, like the rest)
           STAAN_API_KEY: ${{ secrets.STAAN_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}

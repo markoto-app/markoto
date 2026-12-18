@@ -200,6 +200,11 @@
       "not-ready": "Dieser Export ist noch nicht bereit.",
       "rate-limited": "Du hast heute bereits einen Export angefordert. Bitte versuche es morgen noch einmal."
     },
+    "feedback": {
+      "invalid": "Bitte wähle eine Kategorie und schreib eine Nachricht (höchstens 4000 Zeichen).",
+      "not-found": "Dieses Feedback existiert nicht mehr.",
+      "rate-limited": "Du hast in der letzten Stunde viel Feedback gesendet. Bitte versuche es später erneut."
+    },
     "files": {
       "access-denied": "Zugriff verweigert."
     },

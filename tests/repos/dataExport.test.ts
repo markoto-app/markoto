@@ -78,6 +78,7 @@ describe('buildExportZip', () => {
       'consent.ndjson',
       'custom_domains.json',
       'document_shares.json',
+      'feedback.ndjson',
       'imports.json',
       'mcp_access.json',
       'moderation_notices.ndjson',
@@ -99,6 +100,7 @@ describe('buildExportZip', () => {
     expect(result.counts.waitlistSignups).toBe(0)
     expect(JSON.parse(readEntry(result.bytes, 'workspace_invites.json'))).toEqual({ received: [], sent: [] })
     expect(JSON.parse(readEntry(result.bytes, 'mcp_access.json'))).toEqual({ tokens: [], sessions: [] })
+    expect(readEntry(result.bytes, 'feedback.ndjson')).toBe('')
 
     // README is non-empty + describes the layout.
     const readme = readEntry(result.bytes, 'README.txt')
@@ -219,6 +221,22 @@ describe('buildExportZip', () => {
     expect(mcp.tokens.find((t: { name: string }) => t.name === 'Old').revokedAt).not.toBeNull()
     expect(mcp.sessions).toHaveLength(1)
     expect(mcp.sessions[0]).toMatchObject({ tokenId: 'mkt_pat_a', clientName: 'Claude Desktop', userAgent: 'ua-1' })
+  })
+
+  it('includes the feedback the user sent, not other people\'s', async () => {
+    const u = await createUser()
+    const other = await createUser()
+    await testDb().query(
+      `INSERT INTO feedback (feedback_id, user_id, sentiment, category, message, page_path, error_code, contact_ok, locale, status)
+       VALUES ('fb-mine', $1, 'negative', 'bug', 'Export is slow', '/settings/profile', 'export/rate-limited', true, 'de', 'done'),
+              ('fb-theirs', $2, NULL, 'idea', 'Not mine', NULL, NULL, false, NULL, 'new')`,
+      [u.id, other.id]
+    )
+    const result = await buildExportZip(sys(), u.id)
+    const lines = readEntry(result.bytes, 'feedback.ndjson').trim().split('\n').map(l => JSON.parse(l))
+    expect(lines).toHaveLength(1)
+    expect(lines[0]).toMatchObject({ feedbackId: 'fb-mine', sentiment: 'negative', category: 'bug', message: 'Export is slow', pagePath: '/settings/profile', errorCode: 'export/rate-limited', contactOk: true, locale: 'de', status: 'done' })
+    expect(result.counts.feedback).toBe(1)
   })
 
   it('includes the user\'s linked waitlist sign-up without any token hashes', async () => {

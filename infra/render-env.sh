@@ -16,7 +16,7 @@ set -euo pipefail
 # Every input this script reads. `--keys` prints them (the Ansible role
 # builds its environment from this list); each is value-checked below.
 INPUTS=(
-  ACME_EMAIL BACKUP_GPG_PASSPHRASE BACKUP_INTERVAL_SECONDS
+  ACME_EMAIL APPRISE_URLS BACKUP_GPG_PASSPHRASE BACKUP_INTERVAL_SECONDS
   BACKUP_RETENTION_COUNT BACKUP_S3_ACCESS_KEY BACKUP_S3_BUCKET
   BACKUP_S3_ENDPOINT BACKUP_S3_PREFIX BACKUP_S3_REGION BACKUP_S3_SECRET_KEY
   BFL_API_KEY COMPACT_INTERVAL_MS COMPACT_MAX_DOCS_PER_RUN
@@ -626,6 +626,13 @@ NUXT_OAUTH_GITHUB_CLIENT_ID=${NUXT_OAUTH_GITHUB_CLIENT_ID:-}
 NUXT_OAUTH_GITHUB_CLIENT_SECRET=${NUXT_OAUTH_GITHUB_CLIENT_SECRET:-}
 NUXT_OAUTH_GOOGLE_CLIENT_ID=${NUXT_OAUTH_GOOGLE_CLIENT_ID:-}
 NUXT_OAUTH_GOOGLE_CLIENT_SECRET=${NUXT_OAUTH_GOOGLE_CLIENT_SECRET:-}
+
+# ─── Operator notifications (optional; empty = none) ───
+# The operators' Apprise URLs (the deploy notifications' APPRISE_URLS, the
+# vault's apprise_urls). The app sends its feedback ping to the tgram://
+# entries: the feedback's type and a link to /admin/feedback, never the
+# text or who sent it.
+NUXT_OPS_APPRISE_URLS=${APPRISE_URLS:-}
 
 # ─── Sentry ───
 NUXT_PUBLIC_SENTRY_DSN=${NUXT_PUBLIC_SENTRY_DSN:-}

@@ -387,6 +387,14 @@ Cookieless page analytics through a self-hosted Umami on the same origin, and th
 | `UMAMI_APP_SECRET` | secret, ≥ 32 chars |  |  | compose | hosted | Umami's APP_SECRET (signs its login tokens, salts its visitor hashes). Set = the `analytics` compose profile runs Umami. Secret. |
 | `UMAMI_HOST` | hostname |  |  | compose | hosted | Host name of the Umami dashboard (e.g. stats.markoto.app); needs a DNS record. |
 
+## Operator notifications
+
+Apprise URLs the app notifies the operators through. Only Telegram (`tgram://`) is sent by the app itself; other schemes are ignored. Empty = no notification.
+
+| Variable | Type | Default | Required | Services | Scope | Description |
+|---|---|---|---|---|---|---|
+| `NUXT_OPS_APPRISE_URLS` | string |  |  | app | both | Apprise URLs for operator notifications (separated by `;`, `,` or spaces); the app sends feedback pings to its `tgram://` entries, other schemes are ignored. Empty = no notification. Secret. |
+
 ## Error reporting (Sentry)
 
 Optional. Empty keeps telemetry off.

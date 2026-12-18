@@ -2,7 +2,7 @@ import { spawn, spawnSync, type ChildProcess } from 'node:child_process'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { TEST_BASE_URL, TEST_BILLING_OFF_BASE_URL, TEST_STRIPE_PRICE_IDS, TEST_BILLING_OFF_PORT, TEST_ALTCHA_HMAC_KEY, TEST_ENFORCED_ANON_RATE_LIMITS, TEST_ENFORCED_MCP_RATE_LIMITS, TEST_LITELLM_DB_PASSWORD, TEST_LITELLM_DB_USER, TEST_OIDC_ADMIN_EMAIL, TEST_OIDC_CLIENT_ID, TEST_OIDC_CLIENT_SECRET, TEST_OIDC_ISSUER, TEST_PORT, TEST_PUBLISH_DOMAINS_TARGET, TEST_PUBLISH_PAGES_HOST, TEST_TRAEFIK_PROVIDER_TOKEN, TEST_INSTANCE_BRAND_NAME, TEST_GITHUB_IMPORT_PORT } from './env'
+import { TEST_BASE_URL, TEST_BILLING_OFF_BASE_URL, TEST_STRIPE_PRICE_IDS, TEST_BILLING_OFF_PORT, TEST_ALTCHA_HMAC_KEY, TEST_ENFORCED_ANON_RATE_LIMITS, TEST_ENFORCED_MCP_RATE_LIMITS, TEST_ENFORCED_USER_RATE_LIMITS, TEST_LITELLM_DB_PASSWORD, TEST_LITELLM_DB_USER, TEST_OIDC_ADMIN_EMAIL, TEST_OIDC_CLIENT_ID, TEST_OIDC_CLIENT_SECRET, TEST_OIDC_ISSUER, TEST_PORT, TEST_PUBLISH_DOMAINS_TARGET, TEST_PUBLISH_PAGES_HOST, TEST_TRAEFIK_PROVIDER_TOKEN, TEST_INSTANCE_BRAND_NAME, TEST_GITHUB_IMPORT_PORT } from './env'
 import { buildTestEnv } from './testEnv'
 import { RECOMMENDED_SAAS_ALLOWED_BASE_URLS } from '../../../shared/ai/providers'
 import { testRoutesInBuild } from '../../../scripts/lib/testRoutesInBuild'
@@ -342,7 +342,7 @@ async function startBillingOffServer(primaryEnv: NodeJS.ProcessEnv): Promise<voi
   // other limit, here and on the primary): tests/integration/mcp/rateLimits.test.ts
   // drives them over real HTTP. No other suite calls /mcp on this port.
   // Same for the anonymous doc-create / report limits (anonGate tests).
-  env.TEST_ENFORCE_RATE_LIMITS = [...TEST_ENFORCED_MCP_RATE_LIMITS, ...TEST_ENFORCED_ANON_RATE_LIMITS].join(',')
+  env.TEST_ENFORCE_RATE_LIMITS = [...TEST_ENFORCED_MCP_RATE_LIMITS, ...TEST_ENFORCED_ANON_RATE_LIMITS, ...TEST_ENFORCED_USER_RATE_LIMITS].join(',')
   env.NITRO_PORT = String(TEST_BILLING_OFF_PORT)
   env.PORT = String(TEST_BILLING_OFF_PORT)
   console.log(`[integration] starting billing-off production server on :${TEST_BILLING_OFF_PORT}`)

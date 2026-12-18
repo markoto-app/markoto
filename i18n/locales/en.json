@@ -667,7 +667,7 @@
     "help": {
       "title": "Help",
       "shortcuts": "Keyboard shortcuts",
-      "feedback": "Report an issue",
+      "feedback": "Send feedback",
       "github": "View on GitHub",
       "docs": "Documentation",
       "tour": "Take the tour"
@@ -3411,19 +3411,22 @@
       "investor": "Investor summary",
       "aiSpend": "AI cost",
       "billingConsistency": "Billing check",
-      "abuseReports": "Abuse reports"
+      "abuseReports": "Abuse reports",
+      "feedback": "Feedback"
     },
     "hub": {
       "title": "Admin",
       "intro": "Run this instance: numbers, AI cost and the moderation queue.",
       "aiSpend30": "AI cost, 30 days",
       "abuseActive": "open or in review",
+      "feedbackNew": "new",
       "description": {
         "stats": "Users, content, AI, revenue and operations, with trends and CSV downloads.",
         "investor": "The key numbers and 12 months of growth on one printable page.",
         "aiSpend": "AI cost per feature for any date range, from the AI proxy's logs.",
         "billingConsistency": "Stripe's live subscriptions against markoto's records, to catch billing drift.",
-        "abuseReports": "Reports from the report form: review them and decide."
+        "abuseReports": "Reports from the report form: review them and decide.",
+        "feedback": "What users told us through the feedback form: read it and mark it done."
       }
     },
     "abuse": {
@@ -3501,6 +3504,30 @@
       "acknowledge": "Acknowledge",
       "dismiss": "Dismiss",
       "takeAction": "Take action"
+    },
+    "feedback": {
+      "title": "Feedback",
+      "intro": "What signed-in users sent through the feedback form. The email address shows only where the person allowed contact.",
+      "filterLabel": "Show",
+      "filterAll": "All",
+      "status": {
+        "new": "New",
+        "done": "Done"
+      },
+      "refresh": "Refresh",
+      "loading": "Loading feedback…",
+      "empty": "No feedback here.",
+      "loadFailed": "Could not load the feedback",
+      "updateFailed": "Could not update the feedback",
+      "mailSubject": "Your markoto feedback ({id})",
+      "author": "From",
+      "noName": "No name",
+      "noContact": "no contact wanted",
+      "page": "Page",
+      "errorCode": "Error",
+      "language": "Language",
+      "markDone": "Mark done",
+      "reopen": "Reopen"
     },
     "aiSpend": {
       "title": "AI cost",
@@ -3790,5 +3817,34 @@
     "emptyLink": "Link without text",
     "headingSkip": "Heading level {level} follows level {previous}: a level is skipped",
     "line": "Line {line}"
+  },
+  "feedback": {
+    "title": "Send feedback",
+    "description": "Tell us what works, what doesn't, or what you are missing. The team reads every message.",
+    "sentimentLabel": "Overall",
+    "positive": "Thumbs up",
+    "negative": "Thumbs down",
+    "categoryLabel": "What is it about?",
+    "category": {
+      "bug": "Bug",
+      "idea": "Idea",
+      "other": "Something else"
+    },
+    "messageLabel": "Your message",
+    "counter": "{n} / {max}",
+    "tooLong": "At most {max} characters.",
+    "placeholder": {
+      "bug": "What happened, and what did you expect?",
+      "idea": "What would make markoto better for you?",
+      "other": "What would you like to tell us?"
+    },
+    "contactOk": "You may contact me about this",
+    "contactOkHint": "We then see your email address with this message. Otherwise only your name.",
+    "send": "Send",
+    "sent": "Thanks for your feedback",
+    "sentDescription": "The team will read it.",
+    "failed": "Could not send your feedback",
+    "tellUs": "Tell us what happened",
+    "menu": "Send feedback"
   }
 }

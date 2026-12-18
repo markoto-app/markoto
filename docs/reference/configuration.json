@@ -6100,6 +6100,24 @@
       "deprecatedNames": []
     },
     {
+      "name": "NUXT_OPS_APPRISE_URLS",
+      "namespace": "ops",
+      "key": "appriseUrls",
+      "type": "string",
+      "services": [
+        "app"
+      ],
+      "names": {
+        "app": "NUXT_OPS_APPRISE_URLS"
+      },
+      "scope": "both",
+      "required": null,
+      "secret": true,
+      "default": null,
+      "passedByCompose": true,
+      "deprecatedNames": []
+    },
+    {
       "name": "NUXT_PUBLIC_SENTRY_DSN",
       "namespace": "observability",
       "key": "publicDsn",

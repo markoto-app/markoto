@@ -13,6 +13,7 @@
 import { MCP_RATE_LIMITS } from '../../../server/mcp/lib/mcpGate'
 import { ANON_ABUSE_REPORT_LIMITS, ANON_DOC_CREATE_LIMITS } from '../../../shared/config/anonLimits'
 import { DOC_TOKEN_ADDRESS_LIMIT, DOC_TOKEN_CALLER_LIMIT } from '../../../shared/config/docTokenLimits'
+import { FEEDBACK_RATE_LIMIT } from '../../../shared/config/feedback'
 
 export const TEST_PORT = 3101
 export const TEST_BASE_URL = `http://127.0.0.1:${TEST_PORT}`
@@ -37,6 +38,8 @@ export const TEST_ENFORCED_MCP_RATE_LIMITS: readonly string[] = Object.values(MC
 // tokenRateLimit.test.ts with a fresh X-Forwarded-For address per test (the
 // bucket key). resetDb flushes Valkey, so no test inherits another's counts.
 export const TEST_ENFORCED_ANON_RATE_LIMITS: readonly string[] = [...ANON_DOC_CREATE_LIMITS, ...ANON_ABUSE_REPORT_LIMITS, DOC_TOKEN_ADDRESS_LIMIT, DOC_TOKEN_CALLER_LIMIT].map(rule => rule.namespace)
+// ...and the per-user feedback limit (endpoints/feedback.test.ts).
+export const TEST_ENFORCED_USER_RATE_LIMITS: readonly string[] = [FEEDBACK_RATE_LIMIT.namespace]
 
 // The DB name guard, fixtures.ts and resetDb refuse to run unless the
 // connection string points at exactly this name. Belt and braces so a

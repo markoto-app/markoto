@@ -23,6 +23,7 @@ import { designImportErrors } from './designImport'
 import { docsErrors } from './docs'
 import { dpaErrors } from './dpa'
 import { exportErrors } from './export'
+import { feedbackErrors } from './feedback'
 import { filesErrors } from './files'
 import { folderErrors } from './folder'
 import { importErrors } from './import'
@@ -66,6 +67,7 @@ export const API_ERRORS = {
   ...docsErrors,
   ...dpaErrors,
   ...exportErrors,
+  ...feedbackErrors,
   ...filesErrors,
   ...folderErrors,
   ...importErrors,

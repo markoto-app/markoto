@@ -381,6 +381,7 @@ Without email configuration, transactional emails (account-deletion confirmation
 | `NUXT_LEGAL_CONTROLLER_NAME` | | Shown in the footer ("© 2026 …"). |
 | `NUXT_LEGAL_CONTROLLER_ADDRESS` / `NUXT_LEGAL_REPRESENTED_BY` | | Postal address and authorised representative on the legal pages. Required (the app refuses to start without them) once `NUXT_LEGAL_SURFACES_ENABLED=true`. |
 | `NUXT_LEGAL_ABUSE_CONTACT_EMAIL` | | Receives a notification for each in-app abuse report (needs email delivery). Reports are always listed under `/admin/abuse-reports`. |
+| `NUXT_OPS_APPRISE_URLS` | empty | Optional [Apprise](https://github.com/caronc/apprise/wiki) URLs for operator notifications, separated by `;`, `,` or spaces. The app itself sends only to the Telegram ones (`tgram://{bot_token}/{chat_id}`, several chat ids and `?topic=` work as in Apprise); other schemes are ignored. Today it sends one message whenever a signed-in user sends feedback from the app ("Send feedback" in the Help and account menus): its topic, thumbs up or down and a link to `/admin/feedback`, never the text or who sent it. Empty = no message; the feedback is always listed under `/admin/feedback`. |
 
 ### Analytics (optional)
 

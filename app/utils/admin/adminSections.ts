@@ -8,7 +8,8 @@ export const ADMIN_SECTIONS = [
   { key: 'investor', to: '/admin/stats/investor', icon: 'i-lucide-presentation' },
   { key: 'aiSpend', to: '/admin/ai-spend', icon: 'i-lucide-receipt' },
   { key: 'billingConsistency', to: '/admin/billing-consistency', icon: 'i-lucide-scale' },
-  { key: 'abuseReports', to: '/admin/abuse-reports', icon: 'i-lucide-flag' }
+  { key: 'abuseReports', to: '/admin/abuse-reports', icon: 'i-lucide-flag' },
+  { key: 'feedback', to: '/admin/feedback', icon: 'i-lucide-message-square' }
 ] as const
 
 export type AdminSectionKey = typeof ADMIN_SECTIONS[number]['key']

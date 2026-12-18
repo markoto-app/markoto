@@ -200,6 +200,11 @@
       "not-ready": "Esta exportación aún no está lista.",
       "rate-limited": "Ya has solicitado una exportación hoy. Inténtalo de nuevo mañana."
     },
+    "feedback": {
+      "invalid": "Elige una categoría y escribe un mensaje (como máximo 4000 caracteres).",
+      "not-found": "Este comentario ya no existe.",
+      "rate-limited": "Has enviado muchos comentarios en la última hora. Inténtalo de nuevo más tarde."
+    },
     "files": {
       "access-denied": "Acceso denegado."
     },
