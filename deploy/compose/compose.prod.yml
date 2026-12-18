@@ -723,7 +723,11 @@ services:
   # render tokens). Internal-network-only; never reachable from outside.
   renderer:
     image: ${REGISTRY}/markoto-renderer:${IMAGE_TAG}
+    # 100 pages instead of the default 50: five parallel ~100-page renders
+    # peak at about 2.2 GB, over the 2 GB default (compose.base.yml).
+    mem_limit: 3g
     environment:
+      - RENDERER_MAX_PAGES=100
       # The image sets no NODE_ENV: without this, Sentry files renderer
       # errors under `development` and samples every trace.
       - NODE_ENV=production

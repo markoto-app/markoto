@@ -26,7 +26,8 @@ const GetPageCountArgs = z.object({}).strict()
   .describe('Return the total number of paginated pages in the current document (using the current theme\'s @page rules). Use when the user references a specific page number ("look at page 3") so you know if that page exists, before calling view_pages. Triggers a backend render if the doc hasn\'t been rendered yet.')
 
 const ViewPagesArgs = z.object({
-  pages: z.array(z.number().int().min(1).max(50)).min(1).max(5)
+  // The renderer's own page limit (RENDERER_MAX_PAGES) refuses longer documents.
+  pages: z.array(z.number().int().min(1).max(1000)).min(1).max(5)
     .describe('1-indexed list of page numbers to fetch. Maximum 5 pages per call. Page numbers must be within the doc\'s rendered page count (use get_page_count first if you don\'t know it).')
 }).strict()
   .describe('Fetch rendered PNG images of specific pages from the current document and inline them into the conversation so you can VISUALLY inspect what those pages look like. Use when the user references a specific page ("issue on page 3", "is page 1 too dense?", "fix the table layout on page 5"), the markdown gives you the content but not the page boundaries paged.js produces. Each page costs interactions; never call this preemptively, only when the user names a specific page.')
