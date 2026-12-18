@@ -88,6 +88,7 @@ export function createIncrementalPager(parts: IncrementalParts) {
     if (records.length !== chunker.pages.length) return 'records'
     const reason = state.unsupported(chunker, chunker.source)
     if (reason) return reason
+    recorder.quiet(chunker.pages)
     const sheet = previewer.polisher?.styleSheet ?? null
     kept = { chunker, key, root, fingerprints: marks.blockFingerprints(root), counterStates: marks.counterStates(root), sheet, baseRules: sheet?.cssRules.length ?? 0 }
     return null
@@ -172,19 +173,20 @@ export function createIncrementalPager(parts: IncrementalParts) {
     return tail
   }
 
-  /** After a pass: old pages not taken back go, cross-references are resolved again, unused counter rules go. */
+  /** After a pass: old pages not taken back go, cross-references are resolved again, unused counter rules go. False when the cross-references can't be resolved. */
   function finish(k: Kept, job: RelayoutJob, next: Prepared): boolean {
     const { chunker } = k
     for (const page of job.tail) {
       if (!chunker.pages.includes(page)) page.destroy()
     }
-    const refreshed = refreshTargets(chunker)
+    // The shown pages still use the old ids' rules: when the new pages can't be shown (a full pass follows), keep them.
+    if (!refreshTargets(chunker)) return false
     // Ids that left: the new parse's ids the unchanged blocks took over, the old ids of changed blocks.
     const dead = new Set(next.replaced)
     for (const b of align.droppedBlocks(next.runs, k.fingerprints.length)) marks.refsIn(k.root.childNodes[b], dead)
     counters.prune(k.sheet, dead)
     Object.assign(k, { root: next.root, fingerprints: next.fingerprints, counterStates: next.counterStates })
-    return refreshed
+    return true
   }
 
   /** Checks, parses and plans an update; a result instead when there is nothing to lay out. */
@@ -226,7 +228,12 @@ export function createIncrementalPager(parts: IncrementalParts) {
     }
     const refreshed = finish(k, job, next)
     const touched = watch.stop()
-    if (!refreshed) kept = null
+    recorder.quiet(result.laid.map(i => chunker.pages[i] ?? {}))
+    if (!refreshed) {
+      // TOC numbers can't be resolved on these pages: a full pass shows the document instead.
+      kept = null
+      return fallback('cross-references')
+    }
     return { status: 'done', total: chunker.pages.length, laid: result.laid, dirty: dirtyPages(chunker, touched, result.laid), reused: result.reused }
   }
 

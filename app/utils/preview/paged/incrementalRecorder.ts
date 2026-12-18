@@ -24,6 +24,7 @@ export interface PageLike {
   endToken?: TokenLike
   layoutMethod?: unknown
   destroy: () => void
+  removeListeners?: () => void
 }
 export interface ChunkerLike extends CarryChunker {
   hooks: Record<string, HookLike | undefined>
@@ -99,7 +100,18 @@ export function createPassRecorder(marks: SourceMarks, state: PagedState) {
     return node && tokenClass ? new tokenClass(node, shape.offset) : null
   }
 
-  return { docRoot, track, recordsOf, setRecords, tokenAt }
+  /**
+   * paged.js watches every page with a ResizeObserver to re-flow on late
+   * size changes while it paginates; once a pass is done its callbacks
+   * only measure and throw the result away. Pages that are set aside and
+   * put back would trigger them on every reuse, so kept pages stop
+   * listening.
+   */
+  function quiet(pages: readonly { removeListeners?: () => void }[]): void {
+    for (const page of pages) page.removeListeners?.()
+  }
+
+  return { docRoot, track, recordsOf, setRecords, tokenAt, quiet }
 }
 
 export type PassRecorder = ReturnType<typeof createPassRecorder>

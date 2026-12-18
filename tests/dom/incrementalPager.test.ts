@@ -34,7 +34,7 @@ const CAPACITY = 60
 
 class FakeChunker {
   hooks: Record<string, Hook> = Object.fromEntries(['beforeParsed', 'filter', 'afterParsed', 'beforePageLayout', 'renderNode', 'afterPageLayout', 'finalizePage'].map(n => [n, new Hook()]))
-  pages: Array<{ element: HTMLElement, position: number, blank: boolean, endToken?: Token, layoutMethod: object, destroy: () => void }> = []
+  pages: Array<{ element: HTMLElement, position: number, blank: boolean, endToken?: Token, layoutMethod: object, listening: boolean, destroy: () => void, removeListeners: () => void }> = []
   total = 0
   source = document.createDocumentFragment()
   pagesArea = document.createElement('div')
@@ -52,7 +52,18 @@ class FakeChunker {
       const element = document.createElement('div')
       element.className = 'pagedjs_page'
       this.pagesArea.appendChild(element)
-      const page = { element, position: this.total, blank: false, endToken: undefined as Token | undefined, layoutMethod: {}, destroy: () => element.remove() }
+      const page = {
+        element,
+        position: this.total,
+        blank: false,
+        endToken: undefined as Token | undefined,
+        layoutMethod: {},
+        listening: true,
+        destroy: () => element.remove(),
+        removeListeners: () => {
+          page.listening = false
+        }
+      }
       this.pages.push(page)
       this.total = this.pages.length
       this.laidOut++
@@ -198,6 +209,29 @@ describe('incremental pager', () => {
       expect(texts(chunker)).toEqual(texts(await fullPass(installIncrementalPagination({}), doc(next))))
       current = next
     }
+  })
+
+  it('stops paged.js watching kept and newly laid-out pages for resizes', async () => {
+    const pager = installIncrementalPagination({})
+    const chunker = await fullPass(pager, doc(BASE))
+    expect(chunker.pages.every(p => !p.listening)).toBe(true)
+    const edited = [...BASE]
+    edited[12] = 'Changed in the middle'
+    expect((await pager.update(doc(edited), 'key', () => false)).status).toBe('done')
+    expect(chunker.pages.every(p => !p.listening)).toBe(true)
+  })
+
+  it('runs a full pass instead when the TOC numbers cannot be resolved on the new pages', async () => {
+    const pager = installIncrementalPagination({})
+    const chunker = await fullPass(pager, doc(BASE))
+    let refreshable = true
+    Reflect.set(chunker, 'markotoRefreshTargets', () => refreshable)
+    refreshable = false
+    const edited = [...BASE]
+    edited[12] = 'Changed in the middle'
+    expect(await pager.update(doc(edited), 'key', () => false)).toMatchObject({ status: 'fallback', reason: 'cross-references' })
+    // Nothing is kept to build on: the next update needs a full pass too.
+    expect((await pager.update(doc(BASE), 'key', () => false)).status).toBe('fallback')
   })
 
   it('evaluates stand-alone from the inlined script', () => {

@@ -48,7 +48,7 @@ export function createPagedState(paged: unknown) {
 
   /** The first paged.js handler of this chunker that owns `field`. */
   function handlerWith(chunker: object, field: string): object | null {
-    return handlersOf.get(chunker)?.find(h => Object.hasOwn(h, field)) ?? null
+    return handlersOf.get(chunker)?.find(h => Object.prototype.hasOwnProperty.call(h, field)) ?? null
   }
 
   function sizeOf(value: unknown): number {
