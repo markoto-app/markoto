@@ -220,7 +220,7 @@ test('Tour: write', async ({ page, editor, tour }) => {
     await clip.frame()
   }
   // Every page of the report is on screen in the final spread.
-  const offscreen = await frame.locator('#mount').evaluate(() => [...document.querySelectorAll('.pagedjs_page')]
+  const offscreen = await frame.locator('#mount').evaluate(mount => [...mount.querySelectorAll('.pagedjs_page')]
     .filter((el) => {
       const r = el.getBoundingClientRect()
       return r.left < 0 || r.top < 0 || r.right > window.innerWidth || r.bottom > window.innerHeight - 76
