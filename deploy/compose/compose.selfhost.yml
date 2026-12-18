@@ -408,6 +408,7 @@ services:
       - NUXT_OPS_APPRISE_URLS=${NUXT_OPS_APPRISE_URLS:-}
       - NUXT_PUBLIC_SENTRY_DSN=${NUXT_PUBLIC_SENTRY_DSN:-}
       - SENTRY_DSN=${SENTRY_DSN:-}
+      - NUXT_PUBLIC_SENTRY_ENVIRONMENT=${NUXT_PUBLIC_SENTRY_ENVIRONMENT:-}
       # END env:gen app
       - NODE_ENV=production
       # Public origin
@@ -614,6 +615,7 @@ services:
       - PGSSL=disable
       - TRUSTED_PROXY_HOPS=${NUXT_TRUSTED_PROXY_HOPS:-1}
       - SENTRY_DSN=${SENTRY_DSN:-}
+      - SENTRY_ENVIRONMENT=${NUXT_PUBLIC_SENTRY_ENVIRONMENT:-}
     expose:
       - "4001"
     labels:
@@ -640,6 +642,9 @@ services:
   renderer:
     image: ${REGISTRY:-ghcr.io/markoto-app}/markoto-renderer:${IMAGE_TAG:-latest}
     environment:
+      # The image sets no NODE_ENV: without this, Sentry files renderer
+      # errors under `development` and samples every trace.
+      - NODE_ENV=production
       # Not http://app:3000: see the `markoto-app` alias on the app service.
       - APP_URL=http://markoto-app:3000
       - S3_ENDPOINT=http://seaweedfs:8333

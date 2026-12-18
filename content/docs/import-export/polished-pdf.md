@@ -24,7 +24,9 @@ right.
 markoto turned the document into a PDF on its servers, using exactly the
 theme you see in the preview, and your browser downloaded it. A fresh export
 takes a few seconds; exporting the same document again without changes is
-almost instant. You can export up to 10 PDFs a minute.
+almost instant. You can export up to 10 PDFs a minute, and a document of up
+to 50 pages. For a longer one, markoto tells you its page count; print it
+from your browser instead (below), or split it.
 
 If the PDF can't be created (for example during maintenance), markoto says
 so instead of handing you a file that looks different from your preview.

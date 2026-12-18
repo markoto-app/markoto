@@ -13,6 +13,7 @@ export interface PaginationHooks {
   isComplete: (table: Element, source: Element | DocumentFragment | null) => boolean
   markPageEdges: (page: Element) => void
   repeatTableHead: (clone: Node, source: Node) => void
+  scheduleQueue: (chunker: unknown) => void
 }
 
 /**
@@ -33,6 +34,12 @@ export function createPaginationHandler(Base: new (chunker: unknown, polisher: u
   }
 
   return class MarkotoPagination extends Base {
+    constructor(chunker: unknown, polisher: unknown, caller: unknown) {
+      super(chunker, polisher, caller)
+      // paged.js builds the chunker before its handlers, so the queue is there.
+      hooks.scheduleQueue(chunker)
+    }
+
     afterParsed(parsed: unknown): void {
       if (!(parsed instanceof Element || parsed instanceof DocumentFragment)) return
       try {

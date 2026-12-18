@@ -65,6 +65,7 @@
     "flows:test:against-running": "PLAYWRIGHT_BASE_URL=${PLAYWRIGHT_BASE_URL:-http://localhost:3000} playwright test",
     "flows:test": "bun scripts/flows-ephemeral.ts",
     "flows:test:changed": "bun scripts/flows-test-changed.ts",
+    "flows:test:webkit": "FLOWS_ENGINE=webkit FLOWS_OUTPUT_ROOT=test-results/webkit-flows bun scripts/flows-ephemeral.ts tests/e2e/flows/quick-share.spec.ts tests/e2e/flows/rich-content.spec.ts tests/e2e/flows/polished-pdf.spec.ts tests/e2e/flows/navigate-with-the-outline.spec.ts tests/e2e/flows/zoom-the-preview.spec.ts tests/e2e/flows/pick-a-theme.spec.ts tests/e2e/flows/suggest-and-review-changes.spec.ts tests/e2e/flows/preview-isolation.spec.ts tests/e2e/flows/discuss-with-comments.spec.ts tests/e2e/flows/collab-live.spec.ts tests/e2e/flows/document-duplicate.spec.ts tests/e2e/flows/export-markdown.spec.ts tests/e2e/flows/explorer-keyboard-only.spec.ts tests/e2e/flows/limit-a-share-link.spec.ts tests/e2e/flows/cover-page-editor.spec.ts",
     "flows:build": "bun scripts/build-flows.ts",
     "flows": "bun run flows:test && bun run flows:build",
     "flows:up": "bash scripts/test-compose.sh --profile flows up -d --wait",

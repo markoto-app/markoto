@@ -187,7 +187,8 @@
       "render-failed": "Impossibile generare il PDF. Riprova.",
       "render-timeout": "La creazione del PDF ha richiesto troppo tempo. Riprova tra poco.",
       "restore-compacted": "Questo punto di ripristino è troppo vecchio: la sua cronologia è stata compattata e non può più essere ripristinata. Ripristina un punto più recente.",
-      "restore-unavailable": "Impossibile ripristinare da questa voce: è precedente alla funzione di ripristino."
+      "restore-unavailable": "Impossibile ripristinare da questa voce: è precedente alla funzione di ripristino.",
+      "too-many-pages": "Questo documento ha {pages} pagine e l’esportazione in PDF è limitata a {max} pagine. Usa File → Stampa per salvarlo come PDF oppure dividi il documento."
     },
     "dpa": {
       "version-stale": "L'Accordo sul trattamento dei dati è cambiato da quando hai aperto questa finestra. Rileggilo."

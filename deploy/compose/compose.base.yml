@@ -432,6 +432,7 @@ services:
       - S3_BUCKET=${NUXT_S3_BUCKET:?NUXT_S3_BUCKET required}
       # Error telemetry; empty = Sentry off (renderer/src/sentry.ts).
       - SENTRY_DSN=${SENTRY_DSN:-}
+      - SENTRY_ENVIRONMENT=${NUXT_PUBLIC_SENTRY_ENVIRONMENT:-}
 
   backup:
     restart: unless-stopped

@@ -15,7 +15,7 @@
 
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { stubEnv } from '../../helpers/env'
-import { renderDocument, RenderTimeoutError, __testing } from '../../../server/utils/rendering/renderClient'
+import { renderDocument, RenderRejectedError, RenderTimeoutError, __testing } from '../../../server/utils/rendering/renderClient'
 import { docAs } from '../../helpers/access'
 
 const RENDERER_URL = 'http://renderer:9000'
@@ -177,6 +177,32 @@ describe('renderClient.renderDocument', () => {
     })
 
     await expect(renderDocument(docAs('DOC'), { format: 'pdf' })).rejects.toThrow(/Renderer 502/)
+  })
+
+  it('reports a refused render (422 with a rejection) as a typed rejection, not a failure', async () => {
+    s3Miss()
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 422,
+      json: async () => ({ error: 'Doc has 65 pages; max allowed is 50', rejection: { reason: 'too-many-pages', pages: 65, max: 50 } })
+    })
+
+    const err = await renderDocument(docAs('DOC'), { format: 'pdf' }).catch((e: unknown) => e)
+    expect(err).toBeInstanceOf(RenderRejectedError)
+    expect((err as RenderRejectedError).rejection).toEqual({ reason: 'too-many-pages', pages: 65, max: 50 })
+  })
+
+  it('treats a rejection reason it does not know (version skew) as a plain failure', async () => {
+    s3Miss()
+    fetchMock.mockResolvedValue({
+      ok: false,
+      status: 422,
+      json: async () => ({ error: 'nope', rejection: { reason: 'from-the-future' } })
+    })
+
+    const err = await renderDocument(docAs('DOC'), { format: 'pdf' }).catch((e: unknown) => e)
+    expect(err).not.toBeInstanceOf(RenderRejectedError)
+    expect(String(err)).toMatch(/Renderer 422: nope/)
   })
 
   it('reports a full renderer queue (503) as a render timeout', async () => {

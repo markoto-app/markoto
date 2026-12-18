@@ -1,4 +1,4 @@
-import { bool, csv, hostname, nonNegativeInt, oneOf, port, secret, string, url } from '../coerce'
+import { bool, csv, hostname, nonNegativeInt, oneOf, port, positiveInt, secret, string, url } from '../coerce'
 import { defineNamespace, v } from '../define'
 
 export const database = defineNamespace({
@@ -357,6 +357,15 @@ export const renderer = defineNamespace({
       doc: 'Extra origins the renderer\'s Chromium may load (beyond the app and S3). Mirrored into the print page CSP: set it on app AND renderer.',
       services: ['app', 'renderer'],
       scope: 'both'
+    }),
+    maxPages: v({
+      name: 'RENDERER_MAX_PAGES',
+      type: positiveInt,
+      default: 50,
+      doc: 'Longest document (in pages) the renderer turns into a PDF or page images; longer ones get a "too many pages" message. Render time and memory grow with the page count.',
+      services: ['renderer'],
+      scope: 'both',
+      notPassed: 'the default fits the hosted stack; an operator who changes it adds it to the renderer environment'
     }),
     port: v({
       name: 'PORT',

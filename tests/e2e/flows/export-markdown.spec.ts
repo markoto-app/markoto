@@ -109,7 +109,8 @@ test('Save as Markdown', async ({ page, flow, editor }) => {
   // block (theme + document properties, so an import restores them).
   const download = await downloadPromise
   const filename = download.suggestedFilename()
-  expect(filename).toMatch(/^Weekly sync.*\.md$/i)
+  // WebKit's download name turns the space into an underscore.
+  expect(filename).toMatch(/^Weekly[ _]sync.*\.md$/i)
   const saved = await readFile(await download.path(), 'utf8')
   const split = splitMarkotoFrontmatter(saved)
   expect(split.kind).toBe('markoto')

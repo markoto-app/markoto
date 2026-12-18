@@ -172,6 +172,7 @@ Playwright sidecar that renders documents. Internal-only.
 |---|---|---|---|---|---|---|
 | `NUXT_RENDERER_INTERNAL_URL` | http/https URL | `http://localhost:9000` |  | app | both | Internal URL of the renderer; set but empty disables PDF download and the AI's view_pages tool. Set but empty is a value of its own. |
 | `RENDERER_ALLOWED_ORIGINS` | comma-separated http/https URL list | (empty) |  | app, renderer | both | Extra origins the renderer's Chromium may load (beyond the app and S3). Mirrored into the print page CSP: set it on app AND renderer. |
+| `RENDERER_MAX_PAGES` | integer ≥ 1 | `50` |  | renderer | both | Longest document (in pages) the renderer turns into a PDF or page images; longer ones get a "too many pages" message. Render time and memory grow with the page count. Not passed by the compose files: the default fits the hosted stack; an operator who changes it adds it to the renderer environment. |
 | `PORT` | integer 1–65535 | `9000` |  | renderer | both | Port the renderer listens on. |
 | `APP_URL` | http/https URL | `http://app:3000` |  | renderer | both | Internal URL the renderer loads the print page from. |
 | `RENDERER_CHROMIUM_SANDBOX` | boolean | `true` |  | renderer | both | Chromium's own sandbox; false only on hosts without unprivileged user namespaces. Not passed by the compose files: escape hatch, documented in docs/SECURITY-HARDENING.md. |
@@ -402,6 +403,7 @@ Optional. Empty keeps telemetry off.
 |---|---|---|---|---|---|---|
 | `NUXT_PUBLIC_SENTRY_DSN` | http/https URL |  |  | app | both | Browser DSN (runtimeConfig.public.sentry.dsn); also the server DSN when SENTRY_DSN is empty. |
 | `SENTRY_DSN` | http/https URL |  |  | app, sync, renderer | both | Server-side DSN of the app, sync server and renderer. |
+| `NUXT_PUBLIC_SENTRY_ENVIRONMENT` | string |  |  | app, sync (as `SENTRY_ENVIRONMENT`), renderer (as `SENTRY_ENVIRONMENT`) | both | Sentry `environment` of every event (browser, app, sync server, renderer), e.g. `prod` or `staging`. Empty = `production` / `development` from NODE_ENV, which cannot tell two production deployments apart. |
 | `SENTRY_AUTH_TOKEN` | string |  |  | build | hosted | Build time only: uploads source maps during `bun run build`. Secret. |
 | `SENTRY_ORG` | string |  |  | build | hosted | Build time only: Sentry organisation for the source-map upload. |
 | `SENTRY_PROJECT` | string |  |  | build | hosted | Build time only: Sentry project for the source-map upload. |

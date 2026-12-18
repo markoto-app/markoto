@@ -187,7 +187,8 @@
       "render-failed": "Das PDF konnte nicht erstellt werden. Bitte versuche es noch einmal.",
       "render-timeout": "Das Erstellen des PDFs hat zu lange gedauert. Bitte versuche es gleich noch einmal.",
       "restore-compacted": "Dieser Wiederherstellungspunkt ist zu alt: Sein Verlauf wurde verdichtet und kann nicht mehr wiederhergestellt werden. Stelle stattdessen einen neueren Punkt wieder her.",
-      "restore-unavailable": "Von diesem Eintrag lässt sich nichts wiederherstellen: Er stammt aus der Zeit vor der Wiederherstellungsfunktion."
+      "restore-unavailable": "Von diesem Eintrag lässt sich nichts wiederherstellen: Er stammt aus der Zeit vor der Wiederherstellungsfunktion.",
+      "too-many-pages": "Dieses Dokument hat {pages} Seiten, der PDF-Export ist auf {max} Seiten begrenzt. Speichere es stattdessen über Datei → Drucken als PDF oder teile das Dokument auf."
     },
     "dpa": {
       "version-stale": "Der Auftragsverarbeitungsvertrag hat sich geändert, seit du diese Abfrage geöffnet hast. Bitte lies ihn erneut durch."

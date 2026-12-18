@@ -7,7 +7,7 @@ import { createKeptBlocks } from './paged/keptBlocks'
 import { installBoxlessRects } from './paged/boxlessRects'
 import { createDisplayMath } from './paged/displayMath'
 import { createPageMarks } from './paged/pageMarks'
-import { patchMultiColumnFootnotes, patchSelectorSpecificity } from './paged/pagedFixes'
+import { createQueueScheduler, patchMultiColumnFootnotes, patchSelectorSpecificity, patchTargetCounters } from './paged/pagedFixes'
 import { createPaginationHandler } from './paged/paginationHandler'
 
 /**
@@ -105,6 +105,8 @@ const PARTS = {
   createPageMarks,
   patchSelectorSpecificity,
   patchMultiColumnFootnotes,
+  patchTargetCounters,
+  createQueueScheduler,
   createPaginationHandler
 }
 
@@ -138,7 +140,8 @@ function runPagedHandlers(paged: PagedGlobal, parts: typeof PARTS): void {
     siblingsInSource: marks.siblingsInSource,
     isComplete: marks.isComplete,
     markPageEdges: marks.markPageEdges,
-    repeatTableHead: marks.repeatTableHead
+    repeatTableHead: marks.repeatTableHead,
+    scheduleQueue: parts.createQueueScheduler()
   }))
 
   const registry: unknown = Reflect.get(paged, 'registeredHandlers')
@@ -152,6 +155,7 @@ function runPagedHandlers(paged: PagedGlobal, parts: typeof PARTS): void {
   }
   parts.patchSelectorSpecificity(handlersWith)
   parts.patchMultiColumnFootnotes(handlersWith)
+  parts.patchTargetCounters(handlersWith)
 }
 
 /** The render page's entry: the same handlers, called directly. */
