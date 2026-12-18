@@ -146,6 +146,23 @@ describe('patchTargetCounters', () => {
     expect((chunker.markotoRefreshTargets as () => boolean)()).toBe(false)
   })
 
+  it('resolves ids with letters beyond ASCII itself (German, French headings)', () => {
+    const { handler, original } = fakeTargetCounters()
+    handler.counterTargets = { [tocTarget.selector]: tocTarget }
+    const area = pages('<nav class="toc"><a href="#übersicht">Übersicht</a><a href="#résumé">Résumé</a></nav>')
+    const second = area.querySelectorAll('.pagedjs_page')[1]
+    const third = area.querySelectorAll('.pagedjs_page')[2]
+    second?.insertAdjacentHTML('beforeend', '<h2 id="übersicht">Übersicht</h2>')
+    third?.insertAdjacentHTML('beforeend', '<h2 id="résumé">Résumé</h2>')
+    const chunker: Record<string, unknown> = { pagesArea: area }
+    handler.afterPageLayout(null, null, null, chunker)
+    const [a, b] = Array.from(area.querySelectorAll<HTMLElement>('.toc a'))
+    expect(a?.style.counterReset).toContain('target-counter-t1 2')
+    expect(b?.style.counterReset).toContain('target-counter-t1 3')
+    expect(original).not.toHaveBeenCalled()
+    expect(chunker.markotoTargetsLeftover).toBeUndefined()
+  })
+
   it('patches nothing on a handler without target-counter', () => {
     const afterPageLayout = vi.fn()
     const proto = { onContent: () => 'other', afterPageLayout }
