@@ -33,7 +33,8 @@ const PLACEHOLDERS = [
   '__MERMAID_URL__',
   '__MERMAID_SRI__',
   '__PAGED_HANDLERS_SCRIPT__',
-  '__PREVIEW_ZOOM_SCRIPT__'
+  '__PREVIEW_ZOOM_SCRIPT__',
+  '__INCREMENTAL_PAGINATION_SCRIPT__'
 ]
 
 describe('pagedPreviewIframe.html', () => {
@@ -143,11 +144,12 @@ describe('pagedPreviewIframe.html', () => {
     // config can never lower the security level.
     expect(WITHOUT_COMMENT).toContain('cfg.securityLevel = \'antiscript\';')
     expect(WITHOUT_COMMENT).toContain('m.initialize(cfg);')
-    // <img> during layout (atomic for paged.js), inline SVG afterwards,
-    // before the pages are swapped into view.
-    const inline = WITHOUT_COMMENT.indexOf('inlineMermaidSvgs(pending);')
-    expect(inline).toBeGreaterThan(WITHOUT_COMMENT.indexOf('await previewer.preview('))
-    expect(inline).toBeLessThan(WITHOUT_COMMENT.indexOf('mount.replaceChildren('))
+    // <img> during layout (atomic for paged.js), inline SVG only in the
+    // shown copy of the pages, which every pass (full or incremental)
+    // builds through shownCopy.
+    expect(WITHOUT_COMMENT).toMatch(/function shownCopy\(node\) \{\s*var copy = node\.cloneNode\(true\);\s*inlineMermaidSvgs\(copy\);/)
+    expect(WITHOUT_COMMENT).toContain('mount.replaceChildren(shownCopy(laidOut));')
+    expect(WITHOUT_COMMENT).toContain('pager.syncMirror(shown, result, shownCopy);')
     for (const field of ['mermaidConfig', 'locale']) expect(WITHOUT_COMMENT).toContain('\'' + field + '\'')
   })
 
@@ -155,6 +157,33 @@ describe('pagedPreviewIframe.html', () => {
     // content-visibility (and contain: style) scopes counters to each page:
     // heading numbers and caption numbers restart on every page on screen.
     expect(WITHOUT_COMMENT).not.toMatch(/content-visibility|contain:\s*(style|strict|content)/)
+  })
+
+  it('runs a full pass for print and when the pager cannot update the shown pages', () => {
+    expect(WITHOUT_COMMENT).toContain('var total = opts.print ? null : await incrementalPass(html, key, mount);')
+    expect(WITHOUT_COMMENT).toContain('if (total === null) total = await fullPass(opts, html, key, mount, pending);')
+    // Theme CSS, fonts, code theme, diagrams, locale and the width are the
+    // layout key: a change to any of them needs a full pass.
+    // A web font that finished loading since counts too (pages laid out with a fallback).
+    expect(WITHOUT_COMMENT).toContain('[opts.themeCss, opts.fontsImport, opts.hljsUrl, opts.mermaidConfig, opts.locale, width, window.devicePixelRatio, fontLoads]')
+    expect(WITHOUT_COMMENT).toContain('document.fonts.addEventListener(\'loadingdone\', function () { fontLoads++; });')
+  })
+
+  it('lets a newer render stop an incremental pass only early and never twice in a row', () => {
+    expect(WITHOUT_COMMENT).toContain('var stoppable = cancelsInARow === 0;')
+    expect(WITHOUT_COMMENT).toContain('return stoppable && queuedRender !== null && performance.now() - started < CANCEL_WINDOW_MS;')
+  })
+
+  it('falls back to a full pass when the incremental path throws, and shows a pass the pager could not keep', () => {
+    const incremental = WITHOUT_COMMENT.slice(WITHOUT_COMMENT.indexOf('async function incrementalPass('), WITHOUT_COMMENT.indexOf('async function renderDoc('))
+    expect(incremental).toMatch(/\} catch \(e\) \{[^}]*return null;/)
+    expect(WITHOUT_COMMENT).toMatch(/try \{\s*pager\.adopt\(previewer, key\);\s*\} catch/)
+  })
+
+  it('caches drawn diagrams only, so a failed render is tried again', () => {
+    const block = WITHOUT_COMMENT.slice(WITHOUT_COMMENT.indexOf('async function renderMermaidBlock('), WITHOUT_COMMENT.indexOf('/** Validates a parent'))
+    expect(block).toMatch(/if \(entry\.error === undefined\) \{\s*mermaidCache\.set\(cacheKey, entry\);/)
+    expect(block.match(/mermaidCache\.set\(/g)).toHaveLength(1)
   })
 
   it('loads the pagination handlers right after paged.js, as a nonced inline script', () => {

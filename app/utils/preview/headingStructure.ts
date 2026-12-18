@@ -1,6 +1,7 @@
 import { ABSTRACT_HEADING_CLASS, UNNUMBERED_CLASS } from './titleBlock'
 import { numberingBaseClass, SECTION_HEADING_CLASS, SECTION_LABEL_ATTR } from '~~/shared/utils/theme/themeToCss'
 import type { HeadingNumbering } from '~~/shared/types/theme'
+import { parseHtml, serializeHtml } from './htmlTree'
 
 /**
  * Structural markers on the body's headings, for the theme CSS and for
@@ -38,9 +39,8 @@ function level(el: Element): number {
 }
 
 export function markHeadingStructure(bodyHtml: string, numbered: boolean, sectionLabels?: HeadingNumbering): string {
-  const tpl = document.createElement('template')
-  tpl.innerHTML = bodyHtml
-  const headings = Array.from(tpl.content.querySelectorAll(HEADING_SELECTOR))
+  const root = parseHtml(bodyHtml)
+  const headings = Array.from(root.querySelectorAll(HEADING_SELECTOR))
     .filter(h => !h.classList.contains(ABSTRACT_HEADING_CLASS))
   if (headings.length === 0) return bodyHtml
   const top = Math.min(...headings.map(level))
@@ -53,9 +53,7 @@ export function markHeadingStructure(bodyHtml: string, numbered: boolean, sectio
     for (const h of counted) h.classList.add(numberingBaseClass(base))
   }
   if (sectionLabels !== undefined) labelSections(sections, numbered && sectionLabels !== 'none' && top === base && top <= 4, sectionLabels)
-  const wrap = document.createElement('div')
-  wrap.append(tpl.content)
-  return wrap.innerHTML
+  return serializeHtml(root)
 }
 
 /**

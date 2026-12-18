@@ -24,6 +24,7 @@
  * composed result is sanitised again by `composeFinalHtml`. Browser-only.
  */
 import { headingKey } from '~/utils/markdown/trimTrailing'
+import { parseHtml, serializeHtml } from './htmlTree'
 
 /** Heading texts recognised as an abstract (lower case, trailing colon/period ignored). */
 const ABSTRACT_HEADINGS: ReadonlySet<string> = new Set([
@@ -66,15 +67,11 @@ function tocEntriesFor(root: DocumentFragment, id: string): Element[] {
 }
 
 function parse(html: string): DocumentFragment {
-  const tpl = document.createElement('template')
-  tpl.innerHTML = html
-  return tpl.content
+  return parseHtml(html)
 }
 
 function serialize(root: DocumentFragment): string {
-  const wrap = document.createElement('div')
-  wrap.append(root)
-  return wrap.innerHTML
+  return serializeHtml(root)
 }
 
 /**

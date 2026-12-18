@@ -106,6 +106,83 @@ describe('patchTargetCounters', () => {
     expect(original).toHaveBeenCalledTimes(1)
   })
 
+  it('refresh moves an entry to its new page number and adds that page\'s rule (incremental passes)', () => {
+    const { handler } = fakeTargetCounters()
+    handler.counterTargets = { [tocTarget.selector]: tocTarget }
+    const area = pages('<nav class="toc"><a href="#results">Results</a></nav>')
+    const chunker: Record<string, unknown> = { pagesArea: area }
+    handler.afterPageLayout(null, null, null, chunker)
+    const results = area.querySelector('.toc a')
+    expect(results?.getAttribute('data-target-counter-t1')).toBe('3')
+
+    // Results moves to a new page 4.
+    const page4 = document.createElement('div')
+    page4.className = 'pagedjs_page'
+    page4.style.counterIncrement = 'page 1'
+    const moved = area.querySelector('#results')
+    if (moved) page4.appendChild(moved)
+    area.appendChild(page4)
+    expect((chunker.markotoRefreshTargets as () => boolean)()).toBe(true)
+    expect(results?.getAttribute('data-target-counter-t1')).toBe('4')
+    expect(rules(handler)).toContain('[data-target-counter-t1="4"]::after { counter-reset: target-counter-t1 4; }')
+  })
+
+  it('refresh leaves an entry whose target is gone unresolved', () => {
+    const { handler } = fakeTargetCounters()
+    handler.counterTargets = { [tocTarget.selector]: tocTarget }
+    const area = pages('<nav class="toc"><a href="#intro">Intro</a></nav>')
+    const chunker: Record<string, unknown> = { pagesArea: area }
+    handler.afterPageLayout(null, null, null, chunker)
+    const intro = area.querySelector('.toc a')
+    expect(intro?.getAttribute('data-target-counter-t1')).toBe('2')
+    area.querySelector('#intro')?.remove()
+    expect((chunker.markotoRefreshTargets as () => boolean)()).toBe(true)
+    expect(intro?.hasAttribute('data-target-counter-t1')).toBe(false)
+  })
+
+  it('gives an unresolved entry after a resolved sibling no number', () => {
+    const { handler } = fakeTargetCounters()
+    handler.counterTargets = { [tocTarget.selector]: tocTarget }
+    const area = pages('<nav class="toc"><a href="#results">Results</a><a href="#later">Later</a></nav>')
+    const chunker: Record<string, unknown> = { pagesArea: area }
+    handler.afterPageLayout(null, null, null, chunker)
+    expect((chunker.markotoRefreshTargets as () => boolean)()).toBe(true)
+    const [results, later] = Array.from(area.querySelectorAll('.toc a'))
+    expect(results?.getAttribute('data-target-counter-t1')).toBe('3')
+    expect(later?.hasAttribute('data-target-counter-t1')).toBe(false)
+    // The page number lives on the resolved entry's pseudo-element only, never on the element (where siblings would inherit it).
+    expect(rules(handler).every(r => r.startsWith('[data-target-counter-t1="') && r.includes('::after'))).toBe(true)
+    expect((later as HTMLElement | undefined)?.style.counterReset ?? '').toBe('')
+  })
+
+  it('marks the chunker when paged.js had to resolve entries itself', () => {
+    const { handler } = fakeTargetCounters()
+    const area = pages('<nav class="toc"><a href="#intro">Intro</a></nav>')
+    const chunker: Record<string, unknown> = { pagesArea: area }
+    handler.counterTargets = { [tocTarget.selector]: tocTarget }
+    handler.afterPageLayout(null, null, null, chunker)
+    expect(chunker.markotoTargetsLeftover).toBeUndefined()
+    handler.counterTargets = { [tocTarget.selector]: { ...tocTarget, counter: 'figure' } }
+    handler.afterPageLayout(null, null, null, chunker)
+    expect(chunker.markotoTargetsLeftover).toBe(true)
+    expect((chunker.markotoRefreshTargets as () => boolean)()).toBe(false)
+  })
+
+  it('resolves ids with letters beyond ASCII itself (German, French headings)', () => {
+    const { handler, original } = fakeTargetCounters()
+    handler.counterTargets = { [tocTarget.selector]: tocTarget }
+    const area = pages('<nav class="toc"><a href="#übersicht">Übersicht</a><a href="#résumé">Résumé</a></nav>')
+    area.querySelectorAll('.pagedjs_page')[1]?.insertAdjacentHTML('beforeend', '<h2 id="übersicht">Übersicht</h2>')
+    area.querySelectorAll('.pagedjs_page')[2]?.insertAdjacentHTML('beforeend', '<h2 id="résumé">Résumé</h2>')
+    const chunker: Record<string, unknown> = { pagesArea: area }
+    handler.afterPageLayout(null, null, null, chunker)
+    const [a, b] = Array.from(area.querySelectorAll('.toc a'))
+    expect(a?.getAttribute('data-target-counter-t1')).toBe('2')
+    expect(b?.getAttribute('data-target-counter-t1')).toBe('3')
+    expect(original).not.toHaveBeenCalled()
+    expect(chunker.markotoTargetsLeftover).toBeUndefined()
+  })
+
   it('patches nothing on a handler without target-counter', () => {
     const afterPageLayout = vi.fn()
     const proto = { onContent: () => 'other', afterPageLayout }

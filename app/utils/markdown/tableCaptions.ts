@@ -1,3 +1,4 @@
+import { parseHtml, serializeHtml } from '../preview/htmlTree'
 /**
  * `tables.captionPosition: 'below'`: move every table's `<caption>` (first
  * child, as `renderMarkdown` writes it) to the END of the table. CSS
@@ -10,12 +11,9 @@
  */
 export function moveCaptionsBelow(bodyHtml: string): string {
   if (!bodyHtml.includes('<caption')) return bodyHtml
-  const tpl = document.createElement('template')
-  tpl.innerHTML = bodyHtml
-  for (const caption of Array.from(tpl.content.querySelectorAll('table > caption'))) {
+  const root = parseHtml(bodyHtml)
+  for (const caption of Array.from(root.querySelectorAll('table > caption'))) {
     caption.parentElement?.append(caption)
   }
-  const wrap = document.createElement('div')
-  wrap.append(tpl.content)
-  return wrap.innerHTML
+  return serializeHtml(root)
 }

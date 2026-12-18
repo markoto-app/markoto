@@ -18,7 +18,7 @@ markoto has seven test tiers plus a manual benchmark project. Six tiers run unde
 ## Choosing a tier
 
 - **unit**: pure functions, validators, state machines, helpers with mocked dependencies. Sub-second feedback.
-- **dom**: utilities that need a DOM but not Nuxt (for example DOMPurify on rendered Markdown). A file that needs jsdom instead of happy-dom switches with a `// @vitest-environment jsdom` comment (for example `tests/dom/documentStructure.test.ts`).
+- **dom**: utilities that need a DOM but not Nuxt (for example DOMPurify on rendered Markdown). A file that needs jsdom instead of happy-dom switches with a `// @vitest-environment jsdom` comment (for example `tests/dom/documentStructure.test.ts`). happy-dom's DOMPurify does not strip handlers or parse like a browser, so whether the blockwise sanitiser (`app/utils/markdown/sanitizeHtml.ts`) equals DOMPurify over the whole document is checked in a real browser: `bun run check:sanitizer` (Chromium, `--webkit` adds WebKit). Run it after changing the sanitiser or bumping DOMPurify.
 - **nuxt**: composables and components that need auto-imports, `mockNuxtImport`, `registerEndpoint` or `mountSuspended`. Heavier boot; do not use it for pure functions.
 - **repos**: one repository module against a real database: Drizzle queries, foreign-key cascades, advisory locks. No HTTP.
 - **integration**: the full HTTP and WebSocket stack: authentication, middleware, access control, sweepers, Stripe webhooks, MCP, sync. Most access-control tests belong here, because a unit test with mocks cannot catch a missing guard.

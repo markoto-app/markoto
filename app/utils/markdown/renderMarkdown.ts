@@ -274,6 +274,9 @@ const useMarkdownPipeline = createGlobalState(async (): Promise<MarkdownPipeline
   const anchor = unwrap(anchorMod)
   const toc = unwrap(tocMod)
 
+  // Highlighted code blocks by language + source, newest last (bounded).
+  const highlighted = new Map<string, string>()
+  const HIGHLIGHT_CACHE_SIZE = 2000
   const md: MarkdownIt = new MarkdownIt({
     html: false,
     linkify: true,
@@ -286,22 +289,37 @@ const useMarkdownPipeline = createGlobalState(async (): Promise<MarkdownPipeline
     // stylesheet's `.hljs` background/color rules apply; markdown-it's
     // own wrapper would lack the `.hljs` class.
     highlight: (str: string, lang: string) => {
-      const escaped = md?.utils?.escapeHtml?.(str) ?? str
-      if (lang && hljs.getLanguage(lang)) {
-        try {
-          const out = hljs.highlight(str, { language: lang, ignoreIllegals: true }).value
-          return `<pre><code class="hljs language-${lang}">${wrapCodeLines(out)}</code></pre>`
-        } catch { /* fall through to the plain-class path below */ }
+      // The preview renders the whole source on every keystroke; a code
+      // block that didn't change keeps its highlighted HTML.
+      const key = `${lang}\u0000${str}`
+      const cached = highlighted.get(key)
+      if (cached !== undefined) {
+        highlighted.delete(key)
+        highlighted.set(key, cached)
+        return cached
       }
-      // Keep the language class even when hljs doesn't know the language:
-      // the mermaid pre-processor finds `pre code.language-mermaid` by it.
-      const langClass = lang ? ` language-${lang.replace(/[^a-zA-Z0-9_-]/g, '')}` : ''
-      // Mermaid source is replaced by the diagram; keep it as plain text.
-      const body = lang === 'mermaid' ? escaped : wrapCodeLines(escaped)
-      return `<pre><code class="hljs${langClass}">${body}</code></pre>`
+      const out = highlightBlock(str, lang)
+      highlighted.set(key, out)
+      if (highlighted.size > HIGHLIGHT_CACHE_SIZE) highlighted.delete(highlighted.keys().next().value ?? '')
+      return out
     }
   })
-    .use(taskLists, { enabled: true })
+  function highlightBlock(str: string, lang: string): string {
+    const escaped = md?.utils?.escapeHtml?.(str) ?? str
+    if (lang && hljs.getLanguage(lang)) {
+      try {
+        const out = hljs.highlight(str, { language: lang, ignoreIllegals: true }).value
+        return `<pre><code class="hljs language-${lang}">${wrapCodeLines(out)}</code></pre>`
+      } catch { /* fall through to the plain-class path below */ }
+    }
+    // Keep the language class even when hljs doesn't know the language:
+    // the mermaid pre-processor finds `pre code.language-mermaid` by it.
+    const langClass = lang ? ` language-${lang.replace(/[^a-zA-Z0-9_-]/g, '')}` : ''
+    // Mermaid source is replaced by the diagram; keep it as plain text.
+    const body = lang === 'mermaid' ? escaped : wrapCodeLines(escaped)
+    return `<pre><code class="hljs${langClass}">${body}</code></pre>`
+  }
+  md.use(taskLists, { enabled: true })
     .use(emoji)
     .use(footnote)
     .use(attrs)

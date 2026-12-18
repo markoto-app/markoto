@@ -7,6 +7,7 @@ import { defaultTheme } from '~~/shared/utils/theme/defaultTheme'
 import { documentTexts } from '~~/shared/utils/documents/documentLocale'
 import type { BrandFont } from '~~/shared/config/brandKit'
 import { createCustomCssCache, createFileTokenGate } from './previewRenderInputs'
+import { previewDebounceMs } from '~/utils/preview/previewDebounce'
 import type { PreviewZoomCommand } from '~/composables/preview/usePreviewZoom'
 import type { CitationInputs, ReferenceProblem } from '~/utils/markdown/citationResolve'
 import {
@@ -98,15 +99,17 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
   const error = ref<string | null>(null)
 
   let iframe: HTMLIFrameElement | null = null
-  // A render requested before the iframe is ready or while another is in
-  // flight is queued; only the latest matters, earlier ones coalesce.
-  //
-  // Serialising is required despite the iframe-side `mount` / `pending`
-  // swap: paged.js's async `previewer.preview(...)` renders INTO
-  // `#pending`, so a second render firing before the first's
-  // `replaceChildren` swap clears `#pending` mid-render and the last swap
-  // can leave `#mount` empty even though both renders "succeeded".
+  // A render requested before the iframe is ready waits for
+  // `iframe-ready`; only the latest matters. Once the frame is ready every
+  // render goes out at once: the frame runs one pass at a time, keeps
+  // only the newest waiting render, and stops an incremental pass in
+  // progress right after it started when a newer one arrives (a full pass
+  // finishes first). It reports `paginated` for every pass it completes.
   let pendingRender = false
+  // When the latest render was posted, and how long the last one took to
+  // come back paginated (the debounce follows it).
+  let renderSentAt = 0
+  let lastPassMs: number | null = null
 
   /** Run the render that was requested while the frame was busy or loading. */
   function drainPendingRender() {
@@ -128,15 +131,13 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
     } else if (data.type === 'paginated') {
       pageCount.value = data.pageCount
       isPaginating.value = false
-      // Drain a render request that arrived while busy.
-      drainPendingRender()
+      lastPassMs = performance.now() - renderSentAt
     } else if (data.type === 'iframe-error') {
       // The iframe's message is English and technical: show the translated
       // one, keep the detail in the console.
       if (data.message) console.warn('[preview]', data.message)
       error.value = t('editor.previewFailed')
       isPaginating.value = false
-      drainPendingRender()
     } else if (data.type === 'print-shortcut') {
       opts.onPrintShortcut?.()
     } else if (data.type === 'zoom-request') {
@@ -173,12 +174,6 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
       pendingRender = true
       return
     }
-    // Serialize against in-flight pagination (see `pendingRender`); the
-    // 'paginated' / 'iframe-error' handlers drain it when the run ends.
-    if (isPaginating.value) {
-      pendingRender = true
-      return
-    }
     // Re-validated at render time: the theme may have arrived over Y.js.
     // Invalid → default theme; image URLs that don't belong to this
     // document are dropped.
@@ -204,6 +199,9 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
     const fileToken = fileTokens.tokenFor(docId !== '' && mayReferenceOwnUploads({ html, theme, rawCustomCss, docId, brandFonts }))
     if (fileToken === null) return
     if (!customCss.ready(rawCustomCss, fileToken)) return
+    // From the first render the frame hasn't answered yet: passes a newer
+    // render canceled count towards the cost the debounce follows.
+    if (!isPaginating.value) renderSentAt = performance.now()
     isPaginating.value = true
     postToFrame(frame, buildRenderMessage({
       html,
@@ -231,8 +229,8 @@ export function usePagedPreview(opts: PagedPreviewOptions) {
     if (frame && isReady.value) postToFrame(frame, { type: 'color-mode', dark: appIsDark() })
   }
 
-  // The iframe contains the layout cost, so a short debounce is enough.
-  const debouncedRender = useDebounceFn(render, 250)
+  // Short after cheap (incremental) passes, longer after expensive ones.
+  const debouncedRender = useDebounceFn(render, () => previewDebounceMs(lastPassMs))
 
   let firstRender = true
   watch([opts.html, opts.theme, opts.title, () => opts.language?.value, () => opts.brandFonts?.value, () => opts.citations?.value], () => {
