@@ -18,6 +18,7 @@ import { loginPath, type LoginProvider } from '~~/shared/config/instance'
 import { isPlanErrorCode } from '~~/shared/config/planErrors'
 import { REAUTH_REQUIRED_CODE } from '~~/shared/config/reauth'
 import { apiErrorData, errorStatus, fieldErrors, resolveErrorMessage, type FieldErrorText } from '~~/app/utils/api/errors'
+import { isPageUnloading } from '~~/app/utils/platform/pageUnload'
 import { isApiErrorCode, type ApiErrorCode } from '~~/shared/api/errors'
 
 interface FetchErrorLike {
@@ -128,6 +129,9 @@ function useErrorHandlerImpl() {
     action?: ToastAction
   ): ExtractedError {
     const extracted = extractError(err)
+    // A request the browser cancelled because the page is navigating away
+    // (Safari) is not an error the user needs to read.
+    if (extracted.statusCode === null && isPageUnloading()) return extracted
     const button = action ?? pendingPaymentAction(extracted)
     toast.add({
       title: t(titleKey),
