@@ -11,9 +11,9 @@
     "typecheck": "tsc --noEmit -p ."
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1175.0",
+    "@aws-sdk/client-s3": "^3.1189.0",
     "@markoto/shared": "workspace:*",
-    "@sentry/bun": "^10.78.0",
+    "@sentry/bun": "^10.78.1",
     "jsonwebtoken": "^9.0.3",
     "playwright": "1.66.1"
   },

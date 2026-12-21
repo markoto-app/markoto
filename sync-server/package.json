@@ -15,8 +15,8 @@
   "dependencies": {
     "@hocuspocus/server": "^3.4.4",
     "@markoto/shared": "workspace:*",
-    "@sentry/bun": "^10.78.0",
-    "ioredis": "^6.1.0",
+    "@sentry/bun": "^10.78.1",
+    "ioredis": "^6.2.0",
     "pg": "^8.23.1",
     "yjs": "^13.6.33"
   },
