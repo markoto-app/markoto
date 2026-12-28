@@ -117,7 +117,7 @@ services:
   # never sees plaintext). Needs net.ipv4.ip_unprivileged_port_start <= 80
   # on the host (infra/roles/podman_host). Logs no connections.
   edge-proxy:
-    image: haproxy:3.4.9-alpine@sha256:8f7c50f006092838b784e8a959072202bcff7b79291074134d46d12859b5e66b
+    image: haproxy:3.5.1-alpine@sha256:41d4b184a81d499ecd2fbb5cd3e268a7c93d7c0a4398c26133e1efada4766cd4
     restart: unless-stopped
     # Sizing: deploy/config/edge/haproxy.cfg (`maxconn 8000`). `-m 320`
     # caps HAProxy's own memory (about 300 MiB at 8000 connections with
@@ -137,7 +137,7 @@ services:
     <<: *hardening
 
   traefik:
-    image: traefik:v3.8.3@sha256:06107e29a84b949f5c194b49407c5d09370ebc7e43d4fb1ae2b4652231cf7fb7
+    image: traefik:v3.8.3@sha256:1b619d8d1a5b81c0669c88bb131d09e8fbf578f5105e6d4bc516121ef7db0a09
     restart: unless-stopped
     # Every client connection passes through Traefik, and a proxied
     # WebSocket costs it about 320 KiB (TLS state, copy buffers of both
