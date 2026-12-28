@@ -1,7 +1,7 @@
 # postgres:18-alpine gives us a pg_dump that matches the server version in
 # compose (and, being newer, can still dump an older managed server). We
 # override ENTRYPOINT to skip the postgres init scripts and run our backup loop.
-FROM postgres:18.7-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+FROM postgres:19.0-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
 
 # gnupg: pipes the gzipped pg_dump through `gpg --symmetric --cipher-algo
 # AES256` so the S3 object is opaque to anyone without BACKUP_GPG_PASSPHRASE
