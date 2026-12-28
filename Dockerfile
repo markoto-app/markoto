@@ -1,7 +1,7 @@
 # --- Builder stage ---------------------------------------------------------
 # We run the build as the built-in `bun` user (uid 1000) so the resulting
 # node_modules/.output trees aren't owned by root when copied across stages.
-FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b AS builder
+FROM oven/bun:1.5.0-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645 AS builder
 # WORKDIR creates /app owned by root by default: must chown before USER switch
 # or bun install can't write node_modules.
 USER root
@@ -50,7 +50,7 @@ RUN bun build scripts/cancel-sandbox-subscriptions.ts --target=bun --outfile=cli
 #
 # Production command per https://bun.com/docs/guides/ecosystem/nuxt:
 # `bun run ./.output/server/index.mjs`.
-FROM oven/bun:1.4.5-alpine@sha256:da816670775f4c2b4e990b6b1847cf5540dcdc721a42033dd331ce7a88ba6a3b
+FROM oven/bun:1.5.0-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645
 
 USER root
 # oven/bun rebuilds its images only on a Bun release, so the pinned base
