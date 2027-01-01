@@ -278,6 +278,11 @@ export default defineNuxtConfig({
   // activity-logger POST silently gets rejected before our middleware sees it.
   // Production doesn't care: Traefik terminates TLS and forwards the right Host.
   vite: {
+    optimizeDeps: {
+      // CJS dependency of @atlaskit/pragmatic-drag-and-drop: pre-bundle so
+      // Vite dev serves ESM named exports (`bind`, `bindAll`).
+      include: ['bind-event-listener']
+    },
     server: {
       allowedHosts: ['host.docker.internal', 'localhost']
     }

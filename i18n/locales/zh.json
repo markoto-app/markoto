@@ -3885,7 +3885,8 @@
       "links": "{n} 条链接",
       "contextLinks": "{n} 条上下文链接",
       "orphans": "{n} 篇孤立文档",
-      "unresolved": "{n} 条未创建"
+      "unresolved": "{n} 条未创建",
+      "entities": "{n} 个实体"
     },
     "inspector": {
       "words": "{n} 词",
@@ -3897,6 +3898,31 @@
       "openDoc": "打开文档",
       "missingPage": "页面尚不存在",
       "rootFolder": "工作区根目录"
+    },
+    "extractFailed": "无法提取实体。",
+    "entityUpdateFailed": "无法更新实体。",
+    "lenses": {
+      "hybrid": "知识图谱",
+      "documents": "文档",
+      "entities": "实体"
+    },
+    "entities": {
+      "title": "实体 ({n})",
+      "extract": "提取实体",
+      "category": "分类",
+      "aliases": "别名",
+      "split": "拆分",
+      "mergeInto": "合并到",
+      "selectTarget": "选择实体...",
+      "merge": "合并"
+    },
+    "entityTypes": {
+      "organization": "组织",
+      "person": "人物",
+      "project": "项目",
+      "technology": "技术",
+      "concept": "概念",
+      "location": "地点"
     }
   }
 }

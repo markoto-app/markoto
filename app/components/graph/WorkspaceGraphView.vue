@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import type { SimNode } from './GraphCanvas.vue'
 import GraphCanvas from './GraphCanvas.vue'
-import { useInvalidateGraph, useWorkspaceGraph } from '~/queries/graph'
+import EntityInspector from './EntityInspector.vue'
+import GraphListView from './GraphListView.vue'
+import { useExtractWorkspaceEntities, useInvalidateGraph, useUpdateGraphEntity, useWorkspaceGraph } from '~/queries/graph'
 import { apiFetch } from '~/utils/api/client'
-import type { GraphDocNode, GraphGhostNode } from '~~/shared/types/graph'
+import type { GraphDocNode, GraphEntityNode, GraphGhostNode } from '~~/shared/types/graph'
 
 const props = defineProps<{
   workspaceId: string
@@ -23,10 +25,13 @@ const includeGhosts = ref(true)
 const showContextLinks = ref(true)
 const groupByFolder = ref(false)
 const viewMode = ref<'canvas' | 'list'>('canvas')
+const lens = ref<'hybrid' | 'documents' | 'entities'>('hybrid')
 const selectedNodeId = ref<string | null>(null)
 const creatingTitle = ref<string | null>(null)
 
 const canCreate = computed(() => props.myRole === 'admin' || props.myRole === 'editor')
+const { mutateAsync: extractEntities, isLoading: extracting } = useExtractWorkspaceEntities()
+const { mutateAsync: updateEntity } = useUpdateGraphEntity()
 
 const { data, isPending, refetch } = useWorkspaceGraph(
   () => props.workspaceId,
@@ -37,9 +42,16 @@ const { data, isPending, refetch } = useWorkspaceGraph(
   }
 )
 
+const visibleDocs = computed(() => (lens.value === 'entities' ? [] : (data.value?.nodes ?? [])))
+const visibleGhosts = computed(() => (lens.value === 'entities' ? [] : (data.value?.ghostNodes ?? [])))
+const visibleEntities = computed(() => (lens.value === 'documents' ? [] : (data.value?.entities ?? [])))
+
 const visibleEdges = computed(() => {
   const edges = data.value?.edges ?? []
-  return showContextLinks.value ? edges : edges.filter(e => e.kind !== 'context_link')
+  const filtered = showContextLinks.value ? edges : edges.filter(e => e.kind !== 'context_link')
+  if (lens.value === 'documents') return filtered.filter(e => e.kind !== 'entity_mention' && e.kind !== 'entity_relation')
+  if (lens.value === 'entities') return filtered.filter(e => e.kind === 'entity_relation')
+  return filtered
 })
 
 const folderNameById = computed(() => {
@@ -75,8 +87,15 @@ const ghostById = computed(() => {
   return map
 })
 
+const entityById = computed(() => {
+  const map = new Map<string, GraphEntityNode>()
+  for (const e of data.value?.entities ?? []) map.set(e.id, e)
+  return map
+})
+
 const selectedDoc = computed(() => (selectedNodeId.value ? (docById.value.get(selectedNodeId.value) ?? null) : null))
 const selectedGhost = computed(() => (selectedNodeId.value ? (ghostById.value.get(selectedNodeId.value) ?? null) : null))
+const selectedEntity = computed(() => (selectedNodeId.value ? (entityById.value.get(selectedNodeId.value) ?? null) : null))
 
 function lookupDocs(ids: string[]): GraphDocNode[] {
   return ids.map(id => docById.value.get(id)).filter((d): d is GraphDocNode => Boolean(d))
@@ -120,6 +139,44 @@ function onActivateNode(node: SimNode) {
     if (canCreate.value) void createGhostPage(node.ghost.title)
   } else if (node.doc) {
     openDocument(node.doc.docId)
+  }
+}
+
+async function onExtractWorkspaceEntities() {
+  if (!canCreate.value || extracting.value) return
+  try {
+    await extractEntities({ workspaceId: props.workspaceId })
+    await refetch()
+  } catch (e) {
+    showError('graph.extractFailed', e)
+  }
+}
+
+async function createEntityPage(entity: GraphEntityNode) {
+  if (!canCreate.value || creatingTitle.value) return
+  creatingTitle.value = entity.canonicalName
+  try {
+    const res = await apiFetch('/api/docs', {
+      method: 'post',
+      body: {
+        title: entity.canonicalName,
+        workspaceId: props.workspaceId,
+        ...(selectedFolderId.value ? { folderId: selectedFolderId.value } : {})
+      }
+    })
+    await updateEntity({
+      workspaceId: props.workspaceId,
+      entityId: entity.entityId,
+      canonicalName: entity.canonicalName,
+      canonicalDocId: res.docId
+    })
+    await invalidateGraph(props.workspaceId)
+    await refetch()
+    void router.push(`/d/${res.docId}`)
+  } catch (e) {
+    showError('graph.createFailed', e)
+  } finally {
+    creatingTitle.value = null
   }
 }
 
@@ -207,9 +264,53 @@ async function createGhostPage(title: string) {
         >
           {{ t('graph.workspace.groupByFolder') }}
         </UButton>
+        <div
+          v-if="viewMode === 'canvas'"
+          class="inline-flex items-center rounded-md border border-default bg-default p-0.5 text-xs"
+        >
+          <button
+            type="button"
+            class="px-2 py-0.5 rounded transition-colors"
+            :class="lens === 'hybrid' ? 'bg-elevated text-default font-medium' : 'text-muted hover:text-default'"
+            data-testid="graph-lens-hybrid"
+            @click="lens = 'hybrid'"
+          >
+            {{ t('graph.lenses.hybrid') }}
+          </button>
+          <button
+            type="button"
+            class="px-2 py-0.5 rounded transition-colors"
+            :class="lens === 'documents' ? 'bg-elevated text-default font-medium' : 'text-muted hover:text-default'"
+            data-testid="graph-lens-documents"
+            @click="lens = 'documents'"
+          >
+            {{ t('graph.lenses.documents') }}
+          </button>
+          <button
+            type="button"
+            class="px-2 py-0.5 rounded transition-colors"
+            :class="lens === 'entities' ? 'bg-elevated text-default font-medium' : 'text-muted hover:text-default'"
+            data-testid="graph-lens-entities"
+            @click="lens = 'entities'"
+          >
+            {{ t('graph.lenses.entities') }}
+          </button>
+        </div>
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
+        <UButton
+          v-if="canCreate"
+          size="xs"
+          color="primary"
+          variant="soft"
+          :loading="extracting"
+          data-testid="graph-extract-entities"
+          @click="onExtractWorkspaceEntities"
+        >
+          <CommonSeal class="size-3" />
+          {{ t('graph.entities.extract') }}
+        </UButton>
         <div
           v-if="viewMode === 'canvas'"
           class="flex items-center gap-0.5 mr-1"
@@ -277,6 +378,9 @@ async function createGhostPage(title: string) {
       <span v-if="data.stats.ghostCount > 0">
         {{ t('graph.stats.unresolved', { n: data.stats.ghostCount }, data.stats.ghostCount) }}
       </span>
+      <span v-if="data.stats.entityCount > 0">
+        {{ t('graph.stats.entities', { n: data.stats.entityCount }, data.stats.entityCount) }}
+      </span>
     </div>
 
     <!-- Canvas + Inspector -->
@@ -292,10 +396,11 @@ async function createGhostPage(title: string) {
           {{ t('common.loading') }}
         </div>
         <GraphCanvas
-          v-else-if="data && (data.nodes.length > 0 || data.ghostNodes.length > 0)"
+          v-else-if="data && (visibleDocs.length > 0 || visibleGhosts.length > 0 || visibleEntities.length > 0)"
           ref="canvasRef"
-          :nodes="data.nodes"
-          :ghost-nodes="data.ghostNodes"
+          :nodes="visibleDocs"
+          :ghost-nodes="visibleGhosts"
+          :entities="visibleEntities"
           :edges="visibleEdges"
           :selected-node-id="selectedNodeId"
           :search-query="searchQuery"
@@ -322,11 +427,22 @@ async function createGhostPage(title: string) {
 
       <!-- Node Inspector -->
       <aside
-        v-if="selectedDoc || selectedGhost"
+        v-if="selectedDoc || selectedGhost || selectedEntity"
         class="w-full lg:w-72 shrink-0 border-t lg:border-t-0 lg:border-l border-default bg-muted p-4 overflow-y-auto space-y-4"
         data-testid="graph-inspector"
       >
-        <template v-if="selectedDoc">
+        <EntityInspector
+          v-if="selectedEntity"
+          :workspace-id="workspaceId"
+          :entity="selectedEntity"
+          :all-entities="data?.entities ?? []"
+          :can-edit="canCreate"
+          @close="selectedNodeId = null"
+          @open-doc="openDocument"
+          @create-page="createEntityPage"
+          @merged-into="id => { selectedNodeId = id }"
+        />
+        <template v-else-if="selectedDoc">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <p class="text-xs text-muted">
@@ -494,82 +610,15 @@ async function createGhostPage(title: string) {
     </div>
 
     <!-- Accessible list view -->
-    <div
+    <GraphListView
       v-else
-      class="grid grid-cols-1 lg:grid-cols-2 gap-4"
-      data-testid="graph-list-view"
-    >
-      <div class="rounded-lg border border-default bg-default p-4 space-y-2">
-        <h3 class="text-sm font-medium text-default">
-          {{ t('graph.stats.documents', { n: filteredListDocs.length }, filteredListDocs.length) }}
-        </h3>
-        <ul class="divide-y divide-default/60">
-          <li
-            v-for="d in filteredListDocs"
-            :key="d.id"
-            class="py-2 flex items-center justify-between gap-3"
-          >
-            <button
-              type="button"
-              class="text-left text-sm text-default hover:underline truncate"
-              @click="openDocument(d.docId)"
-            >
-              {{ d.title }}
-            </button>
-            <span class="text-xs text-muted shrink-0">
-              {{ d.isOrphan
-                ? t('graph.inspector.orphan')
-                : t('graph.inspector.connections', { n: d.outgoingCount + d.incomingCount }, d.outgoingCount + d.incomingCount) }}
-            </span>
-          </li>
-        </ul>
-      </div>
-
-      <div
-        v-if="includeGhosts"
-        class="rounded-lg border border-default bg-default p-4 space-y-2"
-      >
-        <h3 class="text-sm font-medium text-default">
-          {{ t('graph.stats.unresolved', { n: filteredListGhosts.length }, filteredListGhosts.length) }}
-        </h3>
-        <p
-          v-if="filteredListGhosts.length === 0"
-          class="text-xs text-muted"
-        >
-          {{ t('graph.workspace.noUnresolved') }}
-        </p>
-        <ul
-          v-else
-          class="divide-y divide-default/60"
-        >
-          <li
-            v-for="g in filteredListGhosts"
-            :key="g.id"
-            class="py-2 flex items-center justify-between gap-3"
-          >
-            <div class="min-w-0">
-              <p class="text-sm text-default truncate">
-                {{ g.title }}
-              </p>
-              <p class="text-xs text-muted">
-                {{ t('graph.inspector.referencedIn', { n: g.mentionCount }, g.mentionCount) }}
-              </p>
-            </div>
-            <UButton
-              v-if="canCreate"
-              size="xs"
-              color="neutral"
-              variant="soft"
-              icon="i-lucide-plus"
-              :loading="creatingTitle === g.title"
-              :data-testid="`list-create-ghost-${g.titleNorm}`"
-              @click="createGhostPage(g.title)"
-            >
-              {{ t('graph.createPage') }}
-            </UButton>
-          </li>
-        </ul>
-      </div>
-    </div>
+      :docs="filteredListDocs"
+      :ghosts="filteredListGhosts"
+      :include-ghosts="includeGhosts"
+      :can-create="canCreate"
+      :creating-title="creatingTitle"
+      @open-doc="openDocument"
+      @create-ghost="createGhostPage"
+    />
   </div>
 </template>

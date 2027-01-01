@@ -1,7 +1,8 @@
-// Server state for the workspace knowledge graph, local document graph, and
-// `[[` wikilink autocomplete targets.
-import { useQuery, useQueryCache, type QueryCache } from '@pinia/colada'
+// Server state for the workspace knowledge graph, local document graph,
+// extracted entities, and `[[` wikilink autocomplete targets.
+import { useMutation, useQuery, useQueryCache, type QueryCache } from '@pinia/colada'
 import { apiFetch } from '~/utils/api/client'
+import type { GraphEntityType } from '~~/shared/types/graph'
 import { invalidate } from './invalidate'
 
 const graphKeys = {
@@ -10,7 +11,8 @@ const graphKeys = {
   workspaceFiltered: (wsId: string, folderId: string | null, includeOrphans: boolean, includeGhosts: boolean) =>
     [...graphKeys.workspace(wsId), folderId ?? '', includeOrphans ? '1' : '0', includeGhosts ? '1' : '0'] as const,
   wikilinkTargets: (wsId: string) => [...graphKeys.root, 'targets', wsId] as const,
-  document: (docId: string, depth: 1 | 2) => [...graphKeys.root, 'doc', docId, depth] as const
+  document: (docId: string, depth: 1 | 2) => [...graphKeys.root, 'doc', docId, depth] as const,
+  entityDossier: (wsId: string, entityId: string) => [...graphKeys.root, 'dossier', wsId, entityId] as const
 }
 
 export function useWorkspaceGraph(
@@ -89,6 +91,99 @@ export function useWikilinkTargets(
   })
 }
 
+export function useEntityDossier(
+  wsId: MaybeRefOrGetter<string | null>,
+  entityId: MaybeRefOrGetter<string | null>
+) {
+  const { loggedIn } = useUserSession()
+  return useQuery(() => {
+    const w = toValue(wsId)
+    const e = toValue(entityId)
+    return {
+      key: graphKeys.entityDossier(w ?? '', e ?? ''),
+      query: ({ signal }) => apiFetch('/api/workspaces/:wsId/graph/entities/:entityId', {
+        path: { wsId: w ?? '', entityId: e ?? '' },
+        signal
+      }),
+      enabled: import.meta.client && loggedIn.value && Boolean(w) && Boolean(e),
+      staleTime: 5_000
+    }
+  })
+}
+
+export function useExtractWorkspaceEntities() {
+  const cache = useQueryCache()
+  return useMutation({
+    mutation: (args: { workspaceId: string, docId?: string, force?: boolean }) =>
+      apiFetch('/api/workspaces/:wsId/graph/extract', {
+        method: 'post',
+        path: { wsId: args.workspaceId },
+        body: {
+          ...(args.docId ? { docId: args.docId } : {}),
+          ...(args.force !== undefined ? { force: args.force } : {})
+        }
+      }),
+    onSuccess: (_res, args) => { void invalidateGraph(cache, args.workspaceId) }
+  })
+}
+
+export function useUpdateGraphEntity() {
+  const cache = useQueryCache()
+  return useMutation({
+    mutation: (args: {
+      workspaceId: string
+      entityId: string
+      canonicalName: string
+      entityType?: GraphEntityType
+      aliases?: string[]
+      summary?: string
+      canonicalDocId?: string | null
+    }) =>
+      apiFetch('/api/workspaces/:wsId/graph/entities/:entityId', {
+        method: 'patch',
+        path: { wsId: args.workspaceId, entityId: args.entityId },
+        body: {
+          canonicalName: args.canonicalName,
+          entityType: args.entityType,
+          aliases: args.aliases,
+          summary: args.summary,
+          canonicalDocId: args.canonicalDocId,
+          isPinned: true
+        }
+      }),
+    onSuccess: (_res, args) => { void invalidateGraph(cache, args.workspaceId) }
+  })
+}
+
+export function useMergeGraphEntities() {
+  const cache = useQueryCache()
+  return useMutation({
+    mutation: (args: { workspaceId: string, sourceEntityId: string, targetEntityId: string }) =>
+      apiFetch('/api/workspaces/:wsId/graph/entities/merge', {
+        method: 'post',
+        path: { wsId: args.workspaceId },
+        body: {
+          sourceEntityId: args.sourceEntityId,
+          targetEntityId: args.targetEntityId
+        }
+      }),
+    onSuccess: (_res, args) => { void invalidateGraph(cache, args.workspaceId) }
+  })
+}
+
+export function useSplitEntityAlias() {
+  const cache = useQueryCache()
+  return useMutation({
+    mutation: (args: { workspaceId: string, entityId: string, alias: string }) =>
+      apiFetch('/api/workspaces/:wsId/graph/entities/:entityId/split', {
+        method: 'post',
+        path: { wsId: args.workspaceId, entityId: args.entityId },
+        body: { alias: args.alias, createStandalone: true }
+      }),
+    onSuccess: (_res, args) => { void invalidateGraph(cache, args.workspaceId) }
+  })
+}
+
 export function useInvalidateGraph() {
   const cache = useQueryCache()
   return (wsId?: string | null) => invalidateGraph(cache, wsId)
@@ -96,7 +191,7 @@ export function useInvalidateGraph() {
 
 function invalidateGraph(cache: QueryCache, wsId?: string | null) {
   if (wsId) {
-    return invalidate(cache, graphKeys.workspace(wsId), graphKeys.wikilinkTargets(wsId))
+    return invalidate(cache, graphKeys.workspace(wsId), graphKeys.wikilinkTargets(wsId), graphKeys.root)
   }
   return invalidate(cache, graphKeys.root)
 }

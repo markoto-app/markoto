@@ -3885,7 +3885,8 @@
       "links": "{n}件のリンク",
       "contextLinks": "{n}件のコンテキストリンク",
       "orphans": "{n}件の孤立",
-      "unresolved": "{n}件の未作成"
+      "unresolved": "{n}件の未作成",
+      "entities": "{n}件のエンティティ"
     },
     "inspector": {
       "words": "{n}語",
@@ -3897,6 +3898,31 @@
       "openDoc": "ドキュメントを開く",
       "missingPage": "ページはまだありません",
       "rootFolder": "ワークスペースルート"
+    },
+    "extractFailed": "エンティティを抽出できませんでした。",
+    "entityUpdateFailed": "エンティティを更新できませんでした。",
+    "lenses": {
+      "hybrid": "ナレッジマップ",
+      "documents": "ドキュメント",
+      "entities": "エンティティ"
+    },
+    "entities": {
+      "title": "エンティティ ({n})",
+      "extract": "エンティティを抽出",
+      "category": "カテゴリ",
+      "aliases": "エイリアス",
+      "split": "分割",
+      "mergeInto": "統合先",
+      "selectTarget": "エンティティを選択...",
+      "merge": "統合"
+    },
+    "entityTypes": {
+      "organization": "組織",
+      "person": "人物",
+      "project": "プロジェクト",
+      "technology": "技術",
+      "concept": "概念",
+      "location": "場所"
     }
   }
 }

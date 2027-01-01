@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { SimNode } from './GraphCanvas.vue'
 import GraphCanvas from './GraphCanvas.vue'
-import { useDocumentGraph, useInvalidateGraph } from '~/queries/graph'
+import { useDocumentGraph, useExtractWorkspaceEntities, useInvalidateGraph, useUpdateGraphEntity } from '~/queries/graph'
 import { apiFetch } from '~/utils/api/client'
+import type { DocumentEntityMentionItem } from '~~/shared/types/graph'
 
 const props = defineProps<{
   docId: string
@@ -18,6 +19,8 @@ const invalidateGraph = useInvalidateGraph()
 const depth = ref<1 | 2>(1)
 const creatingTitle = ref<string | null>(null)
 const canCreate = computed(() => props.role === 'admin' || props.role === 'editor')
+const { mutateAsync: extractEntities, isLoading: extracting } = useExtractWorkspaceEntities()
+const { mutateAsync: updateEntity } = useUpdateGraphEntity()
 
 const { data, isPending, refetch } = useDocumentGraph(
   () => props.docId,
@@ -31,7 +34,41 @@ const hasConnections = computed(() => {
     || g.backlinks.length > 0
     || g.contextLinks.length > 0
     || g.unresolvedLinks.length > 0
+    || g.mentionedEntities.length > 0
 })
+
+async function onExtractDocEntities() {
+  if (!canCreate.value || extracting.value) return
+  try {
+    await extractEntities({ workspaceId: props.workspaceId, docId: props.docId, force: true })
+    await refetch()
+  } catch (e) {
+    showError('graph.extractFailed', e)
+  }
+}
+
+async function createEntityPage(ent: DocumentEntityMentionItem) {
+  if (!canCreate.value || creatingTitle.value) return
+  creatingTitle.value = ent.canonicalName
+  try {
+    const res = await apiFetch('/api/docs', {
+      method: 'post',
+      body: { title: ent.canonicalName, workspaceId: props.workspaceId }
+    })
+    await updateEntity({
+      workspaceId: props.workspaceId,
+      entityId: ent.entityId,
+      canonicalName: ent.canonicalName,
+      canonicalDocId: res.docId
+    })
+    await invalidateGraph(props.workspaceId)
+    void router.push(`/d/${res.docId}`)
+  } catch (e) {
+    showError('graph.createFailed', e)
+  } finally {
+    creatingTitle.value = null
+  }
+}
 
 function openDocument(targetDocId: string) {
   if (targetDocId === props.docId) return
@@ -117,9 +154,10 @@ function onNodeSelect(node: SimNode | null) {
         {{ t('common.loading') }}
       </div>
       <GraphCanvas
-        v-else-if="data && (data.nodes.length > 0 || data.ghostNodes.length > 0)"
+        v-else-if="data && (data.nodes.length > 0 || data.ghostNodes.length > 0 || data.entities.length > 0)"
         :nodes="data.nodes"
         :ghost-nodes="data.ghostNodes"
+        :entities="data.entities"
         :edges="data.edges"
         :active-node-id="docId"
         compact
@@ -226,6 +264,72 @@ function onNodeSelect(node: SimNode | null) {
               />
               <span class="truncate">{{ item.title }}</span>
             </button>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        v-if="data.mentionedEntities.length > 0 || canCreate"
+        class="space-y-1.5"
+        data-testid="local-graph-entities"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h4 class="text-xs font-medium text-muted">
+            {{ t('graph.entities.title', { n: data.mentionedEntities.length }, data.mentionedEntities.length) }}
+          </h4>
+          <UButton
+            v-if="canCreate"
+            size="xs"
+            color="primary"
+            variant="ghost"
+            :loading="extracting"
+            data-testid="local-graph-extract-entities"
+            @click="onExtractDocEntities"
+          >
+            <CommonSeal class="size-3" />
+            {{ t('graph.entities.extract') }}
+          </UButton>
+        </div>
+        <ul
+          v-if="data.mentionedEntities.length > 0"
+          class="space-y-1"
+        >
+          <li
+            v-for="ent in data.mentionedEntities"
+            :key="ent.entityId"
+            class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-md bg-default border border-default"
+          >
+            <div class="min-w-0">
+              <button
+                v-if="ent.canonicalDocId"
+                type="button"
+                class="text-left text-xs text-default hover:underline truncate block w-full"
+                @click="openDocument(ent.canonicalDocId)"
+              >
+                {{ ent.canonicalName }}
+              </button>
+              <span
+                v-else
+                class="text-xs text-default truncate block"
+              >{{ ent.canonicalName }}</span>
+              <span class="text-[11px] text-muted">
+                {{ t(`graph.entityTypes.${ent.entityType}`) }}
+                <template v-if="ent.aliases.length > 0">
+                  · {{ ent.aliases.slice(0, 2).join(', ') }}
+                </template>
+              </span>
+            </div>
+            <UButton
+              v-if="!ent.canonicalDocId && canCreate"
+              size="xs"
+              color="neutral"
+              variant="soft"
+              icon="i-lucide-plus"
+              :loading="creatingTitle === ent.canonicalName"
+              @click="createEntityPage(ent)"
+            >
+              {{ t('graph.createPage') }}
+            </UButton>
           </li>
         </ul>
       </section>

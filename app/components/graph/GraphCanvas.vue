@@ -11,28 +11,35 @@ import {
   type SimulationLinkDatum,
   type SimulationNodeDatum
 } from 'd3-force'
-import type { GraphDocNode, GraphEdge, GraphGhostNode } from '~~/shared/types/graph'
+import type { GraphDocNode, GraphEdge, GraphEntityNode, GraphEntityType, GraphGhostNode } from '~~/shared/types/graph'
+import { entityCanvasColor, readGraphCanvasPalette, type GraphCanvasPalette } from '~/utils/graph/canvasPalette'
 
 export interface SimNode extends SimulationNodeDatum {
   id: string
   label: string
   isGhost: boolean
+  isEntity: boolean
+  entityType?: GraphEntityType
+  entityColor?: string | null
   isOrphan: boolean
   folderId: string | null
   degree: number
   radius: number
   doc?: GraphDocNode
   ghost?: GraphGhostNode
+  entity?: GraphEntityNode
 }
 
 interface SimLink extends SimulationLinkDatum<SimNode> {
   kind: GraphEdge['kind']
   isGhost: boolean
+  label?: string | null
 }
 
 const props = withDefaults(defineProps<{
   nodes: readonly GraphDocNode[]
   ghostNodes: readonly GraphGhostNode[]
+  entities?: readonly GraphEntityNode[]
   edges: readonly GraphEdge[]
   /** Highlighted / centered node id (e.g. active document in Local Graph). */
   activeNodeId?: string | null
@@ -45,6 +52,7 @@ const props = withDefaults(defineProps<{
   /** Compact mode for the editor's right sidebar. */
   compact?: boolean
 }>(), {
+  entities: () => [],
   activeNodeId: null,
   selectedNodeId: null,
   searchQuery: '',
@@ -75,44 +83,6 @@ let lastPanPos = { x: 0, y: 0 }
 let didDrag = false
 let canvasWidth = 300
 let canvasHeight = 240
-
-// Read theme-aware ink colors directly from the DOM so light & dark mode
-// stay true to markoto's sumi palette without hard-coded bright colors.
-function readPalette() {
-  const isDark = import.meta.client && document.documentElement.classList.contains('dark')
-  if (isDark) {
-    return {
-      nodeFill: '#d4d0c8',
-      nodeActiveFill: '#f5f2eb',
-      nodeOrphanFill: '#6e6a63',
-      nodeStroke: '#1c1b19',
-      ghostStroke: '#8a857c',
-      ghostFill: '#1f1e1c',
-      edgeLink: 'rgba(212, 208, 200, 0.36)',
-      edgeContext: 'rgba(212, 208, 200, 0.55)',
-      edgeGhost: 'rgba(138, 133, 124, 0.32)',
-      edgeHighlight: 'rgba(245, 242, 235, 0.85)',
-      labelText: '#e8e4dc',
-      labelMuted: 'rgba(232, 228, 220, 0.55)',
-      selectedRing: '#f5f2eb'
-    }
-  }
-  return {
-    nodeFill: '#3b3936',
-    nodeActiveFill: '#181715',
-    nodeOrphanFill: '#9a958c',
-    nodeStroke: '#faf8f5',
-    ghostStroke: '#78736a',
-    ghostFill: '#faf8f5',
-    edgeLink: 'rgba(59, 57, 54, 0.28)',
-    edgeContext: 'rgba(59, 57, 54, 0.52)',
-    edgeGhost: 'rgba(120, 115, 106, 0.28)',
-    edgeHighlight: 'rgba(24, 23, 21, 0.82)',
-    labelText: '#1c1b19',
-    labelMuted: 'rgba(28, 27, 25, 0.52)',
-    selectedRing: '#181715'
-  }
-}
 
 function screenToWorld(sx: number, sy: number) {
   return {
@@ -146,7 +116,7 @@ function neighborSet(nodeId: string): Set<string> {
   return set
 }
 
-type Palette = ReturnType<typeof readPalette>
+type Palette = GraphCanvasPalette
 
 function edgeStrokeColor(l: SimLink, isFocused: boolean, palette: Palette): string {
   if (isFocused) return palette.edgeHighlight
@@ -209,6 +179,23 @@ function drawNodeShape(
 ) {
   const x = n.x ?? 0
   const y = n.y ?? 0
+
+  if (n.isEntity) {
+    const r = n.radius
+    ctx.beginPath()
+    ctx.moveTo(x, y - r)
+    ctx.lineTo(x + r, y)
+    ctx.lineTo(x, y + r)
+    ctx.lineTo(x - r, y)
+    ctx.closePath()
+    ctx.fillStyle = entityCanvasColor(n.entityType, n.entityColor)
+    ctx.fill()
+    ctx.strokeStyle = palette.nodeStroke
+    ctx.lineWidth = 1.4 / Math.sqrt(transform.k)
+    ctx.stroke()
+    return
+  }
+
   ctx.beginPath()
   ctx.arc(x, y, n.radius, 0, Math.PI * 2)
 
@@ -286,7 +273,7 @@ function draw() {
   if (!canvas || !ctx) return
 
   const dpr = Math.min(window.devicePixelRatio || 1, 2)
-  const palette = readPalette()
+  const palette = readGraphCanvasPalette()
 
   ctx.save()
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -370,6 +357,7 @@ function rebuildSimulation() {
         id: d.id,
         label: d.title,
         isGhost: false,
+        isEntity: false,
         isOrphan: d.isOrphan,
         folderId: d.folderId,
         degree,
@@ -384,11 +372,29 @@ function rebuildSimulation() {
         id: g.id,
         label: g.title,
         isGhost: true,
+        isEntity: false,
         isOrphan: false,
         folderId: null,
         degree: g.mentionCount,
         radius: baseRadius - 0.5 + Math.min(Math.sqrt(g.mentionCount) * 1.8, 6),
         ghost: g,
+        ...(prev ? { x: prev.x, y: prev.y } : {})
+      }
+    }),
+    ...props.entities.map((e): SimNode => {
+      const prev = prevPos.get(e.id)
+      return {
+        id: e.id,
+        label: e.canonicalName,
+        isGhost: false,
+        isEntity: true,
+        entityType: e.entityType,
+        entityColor: e.color,
+        isOrphan: false,
+        folderId: null,
+        degree: e.mentionCount,
+        radius: baseRadius + 0.5 + Math.min(Math.sqrt(e.mentionCount) * 2.0, 8),
+        entity: e,
         ...(prev ? { x: prev.x, y: prev.y } : {})
       }
     })
@@ -401,7 +407,8 @@ function rebuildSimulation() {
       source: e.source,
       target: e.target,
       kind: e.kind,
-      isGhost: e.isGhost
+      isGhost: e.isGhost,
+      label: e.label
     }))
 
   // Optional folder cluster anchors arranged in a ring.
@@ -584,7 +591,7 @@ onBeforeUnmount(() => {
 })
 
 watch(
-  () => [props.nodes, props.ghostNodes, props.edges, props.groupByFolder, props.activeNodeId] as const,
+  () => [props.nodes, props.ghostNodes, props.entities, props.edges, props.groupByFolder, props.activeNodeId] as const,
   () => rebuildSimulation()
 )
 

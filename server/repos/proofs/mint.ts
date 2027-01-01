@@ -61,6 +61,7 @@ export const SYSTEM_ACTORS = [
   'scim',
   'search-index',
   'graph-links',
+  'graph-entities',
   'spend-logs-sweep',
   'sso-login',
   'stripe-webhook',

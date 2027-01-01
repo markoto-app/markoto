@@ -19,11 +19,13 @@ export default defineApiHandler({
         depth,
         nodes: [],
         ghostNodes: [],
+        entities: [],
         edges: [],
         outgoingLinks: [],
         backlinks: [],
         contextLinks: [],
-        unresolvedLinks: []
+        unresolvedLinks: [],
+        mentionedEntities: []
       }
     }
     return await getDocumentNeighborhood(docAccess, { depth })

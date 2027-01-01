@@ -36,6 +36,8 @@ export const MCP_TOOL_CLASSES: Readonly<Record<string, McpToolClass>> = {
   list_suggestions: 'read',
   get_workspace_graph: 'read',
   get_document_neighborhood: 'read',
+  search_entities: 'read',
+  get_entity_dossier: 'read',
 
   insert_text: 'write',
   replace_text: 'write',
@@ -62,6 +64,8 @@ export const MCP_TOOL_CLASSES: Readonly<Record<string, McpToolClass>> = {
   suggest_edit: 'write',
   accept_suggestions: 'write',
   reject_suggestions: 'write',
+  upsert_entity: 'write',
+  merge_entities: 'write',
 
   generate_image: 'cost',
   export_document_as_pdf: 'cost',

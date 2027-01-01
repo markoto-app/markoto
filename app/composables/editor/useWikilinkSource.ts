@@ -1,5 +1,5 @@
 import type { WikilinkAssistSource } from '~/utils/editor/wikilinkAssist'
-import { useInvalidateGraph, useWikilinkTargets } from '~/queries/graph'
+import { useDocumentGraph, useInvalidateGraph, useWikilinkTargets } from '~/queries/graph'
 import { apiFetch } from '~/utils/api/client'
 
 /**
@@ -20,6 +20,7 @@ export function useWikilinkSource(
 
   const enabled = computed(() => Boolean(workspaceId.value) && role.value !== null)
   const { data } = useWikilinkTargets(workspaceId, enabled)
+  const { data: docGraph } = useDocumentGraph(docId, 1, enabled)
   const canCreate = computed(() => role.value === 'admin' || role.value === 'editor')
 
   async function createDoc(title: string) {
@@ -39,6 +40,7 @@ export function useWikilinkSource(
 
   return {
     targets: () => data.value?.targets ?? [],
+    entities: () => docGraph.value?.mentionedEntities ?? [],
     currentDocId: () => docId.value,
     canCreate: () => canCreate.value,
     openDoc: (targetDocId: string) => { void router.push(`/d/${targetDocId}`) },
@@ -47,7 +49,8 @@ export function useWikilinkSource(
       openDoc: () => t('graph.wikilink.openDoc'),
       createDoc: () => t('graph.createPage'),
       missingPage: () => t('graph.wikilink.missingPage'),
-      rootFolder: () => t('graph.wikilink.rootFolder')
+      rootFolder: () => t('graph.wikilink.rootFolder'),
+      entityTypeLabel: (type: string) => t(`graph.entityTypes.${type}`)
     }
   }
 }

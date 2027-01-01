@@ -49,6 +49,7 @@ export const SWEEPS = {
   orphanCleanup: { intervalMs: HOUR_MS, startupDelayMs: 30 * SECOND_MS },
   searchIndexBackfill: { intervalMs: MINUTE_MS, startupDelayMs: MINUTE_MS },
   graphLinksBackfill: { intervalMs: MINUTE_MS, startupDelayMs: 90 * SECOND_MS },
+  graphEntities: { intervalMs: 2 * MINUTE_MS, startupDelayMs: 2 * MINUTE_MS },
   spendLogs: { intervalMs: DAY_MS },
   subscriptionCancelBackfill: { intervalMs: DAY_MS, startupDelayMs: 2 * MINUTE_MS },
   waitlist: { intervalMs: HOUR_MS },

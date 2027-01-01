@@ -9,6 +9,14 @@ import {
   reconcileWorkspaceLinksForDoc,
   syncDocumentLinks
 } from '../../server/repos/graph'
+import {
+  getEntityDossier,
+  mergeWorkspaceEntities,
+  replaceDocumentEntityMentions,
+  searchWorkspaceEntities,
+  splitEntityAlias,
+  upsertWorkspaceEntity
+} from '../../server/repos/graphEntities'
 
 describe('graph repo', () => {
   beforeEach(async () => {
@@ -34,7 +42,8 @@ describe('graph repo', () => {
       linkCount: 1,
       contextLinkCount: 0,
       orphanCount: 1,
-      ghostCount: 1
+      ghostCount: 1,
+      entityCount: 0
     })
     expect(graph1.ghostNodes[0]?.title).toBe('Missing Spec')
     expect(graph1.nodes.find(n => n.docId === orphan.docId)?.isOrphan).toBe(true)
@@ -84,5 +93,49 @@ describe('graph repo', () => {
     expect(guestNb.nodes.map(n => n.docId)).toEqual([sharedDoc.docId])
     expect(guestNb.outgoingLinks).toEqual([])
     expect(guestNb.backlinks).toEqual([])
+  })
+
+  it('upserts, searches by alias, merges, and splits workspace entities', async () => {
+    const owner = await createUser()
+    const ws = await createWorkspace(owner.id)
+    const doc = await seedDoc({ ownerId: owner.id, workspaceId: ws.workspaceId, title: 'Semiconductor note' })
+    const proof = wsAs(ws.workspaceId, owner.id)
+
+    const besi = await upsertWorkspaceEntity(proof, {
+      canonicalName: 'BE Semiconductor Industries',
+      entityType: 'organization',
+      aliases: ['BESI'],
+      summary: 'Dutch semiconductor assembly equipment manufacturer.'
+    })
+    const dup = await upsertWorkspaceEntity(proof, {
+      canonicalName: 'BE Semiconductor',
+      entityType: 'organization'
+    })
+
+    await replaceDocumentEntityMentions(proof, {
+      docId: doc.docId,
+      yjsId: 1,
+      sectionHashes: { '0:_intro': 'abc123' },
+      mentions: [
+        { entityId: besi.entityId, surfaceForm: 'BESI', contextSnippet: 'BESI leads hybrid bonding.', confidence: 0.9 },
+        { entityId: dup.entityId, surfaceForm: 'BE Semiconductor', contextSnippet: 'BE Semiconductor Q3 earnings.', confidence: 0.85 }
+      ],
+      relations: []
+    })
+
+    // Searching by alias "BESI" finds the canonical entity.
+    const hits = await searchWorkspaceEntities(proof, 'BESI')
+    expect(hits.map(h => h.entityId)).toEqual([besi.entityId])
+
+    // Merge duplicate into canonical entity.
+    const merged = await mergeWorkspaceEntities(proof, dup.entityId, besi.entityId)
+    expect(merged.aliases).toContain('BE Semiconductor')
+    const dossier = await getEntityDossier(proof, besi.entityId)
+    expect(dossier.mentions).toHaveLength(2)
+
+    // Split alias back out into its own standalone entity.
+    const split = await splitEntityAlias(proof, besi.entityId, 'BESI', true)
+    expect(split.entity.aliases).not.toContain('BESI')
+    expect(split.createdEntity?.canonicalName).toBe('BESI')
   })
 })

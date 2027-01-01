@@ -83,9 +83,13 @@ export const PROCESSING_PURPOSES: readonly ProcessingPurpose[] = [
     // owner set, the anonymous terms acceptance and creator-key hash
     // cleared), the keeping of documents the user asked for ("Sign in to keep
     // your documents"), described in the policy's §2 and §9.
+    // `workspace_graph_entities`: entities, aliases, mentions and relations
+    // derived from workspace documents (`graph_entities`, `graph_mentions`,
+    // `graph_relations`, `document_links`) for the workspace knowledge graph.
+    // Deleted with the document or workspace.
     // All of this sits inside the existing purpose, so the
     // policy version (shared/legal/versions.ts) is unchanged (owner decision).
-    dataCategories: ['document_content', 'document_metadata', 'images', 'edit_attribution', 'guest_document_shares', 'workspace_brand_kit', 'document_search_index', 'document_folders', 'import_records'],
+    dataCategories: ['document_content', 'document_metadata', 'images', 'edit_attribution', 'guest_document_shares', 'workspace_brand_kit', 'document_search_index', 'document_folders', 'import_records', 'workspace_graph_entities'],
     retention: 'until_deletion',
     subProcessors: ['ovh_postgres', 'ovh_object_storage']
   },

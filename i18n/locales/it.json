@@ -3885,7 +3885,8 @@
       "links": "{n} link | {n} link",
       "contextLinks": "{n} link di contesto | {n} link di contesto",
       "orphans": "{n} orfano | {n} orfani",
-      "unresolved": "{n} non risolto | {n} non risolti"
+      "unresolved": "{n} non risolto | {n} non risolti",
+      "entities": "{n} entità | {n} entità"
     },
     "inspector": {
       "words": "{n} parola | {n} parole",
@@ -3897,6 +3898,31 @@
       "openDoc": "Apri documento",
       "missingPage": "La pagina non esiste ancora",
       "rootFolder": "Radice workspace"
+    },
+    "extractFailed": "Impossibile estrarre le entità.",
+    "entityUpdateFailed": "Impossibile aggiornare l’entità.",
+    "lenses": {
+      "hybrid": "Mappa della conoscenza",
+      "documents": "Documenti",
+      "entities": "Entità"
+    },
+    "entities": {
+      "title": "Entità ({n})",
+      "extract": "Estrai entità",
+      "category": "Categoria",
+      "aliases": "Alias",
+      "split": "Separa",
+      "mergeInto": "Unisci in",
+      "selectTarget": "Scegli entità...",
+      "merge": "Unisci"
+    },
+    "entityTypes": {
+      "organization": "Organizzazione",
+      "person": "Persona",
+      "project": "Progetto",
+      "technology": "Tecnologia",
+      "concept": "Concetto",
+      "location": "Luogo"
     }
   }
 }

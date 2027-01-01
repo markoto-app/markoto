@@ -32,13 +32,15 @@ Open the **Local graph** tab in the editor's right sidebar (network icon) on any
 
 Open any workspace and switch to the **Graph** tab (`/w/<id>?tab=graph`):
 
+- **Switchable lenses:** toggle between **Knowledge map** (documents + extracted entities), **Documents** (explicit links and project context), and **Entities** (organizations, people, projects, technologies, concepts, and locations connected by typed relations).
+- **Automatic entity extraction & alias merging:** click **Extract entities** (or let background indexing run after edits settle) to extract salient entities and automatically resolve aliases such as `BESI` and `BE Semiconductor Industries` into one canonical node. Click any entity to recategorize it, split an alias back out, merge two entities, or create its canonical page.
 - **Filter and focus:** search by title, filter to a single folder (and its subfolders), toggle orphans, unresolved links, and project-context links, or group nodes by folder.
 - **Inspect nodes:** click any document node to see its folder, word count, outgoing links, and backlinks; double-click to open it. Click an unresolved dashed node to see every document referencing it and create the missing page in one click.
 - **List view:** switch to **List** for a keyboard-friendly overview of connected documents, orphans, and unresolved links.
 
 ## Access via MCP
 
-External agents connected through the [MCP server](/docs/ai/mcp) can read the graph with `get_workspace_graph` and `get_document_neighborhood` using any token with the `documents:read` scope (available on every plan, including Free).
+External agents connected through the [MCP server](/docs/ai/mcp) can read the graph with `get_workspace_graph`, `get_document_neighborhood`, `search_entities`, and `get_entity_dossier` (`documents:read`, available on every plan including Free), and curate entities with `upsert_entity` and `merge_entities` (`documents:write`).
 
 ## What's next
 

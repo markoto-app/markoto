@@ -3885,7 +3885,8 @@
       "links": "{n} Link | {n} Links",
       "contextLinks": "{n} Kontext-Link | {n} Kontext-Links",
       "orphans": "{n} verwaist | {n} verwaiste",
-      "unresolved": "{n} offen | {n} offene"
+      "unresolved": "{n} offen | {n} offene",
+      "entities": "{n} Entität | {n} Entitäten"
     },
     "inspector": {
       "words": "{n} Wort | {n} Wörter",
@@ -3897,6 +3898,31 @@
       "openDoc": "Dokument öffnen",
       "missingPage": "Seite existiert noch nicht",
       "rootFolder": "Workspace-Stamm"
+    },
+    "extractFailed": "Entitäten konnten nicht extrahiert werden.",
+    "entityUpdateFailed": "Entität konnte nicht aktualisiert werden.",
+    "lenses": {
+      "hybrid": "Wissenskarte",
+      "documents": "Dokumente",
+      "entities": "Entitäten"
+    },
+    "entities": {
+      "title": "Entitäten ({n})",
+      "extract": "Entitäten extrahieren",
+      "category": "Kategorie",
+      "aliases": "Aliase",
+      "split": "Trennen",
+      "mergeInto": "Zusammenführen mit",
+      "selectTarget": "Entität wählen...",
+      "merge": "Zusammenführen"
+    },
+    "entityTypes": {
+      "organization": "Organisation",
+      "person": "Person",
+      "project": "Projekt",
+      "technology": "Technologie",
+      "concept": "Konzept",
+      "location": "Ort"
     }
   }
 }

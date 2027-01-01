@@ -3885,7 +3885,8 @@
       "links": "{n} link | {n} links",
       "contextLinks": "{n} context link | {n} context links",
       "orphans": "{n} orphan | {n} orphans",
-      "unresolved": "{n} unresolved | {n} unresolved"
+      "unresolved": "{n} unresolved | {n} unresolved",
+      "entities": "{n} entity | {n} entities"
     },
     "inspector": {
       "words": "{n} word | {n} words",
@@ -3897,6 +3898,31 @@
       "openDoc": "Open document",
       "missingPage": "Page does not exist yet",
       "rootFolder": "Workspace root"
+    },
+    "extractFailed": "Could not extract entities.",
+    "entityUpdateFailed": "Could not update entity.",
+    "lenses": {
+      "hybrid": "Knowledge map",
+      "documents": "Documents",
+      "entities": "Entities"
+    },
+    "entities": {
+      "title": "Entities ({n})",
+      "extract": "Extract entities",
+      "category": "Category",
+      "aliases": "Aliases",
+      "split": "Split",
+      "mergeInto": "Merge into",
+      "selectTarget": "Select entity...",
+      "merge": "Merge"
+    },
+    "entityTypes": {
+      "organization": "Organization",
+      "person": "Person",
+      "project": "Project",
+      "technology": "Technology",
+      "concept": "Concept",
+      "location": "Location"
     }
   }
 }

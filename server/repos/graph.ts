@@ -2,15 +2,18 @@ import { and, eq, inArray, sql } from 'drizzle-orm'
 import { useDatabase } from '../db/client'
 import { documents, documentShares } from '../db/schema/documents'
 import { folders } from '../db/schema/folders'
-import { documentLinks } from '../db/schema/graph'
+import { documentLinks, graphEntities } from '../db/schema/graph'
+import { fetchWorkspaceEntityLayer } from './graphEntityLayer'
 import { workspaceMembers } from '../db/schema/workspaces'
 import { extractDocLinks, normalizeLinkTarget } from '~~/shared/utils/graph/extractDocLinks'
 import type {
+  DocumentEntityMentionItem,
   DocumentGraphGhostItem,
   DocumentGraphLinkItem,
   DocumentGraphResponse,
   GraphDocNode,
   GraphEdge,
+  GraphEntityNode,
   GraphFolderSummary,
   GraphGhostNode,
   WikilinkTarget,
@@ -178,26 +181,40 @@ export async function listUnindexedLinkDocs(_by: SystemActor, limit: number): Pr
   }))
 }
 
-/** Lightweight list of workspace documents for `[[` autocomplete in CodeMirror. */
+/** Lightweight list of workspace documents (+ entity aliases) for `[[` autocomplete. */
 export async function listWikilinkTargets(ws: WorkspaceAccess<'member'>): Promise<WikilinkTarget[]> {
   const db = useDatabase()
-  const [docRows, folderRows] = await Promise.all([
+  const [docRows, folderRows, entityRows] = await Promise.all([
     db.select({ docId: documents.docId, title: documents.title, folderId: documents.folderId })
       .from(documents)
       .where(eq(documents.workspaceId, ws.workspaceId)),
     db.select({ folderId: folders.folderId, name: folders.name })
       .from(folders)
-      .where(eq(folders.workspaceId, ws.workspaceId))
+      .where(eq(folders.workspaceId, ws.workspaceId)),
+    db.select({
+      canonicalDocId: graphEntities.canonicalDocId,
+      aliases: graphEntities.aliases,
+      entityType: graphEntities.entityType
+    }).from(graphEntities).where(eq(graphEntities.workspaceId, ws.workspaceId))
   ])
 
   const folderNameById = new Map(folderRows.map(f => [f.folderId, f.name]))
+  const entityByDocId = new Map<string, { aliases: string[], entityType: GraphEntityNode['entityType'] }>()
+  for (const e of entityRows) {
+    if (e.canonicalDocId) entityByDocId.set(e.canonicalDocId, { aliases: e.aliases, entityType: e.entityType })
+  }
+
   return docRows
-    .map(d => ({
-      docId: d.docId,
-      title: d.title,
-      folderId: d.folderId,
-      folderName: d.folderId ? (folderNameById.get(d.folderId) ?? null) : null
-    }))
+    .map((d): WikilinkTarget => {
+      const ent = entityByDocId.get(d.docId)
+      return {
+        docId: d.docId,
+        title: d.title,
+        folderId: d.folderId,
+        folderName: d.folderId ? (folderNameById.get(d.folderId) ?? null) : null,
+        ...(ent ? { aliases: ent.aliases, entityType: ent.entityType } : {})
+      }
+    })
     .sort((a, b) => a.title.localeCompare(b.title))
 }
 
@@ -351,7 +368,7 @@ async function fetchWorkspaceContextLinks(workspaceId: string): Promise<Array<{ 
 
 /**
  * Full workspace graph: documents, folders, resolved links, project-context
- * links, and unresolved ghost nodes.
+ * links, unresolved ghost nodes, and extracted entities + relations.
  */
 export async function getWorkspaceGraph(
   ws: WorkspaceAccess<'member'>,
@@ -395,22 +412,31 @@ export async function getWorkspaceGraph(
     ? docRows.filter(d => d.folderId !== null && allowedFolders.has(d.folderId))
     : docRows
 
-  const built = buildWorkspaceEdgesAndGhosts(new Set(filteredDocs.map(d => d.docId)), linkRows, ctxRows, includeGhosts)
-  const allNodes = toGraphDocNodes(filteredDocs, built.outgoingCount, built.incomingCount)
+  const allowedDocIds = new Set(filteredDocs.map(d => d.docId))
+  const [built, entityLayer] = await Promise.all([
+    Promise.resolve(buildWorkspaceEdgesAndGhosts(allowedDocIds, linkRows, ctxRows, includeGhosts)),
+    fetchWorkspaceEntityLayer(ws, ws.workspaceId, allowedDocIds)
+  ])
+  const allNodes = toGraphDocNodes(filteredDocs, built.outgoingCount, built.incomingCount).map(n => ({
+    ...n,
+    autoTags: entityLayer.tagsByDoc.get(n.docId) ?? []
+  }))
   const orphanCount = allNodes.filter(n => n.isOrphan).length
 
   return {
     workspaceId: ws.workspaceId,
     nodes: includeOrphans ? allNodes : allNodes.filter(n => !n.isOrphan),
     ghostNodes: built.ghostNodes,
-    edges: built.edges,
+    entities: entityLayer.entities,
+    edges: [...built.edges, ...entityLayer.edges],
     folders: folderSummaries,
     stats: {
       docCount: allNodes.length,
       linkCount: built.linkCount,
       contextLinkCount: built.contextLinkCount,
       orphanCount,
-      ghostCount: built.ghostNodes.length
+      ghostCount: built.ghostNodes.length,
+      entityCount: entityLayer.entities.length
     }
   }
 }
@@ -524,11 +550,13 @@ export async function getDocumentNeighborhood(
     depth,
     nodes: [],
     ghostNodes: [],
+    entities: [],
     edges: [],
     outgoingLinks: [],
     backlinks: [],
     contextLinks: [],
-    unresolvedLinks: []
+    unresolvedLinks: [],
+    mentionedEntities: []
   }
 
   const rootRow = (await db.select({ workspaceId: documents.workspaceId })
@@ -571,14 +599,37 @@ export async function getDocumentNeighborhood(
     titleNorm: g.titleNorm
   }))
 
+  const entityLayer = await fetchWorkspaceEntityLayer(doc, workspaceId, visited)
+  const activeEntities = entityLayer.entities.filter(e => e.sourceDocIds.includes(doc.docId))
+  const activeEntityNodeIds = new Set(activeEntities.map(e => e.id))
+  const localEntityEdges = entityLayer.edges.filter(
+    e => (e.kind === 'entity_mention' && e.source === doc.docId && activeEntityNodeIds.has(e.target))
+      || (e.kind === 'entity_relation' && activeEntityNodeIds.has(e.source) && activeEntityNodeIds.has(e.target))
+  )
+
+  const mentionedEntities: DocumentEntityMentionItem[] = activeEntities.map(e => ({
+    entityId: e.entityId,
+    canonicalName: e.canonicalName,
+    entityType: e.entityType,
+    aliases: e.aliases,
+    summary: e.summary,
+    canonicalDocId: e.canonicalDocId,
+    surfaceForms: [...(entityLayer.surfaceByDocEntity.get(`${doc.docId}:${e.entityId}`) ?? [])],
+    mentionCount: e.mentionCount,
+    docCount: e.sourceDocIds.length,
+    isPinned: e.isPinned
+  }))
+
   return {
     docId: doc.docId,
     workspaceId,
     depth,
     nodes: toGraphDocNodes(docRows, built.outgoingCount, built.incomingCount),
     ghostNodes: built.ghostNodes,
-    edges: built.edges,
+    entities: activeEntities,
+    edges: [...built.edges, ...localEntityEdges],
     ...classified,
-    unresolvedLinks
+    unresolvedLinks,
+    mentionedEntities
   }
 }

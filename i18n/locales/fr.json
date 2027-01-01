@@ -3885,7 +3885,8 @@
       "links": "{n} lien | {n} liens",
       "contextLinks": "{n} lien de contexte | {n} liens de contexte",
       "orphans": "{n} orphelin | {n} orphelins",
-      "unresolved": "{n} non résolu | {n} non résolus"
+      "unresolved": "{n} non résolu | {n} non résolus",
+      "entities": "{n} entité | {n} entités"
     },
     "inspector": {
       "words": "{n} mot | {n} mots",
@@ -3897,6 +3898,31 @@
       "openDoc": "Ouvrir le document",
       "missingPage": "La page n’existe pas encore",
       "rootFolder": "Racine de l’espace"
+    },
+    "extractFailed": "Impossible d’extraire les entités.",
+    "entityUpdateFailed": "Impossible de mettre à jour l’entité.",
+    "lenses": {
+      "hybrid": "Carte mentale",
+      "documents": "Documents",
+      "entities": "Entités"
+    },
+    "entities": {
+      "title": "Entités ({n})",
+      "extract": "Extraire les entités",
+      "category": "Catégorie",
+      "aliases": "Alias",
+      "split": "Séparer",
+      "mergeInto": "Fusionner dans",
+      "selectTarget": "Choisir une entité...",
+      "merge": "Fusionner"
+    },
+    "entityTypes": {
+      "organization": "Organisation",
+      "person": "Personne",
+      "project": "Projet",
+      "technology": "Technologie",
+      "concept": "Concept",
+      "location": "Lieu"
     }
   }
 }
