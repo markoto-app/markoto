@@ -2536,6 +2536,11 @@
         "label": "Autoalojamiento",
         "title": "Código fuente disponible y autoalojable.",
         "body": "Instálalo en tu propio servidor con un solo script o usa markoto.app, alojado en la UE. Usa tu propia clave de IA."
+      },
+      "graph": {
+        "label": "Grafo",
+        "title": "Cada nota, conectada automáticamente.",
+        "body": "Enlaza documentos con [[wikilinks]]. markoto mapea entidades, fusiona alias, detecta páginas faltantes y las redacta en un clic."
       }
     },
     "chips": {
@@ -2560,7 +2565,8 @@
       "history": "El registro de actividad con cambios de varias personas y de la IA; un cambio abierto para ver sus diferencias y luego restaurado.",
       "share": "El cuadro de compartir con el enlace del documento, su código QR y quién puede abrirlo.",
       "sharePdf": "Páginas del PDF exportado en abanico: la portada, el resumen y una página con un gráfico.",
-      "yours": "Ajustes del proveedor de IA: el asistente de escritura conectado al proveedor propio del usuario y verificado."
+      "yours": "Ajustes del proveedor de IA: el asistente de escritura conectado al proveedor propio del usuario y verificado.",
+      "graph": "El grafo de conocimiento del espacio de trabajo con documentos enlazados, entidades y enlaces sin resolver."
     },
     "tone": {
       "toDark": "Cambiar a modo oscuro",

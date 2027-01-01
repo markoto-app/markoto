@@ -10,6 +10,9 @@ updated: '2027-01-01'
 
 Documents inside a workspace can link to each other with `[[wikilinks]]`, internal document URLs (`/d/<id>`), and project-context links. markoto indexes those connections automatically and shows them in two places: a **Local graph** sidebar while you write and a full **Graph** tab for the whole workspace.
 
+::flow{id="workspace-graph-and-wikilinks" mode="slides"}
+::
+
 ## Linking with `[[wikilinks]]`
 
 Type `[[` anywhere in a workspace document to open autocomplete across the workspace's titles. Pick a document to insert `[[Document title]]`, or add a custom display label with `[[Document title|short label]]`.

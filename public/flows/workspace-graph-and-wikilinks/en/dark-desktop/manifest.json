@@ -1,0 +1,191 @@
+{
+  "version": 2,
+  "title": "Workspace graph and wikilinks",
+  "slug": "workspace-graph-and-wikilinks",
+  "locale": "en",
+  "variant": "dark-desktop",
+  "viewport": {
+    "w": 1280,
+    "h": 800
+  },
+  "entries": [
+    {
+      "kind": "chapter",
+      "level": 3,
+      "text": "Explore the local graph while writing"
+    },
+    {
+      "kind": "narration",
+      "text": "Documents in a workspace link to each other with [[wikilinks]]. Unresolved titles appear as missing pages you can create in one click.",
+      "file": "01.webp",
+      "cursor": null,
+      "path": "/"
+    },
+    {
+      "kind": "approach",
+      "file": "02.webp",
+      "caption": "Open the Local graph tab in the right sidebar",
+      "cursor": {
+        "x": 1260,
+        "y": 98
+      },
+      "path": "/d/k6jkEo7h8j"
+    },
+    {
+      "kind": "outcome",
+      "file": "03.webp",
+      "caption": "The local neighborhood shows outgoing links and unresolved targets.",
+      "cursor": {
+        "x": 1260,
+        "y": 98
+      },
+      "path": "/d/k6jkEo7h8j"
+    },
+    {
+      "kind": "outcome",
+      "file": "04.webp",
+      "caption": "Outgoing links, backlinks, and missing pages live beside your editor",
+      "cursor": {
+        "x": 1260,
+        "y": 98
+      },
+      "path": "/d/k6jkEo7h8j",
+      "highlights": [
+        {
+          "label": "Local graph",
+          "x": 973,
+          "y": 176,
+          "w": 295,
+          "h": 583.25
+        }
+      ]
+    },
+    {
+      "kind": "chapter",
+      "level": 3,
+      "text": "Explore the full workspace graph"
+    },
+    {
+      "kind": "narration",
+      "text": "Switch to the workspace Graph tab to see every document, entity, and unresolved link across the workspace.",
+      "file": "05.webp",
+      "cursor": {
+        "x": 1260,
+        "y": 98
+      },
+      "path": "/d/k6jkEo7h8j"
+    },
+    {
+      "kind": "outcome",
+      "file": "06.webp",
+      "caption": "The workspace Knowledge map shows connected documents, orphans, and unresolved links",
+      "cursor": null,
+      "path": "/w/HuvDxS_Kl3?tab=graph",
+      "highlights": [
+        {
+          "label": "Graph summary",
+          "x": 64,
+          "y": 397,
+          "w": 1152,
+          "h": 16
+        }
+      ],
+      "hero": true
+    },
+    {
+      "kind": "approach",
+      "file": "07.webp",
+      "caption": "Switch to the Gaps lens to spot missing pages and isolated notes",
+      "cursor": {
+        "x": 342,
+        "y": 355
+      },
+      "path": "/w/HuvDxS_Kl3?tab=graph"
+    },
+    {
+      "kind": "outcome",
+      "file": "08.webp",
+      "caption": "The Gaps panel lists unresolved wikilinks and orphan documents.",
+      "cursor": {
+        "x": 342,
+        "y": 355
+      },
+      "path": "/w/HuvDxS_Kl3?tab=graph"
+    },
+    {
+      "kind": "outcome",
+      "file": "09.webp",
+      "caption": "Review knowledge gaps and create missing pages in one click",
+      "cursor": {
+        "x": 342,
+        "y": 355
+      },
+      "path": "/w/HuvDxS_Kl3?tab=graph",
+      "highlights": [
+        {
+          "label": "Knowledge gaps",
+          "x": 944,
+          "y": 446,
+          "w": 255,
+          "h": 363.8125
+        }
+      ]
+    },
+    {
+      "kind": "chapter",
+      "level": 3,
+      "text": "Create a missing page"
+    },
+    {
+      "kind": "approach",
+      "file": "10.webp",
+      "caption": "Switch to List view for a structured overview of documents and missing pages",
+      "cursor": {
+        "x": 1182,
+        "y": 339
+      },
+      "path": "/w/HuvDxS_Kl3?tab=graph"
+    },
+    {
+      "kind": "outcome",
+      "file": "11.webp",
+      "caption": "List view groups connected documents and unresolved targets.",
+      "cursor": {
+        "x": 1182,
+        "y": 339
+      },
+      "path": "/w/HuvDxS_Kl3?tab=graph"
+    },
+    {
+      "kind": "approach",
+      "file": "12.webp",
+      "caption": "Create the missing page for [[Missing spec]]",
+      "cursor": {
+        "x": 1147,
+        "y": 468
+      },
+      "path": "/w/HuvDxS_Kl3?tab=graph"
+    },
+    {
+      "kind": "outcome",
+      "file": "13.webp",
+      "caption": "The new document opens in the editor and resolves every incoming wikilink.",
+      "cursor": {
+        "x": 1147,
+        "y": 468
+      },
+      "path": "/w/HuvDxS_Kl3?tab=graph"
+    },
+    {
+      "kind": "outcome",
+      "file": "14.webp",
+      "caption": "All four documents are now connected with zero unresolved links",
+      "cursor": null,
+      "path": "/w/HuvDxS_Kl3?tab=graph"
+    }
+  ],
+  "next": {
+    "slug": "organize-documents",
+    "why": "Combine folders with wikilinks to structure larger workspaces."
+  }
+}

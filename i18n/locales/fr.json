@@ -2536,6 +2536,11 @@
         "label": "Auto-hébergement",
         "title": "Code source consultable, auto-hébergeable.",
         "body": "Installez-le sur votre propre serveur avec un seul script, ou utilisez markoto.app, hébergé dans l’UE. Et branchez votre propre clé d’IA."
+      },
+      "graph": {
+        "label": "Graphe",
+        "title": "Chaque note, reliée automatiquement.",
+        "body": "Reliez vos documents avec des [[wikiliens]]. markoto cartographie les entités, fusionne les alias, repère les pages manquantes et les rédige en un clic."
       }
     },
     "chips": {
@@ -2560,7 +2565,8 @@
       "history": "Le journal d’activité avec les modifications de plusieurs personnes et de l’IA ; une modification ouverte en comparaison, puis restaurée.",
       "share": "La fenêtre de partage avec le lien du document, son QR code et les personnes autorisées à l’ouvrir.",
       "sharePdf": "Les pages du PDF exporté, en éventail : la couverture, la synthèse et une page avec un graphique.",
-      "yours": "Réglages du fournisseur d’IA : l’assistant d’écriture est connecté au fournisseur de l’utilisateur et vérifié."
+      "yours": "Réglages du fournisseur d’IA : l’assistant d’écriture est connecté au fournisseur de l’utilisateur et vérifié.",
+      "graph": "Le graphe de connaissances de l'espace de travail montrant les documents reliés, les entités extraites et les liens non résolus."
     },
     "tone": {
       "toDark": "Passer en mode sombre",

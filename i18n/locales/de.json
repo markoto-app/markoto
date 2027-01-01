@@ -2536,6 +2536,11 @@
         "label": "Selbst hosten",
         "title": "Quellcode einsehbar, selbst hostbar.",
         "body": "Betreibe markoto mit einem Skript auf deinem eigenen Server oder nutze markoto.app, gehostet in der EU. Auf Wunsch mit deinem eigenen KI-Schlüssel."
+      },
+      "graph": {
+        "label": "Graph",
+        "title": "Jede Notiz, automatisch vernetzt.",
+        "body": "Verlinke Dokumente mit [[Wikilinks]]. markoto erkennt Entitäten, führt Aliase zusammen, findet fehlende Seiten und entwirft sie per Klick."
       }
     },
     "chips": {
@@ -2560,7 +2565,8 @@
       "history": "Das Aktivitätsprotokoll mit Änderungen mehrerer Personen und der KI; eine Änderung als Vergleich geöffnet und wiederhergestellt.",
       "share": "Der Teilen-Dialog mit dem Link zum Dokument, seinem QR-Code und wer es öffnen darf.",
       "sharePdf": "Seiten des exportierten PDFs, aufgefächert: Titelseite, Zusammenfassung und eine Seite mit Diagramm.",
-      "yours": "KI-Anbieter-Einstellungen: Der Schreibassistent ist mit dem eigenen Anbieter verbunden und geprüft."
+      "yours": "KI-Anbieter-Einstellungen: Der Schreibassistent ist mit dem eigenen Anbieter verbunden und geprüft.",
+      "graph": "Der Workspace-Wissensgraph mit verknüpften Dokumenten, erkannten Entitäten und fehlenden Seiten."
     },
     "tone": {
       "toDark": "Zum dunklen Modus wechseln",

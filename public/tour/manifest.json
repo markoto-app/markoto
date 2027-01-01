@@ -463,7 +463,7 @@
     },
     {
       "id": "ai",
-      "description": "From a title only, the AI writes an executive summary with a key-figures table into the report while the preview updates.",
+      "description": "In suggestion mode, the AI proposes an executive summary with a key-figures table and the author accepts it in one click.",
       "poster": {
         "light": {
           "src": "/tour/light/ai/poster-1920.webp",
@@ -510,12 +510,12 @@
           "height": 1080
         }
       },
-      "duration": 10.83,
+      "duration": 29.33,
       "focus": {
-        "x": 636,
-        "y": 91,
-        "w": 804,
-        "h": 804
+        "x": 524,
+        "y": 131,
+        "w": 764,
+        "h": 764
       },
       "phone": {
         "poster": {
@@ -651,6 +651,103 @@
             "h264": "/tour/dark/knowledge/phone.h264.mp4",
             "width": 720,
             "height": 584
+          }
+        }
+      }
+    },
+    {
+      "id": "graph",
+      "description": "From [[wikilinks]] in the editor to the Local graph sidebar and the full interconnected workspace knowledge graph.",
+      "poster": {
+        "light": {
+          "src": "/tour/light/graph/poster-1920.webp",
+          "width": 1920,
+          "height": 1200,
+          "srcset": [
+            {
+              "src": "/tour/light/graph/poster-1280.webp",
+              "width": 1280
+            },
+            {
+              "src": "/tour/light/graph/poster-800.webp",
+              "width": 800
+            }
+          ]
+        },
+        "dark": {
+          "src": "/tour/dark/graph/poster-1920.webp",
+          "width": 1920,
+          "height": 1200,
+          "srcset": [
+            {
+              "src": "/tour/dark/graph/poster-1280.webp",
+              "width": 1280
+            },
+            {
+              "src": "/tour/dark/graph/poster-800.webp",
+              "width": 800
+            }
+          ]
+        }
+      },
+      "video": {
+        "light": {
+          "av1": "/tour/light/graph/video.av1.mp4",
+          "h264": "/tour/light/graph/video.h264.mp4",
+          "width": 1728,
+          "height": 1080
+        },
+        "dark": {
+          "av1": "/tour/dark/graph/video.av1.mp4",
+          "h264": "/tour/dark/graph/video.h264.mp4",
+          "width": 1728,
+          "height": 1080
+        }
+      },
+      "duration": 9.67,
+      "focus": {
+        "x": 216,
+        "y": 144,
+        "w": 1008,
+        "h": 756
+      },
+      "phone": {
+        "poster": {
+          "light": {
+            "src": "/tour/light/graph/phone-poster-1080.webp",
+            "width": 1080,
+            "height": 810,
+            "srcset": [
+              {
+                "src": "/tour/light/graph/phone-poster-720.webp",
+                "width": 720
+              }
+            ]
+          },
+          "dark": {
+            "src": "/tour/dark/graph/phone-poster-1080.webp",
+            "width": 1080,
+            "height": 810,
+            "srcset": [
+              {
+                "src": "/tour/dark/graph/phone-poster-720.webp",
+                "width": 720
+              }
+            ]
+          }
+        },
+        "video": {
+          "light": {
+            "av1": "/tour/light/graph/phone.av1.mp4",
+            "h264": "/tour/light/graph/phone.h264.mp4",
+            "width": 720,
+            "height": 540
+          },
+          "dark": {
+            "av1": "/tour/dark/graph/phone.av1.mp4",
+            "h264": "/tour/dark/graph/phone.h264.mp4",
+            "width": 720,
+            "height": 540
           }
         }
       }

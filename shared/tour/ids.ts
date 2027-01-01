@@ -11,6 +11,7 @@ export const TOUR_SCENE_IDS = [
   'collab',
   'ai',
   'knowledge',
+  'graph',
   'history',
   'share',
   'yours',

@@ -2536,6 +2536,11 @@
         "label": "Self-hosting",
         "title": "Source-available and self-hostable.",
         "body": "Run it on your own server with one script, or use markoto.app, hosted in the EU. Bring your own AI key."
+      },
+      "graph": {
+        "label": "Graph",
+        "title": "Every note, connected automatically.",
+        "body": "Link documents with [[wikilinks]]. markoto maps entities, merges aliases, spots missing pages, and drafts them in one click."
       }
     },
     "chips": {
@@ -2560,7 +2565,8 @@
       "history": "The activity log with edits by several people and the AI; one edit opened as a diff, then restored.",
       "share": "The share dialog with the document link, its QR code and who may open it.",
       "sharePdf": "Pages of the exported PDF fanned out: the cover, the summary and a page with a chart.",
-      "yours": "AI provider settings: the writing assistant connected to the user’s own provider and verified."
+      "yours": "AI provider settings: the writing assistant connected to the user’s own provider and verified.",
+      "graph": "The workspace knowledge graph showing connected documents, extracted entities, and unresolved links."
     },
     "tone": {
       "toDark": "Switch to dark mode",

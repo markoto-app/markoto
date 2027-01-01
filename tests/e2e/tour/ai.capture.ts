@@ -41,17 +41,42 @@ test('Tour: AI in the document', async ({ page, editor, tour }) => {
   await expect(page.getByTestId('usage-badge')).toHaveCount(0)
 
   const clip = await tour.clip('ai')
-  await clip.frame(8)
+  await clip.frame(6)
+  // Switch into Suggesting mode so the AI's edits arrive as reviewable proposals.
+  await clip.click(editor.page.suggestions.modeToggle, {
+    after: () => expect(editor.page.suggestions.modeToggle).toHaveAttribute('data-mode', 'suggesting')
+  })
+  await clip.frame(4)
   await clip.click(editor.page.ai.promptBarInput)
   await clip.type(demo.aiPrompt, 4)
   await clip.frame(4)
   const before = await editor.page.docText()
   await clip.click(editor.page.ai.promptBarSend, { after: () => editor.page.waitForAiActive() })
   await clip.cursor(false)
-  // The AI writes into the document; one frame every ~0.4 s while it works.
+  // The AI proposes edits in suggestion mode; one frame every ~0.4 s while it works.
   await clip.record(async () => (await editor.page.ai.promptBar.getAttribute('data-active')) === 'false', { everyMs: 400, maxFrames: 400 })
   await editor.page.waitForAiIdle()
-  await settlePreview(page, 1500)
+  await settlePreview(page, 1000)
+  await clip.frame(10)
+
+  // Open the Suggestions panel and click Accept so the user sees the proposal land.
+  await clip.cursor(true)
+  await clip.click(editor.page.sidebar.suggestions, {
+    after: () => editor.page.suggestions.panel.waitFor({ state: 'visible', timeout: 10_000 })
+  })
+  await clip.frame(6)
+  const firstCard = editor.page.suggestions.card.first()
+  if (await firstCard.isVisible().catch(() => false)) {
+    const acceptAll = page.getByTestId('suggestions-accept-all')
+    if (await acceptAll.isVisible().catch(() => false)) {
+      await clip.click(acceptAll)
+    } else {
+      await clip.click(editor.page.suggestions.acceptIn(firstCard))
+    }
+    await expect(editor.page.suggestions.card).toHaveCount(0, { timeout: 15_000 })
+  }
+  await clip.cursor(false)
+  await settlePreview(page, 1200)
   const added = await editor.page.addedText(before)
   console.log(`[tour:ai] added text:\n${added}`)
   for (const fact of demo.aiMustMention) expect(added).toMatch(fact)
@@ -60,10 +85,10 @@ test('Tour: AI in the document', async ({ page, editor, tour }) => {
   expect((await editor.page.docText()).split('\n')[0]).toBe(`# ${demo.title}`)
   expectNumbersFrom(added, [demo.aiDescription, demo.markdown])
   await editor.page.dismissToasts().catch(() => {})
-  await clip.frame(6)
+  await clip.frame(10)
   const box = await page.locator('iframe').first().boundingBox()
   await clip.done({
-    description: 'From a title only, the AI writes an executive summary with a key-figures table into the report while the preview updates.',
+    description: 'In suggestion mode, the AI proposes an executive summary with a key-figures table and the author accepts it in one click.',
     focus: box ? { x: Math.round(box.x), y: Math.round(box.y), w: Math.round(box.width), h: Math.round(Math.min(box.height, 900 - box.y)) } : { x: 720, y: 120, w: 720, h: 760 }
   })
 })

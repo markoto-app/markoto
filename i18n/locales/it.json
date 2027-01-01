@@ -2536,6 +2536,11 @@
         "label": "Self-hosting",
         "title": "Codice sorgente disponibile, installabile sui tuoi server.",
         "body": "Installalo sul tuo server con un solo script oppure usa markoto.app, ospitato nell'UE. Usa la tua chiave IA."
+      },
+      "graph": {
+        "label": "Grafo",
+        "title": "Ogni nota, collegata automaticamente.",
+        "body": "Collega i documenti con [[wikilink]]. markoto mappa le entità, unisce gli alias, individua le pagine mancanti e le scrive in un clic."
       }
     },
     "chips": {
@@ -2560,7 +2565,8 @@
       "history": "Il registro delle attività con modifiche di più persone e dell'IA; una modifica aperta con le differenze, poi ripristinata.",
       "share": "La finestra di condivisione con il link del documento, il suo codice QR e chi può aprirlo.",
       "sharePdf": "Pagine del PDF esportato disposte a ventaglio: la copertina, la sintesi e una pagina con un grafico.",
-      "yours": "Impostazioni del provider IA: l'assistente di scrittura collegato al provider dell'utente e verificato."
+      "yours": "Impostazioni del provider IA: l'assistente di scrittura collegato al provider dell'utente e verificato.",
+      "graph": "Il grafo di conoscenza del workspace con documenti collegati, entità estratte e collegamenti non risolti."
     },
     "tone": {
       "toDark": "Passa alla modalità scura",
