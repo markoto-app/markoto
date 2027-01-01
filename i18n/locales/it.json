@@ -942,7 +942,8 @@
     "activityShort": "Attività",
     "themeShort": "Tema",
     "knowledgeShort": "Conoscenza",
-    "suggestionsShort": "Sugger."
+    "suggestionsShort": "Sugger.",
+    "graphShort": "Grafo"
   },
   "editorCommands": {
     "formatting": "Formattazione",
@@ -1656,7 +1657,8 @@
       "sso": "Single Sign-On",
       "audit": "Registro di audit",
       "usage": "Utilizzo",
-      "brand": "Kit del brand"
+      "brand": "Kit del brand",
+      "graph": "Grafo"
     },
     "settings": {
       "title": "Impostazioni dell'area di lavoro",
@@ -3846,5 +3848,55 @@
     "failed": "Impossibile inviare il tuo feedback",
     "tellUs": "Raccontaci cosa è successo",
     "menu": "Invia feedback"
+  },
+  "graph": {
+    "createPage": "Crea pagina",
+    "createFailed": "Impossibile creare la pagina.",
+    "local": {
+      "title": "Grafo locale",
+      "depth1": "1 passo",
+      "depth2": "2 passi",
+      "openWorkspace": "Grafo workspace",
+      "emptyHint": "Collega documenti con [[Titolo]] per vedere le connessioni qui.",
+      "emptyDescription": "Scrivi [[ nell’editor per collegare un altro documento di questo workspace o aggiungi contesto di progetto.",
+      "outgoing": "In uscita ({n})",
+      "backlinks": "Backlink ({n})",
+      "contextLinks": "Contesto progetto ({n})",
+      "unresolved": "Non risolti ({n})"
+    },
+    "workspace": {
+      "allFolders": "Tutte le cartelle",
+      "searchPlaceholder": "Cerca documento o link...",
+      "showOrphans": "Orfani",
+      "showUnresolved": "Non risolti",
+      "showContext": "Link di contesto",
+      "groupByFolder": "Raggruppa per cartella",
+      "zoomIn": "Ingrandisci",
+      "zoomOut": "Riduci",
+      "fitView": "Adatta alla vista",
+      "canvasMode": "Grafo",
+      "listMode": "Elenco",
+      "emptyTitle": "Nessun documento in questa vista",
+      "emptyDescription": "Crea documenti o modifica i filtri sopra per esplorare il grafo.",
+      "noUnresolved": "Tutti i wikilink puntano a documenti esistenti."
+    },
+    "stats": {
+      "documents": "{n} documento | {n} documenti",
+      "links": "{n} link | {n} link",
+      "contextLinks": "{n} link di contesto | {n} link di contesto",
+      "orphans": "{n} orfano | {n} orfani",
+      "unresolved": "{n} non risolto | {n} non risolti"
+    },
+    "inspector": {
+      "words": "{n} parola | {n} parole",
+      "connections": "{n} connessione | {n} connessioni",
+      "orphan": "Orfano",
+      "referencedIn": "Citato in {n} documento | Citato in {n} documenti"
+    },
+    "wikilink": {
+      "openDoc": "Apri documento",
+      "missingPage": "La pagina non esiste ancora",
+      "rootFolder": "Radice workspace"
+    }
   }
 }

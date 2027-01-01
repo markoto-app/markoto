@@ -21,6 +21,7 @@ import { unnumberedShorthandPlugin } from './markdownUnnumbered'
 import { tablePlugin } from './markdownTables'
 import { markersPlugin } from './markdownMarkers'
 import { citationsPlugin } from './markdownCitations'
+import { wikilinksPlugin } from './markdownWikilinks'
 import { headingSlugBase, selectorSafeId } from '~~/shared/utils/markdown/headingSlug'
 
 interface MarkdownPipeline {
@@ -372,6 +373,10 @@ const useMarkdownPipeline = createGlobalState(async (): Promise<MarkdownPipeline
   // math block rule) and tablePlugin (table caption labels). Resolved by
   // composeFinalHtml (citationResolve.ts).
     .use(citationsPlugin)
+  // `[[Target]]` / `[[Target|Label]]` workspace wikilinks. Registered after
+  // toc and citations so reserved block directives (`[[toc]]`, `[[bibliography]]`,
+  // `[[lof]]`, `[[lot]]`) are handled by their own block rules.
+    .use(wikilinksPlugin)
 
   // Bare domains (`example.com`, `www.example.com`) stay links: markdown-it
   // 15's linkify-it 6 only links URLs with a scheme unless asked to.

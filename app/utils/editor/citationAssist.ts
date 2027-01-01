@@ -105,6 +105,17 @@ export function editorTooltipSpace(view: EditorView): { top: number, bottom: num
   return { top: r.top, bottom: r.bottom, left: r.left, right: r.right }
 }
 
+export function citationCompletionSource(src: CitationAssistSource) {
+  return completionSource(src)
+}
+
+export function citationHoverExtensions(src: CitationAssistSource): Extension {
+  return [
+    tooltips({ tooltipSpace: editorTooltipSpace }),
+    hoverTooltip(hoverSource(src), { hoverTime: 350 })
+  ]
+}
+
 export function citationAssist(src: CitationAssistSource): Extension {
   return [
     tooltips({ tooltipSpace: editorTooltipSpace }),

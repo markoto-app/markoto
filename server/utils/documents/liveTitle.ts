@@ -6,6 +6,7 @@ import type { SessionJwtPayload } from '~~/shared/contracts/jwt'
 import { clampMetaString } from '~~/shared/utils/documents/ymetaValidation'
 import { useEnv } from '~~/shared/env/load'
 import { renameDoc } from '../../repos/documents'
+import { reconcileWorkspaceLinksForDoc } from '../../repos/graph'
 import { appendYjsUpdate, latestYjsId, readYjsUpdatesAt } from '../../repos/yjsLog'
 import type { DocAccess } from '../../repos/proofs'
 import { useLogger } from '../platform/logger'
@@ -123,6 +124,11 @@ async function appendStoredTitle(doc: DocAccess<'edit'>, title: string): Promise
  */
 export async function renameDocument(doc: DocAccess<'edit'>, title: string, actor: { userId: number, userName: string }): Promise<{ live: boolean }> {
   await renameDoc(doc, title)
+  try {
+    await reconcileWorkspaceLinksForDoc(doc, title)
+  } catch (e) {
+    log.warn('link target reconciliation after rename failed', { docId: doc.docId, err: e })
+  }
   try {
     await writeLiveTitle(doc.docId, title, actor)
     return { live: true }

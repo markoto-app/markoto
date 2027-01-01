@@ -942,7 +942,8 @@
     "activityShort": "Activity",
     "themeShort": "Theme",
     "knowledgeShort": "Knowledge",
-    "suggestionsShort": "Suggest"
+    "suggestionsShort": "Suggest",
+    "graphShort": "Graph"
   },
   "editorCommands": {
     "formatting": "Formatting",
@@ -1656,7 +1657,8 @@
       "sso": "Single sign-on",
       "audit": "Audit log",
       "usage": "Usage",
-      "brand": "Brand kit"
+      "brand": "Brand kit",
+      "graph": "Graph"
     },
     "settings": {
       "title": "Workspace settings",
@@ -3846,5 +3848,55 @@
     "failed": "Could not send your feedback",
     "tellUs": "Tell us what happened",
     "menu": "Send feedback"
+  },
+  "graph": {
+    "createPage": "Create page",
+    "createFailed": "Could not create page.",
+    "local": {
+      "title": "Local graph",
+      "depth1": "1 hop",
+      "depth2": "2 hops",
+      "openWorkspace": "Workspace graph",
+      "emptyHint": "Link documents with [[Title]] to see connections here.",
+      "emptyDescription": "Type [[ in the editor to link to another document in this workspace, or attach project context documents.",
+      "outgoing": "Outgoing ({n})",
+      "backlinks": "Backlinks ({n})",
+      "contextLinks": "Project context ({n})",
+      "unresolved": "Unresolved ({n})"
+    },
+    "workspace": {
+      "allFolders": "All folders",
+      "searchPlaceholder": "Find a document or link...",
+      "showOrphans": "Orphans",
+      "showUnresolved": "Unresolved",
+      "showContext": "Context links",
+      "groupByFolder": "Group by folder",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "canvasMode": "Graph",
+      "listMode": "List",
+      "emptyTitle": "No documents in this view",
+      "emptyDescription": "Create documents or adjust the filters above to explore your workspace graph.",
+      "noUnresolved": "All wikilinks point to existing documents."
+    },
+    "stats": {
+      "documents": "{n} document | {n} documents",
+      "links": "{n} link | {n} links",
+      "contextLinks": "{n} context link | {n} context links",
+      "orphans": "{n} orphan | {n} orphans",
+      "unresolved": "{n} unresolved | {n} unresolved"
+    },
+    "inspector": {
+      "words": "{n} word | {n} words",
+      "connections": "{n} connection | {n} connections",
+      "orphan": "Orphan",
+      "referencedIn": "Referenced in {n} document | Referenced in {n} documents"
+    },
+    "wikilink": {
+      "openDoc": "Open document",
+      "missingPage": "Page does not exist yet",
+      "rootFolder": "Workspace root"
+    }
   }
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { EditorView, keymap, drawSelection } from '@codemirror/view'
+import { autocompletion, type CompletionSource } from '@codemirror/autocomplete'
+import { EditorView, keymap, drawSelection, tooltips } from '@codemirror/view'
 import { EditorState, Compartment } from '@codemirror/state'
 import { markdown, markdownLanguage, pasteURLAsLink } from '@codemirror/lang-markdown'
 import { languages } from '@codemirror/language-data'
@@ -12,7 +13,8 @@ import { editorKeymap } from '~/utils/editor/collabHistory'
 import { promptBarClearance } from '~/utils/editor/promptBarClearance'
 import { markotoMarkdownHighlight } from '~/utils/markdown/markdownHighlight'
 import { commentDecorationsExtension, setCommentRanges, setFlashRange, type CommentRange } from '~/utils/comments/commentDecorations'
-import { citationAssist, type CitationAssistSource } from '~/utils/editor/citationAssist'
+import { citationCompletionSource, citationHoverExtensions, editorTooltipSpace, type CitationAssistSource } from '~/utils/editor/citationAssist'
+import { wikilinkAssistExtensions, wikilinkCompletionSource, type WikilinkAssistSource } from '~/utils/editor/wikilinkAssist'
 import { setSuggestionMarks, suggestingFacet, suggestionExtension, type SuggestionMark } from '~/utils/suggestions/suggestionExtension'
 import type { SuggestPlan } from '~~/shared/utils/suggestions/plan'
 
@@ -27,6 +29,8 @@ const props = withDefaults(defineProps<{
   onCommentClick?: (id: string) => void
   /** Bibliography keys and labels for `@` completion and hover (citationAssist.ts). */
   citationSource?: CitationAssistSource
+  /** Workspace documents for `[[` wikilink completion, hover, and navigation. */
+  wikilinkSource?: WikilinkAssistSource
   /** Suggesting mode: local edits become suggestions instead of changing the text. */
   suggesting?: boolean
   /** Open suggestions to draw (struck and inserted text). */
@@ -39,6 +43,7 @@ const props = withDefaults(defineProps<{
   commentRanges: () => [],
   onCommentClick: undefined,
   citationSource: undefined,
+  wikilinkSource: undefined,
   suggesting: false,
   suggestionMarks: () => [],
   onSuggestionPlan: undefined,
@@ -237,8 +242,18 @@ onMounted(() => {
     // Comment-anchor underlines + flash + click-to-focus router; the decoration
     // sets are driven by `setCommentRanges` effects dispatched by the watcher below.
     commentDecorationsExtension({ onCommentClick: props.onCommentClick }),
-    // `@` completion of bibliography keys and labels, hover cards on `@key`.
-    ...(props.citationSource ? [citationAssist(props.citationSource)] : []),
+    // `@` citation completion + `[[` workspace wikilink completion share one
+    // autocompletion override so both triggers work side by side.
+    ...(() => {
+      const sources: CompletionSource[] = []
+      if (props.citationSource) sources.push(citationCompletionSource(props.citationSource))
+      if (props.wikilinkSource) sources.push(wikilinkCompletionSource(props.wikilinkSource))
+      return [
+        ...(sources.length > 0 ? [tooltips({ tooltipSpace: editorTooltipSpace }), autocompletion({ override: sources, icons: false })] : []),
+        ...(props.citationSource ? [citationHoverExtensions(props.citationSource)] : []),
+        ...(props.wikilinkSource ? [wikilinkAssistExtensions(props.wikilinkSource)] : [])
+      ]
+    })(),
     // Suggestions: marks for everyone, and in suggesting mode the filter
     // that turns local edits into suggestion writes.
     suggestingCompartment.of(suggestingFacet.of(props.suggesting)),

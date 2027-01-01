@@ -942,7 +942,8 @@
     "activityShort": "Activité",
     "themeShort": "Thème",
     "knowledgeShort": "Connaissances",
-    "suggestionsShort": "Suggest."
+    "suggestionsShort": "Suggest.",
+    "graphShort": "Graphe"
   },
   "editorCommands": {
     "formatting": "Mise en forme",
@@ -1656,7 +1657,8 @@
       "sso": "Authentification unique",
       "audit": "Journal d’audit",
       "usage": "Utilisation",
-      "brand": "Kit de marque"
+      "brand": "Kit de marque",
+      "graph": "Graphe"
     },
     "settings": {
       "title": "Réglages de l’espace de travail",
@@ -3846,5 +3848,55 @@
     "failed": "Impossible d’envoyer votre retour",
     "tellUs": "Dites-nous ce qui s’est passé",
     "menu": "Envoyer un retour"
+  },
+  "graph": {
+    "createPage": "Créer la page",
+    "createFailed": "Impossible de créer la page.",
+    "local": {
+      "title": "Graphe local",
+      "depth1": "1 saut",
+      "depth2": "2 sauts",
+      "openWorkspace": "Graphe de l’espace",
+      "emptyHint": "Reliez des documents avec [[Titre]] pour voir les connexions ici.",
+      "emptyDescription": "Tapez [[ dans l’éditeur pour relier un autre document de cet espace, ou associez des documents de contexte.",
+      "outgoing": "Sortants ({n})",
+      "backlinks": "Rétroliens ({n})",
+      "contextLinks": "Contexte projet ({n})",
+      "unresolved": "Non résolus ({n})"
+    },
+    "workspace": {
+      "allFolders": "Tous les dossiers",
+      "searchPlaceholder": "Chercher un document ou lien...",
+      "showOrphans": "Orphelins",
+      "showUnresolved": "Non résolus",
+      "showContext": "Liens de contexte",
+      "groupByFolder": "Grouper par dossier",
+      "zoomIn": "Zoomer",
+      "zoomOut": "Dézoomer",
+      "fitView": "Ajuster la vue",
+      "canvasMode": "Graphe",
+      "listMode": "Liste",
+      "emptyTitle": "Aucun document dans cette vue",
+      "emptyDescription": "Créez des documents ou ajustez les filtres ci-dessus pour explorer le graphe.",
+      "noUnresolved": "Tous les wikiliens pointent vers des documents existants."
+    },
+    "stats": {
+      "documents": "{n} document | {n} documents",
+      "links": "{n} lien | {n} liens",
+      "contextLinks": "{n} lien de contexte | {n} liens de contexte",
+      "orphans": "{n} orphelin | {n} orphelins",
+      "unresolved": "{n} non résolu | {n} non résolus"
+    },
+    "inspector": {
+      "words": "{n} mot | {n} mots",
+      "connections": "{n} connexion | {n} connexions",
+      "orphan": "Orphelin",
+      "referencedIn": "Référencé dans {n} document | Référencé dans {n} documents"
+    },
+    "wikilink": {
+      "openDoc": "Ouvrir le document",
+      "missingPage": "La page n’existe pas encore",
+      "rootFolder": "Racine de l’espace"
+    }
   }
 }

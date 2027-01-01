@@ -942,7 +942,8 @@
     "activityShort": "Aktivität",
     "themeShort": "Design",
     "knowledgeShort": "Wissen",
-    "suggestionsShort": "Vorschl."
+    "suggestionsShort": "Vorschl.",
+    "graphShort": "Graph"
   },
   "editorCommands": {
     "formatting": "Formatierung",
@@ -1656,7 +1657,8 @@
       "sso": "Single Sign-on",
       "audit": "Audit-Log",
       "usage": "Nutzung",
-      "brand": "Brand-Kit"
+      "brand": "Brand-Kit",
+      "graph": "Graph"
     },
     "settings": {
       "title": "Workspace-Einstellungen",
@@ -3846,5 +3848,55 @@
     "failed": "Dein Feedback konnte nicht gesendet werden",
     "tellUs": "Erzähl uns, was passiert ist",
     "menu": "Feedback senden"
+  },
+  "graph": {
+    "createPage": "Seite erstellen",
+    "createFailed": "Seite konnte nicht erstellt werden.",
+    "local": {
+      "title": "Lokaler Graph",
+      "depth1": "1 Schritt",
+      "depth2": "2 Schritte",
+      "openWorkspace": "Workspace-Graph",
+      "emptyHint": "Verknüpfe Dokumente mit [[Titel]], um Verbindungen hier zu sehen.",
+      "emptyDescription": "Tippe [[ im Editor, um auf ein anderes Dokument in diesem Workspace zu verlinken oder Projektkontext zu verbinden.",
+      "outgoing": "Ausgehend ({n})",
+      "backlinks": "Rückverweise ({n})",
+      "contextLinks": "Projektkontext ({n})",
+      "unresolved": "Offen ({n})"
+    },
+    "workspace": {
+      "allFolders": "Alle Ordner",
+      "searchPlaceholder": "Dokument oder Link suchen...",
+      "showOrphans": "Verwaiste",
+      "showUnresolved": "Offene Links",
+      "showContext": "Kontext-Links",
+      "groupByFolder": "Nach Ordner gruppieren",
+      "zoomIn": "Vergrössern",
+      "zoomOut": "Verkleinern",
+      "fitView": "Einpassen",
+      "canvasMode": "Graph",
+      "listMode": "Liste",
+      "emptyTitle": "Keine Dokumente in dieser Ansicht",
+      "emptyDescription": "Erstelle Dokumente oder passe die Filter oben an, um deinen Workspace-Graph zu erkunden.",
+      "noUnresolved": "Alle Wikilinks zeigen auf vorhandene Dokumente."
+    },
+    "stats": {
+      "documents": "{n} Dokument | {n} Dokumente",
+      "links": "{n} Link | {n} Links",
+      "contextLinks": "{n} Kontext-Link | {n} Kontext-Links",
+      "orphans": "{n} verwaist | {n} verwaiste",
+      "unresolved": "{n} offen | {n} offene"
+    },
+    "inspector": {
+      "words": "{n} Wort | {n} Wörter",
+      "connections": "{n} Verbindung | {n} Verbindungen",
+      "orphan": "Verwaist",
+      "referencedIn": "Verlinkt in {n} Dokument | Verlinkt in {n} Dokumenten"
+    },
+    "wikilink": {
+      "openDoc": "Dokument öffnen",
+      "missingPage": "Seite existiert noch nicht",
+      "rootFolder": "Workspace-Stamm"
+    }
   }
 }

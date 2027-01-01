@@ -34,6 +34,8 @@ export const MCP_TOOL_CLASSES: Readonly<Record<string, McpToolClass>> = {
   export_document_as_markdown: 'read',
   read_project_context: 'read',
   list_suggestions: 'read',
+  get_workspace_graph: 'read',
+  get_document_neighborhood: 'read',
 
   insert_text: 'write',
   replace_text: 'write',

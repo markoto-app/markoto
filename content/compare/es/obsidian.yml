@@ -69,6 +69,8 @@ strings:
     text: Miles de plugins y temas de la comunidad
   - en: Linked notes and graph
     text: Notas enlazadas y grafo
+  - en: Workspace [[wikilinks]], backlinks, local and workspace graph view (Free tier)
+    text: '[[Wikilinks]] en espacios, retroenlaces, grafo local y de espacio (plan gratuito)'
   - en: Links between notes, graph view, Canvas
     text: Enlaces entre notas, vista de grafo, Canvas
   - en: Publish to the web

@@ -21,6 +21,7 @@ import { loadSkillTool } from './skillTools'
 import { delegateRewriteTool, delegateScanTool } from './delegateTools'
 import { addReferenceByDoiTool, checkCitationsTool, listReferencesTool } from './citationTools'
 import { editProjectContextTool, readProjectContextTool } from './projectContextTools'
+import { getDocumentNeighborhoodTool, getWorkspaceGraphTool } from './graphTools'
 
 // The AI tool registry: every tool the in-app loop, the MCP server and the
 // test-only exec route can run, in the order the model is shown them. The
@@ -97,7 +98,9 @@ const KNOWLEDGE_TOOLS = [searchKnowledgeTool, getKnowledgeFileTool] as const
  */
 const CONTEXT_TOOLS = [readProjectContextTool, editProjectContextTool] as const
 
-const ALL_TOOLS = [...CORE_TOOLS, ...KNOWLEDGE_TOOLS, ...CONTEXT_TOOLS] as const
+const GRAPH_TOOLS = [getWorkspaceGraphTool, getDocumentNeighborhoodTool] as const
+
+const ALL_TOOLS = [...CORE_TOOLS, ...KNOWLEDGE_TOOLS, ...CONTEXT_TOOLS, ...GRAPH_TOOLS] as const
 
 type RegisteredTool = typeof ALL_TOOLS[number]
 export type ToolName = RegisteredTool['name']

@@ -942,7 +942,8 @@
     "activityShort": "活动",
     "themeShort": "主题",
     "knowledgeShort": "知识库",
-    "suggestionsShort": "建议"
+    "suggestionsShort": "建议",
+    "graphShort": "图谱"
   },
   "editorCommands": {
     "formatting": "格式",
@@ -1656,7 +1657,8 @@
       "sso": "单点登录",
       "audit": "审计日志",
       "usage": "用量",
-      "brand": "品牌套件"
+      "brand": "品牌套件",
+      "graph": "图谱"
     },
     "settings": {
       "title": "工作区设置",
@@ -3846,5 +3848,55 @@
     "failed": "无法发送你的反馈",
     "tellUs": "告诉我们发生了什么",
     "menu": "发送反馈"
+  },
+  "graph": {
+    "createPage": "创建页面",
+    "createFailed": "无法创建页面。",
+    "local": {
+      "title": "局部图谱",
+      "depth1": "1 跳",
+      "depth2": "2 跳",
+      "openWorkspace": "工作区图谱",
+      "emptyHint": "使用 [[标题]] 链接文档即可在此查看关联。",
+      "emptyDescription": "在编辑器中输入 [[ 链接到同一工作区中的其他文档，或关联项目上下文文档。",
+      "outgoing": "出链 ({n})",
+      "backlinks": "反向链接 ({n})",
+      "contextLinks": "项目上下文 ({n})",
+      "unresolved": "未创建 ({n})"
+    },
+    "workspace": {
+      "allFolders": "所有文件夹",
+      "searchPlaceholder": "搜索文档或链接...",
+      "showOrphans": "孤立文档",
+      "showUnresolved": "未创建链接",
+      "showContext": "上下文链接",
+      "groupByFolder": "按文件夹分组",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "fitView": "适应视图",
+      "canvasMode": "图谱",
+      "listMode": "列表",
+      "emptyTitle": "此视图中没有文档",
+      "emptyDescription": "创建文档或调整上方筛选条件以探索工作区图谱。",
+      "noUnresolved": "所有双链都指向现有文档。"
+    },
+    "stats": {
+      "documents": "{n} 篇文档",
+      "links": "{n} 条链接",
+      "contextLinks": "{n} 条上下文链接",
+      "orphans": "{n} 篇孤立文档",
+      "unresolved": "{n} 条未创建"
+    },
+    "inspector": {
+      "words": "{n} 词",
+      "connections": "{n} 个连接",
+      "orphan": "孤立",
+      "referencedIn": "被 {n} 篇文档引用"
+    },
+    "wikilink": {
+      "openDoc": "打开文档",
+      "missingPage": "页面尚不存在",
+      "rootFolder": "工作区根目录"
+    }
   }
 }

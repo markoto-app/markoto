@@ -175,6 +175,14 @@ Details: [Citations, bibliography and cross-references](/docs/writing/citations)
 - `[[toc]]` on its own line inserts a table of contents of headings 1 to 4, with page numbers in the PDF.
 - `<!-- pagebreak -->` on its own line starts a new page in the preview and the PDF.
 
+## Links between workspace documents
+
+- `[[Document title]]` links to another document in the same workspace (or creates an unresolved node you can turn into a page later).
+- `[[Document title|custom label]]` shows the custom label in the preview and PDF while linking to `Document title`.
+- In the paged preview and PDF, wikilinks render as plain text by default; style `.paged-doc .markoto-wikilink` in [custom CSS](/docs/themes/custom-css) if you want them highlighted.
+
+Details: [Link documents and explore the graph](/docs/workspaces/graph-view).
+
 ## Private notes
 
 `<!-- anything -->` is a comment: it stays in your markdown but is not shown

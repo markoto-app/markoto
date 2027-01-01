@@ -8,6 +8,7 @@ import { captureMessage } from './sentry'
 import { Server } from '@hocuspocus/server'
 import { persistence, compaction, closePersistencePool, searchIndexDb } from './persistence-instance'
 import { indexStoredDocument, isMissingTable } from './search-index'
+import { indexStoredDocumentLinks } from './link-index'
 import { authFromEnv } from './auth'
 import { memoryGuard, rateLimiter } from './rate-limiter'
 import { graceRooms, makeRoom } from './room-capacity'
@@ -404,15 +405,25 @@ function parseActorPrincipal(rawUserId: string | null | undefined): string | nul
  */
 function indexDocument(data: StoreDocumentData, text: string, yjsId: number): void {
   const title = data.document.getMap('meta').get('title')
+  const resolvedTitle = typeof title === 'string' ? title : ''
   indexStoredDocument(searchIndexDb, {
     docId: data.documentName,
-    title: typeof title === 'string' ? title : '',
+    title: resolvedTitle,
     body: text,
     yjsId,
     wordCount: countWords(text)
   }).catch((e: unknown) => {
     if (isMissingTable(e)) log.debug('search index table missing (app migration pending)', { docId: data.documentName })
     else log.warn('search index write failed', { docId: data.documentName, err: e })
+  })
+  indexStoredDocumentLinks(searchIndexDb, {
+    docId: data.documentName,
+    title: resolvedTitle,
+    body: text,
+    yjsId
+  }).catch((e: unknown) => {
+    if (isMissingTable(e)) log.debug('link index table missing (app migration pending)', { docId: data.documentName })
+    else log.warn('link index write failed', { docId: data.documentName, err: e })
   })
 }
 

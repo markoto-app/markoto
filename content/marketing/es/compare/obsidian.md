@@ -35,7 +35,7 @@ Mucha gente usa los dos: Obsidian para sus propias notas, markoto cuando una not
 
 - **Tus archivos, en tu dispositivo.** Obsidian guarda las notas como archivos Markdown de texto plano en una carpeta que es tuya. Puedes hacer copias de seguridad, guardarlas en Git o abrirlas en cualquier editor. markoto guarda los documentos en un servidor; para tener un archivo descargas el Markdown.
 - **Sin conexión.** Obsidian funciona sin conexión en el escritorio y en el móvil. markoto la necesita; solo conserva las ediciones hechas durante un corte breve.
-- **Notas enlazadas.** Enlaces entre notas, una vista de grafo y Canvas para disponer las ideas. markoto tiene documentos separados, sin enlaces ni grafo entre ellos.
+- **Canvas y plugins locales.** Obsidian ofrece Canvas para tableros libres y miles de plugins de la comunidad. markoto incluye `[[wikilinks]]` en espacios, retroenlaces y vista de grafo local y de espacio, pero no tiene Canvas ni sistema de plugins.
 - **Plugins.** Miles de plugins y temas de la comunidad añaden tareas, calendarios, repetición espaciada, otros formatos de exportación y mucho más. markoto no tiene sistema de plugins; el aspecto de un documento se cambia con temas y CSS personalizado.
 - **Sincronización cifrada de extremo a extremo.** Obsidian Sync cifra tu bóveda de extremo a extremo, y puedes elegir una región en Fráncfort. markoto cifra en tránsito y en reposo, pero sus servidores pueden leer los documentos.
 - **Gratis para cualquier uso, pese a ser de código cerrado.** La aplicación de Obsidian no cuesta nada, tampoco si la usas para trabajar; la licencia comercial es opcional.
@@ -61,7 +61,7 @@ Elige **markoto** cuando varias personas escriben un mismo documento a la vez, c
 
 ## Pasar de uno a otro
 
-Los dos usan Markdown, así que una nota se pasa copiando y pegando, o con **Archivo › Importar** del archivo `.md` en markoto. Los encabezados, las listas, las tablas, las notas al pie, las fórmulas entre signos de dólar y los diagramas Mermaid se conservan. La sintaxis propia de Obsidian, como los `[[enlaces wiki]]` y los contenidos incrustados, aparece en markoto como texto sin formato. Los bloques destacados como `> [!NOTE]` se muestran como avisos cuando no llevan un título propio. Para volver, descarga el documento como Markdown.
+Los dos usan Markdown, así que una nota se pasa copiando y pegando, o con **Archivo › Importar** del archivo `.md` en markoto. Los encabezados, las listas, las tablas, las notas al pie, las fórmulas entre signos de dólar, los diagramas Mermaid y los `[[enlaces wiki]]` se conservan (los wikilinks enlazan documentos del mismo espacio y se imprimen como texto normal en PDF). Las incrustaciones propias de Obsidian (`![[nota]]`) aparecen como texto sin formato. Los bloques destacados como `> [!NOTE]` se muestran como avisos cuando no llevan un título propio. Para volver, descarga el documento como Markdown.
 
 ## Preguntas
 
@@ -71,7 +71,7 @@ items:
   - q: ¿Pueden varias personas editar una nota de Obsidian al mismo tiempo?
     a: En directo, no. Obsidian Sync puede compartir una bóveda con hasta 20 personas y fusiona sus cambios, pero Obsidian indica que la coedición en directo de un mismo archivo todavía no está disponible. markoto está hecho para la coedición en directo.
   - q: ¿markoto sustituye a Obsidian?
-    a: No como base de conocimiento personal. markoto no tiene notas enlazadas, ni grafo, ni plugins, ni modo sin conexión. Sustituye el paso en el que una nota se convierte en un documento compartido o en un PDF.
+    a: Para espacios colaborativos, sí: markoto ofrece `[[wikilinks]]`, retroenlaces y grafo local y de espacio junto con edición en directo y PDF listos para imprimir. Si necesitas archivos locales sin conexión, Canvas o plugins, Obsidian sigue siendo mejor opción para una bóveda personal.
   - q: ¿Puedo abrir mi bóveda de Obsidian en markoto?
     a: Como bóveda, no. Puedes importar archivos Markdown sueltos o pegar su texto en un documento.
   - q: ¿markoto es gratis?

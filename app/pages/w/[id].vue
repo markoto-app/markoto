@@ -95,11 +95,12 @@ const myUserId = computed(() => (user.value as { id?: number } | null)?.id)
 // `value` on each item for v-model binding; `slot` picks the template.
 // The active tab lives in `?tab=` (documents keeps a clean URL), so a
 // tab can be linked; a tab this member can't see reads as Documents.
-type WorkspaceTab = 'documents' | 'knowledge' | 'settings' | 'usage' | 'brand' | 'billing' | 'sso' | 'audit'
+type WorkspaceTab = 'documents' | 'graph' | 'knowledge' | 'settings' | 'usage' | 'brand' | 'billing' | 'sso' | 'audit'
 const { billingEnabled } = useBillingMode()
 const tabItems = computed(() => {
   const items: Array<{ label: string, icon?: string, slot: WorkspaceTab, value: WorkspaceTab }> = [
     { label: t('workspace.tabs.documents'), icon: 'i-lucide-file-text', slot: 'documents', value: 'documents' },
+    { label: t('workspace.tabs.graph'), icon: 'i-lucide-network', slot: 'graph', value: 'graph' },
     { label: t('workspace.tabs.knowledge'), icon: 'i-lucide-library', slot: 'knowledge', value: 'knowledge' }
   ]
   // Admin-only Settings tab. Hidden for editors / viewers, there's
@@ -519,6 +520,13 @@ async function leaveWorkspace() {
               :root-label="data.workspace.name"
               :folder-href="folderHref"
               @new-document="createDocument"
+            />
+          </template>
+
+          <template #graph>
+            <GraphWorkspaceGraphView
+              :workspace-id="data.workspace.workspaceId"
+              :my-role="data.workspace.myRole"
             />
           </template>
 

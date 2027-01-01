@@ -942,7 +942,8 @@
     "activityShort": "アクティビティ",
     "themeShort": "テーマ",
     "knowledgeShort": "ナレッジ",
-    "suggestionsShort": "提案"
+    "suggestionsShort": "提案",
+    "graphShort": "グラフ"
   },
   "editorCommands": {
     "formatting": "書式設定",
@@ -1656,7 +1657,8 @@
       "sso": "シングルサインオン",
       "audit": "監査ログ",
       "usage": "使用状況",
-      "brand": "ブランドキット"
+      "brand": "ブランドキット",
+      "graph": "グラフ"
     },
     "settings": {
       "title": "ワークスペース設定",
@@ -3846,5 +3848,55 @@
     "failed": "フィードバックを送信できませんでした",
     "tellUs": "何が起きたか教えてください",
     "menu": "フィードバックを送信"
+  },
+  "graph": {
+    "createPage": "ページを作成",
+    "createFailed": "ページを作成できませんでした。",
+    "local": {
+      "title": "ローカルグラフ",
+      "depth1": "1ホップ",
+      "depth2": "2ホップ",
+      "openWorkspace": "ワークスペースグラフ",
+      "emptyHint": "[[タイトル]]でドキュメントをリンクすると、ここに関係が表示されます。",
+      "emptyDescription": "エディタで [[ と入力して同じワークスペース内のドキュメントをリンクできます。",
+      "outgoing": "リンク先 ({n})",
+      "backlinks": "バックリンク ({n})",
+      "contextLinks": "プロジェクトコンテキスト ({n})",
+      "unresolved": "未作成 ({n})"
+    },
+    "workspace": {
+      "allFolders": "すべてのフォルダ",
+      "searchPlaceholder": "ドキュメントやリンクを検索...",
+      "showOrphans": "孤立ドキュメント",
+      "showUnresolved": "未作成リンク",
+      "showContext": "コンテキストリンク",
+      "groupByFolder": "フォルダ別にグループ化",
+      "zoomIn": "拡大",
+      "zoomOut": "縮小",
+      "fitView": "全体を表示",
+      "canvasMode": "グラフ",
+      "listMode": "リスト",
+      "emptyTitle": "表示するドキュメントがありません",
+      "emptyDescription": "ドキュメントを作成するか、上のフィルタを調整してください。",
+      "noUnresolved": "すべてのウィキリンクが既存のドキュメントを指しています。"
+    },
+    "stats": {
+      "documents": "{n}件のドキュメント",
+      "links": "{n}件のリンク",
+      "contextLinks": "{n}件のコンテキストリンク",
+      "orphans": "{n}件の孤立",
+      "unresolved": "{n}件の未作成"
+    },
+    "inspector": {
+      "words": "{n}語",
+      "connections": "{n}件の接続",
+      "orphan": "孤立",
+      "referencedIn": "{n}件のドキュメントから参照"
+    },
+    "wikilink": {
+      "openDoc": "ドキュメントを開く",
+      "missingPage": "ページはまだありません",
+      "rootFolder": "ワークスペースルート"
+    }
   }
 }

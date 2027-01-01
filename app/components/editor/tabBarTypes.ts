@@ -8,6 +8,7 @@ export type TabName
     | 'activity'
     | 'theme'
     | 'knowledge'
+    | 'graph'
     | 'references'
     | 'editor'
     | 'navigator'

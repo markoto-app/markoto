@@ -1,0 +1,265 @@
+<script setup lang="ts">
+import type { SimNode } from './GraphCanvas.vue'
+import GraphCanvas from './GraphCanvas.vue'
+import { useDocumentGraph, useInvalidateGraph } from '~/queries/graph'
+import { apiFetch } from '~/utils/api/client'
+
+const props = defineProps<{
+  docId: string
+  workspaceId: string
+  role: 'admin' | 'editor' | 'viewer'
+}>()
+
+const { t } = useI18n()
+const router = useRouter()
+const { showError } = useErrorHandler()
+const invalidateGraph = useInvalidateGraph()
+
+const depth = ref<1 | 2>(1)
+const creatingTitle = ref<string | null>(null)
+const canCreate = computed(() => props.role === 'admin' || props.role === 'editor')
+
+const { data, isPending, refetch } = useDocumentGraph(
+  () => props.docId,
+  depth
+)
+
+const hasConnections = computed(() => {
+  const g = data.value
+  if (!g) return false
+  return g.outgoingLinks.length > 0
+    || g.backlinks.length > 0
+    || g.contextLinks.length > 0
+    || g.unresolvedLinks.length > 0
+})
+
+function openDocument(targetDocId: string) {
+  if (targetDocId === props.docId) return
+  void router.push(`/d/${targetDocId}`)
+}
+
+async function createGhostPage(title: string) {
+  if (!canCreate.value || creatingTitle.value) return
+  creatingTitle.value = title
+  try {
+    const res = await apiFetch('/api/docs', {
+      method: 'post',
+      body: {
+        title,
+        workspaceId: props.workspaceId
+      }
+    })
+    await invalidateGraph(props.workspaceId)
+    await refetch()
+    void router.push(`/d/${res.docId}`)
+  } catch (e) {
+    showError('graph.createFailed', e)
+  } finally {
+    creatingTitle.value = null
+  }
+}
+
+function onNodeSelect(node: SimNode | null) {
+  if (!node) return
+  if (node.isGhost && node.ghost) {
+    if (canCreate.value) void createGhostPage(node.ghost.title)
+  } else if (node.doc && node.doc.docId !== props.docId) {
+    openDocument(node.doc.docId)
+  }
+}
+</script>
+
+<template>
+  <div
+    class="flex flex-col h-full gap-3"
+    data-testid="local-graph-panel"
+  >
+    <!-- Depth toggle + workspace graph link -->
+    <div class="flex items-center justify-between gap-2 shrink-0">
+      <div class="inline-flex items-center rounded-md border border-default bg-default p-0.5 text-xs">
+        <button
+          type="button"
+          class="px-2 py-0.5 rounded transition-colors"
+          :class="depth === 1 ? 'bg-elevated text-default font-medium' : 'text-muted hover:text-default'"
+          data-testid="local-graph-depth-1"
+          @click="depth = 1"
+        >
+          {{ t('graph.local.depth1') }}
+        </button>
+        <button
+          type="button"
+          class="px-2 py-0.5 rounded transition-colors"
+          :class="depth === 2 ? 'bg-elevated text-default font-medium' : 'text-muted hover:text-default'"
+          data-testid="local-graph-depth-2"
+          @click="depth = 2"
+        >
+          {{ t('graph.local.depth2') }}
+        </button>
+      </div>
+      <UButton
+        :to="`/w/${encodeURIComponent(workspaceId)}?tab=graph`"
+        icon="i-lucide-maximize-2"
+        color="neutral"
+        variant="ghost"
+        size="xs"
+        data-testid="open-workspace-graph-link"
+      >
+        {{ t('graph.local.openWorkspace') }}
+      </UButton>
+    </div>
+
+    <!-- Mini force-directed graph -->
+    <div class="h-48 rounded-lg border border-default overflow-hidden bg-default shrink-0">
+      <div
+        v-if="isPending && !data"
+        class="h-full flex items-center justify-center text-xs text-muted"
+      >
+        {{ t('common.loading') }}
+      </div>
+      <GraphCanvas
+        v-else-if="data && (data.nodes.length > 0 || data.ghostNodes.length > 0)"
+        :nodes="data.nodes"
+        :ghost-nodes="data.ghostNodes"
+        :edges="data.edges"
+        :active-node-id="docId"
+        compact
+        @select="onNodeSelect"
+        @activate="onNodeSelect"
+      />
+      <div
+        v-else
+        class="h-full flex items-center justify-center p-4 text-center text-xs text-muted"
+      >
+        {{ t('graph.local.emptyHint') }}
+      </div>
+    </div>
+
+    <!-- Link lists -->
+    <div
+      v-if="data"
+      class="flex-1 overflow-y-auto space-y-4 min-h-0"
+    >
+      <p
+        v-if="!hasConnections"
+        class="text-xs text-muted leading-relaxed"
+      >
+        {{ t('graph.local.emptyDescription') }}
+      </p>
+
+      <section
+        v-if="data.outgoingLinks.length > 0"
+        class="space-y-1"
+        data-testid="local-graph-outgoing"
+      >
+        <h4 class="text-xs font-medium text-muted">
+          {{ t('graph.local.outgoing', { n: data.outgoingLinks.length }, data.outgoingLinks.length) }}
+        </h4>
+        <ul class="space-y-0.5">
+          <li
+            v-for="item in data.outgoingLinks"
+            :key="`out-${item.docId}-${item.kind}`"
+          >
+            <button
+              type="button"
+              class="w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-left text-xs text-default hover:bg-default transition-colors"
+              @click="openDocument(item.docId)"
+            >
+              <UIcon
+                name="i-lucide-arrow-up-right"
+                class="size-3.5 text-muted shrink-0"
+              />
+              <span class="truncate">{{ item.title }}</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        v-if="data.backlinks.length > 0"
+        class="space-y-1"
+        data-testid="local-graph-backlinks"
+      >
+        <h4 class="text-xs font-medium text-muted">
+          {{ t('graph.local.backlinks', { n: data.backlinks.length }, data.backlinks.length) }}
+        </h4>
+        <ul class="space-y-0.5">
+          <li
+            v-for="item in data.backlinks"
+            :key="`in-${item.docId}-${item.kind}`"
+          >
+            <button
+              type="button"
+              class="w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-left text-xs text-default hover:bg-default transition-colors"
+              @click="openDocument(item.docId)"
+            >
+              <UIcon
+                name="i-lucide-arrow-down-left"
+                class="size-3.5 text-muted shrink-0"
+              />
+              <span class="truncate">{{ item.title }}</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        v-if="data.contextLinks.length > 0"
+        class="space-y-1"
+        data-testid="local-graph-context"
+      >
+        <h4 class="text-xs font-medium text-muted">
+          {{ t('graph.local.contextLinks', { n: data.contextLinks.length }, data.contextLinks.length) }}
+        </h4>
+        <ul class="space-y-0.5">
+          <li
+            v-for="item in data.contextLinks"
+            :key="`ctx-${item.docId}`"
+          >
+            <button
+              type="button"
+              class="w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-left text-xs text-default hover:bg-default transition-colors"
+              @click="openDocument(item.docId)"
+            >
+              <UIcon
+                name="i-lucide-book-open"
+                class="size-3.5 text-muted shrink-0"
+              />
+              <span class="truncate">{{ item.title }}</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section
+        v-if="data.unresolvedLinks.length > 0"
+        class="space-y-1"
+        data-testid="local-graph-unresolved"
+      >
+        <h4 class="text-xs font-medium text-muted">
+          {{ t('graph.local.unresolved', { n: data.unresolvedLinks.length }, data.unresolvedLinks.length) }}
+        </h4>
+        <ul class="space-y-1">
+          <li
+            v-for="ghost in data.unresolvedLinks"
+            :key="ghost.id"
+            class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-md bg-default border border-dashed border-default"
+          >
+            <span class="text-xs text-muted truncate">{{ ghost.title }}</span>
+            <UButton
+              v-if="canCreate"
+              size="xs"
+              color="neutral"
+              variant="soft"
+              icon="i-lucide-plus"
+              :loading="creatingTitle === ghost.title"
+              :data-testid="`create-ghost-${ghost.titleNorm}`"
+              @click="createGhostPage(ghost.title)"
+            >
+              {{ t('graph.createPage') }}
+            </UButton>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</template>

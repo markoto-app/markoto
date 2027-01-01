@@ -55,6 +55,7 @@ document:
 | `.paged-doc .katex` | Math. |
 | `.paged-doc .page-break` | A `<!-- pagebreak -->` marker. |
 | `.paged-doc .markoto-dropcap` | The large first letter, when the theme has a drop cap. |
+| `.paged-doc .markoto-wikilink` | `[[wikilink]]` references between workspace documents (invisible plain text by default). |
 
 ### Your own classes
 

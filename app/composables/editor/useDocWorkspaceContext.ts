@@ -18,7 +18,9 @@ export function useDocWorkspaceContext(
   // Close the knowledge panel if the doc moves to a workspace the user isn't in
   // (or out of one), so no empty column is left.
   watch(hasKnowledgeAccess, (allowed) => {
-    if (!allowed && rightSidebar.value === 'knowledge') rightSidebar.value = null
+    if (!allowed && (rightSidebar.value === 'knowledge' || rightSidebar.value === 'graph')) {
+      rightSidebar.value = null
+    }
   })
 
   return { hasKnowledgeAccess }

@@ -942,7 +942,8 @@
     "activityShort": "Actividad",
     "themeShort": "Tema",
     "knowledgeShort": "Conocimiento",
-    "suggestionsShort": "Sugerir"
+    "suggestionsShort": "Sugerir",
+    "graphShort": "Grafo"
   },
   "editorCommands": {
     "formatting": "Formato",
@@ -1656,7 +1657,8 @@
       "sso": "Inicio de sesión único",
       "audit": "Registro de auditoría",
       "usage": "Uso",
-      "brand": "Kit de marca"
+      "brand": "Kit de marca",
+      "graph": "Grafo"
     },
     "settings": {
       "title": "Ajustes del espacio de trabajo",
@@ -3846,5 +3848,55 @@
     "failed": "No se han podido enviar tus comentarios",
     "tellUs": "Cuéntanos qué ha pasado",
     "menu": "Enviar comentarios"
+  },
+  "graph": {
+    "createPage": "Crear página",
+    "createFailed": "No se pudo crear la página.",
+    "local": {
+      "title": "Grafo local",
+      "depth1": "1 salto",
+      "depth2": "2 saltos",
+      "openWorkspace": "Grafo del espacio",
+      "emptyHint": "Enlaza documentos con [[Título]] para ver conexiones aquí.",
+      "emptyDescription": "Escribe [[ en el editor para enlazar otro documento de este espacio o vincula documentos de contexto.",
+      "outgoing": "Salientes ({n})",
+      "backlinks": "Retroenlaces ({n})",
+      "contextLinks": "Contexto del proyecto ({n})",
+      "unresolved": "Sin resolver ({n})"
+    },
+    "workspace": {
+      "allFolders": "Todas las carpetas",
+      "searchPlaceholder": "Buscar documento o enlace...",
+      "showOrphans": "Huérfanos",
+      "showUnresolved": "Sin resolver",
+      "showContext": "Enlaces de contexto",
+      "groupByFolder": "Agrupar por carpeta",
+      "zoomIn": "Acercar",
+      "zoomOut": "Alejar",
+      "fitView": "Ajustar vista",
+      "canvasMode": "Grafo",
+      "listMode": "Lista",
+      "emptyTitle": "No hay documentos en esta vista",
+      "emptyDescription": "Crea documentos o ajusta los filtros superiores para explorar el grafo.",
+      "noUnresolved": "Todos los enlaces apuntan a documentos existentes."
+    },
+    "stats": {
+      "documents": "{n} documento | {n} documentos",
+      "links": "{n} enlace | {n} enlaces",
+      "contextLinks": "{n} enlace de contexto | {n} enlaces de contexto",
+      "orphans": "{n} huérfano | {n} huérfanos",
+      "unresolved": "{n} sin resolver | {n} sin resolver"
+    },
+    "inspector": {
+      "words": "{n} palabra | {n} palabras",
+      "connections": "{n} conexión | {n} conexiones",
+      "orphan": "Huérfano",
+      "referencedIn": "Referenciado en {n} documento | Referenciado en {n} documentos"
+    },
+    "wikilink": {
+      "openDoc": "Abrir documento",
+      "missingPage": "La página aún no existe",
+      "rootFolder": "Raíz del espacio"
+    }
   }
 }
