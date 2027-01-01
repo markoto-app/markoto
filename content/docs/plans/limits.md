@@ -24,7 +24,7 @@ plan is narrower:
 - imports up to 10 MB per file
 - 20 web searches and page reads a day, and 100 MCP tool calls a day (read-only: no write access over MCP)
 - 3 background AI edits (AI jobs) a day, each up to 200 parts ([AI jobs](/docs/ai/document-jobs))
-- no custom CSS, AI image generation, voice input, stronger AI model, single sign-on, workspace audit log, guests, brand kit, share controls or custom domains
+- no custom CSS, AI image generation, voice input, stronger AI model, single sign-on, workspace audit log, guests, brand kit, share controls, custom domains or cross-workspace knowledge graph (single-workspace graphs are included on Free)
 
 Pro (for one person) and Team and Business (for a workspace) lift or raise these
 limits. Which features each plan turns on:
@@ -36,6 +36,7 @@ limits. Which features each plan turns on:
 | AI image generation, voice input and the stronger AI model (paid by markoto) | No | Yes | Yes | Yes |
 | Share controls (link expiry, view-only links) | No | Yes | Yes | Yes |
 | Custom domains for published pages | No | Yes | Yes | Yes |
+| Cross-workspace knowledge graph | No | Yes | Yes | Yes |
 | Guests in a workspace | No | No | Yes | Yes |
 | Brand kit | No | No | Yes | Yes |
 | Single sign-on | No | No | No | Yes |

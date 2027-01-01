@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { resetDb, testDb } from '../integration/setup/db'
 import { createDoc as seedDoc, createUser, createWorkspace } from '../integration/setup/fixtures'
-import { docAs, wsAs } from '../helpers/access'
+import { asUser, docAs, wsAs } from '../helpers/access'
 import {
   getDocumentNeighborhood,
   getWorkspaceGraph,
@@ -17,6 +17,8 @@ import {
   splitEntityAlias,
   upsertWorkspaceEntity
 } from '../../server/repos/graphEntities'
+import { findWorkspaceGraphGaps } from '../../server/repos/graphGaps'
+import { getCrossWorkspaceGraph } from '../../server/repos/graphCrossWorkspace'
 
 describe('graph repo', () => {
   beforeEach(async () => {
@@ -137,5 +139,53 @@ describe('graph repo', () => {
     const split = await splitEntityAlias(proof, besi.entityId, 'BESI', true)
     expect(split.entity.aliases).not.toContain('BESI')
     expect(split.createdEntity?.canonicalName).toBe('BESI')
+  })
+
+  it('detects knowledge gaps and federates cross-workspace entity bridges', async () => {
+    const owner = await createUser()
+    const ws1 = await createWorkspace(owner.id, { name: 'Alpha' })
+    const ws2 = await createWorkspace(owner.id, { name: 'Beta' })
+    const doc1 = await seedDoc({ ownerId: owner.id, workspaceId: ws1.workspaceId, title: 'Note A' })
+    const orphan1 = await seedDoc({ ownerId: owner.id, workspaceId: ws1.workspaceId, title: 'Isolated Note' })
+    const doc2 = await seedDoc({ ownerId: owner.id, workspaceId: ws2.workspaceId, title: 'Note B' })
+
+    await syncDocumentLinks(docAs(doc1.docId, owner.id), {
+      title: 'Note A',
+      body: 'Mentions [[Missing Topic]] here.',
+      yjsId: 1
+    })
+
+    const proof1 = wsAs(ws1.workspaceId, owner.id)
+    const proof2 = wsAs(ws2.workspaceId, owner.id)
+
+    const ent1 = await upsertWorkspaceEntity(proof1, {
+      canonicalName: 'LatentSpace Labs',
+      entityType: 'organization',
+      isPinned: true
+    })
+    const ent2 = await upsertWorkspaceEntity(proof2, {
+      canonicalName: 'LatentSpace',
+      entityType: 'organization',
+      isPinned: true
+    })
+
+    // Gaps in ws1: 1 missing page, 1 unmaterialized entity, 1 orphan doc.
+    const gaps = await findWorkspaceGraphGaps(proof1)
+    expect(gaps.missingPages.map(g => g.title)).toEqual(['Missing Topic'])
+    expect(gaps.unmaterializedEntities.map(e => e.entityId)).toEqual([ent1.entityId])
+    expect(gaps.orphanDocs.map(o => o.docId)).toContain(orphan1.docId)
+
+    // Cross-workspace federation bridges LatentSpace Labs <-> LatentSpace across ws1 and ws2.
+    const fed = await getCrossWorkspaceGraph(asUser(owner.id), [proof1, proof2])
+    expect(fed.stats.workspaceCount).toBe(2)
+    expect(fed.stats.bridgeCount).toBe(1)
+    expect(fed.bridges[0]?.sourceEntityId).toBe(ent1.entityId)
+    expect(fed.bridges[0]?.targetEntityId).toBe(ent2.entityId)
+
+    // Revoking ws2 access immediately drops its subgraph and bridge on the next query.
+    const fedAfterRevoke = await getCrossWorkspaceGraph(asUser(owner.id), [proof1])
+    expect(fedAfterRevoke.stats.workspaceCount).toBe(1)
+    expect(fedAfterRevoke.stats.bridgeCount).toBe(0)
+    expect(doc2.docId).toBeTruthy()
   })
 })

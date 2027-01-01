@@ -22,6 +22,9 @@ import { delegateRewriteTool, delegateScanTool } from './delegateTools'
 import { addReferenceByDoiTool, checkCitationsTool, listReferencesTool } from './citationTools'
 import { editProjectContextTool, readProjectContextTool } from './projectContextTools'
 import {
+  createEntityPageTool,
+  findGraphGapsTool,
+  getCrossWorkspaceGraphTool,
   getDocumentNeighborhoodTool,
   getEntityDossierTool,
   getWorkspaceGraphTool,
@@ -111,7 +114,10 @@ const GRAPH_TOOLS = [
   searchEntitiesTool,
   getEntityDossierTool,
   upsertEntityTool,
-  mergeEntitiesTool
+  mergeEntitiesTool,
+  findGraphGapsTool,
+  createEntityPageTool,
+  getCrossWorkspaceGraphTool
 ] as const
 
 const ALL_TOOLS = [...CORE_TOOLS, ...KNOWLEDGE_TOOLS, ...CONTEXT_TOOLS, ...GRAPH_TOOLS] as const
@@ -141,6 +147,7 @@ export function toolSchema(name: string): ZodType<unknown> | undefined {
 export const ALL_TOOL_DECLARATIONS: FunctionDeclaration[] = CORE_TOOLS.map(toFunctionDeclaration)
 export const KNOWLEDGE_TOOL_DECLARATIONS: FunctionDeclaration[] = KNOWLEDGE_TOOLS.map(toFunctionDeclaration)
 export const CONTEXT_TOOL_DECLARATIONS: FunctionDeclaration[] = CONTEXT_TOOLS.map(toFunctionDeclaration)
+export const GRAPH_TOOL_DECLARATIONS: FunctionDeclaration[] = GRAPH_TOOLS.map(toFunctionDeclaration)
 
 /** Sorted list of every tool name, for the "Supported: ..." error on unknown names. */
 const KNOWN_TOOL_NAMES: readonly string[] = Object.freeze(

@@ -3,6 +3,7 @@ import { resolveEntityCandidate, splitSectionsWithHashes, type ExistingEntityCan
 import {
   listWorkspaceDocsForExtraction,
   loadResolutionContext,
+  mergeWorkspaceEntities,
   replaceDocumentEntityMentions,
   upsertWorkspaceEntity
 } from '../../repos/graphEntities'
@@ -11,10 +12,10 @@ import { embedDocuments } from '../knowledge/embeddings'
 import { readWorkerDefault } from '../aiProviders/config'
 import type { ResolvedAiProvider } from '../aiProviders/resolve'
 import type { featureMetadata } from '../litellm/featureTags'
+import { confirmEntityMergeWithLlm, extractEntitiesFromText, findDuplicateEntityMergesWithLlm, type ExtractedEntityDraft } from './extractEntities'
+import { useLogger } from '../platform/logger'
 
 type GraphSpendContext = Parameters<typeof featureMetadata>[1]
-import { confirmEntityMergeWithLlm, extractEntitiesFromText, type ExtractedEntityDraft } from './extractEntities'
-import { useLogger } from '../platform/logger'
 
 const log = useLogger('graph-index')
 
@@ -127,7 +128,7 @@ async function processSingleDoc(
   provider: ResolvedAiProvider,
   opts: ExtractWorkspaceEntitiesOptions
 ): Promise<{ processed: boolean, entitiesResolved: number, mentionsSaved: number, relationsSaved: number }> {
-  if (doc.body.trim().length < 20) return { processed: false, entitiesResolved: 0, mentionsSaved: 0, relationsSaved: 0 }
+  if (doc.body.trim().length < 5 && doc.title.trim().length < 3) return { processed: false, entitiesResolved: 0, mentionsSaved: 0, relationsSaved: 0 }
   const sections = splitSectionsWithHashes(doc.body)
   const nextHashes: Record<string, string> = {}
   let anyChanged = Boolean(opts.force)
@@ -140,6 +141,7 @@ async function processSingleDoc(
   const extracted = await extractEntitiesFromText({
     title: doc.title,
     text: doc.body,
+    existingEntities: existing,
     provider,
     virtualKey: opts.virtualKey,
     spendCtx: opts.spendCtx ? { ...opts.spendCtx, docId: doc.docId } : undefined,
@@ -183,6 +185,34 @@ function resolveDefaultWorkerProvider(): ResolvedAiProvider | null {
   }
 }
 
+async function consolidateDuplicateEntities(
+  ws: WorkspaceAccess<'editor'>,
+  existing: readonly ExistingEntityCandidate[],
+  negativePairs: ReadonlySet<string>,
+  provider: ResolvedAiProvider,
+  opts: ExtractWorkspaceEntitiesOptions
+): Promise<void> {
+  if (existing.length < 2) return
+  const merges = await findDuplicateEntityMergesWithLlm({
+    entities: existing,
+    provider,
+    virtualKey: opts.virtualKey,
+    spendCtx: opts.spendCtx
+  })
+  const mergedAway = new Set<string>()
+  for (const pair of merges) {
+    if (mergedAway.has(pair.sourceEntityId) || mergedAway.has(pair.targetEntityId)) continue
+    const src = existing.find(e => e.entityId === pair.sourceEntityId)
+    if (!src || negativePairs.has(`${pair.targetEntityId}:${src.canonicalNameNorm}`)) continue
+    try {
+      await mergeWorkspaceEntities(ws, pair.sourceEntityId, pair.targetEntityId)
+      mergedAway.add(pair.sourceEntityId)
+    } catch (e) {
+      log.debug('skipping duplicate merge pair', { pair, err: e })
+    }
+  }
+}
+
 /**
  * Extract entities and typed relations from workspace documents via LiteLLM,
  * resolve aliases against existing workspace entities, and persist mentions.
@@ -214,6 +244,8 @@ export async function indexWorkspaceEntities(
     mentionsSaved += r.mentionsSaved
     relationsSaved += r.relationsSaved
   }
+
+  await consolidateDuplicateEntities(ws, existing, negativePairs, provider, opts)
 
   return { docsProcessed, entitiesResolved, mentionsSaved, relationsSaved }
 }

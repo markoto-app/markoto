@@ -896,7 +896,19 @@
       "jobWaiting": "Edición en segundo plano en curso; el progreso se muestra arriba.",
       "jobStatus": "Comprobando la edición en segundo plano…",
       "readProjectContext": "Leyendo el contexto del proyecto…",
-      "editProjectContext": "Actualizando el contexto del proyecto…"
+      "editProjectContext": "Actualizando el contexto del proyecto…",
+      "createDocument": "Creando el documento \"{title}\"…",
+      "createDocumentAny": "Creando un nuevo documento…",
+      "readWorkspaceGraph": "Leyendo el grafo del espacio de trabajo…",
+      "readDocNeighborhood": "Revisando documentos enlazados…",
+      "searchEntities": "Buscando entidades para \"{query}\"…",
+      "searchEntitiesAny": "Listando entidades del espacio de trabajo…",
+      "readEntityDossier": "Leyendo el dossier de la entidad…",
+      "upsertEntity": "Actualizando entidad \"{name}\"…",
+      "mergeEntities": "Fusionando entidades…",
+      "findGraphGaps": "Analizando lagunas de conocimiento…",
+      "createEntityPage": "Creando la página \"{title}\" en el espacio de trabajo…",
+      "readCrossWorkspaceGraph": "Leyendo el grafo entre espacios de trabajo…"
     },
     "job": {
       "label": "Edición en segundo plano",
@@ -1055,7 +1067,8 @@
       "sso": "Inicio de sesión único (SSO) y SCIM",
       "auditLog": "Registro de auditoría del espacio de trabajo",
       "priceMonthlyPerSeat": "{price} por puesto al mes",
-      "pricePlannedPerSeat": "{price} por puesto al mes (previsto)"
+      "pricePlannedPerSeat": "{price} por puesto al mes (previsto)",
+      "crossWorkspaceGraph": "Grafo entre espacios de trabajo"
     },
     "faq": {
       "title": "Preguntas",
@@ -2311,7 +2324,8 @@
       "guests": "Los invitados no están incluidos en el plan de este espacio de trabajo.",
       "brandKit": "El kit de marca no está incluido en el plan de este espacio de trabajo.",
       "shareControls": "La caducidad del enlace, el uso compartido de solo lectura y el recuento de vistas no están incluidos en el plan de este documento.",
-      "customDomains": "Los dominios personalizados no están incluidos en tu plan."
+      "customDomains": "Los dominios personalizados no están incluidos en tu plan.",
+      "crossWorkspaceGraph": "El grafo entre espacios de trabajo no está incluido en tu plan."
     },
     "limit": {
       "membersPerWorkspace": "Este espacio de trabajo ha alcanzado el límite de miembros de su plan.",
@@ -3904,7 +3918,8 @@
     "lenses": {
       "hybrid": "Mapa de conocimiento",
       "documents": "Documentos",
-      "entities": "Entidades"
+      "entities": "Entidades",
+      "gaps": "Lagunas"
     },
     "entities": {
       "title": "Entidades ({n})",
@@ -3914,7 +3929,10 @@
       "split": "Separar",
       "mergeInto": "Fusionar en",
       "selectTarget": "Elegir entidad...",
-      "merge": "Fusionar"
+      "merge": "Fusionar",
+      "aiUnavailable": "No hay proveedor de IA configurado. Añade una clave API en Ajustes -> Proveedor de IA.",
+      "extractedCount": "{n} entidad extraída | {n} entidades extraídas",
+      "noneFound": "No se encontraron nuevas entidades."
     },
     "entityTypes": {
       "organization": "Organización",
@@ -3923,6 +3941,30 @@
       "technology": "Tecnología",
       "concept": "Concepto",
       "location": "Ubicación"
+    },
+    "draftPage": "Crear y redactar con IA",
+    "gaps": {
+      "title": "Lagunas de conocimiento",
+      "subtitle": "Páginas faltantes, entidades sin página y notas aisladas.",
+      "none": "No se encontraron lagunas de conocimiento en este espacio.",
+      "missingPages": "Páginas faltantes ({n})",
+      "unmaterializedEntities": "Entidades sin página ({n})",
+      "orphans": "Documentos huérfanos ({n})",
+      "clusters": "Grupos desconectados ({n})",
+      "clusterLabel": "Grupo {index} · {n} documento | Grupo {index} · {n} documentos"
+    },
+    "crossWorkspace": {
+      "link": "Todos los espacios",
+      "title": "Grafo entre espacios de trabajo",
+      "subtitle": "Explora documentos y entidades compartidas en todos tus espacios de trabajo.",
+      "backToWorkspaces": "Espacios de trabajo",
+      "lockedTitle": "El grafo entre espacios es una función de pago",
+      "lockedDescription": "Los grafos de un solo espacio son gratuitos. Mejora a Pro, Team o Business para federar grafos entre espacios.",
+      "upgradeCta": "Ver planes",
+      "statsWorkspaces": "{n} espacio | {n} espacios",
+      "statsBridges": "{n} puente entre espacios | {n} puentes entre espacios",
+      "bridgeLabel": "compartida entre espacios",
+      "bridgesTitle": "Compartidas entre espacios"
     }
   }
 }

@@ -170,3 +170,90 @@ export interface WikilinkTarget {
   aliases?: string[]
   entityType?: GraphEntityType | null
 }
+
+export interface GraphGapGhostItem {
+  id: string
+  title: string
+  titleNorm: string
+  mentionCount: number
+  sourceDocIds: string[]
+}
+
+export interface GraphGapEntityItem {
+  entityId: string
+  canonicalName: string
+  entityType: GraphEntityType
+  aliases: string[]
+  summary: string
+  mentionCount: number
+  sourceDocIds: string[]
+}
+
+export interface GraphGapOrphanItem {
+  docId: string
+  title: string
+  folderId: string | null
+  wordCount: number
+  updatedAt: string
+}
+
+export interface GraphGapClusterItem {
+  index: number
+  size: number
+  docIds: string[]
+  sampleTitles: string[]
+}
+
+export interface WorkspaceGraphGapsResponse {
+  workspaceId: string
+  missingPages: GraphGapGhostItem[]
+  unmaterializedEntities: GraphGapEntityItem[]
+  orphanDocs: GraphGapOrphanItem[]
+  clusters: GraphGapClusterItem[]
+  stats: {
+    missingPageCount: number
+    unmaterializedEntityCount: number
+    orphanCount: number
+    clusterCount: number
+  }
+}
+
+export interface DraftEntityPageResponse {
+  docId: string
+  url: string
+  title: string
+  entityId: string | null
+  draftedWithAi: boolean
+}
+
+export interface CrossWorkspaceBridgeEdge {
+  sourceWorkspaceId: string
+  targetWorkspaceId: string
+  sourceEntityId: string
+  targetEntityId: string
+  sourceName: string
+  targetName: string
+  reason: 'exact' | 'alias' | 'acronym' | 'suffix'
+  score: number
+}
+
+export interface CrossWorkspaceSubgraph {
+  workspaceId: string
+  workspaceName: string
+  nodes: GraphDocNode[]
+  ghostNodes: GraphGhostNode[]
+  entities: GraphEntityNode[]
+  edges: GraphEdge[]
+  stats: WorkspaceGraphStats
+}
+
+export interface CrossWorkspaceGraphResponse {
+  workspaces: CrossWorkspaceSubgraph[]
+  bridges: CrossWorkspaceBridgeEdge[]
+  stats: {
+    workspaceCount: number
+    docCount: number
+    entityCount: number
+    bridgeCount: number
+  }
+}

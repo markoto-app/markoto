@@ -304,6 +304,7 @@ TIER_<FREE|PRO|TEAM|BUSINESS>_<FIELD>. Numbers > 0, `unlimited` for the per-day 
 | `TIER_FREE_FEATURE_BRAND_KIT` | boolean | `true` |  | app | both | free plan: brandKit (committed default in shared/config/tiers.ts). |
 | `TIER_FREE_FEATURE_SHARE_CONTROLS` | boolean | `true` |  | app | both | free plan: shareControls (committed default in shared/config/tiers.ts). |
 | `TIER_FREE_FEATURE_CUSTOM_DOMAINS` | boolean | `true` |  | app | both | free plan: customDomains (committed default in shared/config/tiers.ts). |
+| `TIER_FREE_FEATURE_CROSS_WORKSPACE_GRAPH` | boolean | `true` |  | app | both | free plan: crossWorkspaceGraph (committed default in shared/config/tiers.ts). |
 
 TIER_PRO_* / TIER_TEAM_* / TIER_BUSINESS_* take the same fields; TIER_<PLAN>_PRICE_<EUR|CHF>[_YEAR] the planned prices. Each is listed in [configuration.json](configuration.json).
 

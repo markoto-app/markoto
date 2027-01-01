@@ -896,7 +896,19 @@
       "jobWaiting": "バックグラウンド編集を実行中です。進捗は上に表示されます。",
       "jobStatus": "バックグラウンド編集を確認中…",
       "readProjectContext": "プロジェクトコンテキストを読んでいます…",
-      "editProjectContext": "プロジェクトコンテキストを更新しています…"
+      "editProjectContext": "プロジェクトコンテキストを更新しています…",
+      "createDocument": "ドキュメント「{title}」を作成中…",
+      "createDocumentAny": "新しいドキュメントを作成中…",
+      "readWorkspaceGraph": "ワークスペースグラフを読み込み中…",
+      "readDocNeighborhood": "リンクされたドキュメントを確認中…",
+      "searchEntities": "「{query}」のエンティティを検索中…",
+      "searchEntitiesAny": "ワークスペースのエンティティを一覧取得中…",
+      "readEntityDossier": "エンティティの詳細を読み込み中…",
+      "upsertEntity": "エンティティ「{name}」を更新中…",
+      "mergeEntities": "エンティティを統合中…",
+      "findGraphGaps": "ナレッジの欠落を分析中…",
+      "createEntityPage": "ワークスペースに「{title}」を作成中…",
+      "readCrossWorkspaceGraph": "ワークスペース横断グラフを読み込み中…"
     },
     "job": {
       "label": "バックグラウンド編集",
@@ -1055,7 +1067,8 @@
       "sso": "シングルサインオン (SSO) と SCIM",
       "auditLog": "ワークスペースの監査ログ",
       "priceMonthlyPerSeat": "1 席あたり {price}/月",
-      "pricePlannedPerSeat": "1 席あたり {price}/月（予定）"
+      "pricePlannedPerSeat": "1 席あたり {price}/月（予定）",
+      "crossWorkspaceGraph": "ワークスペース横断ナレッジグラフ"
     },
     "faq": {
       "title": "よくある質問",
@@ -2311,7 +2324,8 @@
       "guests": "ゲストはこのワークスペースのプランに含まれていません。",
       "brandKit": "ブランドキットはこのワークスペースのプランに含まれていません。",
       "shareControls": "リンクの有効期限、閲覧専用の共有、閲覧回数は、このドキュメントのプランに含まれていません。",
-      "customDomains": "カスタムドメインはご利用のプランに含まれていません。"
+      "customDomains": "カスタムドメインはご利用のプランに含まれていません。",
+      "crossWorkspaceGraph": "ワークスペース横断ナレッジグラフは現在のプランに含まれていません。"
     },
     "limit": {
       "membersPerWorkspace": "このワークスペースはプランのメンバー上限に達しました。",
@@ -3904,7 +3918,8 @@
     "lenses": {
       "hybrid": "ナレッジマップ",
       "documents": "ドキュメント",
-      "entities": "エンティティ"
+      "entities": "エンティティ",
+      "gaps": "欠落"
     },
     "entities": {
       "title": "エンティティ ({n})",
@@ -3914,7 +3929,10 @@
       "split": "分割",
       "mergeInto": "統合先",
       "selectTarget": "エンティティを選択...",
-      "merge": "統合"
+      "merge": "統合",
+      "aiUnavailable": "AIプロバイダーが設定されていません。設定 -> AIプロバイダーでAPIキーを追加してください。",
+      "extractedCount": "{n}件のエンティティを抽出しました",
+      "noneFound": "新しいエンティティは見つかりませんでした。"
     },
     "entityTypes": {
       "organization": "組織",
@@ -3923,6 +3941,30 @@
       "technology": "技術",
       "concept": "概念",
       "location": "場所"
+    },
+    "draftPage": "作成してAI下書き",
+    "gaps": {
+      "title": "ナレッジの欠落",
+      "subtitle": "未作成のページ、ページのないエンティティ、孤立したメモ。",
+      "none": "このワークスペースにナレッジの欠落は見つかりませんでした。",
+      "missingPages": "未作成のページ ({n})",
+      "unmaterializedEntities": "ページのないエンティティ ({n})",
+      "orphans": "孤立ドキュメント ({n})",
+      "clusters": "分断されたクラスター ({n})",
+      "clusterLabel": "クラスター {index} · {n}件のドキュメント"
+    },
+    "crossWorkspace": {
+      "link": "すべてのワークスペース",
+      "title": "ワークスペース横断ナレッジグラフ",
+      "subtitle": "所属するすべてのワークスペースのドキュメントと共通エンティティを探索します。",
+      "backToWorkspaces": "ワークスペース",
+      "lockedTitle": "ワークスペース横断グラフは有料機能です",
+      "lockedDescription": "単一ワークスペースのグラフは無料で利用できます。Pro、Team、Businessにアップグレードしてワークスペース間を連携しましょう。",
+      "upgradeCta": "プランを見る",
+      "statsWorkspaces": "{n} ワークスペース",
+      "statsBridges": "{n} 横断ブリッジ",
+      "bridgeLabel": "ワークスペース間で共有",
+      "bridgesTitle": "ワークスペース間で共有"
     }
   }
 }

@@ -44,6 +44,25 @@ describe('entityResolution', () => {
     expect(res.reason).toBe('acronym')
   })
 
+  it('auto-merges LatentSpace into LatentSpace Labs via suffix stripping', () => {
+    const existing: ExistingEntityCandidate[] = [{
+      entityId: 'ent-ls',
+      canonicalName: 'LatentSpace Labs',
+      canonicalNameNorm: 'latentspace labs',
+      entityType: 'organization',
+      aliases: [],
+      embedding: null
+    }]
+
+    const res = resolveEntityCandidate(
+      { name: 'LatentSpace', entityType: 'organization' },
+      existing,
+      new Set()
+    )
+    expect(res.action).toBe('auto_merge')
+    expect(res.targetEntityId).toBe('ent-ls')
+  })
+
   it('respects negative pairs when user split an alias', () => {
     const existing: ExistingEntityCandidate[] = [{
       entityId: 'ent-besi',

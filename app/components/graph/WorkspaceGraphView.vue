@@ -3,9 +3,12 @@ import type { SimNode } from './GraphCanvas.vue'
 import GraphCanvas from './GraphCanvas.vue'
 import EntityInspector from './EntityInspector.vue'
 import GraphListView from './GraphListView.vue'
-import { useExtractWorkspaceEntities, useInvalidateGraph, useUpdateGraphEntity, useWorkspaceGraph } from '~/queries/graph'
+import GraphGapsPanel from './GraphGapsPanel.vue'
+import GraphNodeInspector from './GraphNodeInspector.vue'
+import { useDraftEntityPage, useExtractWorkspaceEntities, useInvalidateGraph, useResolveGhostToDoc, useUpdateGraphEntity, useWorkspaceGraph, useWorkspaceGraphGaps } from '~/queries/graph'
 import { apiFetch } from '~/utils/api/client'
 import type { GraphDocNode, GraphEntityNode, GraphGhostNode } from '~~/shared/types/graph'
+import { collapseHybridGraph } from '~~/shared/utils/graph/collapseHybridGraph'
 
 const props = defineProps<{
   workspaceId: string
@@ -14,6 +17,7 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const router = useRouter()
+const toast = useToast()
 const { showError } = useErrorHandler()
 const invalidateGraph = useInvalidateGraph()
 
@@ -25,13 +29,15 @@ const includeGhosts = ref(true)
 const showContextLinks = ref(true)
 const groupByFolder = ref(false)
 const viewMode = ref<'canvas' | 'list'>('canvas')
-const lens = ref<'hybrid' | 'documents' | 'entities'>('hybrid')
+const lens = ref<'hybrid' | 'documents' | 'entities' | 'gaps'>('hybrid')
 const selectedNodeId = ref<string | null>(null)
 const creatingTitle = ref<string | null>(null)
 
 const canCreate = computed(() => props.myRole === 'admin' || props.myRole === 'editor')
 const { mutateAsync: extractEntities, isLoading: extracting } = useExtractWorkspaceEntities()
 const { mutateAsync: updateEntity } = useUpdateGraphEntity()
+const { mutateAsync: resolveGhost, isLoading: resolvingGhost } = useResolveGhostToDoc()
+const { mutateAsync: draftPage } = useDraftEntityPage()
 
 const { data, isPending, refetch } = useWorkspaceGraph(
   () => props.workspaceId,
@@ -42,15 +48,48 @@ const { data, isPending, refetch } = useWorkspaceGraph(
   }
 )
 
-const visibleDocs = computed(() => (lens.value === 'entities' ? [] : (data.value?.nodes ?? [])))
-const visibleGhosts = computed(() => (lens.value === 'entities' ? [] : (data.value?.ghostNodes ?? [])))
-const visibleEntities = computed(() => (lens.value === 'documents' ? [] : (data.value?.entities ?? [])))
+const { data: gapsData, isPending: gapsLoading, refetch: refetchGaps } = useWorkspaceGraphGaps(
+  () => props.workspaceId,
+  () => lens.value === 'gaps'
+)
+
+const hybridCollapsed = computed(() => {
+  const g = data.value
+  if (!g) return { nodes: [], ghostNodes: [], entities: [], edges: [] }
+  const filteredEdges = showContextLinks.value ? g.edges : g.edges.filter(e => e.kind !== 'context_link')
+  return collapseHybridGraph({
+    nodes: g.nodes,
+    ghostNodes: g.ghostNodes,
+    entities: g.entities,
+    edges: filteredEdges
+  })
+})
+
+const visibleDocs = computed(() => {
+  if (lens.value === 'entities') return []
+  if (lens.value === 'gaps') return (data.value?.nodes ?? []).filter(n => n.isOrphan)
+  if (lens.value === 'hybrid') return hybridCollapsed.value.nodes
+  return data.value?.nodes ?? []
+})
+const visibleGhosts = computed(() => {
+  if (lens.value === 'entities') return []
+  if (lens.value === 'hybrid') return hybridCollapsed.value.ghostNodes
+  return data.value?.ghostNodes ?? []
+})
+const visibleEntities = computed(() => {
+  if (lens.value === 'documents') return []
+  if (lens.value === 'gaps') return (data.value?.entities ?? []).filter(e => !e.canonicalDocId)
+  if (lens.value === 'hybrid') return hybridCollapsed.value.entities
+  return data.value?.entities ?? []
+})
 
 const visibleEdges = computed(() => {
+  if (lens.value === 'hybrid') return hybridCollapsed.value.edges
   const edges = data.value?.edges ?? []
   const filtered = showContextLinks.value ? edges : edges.filter(e => e.kind !== 'context_link')
   if (lens.value === 'documents') return filtered.filter(e => e.kind !== 'entity_mention' && e.kind !== 'entity_relation')
   if (lens.value === 'entities') return filtered.filter(e => e.kind === 'entity_relation')
+  if (lens.value === 'gaps') return []
   return filtered
 })
 
@@ -96,6 +135,24 @@ const entityById = computed(() => {
 const selectedDoc = computed(() => (selectedNodeId.value ? (docById.value.get(selectedNodeId.value) ?? null) : null))
 const selectedGhost = computed(() => (selectedNodeId.value ? (ghostById.value.get(selectedNodeId.value) ?? null) : null))
 const selectedEntity = computed(() => (selectedNodeId.value ? (entityById.value.get(selectedNodeId.value) ?? null) : null))
+
+// Close the inspector whenever the selected node is no longer visible in the
+// current lens / folder / filter view.
+watch([visibleDocs, visibleGhosts, visibleEntities, viewMode], () => {
+  if (!selectedNodeId.value) return
+  if (viewMode.value !== 'canvas') {
+    selectedNodeId.value = null
+    return
+  }
+  const visibleIds = new Set<string>([
+    ...visibleDocs.value.map(n => n.id),
+    ...visibleGhosts.value.map(g => g.id),
+    ...visibleEntities.value.map(e => e.id)
+  ])
+  if (!visibleIds.has(selectedNodeId.value)) {
+    selectedNodeId.value = null
+  }
+})
 
 function lookupDocs(ids: string[]): GraphDocNode[] {
   return ids.map(id => docById.value.get(id)).filter((d): d is GraphDocNode => Boolean(d))
@@ -145,8 +202,15 @@ function onActivateNode(node: SimNode) {
 async function onExtractWorkspaceEntities() {
   if (!canCreate.value || extracting.value) return
   try {
-    await extractEntities({ workspaceId: props.workspaceId })
+    const res = await extractEntities({ workspaceId: props.workspaceId, force: true })
     await refetch()
+    if (res.skippedReason === 'ai_unavailable') {
+      toast.add({ title: t('graph.entities.aiUnavailable'), color: 'warning' })
+    } else if (res.entitiesResolved > 0) {
+      toast.add({ title: t('graph.entities.extractedCount', { n: res.entitiesResolved }, res.entitiesResolved), color: 'success' })
+    } else {
+      toast.add({ title: t('graph.entities.noneFound'), color: 'neutral' })
+    }
   } catch (e) {
     showError('graph.extractFailed', e)
   }
@@ -178,6 +242,52 @@ async function createEntityPage(entity: GraphEntityNode) {
   } finally {
     creatingTitle.value = null
   }
+}
+
+async function onResolveGhostToDoc(targetDocId: string) {
+  const ghost = selectedGhost.value
+  if (!canCreate.value || !ghost || !targetDocId || resolvingGhost.value) return
+  try {
+    await resolveGhost({
+      workspaceId: props.workspaceId,
+      targetTitleNorm: ghost.titleNorm,
+      targetDocId
+    })
+    selectedNodeId.value = targetDocId
+    await refetch()
+  } catch (e) {
+    showError('graph.entityUpdateFailed', e)
+  }
+}
+
+async function draftNewPage(title: string, entityId?: string | null) {
+  if (!canCreate.value || creatingTitle.value) return
+  creatingTitle.value = title
+  try {
+    const res = await draftPage({
+      workspaceId: props.workspaceId,
+      title,
+      entityId: entityId ?? null,
+      folderId: selectedFolderId.value,
+      draftWithAi: true
+    })
+    await invalidateGraph(props.workspaceId)
+    await Promise.all([refetch(), lens.value === 'gaps' ? refetchGaps() : Promise.resolve()])
+    void router.push(`/d/${res.docId}`)
+  } catch (e) {
+    showError('graph.createFailed', e)
+  } finally {
+    creatingTitle.value = null
+  }
+}
+
+async function createEntityPageById(entityId: string, title: string) {
+  const ent = (data.value?.entities ?? []).find(e => e.entityId === entityId)
+  if (ent) {
+    await createEntityPage(ent)
+    return
+  }
+  await createGhostPage(title)
 }
 
 async function createGhostPage(title: string) {
@@ -219,10 +329,11 @@ async function createGhostPage(title: string) {
           class="w-48 sm:w-56"
           data-testid="graph-search-input"
         />
-        <USelect
+        <USelectMenu
           v-if="(data?.folders.length ?? 0) > 0"
           v-model="folderModel"
           :items="folderOptions"
+          value-key="value"
           size="xs"
           class="w-40"
           data-testid="graph-folder-filter"
@@ -295,10 +406,29 @@ async function createGhostPage(title: string) {
           >
             {{ t('graph.lenses.entities') }}
           </button>
+          <button
+            type="button"
+            class="px-2 py-0.5 rounded transition-colors"
+            :class="lens === 'gaps' ? 'bg-elevated text-default font-medium' : 'text-muted hover:text-default'"
+            data-testid="graph-lens-gaps"
+            @click="lens = 'gaps'"
+          >
+            {{ t('graph.lenses.gaps') }}
+          </button>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <UButton
+          to="/graph"
+          icon="i-lucide-globe"
+          size="xs"
+          color="neutral"
+          variant="ghost"
+          data-testid="graph-all-workspaces-link"
+        >
+          {{ t('graph.crossWorkspace.link') }}
+        </UButton>
         <UButton
           v-if="canCreate"
           size="xs"
@@ -425,9 +555,9 @@ async function createGhostPage(title: string) {
         </div>
       </div>
 
-      <!-- Node Inspector -->
+      <!-- Node Inspector or Gaps Panel -->
       <aside
-        v-if="selectedDoc || selectedGhost || selectedEntity"
+        v-if="selectedDoc || selectedGhost || selectedEntity || lens === 'gaps'"
         class="w-full lg:w-72 shrink-0 border-t lg:border-t-0 lg:border-l border-default bg-muted p-4 overflow-y-auto space-y-4"
         data-testid="graph-inspector"
       >
@@ -437,175 +567,44 @@ async function createGhostPage(title: string) {
           :entity="selectedEntity"
           :all-entities="data?.entities ?? []"
           :can-edit="canCreate"
+          :busy-title="creatingTitle"
           @close="selectedNodeId = null"
           @open-doc="openDocument"
           @create-page="createEntityPage"
+          @draft-page="ent => draftNewPage(ent.canonicalName, ent.entityId)"
           @merged-into="id => { selectedNodeId = id }"
         />
-        <template v-else-if="selectedDoc">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <p class="text-xs text-muted">
-                {{ selectedDoc.folderId ? (folderNameById.get(selectedDoc.folderId) ?? t('graph.wikilink.rootFolder')) : t('graph.wikilink.rootFolder') }}
-              </p>
-              <h3 class="font-serif text-base text-default truncate">
-                {{ selectedDoc.title }}
-              </h3>
-            </div>
-            <UButton
-              icon="i-lucide-x"
-              color="neutral"
-              variant="ghost"
-              size="xs"
-              :aria-label="t('common.close')"
-              @click="selectedNodeId = null"
-            />
-          </div>
-
-          <div class="flex items-center gap-3 text-xs text-muted">
-            <span>{{ t('graph.inspector.words', { n: selectedDoc.wordCount }, selectedDoc.wordCount) }}</span>
-            <span>{{ t('graph.inspector.connections', { n: selectedDoc.outgoingCount + selectedDoc.incomingCount }, selectedDoc.outgoingCount + selectedDoc.incomingCount) }}</span>
-          </div>
-
-          <UButton
-            icon="i-lucide-external-link"
-            color="neutral"
-            variant="soft"
-            size="sm"
-            block
-            data-testid="graph-inspector-open"
-            @click="openDocument(selectedDoc.docId)"
-          >
-            {{ t('graph.wikilink.openDoc') }}
-          </UButton>
-
-          <div
-            v-if="selectedDocConnections.outgoing.length > 0"
-            class="space-y-1"
-          >
-            <h4 class="text-xs font-medium text-muted">
-              {{ t('graph.local.outgoing', { n: selectedDocConnections.outgoing.length }, selectedDocConnections.outgoing.length) }}
-            </h4>
-            <ul class="space-y-0.5">
-              <li
-                v-for="d in selectedDocConnections.outgoing"
-                :key="`i-out-${d.id}`"
-              >
-                <button
-                  type="button"
-                  class="w-full text-left text-xs px-2 py-1 rounded hover:bg-default truncate text-default"
-                  @click="selectedNodeId = d.id"
-                >
-                  {{ d.title }}
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <div
-            v-if="selectedDocConnections.incoming.length > 0"
-            class="space-y-1"
-          >
-            <h4 class="text-xs font-medium text-muted">
-              {{ t('graph.local.backlinks', { n: selectedDocConnections.incoming.length }, selectedDocConnections.incoming.length) }}
-            </h4>
-            <ul class="space-y-0.5">
-              <li
-                v-for="d in selectedDocConnections.incoming"
-                :key="`i-in-${d.id}`"
-              >
-                <button
-                  type="button"
-                  class="w-full text-left text-xs px-2 py-1 rounded hover:bg-default truncate text-default"
-                  @click="selectedNodeId = d.id"
-                >
-                  {{ d.title }}
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <div
-            v-if="selectedDocConnections.ghosts.length > 0"
-            class="space-y-1"
-          >
-            <h4 class="text-xs font-medium text-muted">
-              {{ t('graph.local.unresolved', { n: selectedDocConnections.ghosts.length }, selectedDocConnections.ghosts.length) }}
-            </h4>
-            <ul class="space-y-1">
-              <li
-                v-for="g in selectedDocConnections.ghosts"
-                :key="g.id"
-                class="flex items-center justify-between gap-2 text-xs px-2 py-1 rounded bg-default border border-dashed border-default"
-              >
-                <span class="truncate text-muted">{{ g.title }}</span>
-                <UButton
-                  v-if="canCreate"
-                  size="xs"
-                  color="neutral"
-                  variant="ghost"
-                  icon="i-lucide-plus"
-                  :loading="creatingTitle === g.title"
-                  @click="createGhostPage(g.title)"
-                />
-              </li>
-            </ul>
-          </div>
-        </template>
-
-        <template v-else-if="selectedGhost">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <p class="text-xs text-muted">
-                {{ t('graph.wikilink.missingPage') }}
-              </p>
-              <h3 class="font-serif text-base text-default truncate">
-                {{ selectedGhost.title }}
-              </h3>
-            </div>
-            <UButton
-              icon="i-lucide-x"
-              color="neutral"
-              variant="ghost"
-              size="xs"
-              :aria-label="t('common.close')"
-              @click="selectedNodeId = null"
-            />
-          </div>
-
-          <p class="text-xs text-muted">
-            {{ t('graph.inspector.referencedIn', { n: selectedGhost.mentionCount }, selectedGhost.mentionCount) }}
-          </p>
-
-          <UButton
-            v-if="canCreate"
-            icon="i-lucide-file-plus"
-            color="neutral"
-            variant="soft"
-            size="sm"
-            block
-            :loading="creatingTitle === selectedGhost.title"
-            data-testid="graph-inspector-create-ghost"
-            @click="createGhostPage(selectedGhost.title)"
-          >
-            {{ t('graph.createPage') }}
-          </UButton>
-
-          <ul class="space-y-0.5">
-            <li
-              v-for="srcId in selectedGhost.sourceDocIds"
-              :key="srcId"
-            >
-              <button
-                type="button"
-                class="w-full text-left text-xs px-2 py-1 rounded hover:bg-default truncate text-default"
-                @click="openDocument(srcId)"
-              >
-                {{ docById.get(srcId)?.title ?? srcId }}
-              </button>
-            </li>
-          </ul>
-        </template>
+        <GraphGapsPanel
+          v-else-if="lens === 'gaps' && !selectedDoc && !selectedGhost"
+          :gaps="gapsData"
+          :loading="gapsLoading"
+          :can-edit="canCreate"
+          :busy-title="creatingTitle"
+          @open-doc="openDocument"
+          @create-ghost="createGhostPage"
+          @draft-ghost="title => draftNewPage(title)"
+          @create-entity="createEntityPageById"
+          @draft-entity="(id, title) => draftNewPage(title, id)"
+        />
+        <GraphNodeInspector
+          v-else
+          :selected-doc="selectedDoc"
+          :selected-ghost="selectedGhost"
+          :folder-name="selectedDoc?.folderId ? (folderNameById.get(selectedDoc.folderId) ?? t('graph.wikilink.rootFolder')) : t('graph.wikilink.rootFolder')"
+          :outgoing="selectedDocConnections.outgoing"
+          :incoming="selectedDocConnections.incoming"
+          :ghosts="selectedDocConnections.ghosts"
+          :all-docs="data?.nodes ?? []"
+          :can-create="canCreate"
+          :creating-title="creatingTitle"
+          :resolving-ghost="resolvingGhost"
+          @close="selectedNodeId = null"
+          @open-doc="openDocument"
+          @select-node="id => { selectedNodeId = id }"
+          @create-ghost="createGhostPage"
+          @draft-ghost="title => draftNewPage(title)"
+          @resolve-ghost="onResolveGhostToDoc"
+        />
       </aside>
     </div>
 

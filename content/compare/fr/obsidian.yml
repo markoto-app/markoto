@@ -69,8 +69,8 @@ strings:
     text: Des milliers de plugins et de thèmes de la communauté
   - en: Linked notes and graph
     text: Notes liées et graphe
-  - en: Workspace [[wikilinks]], backlinks, local and workspace graph view (Free tier)
-    text: '[[Wikiliens]] dans l’espace, rétroliens, graphe local et graphe d’espace (gratuit)'
+  - en: Workspace [[wikilinks]], backlinks, local & workspace graph with AI entity extraction, alias merging, gaps lens, and one-click AI page drafting (Free tier; cross-workspace graph on Pro+)
+    text: '[[Wikiliens]] dans l’espace, rétroliens, graphe local et d’espace avec extraction d’entités par IA, fusion d’alias, vue des lacunes et rédaction de pages par IA en un clic (gratuit ; inter-espaces dès Pro)'
   - en: Links between notes, graph view, Canvas
     text: Liens entre notes, vue graphique, Canvas
   - en: Publish to the web

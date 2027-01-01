@@ -12,7 +12,9 @@ const graphKeys = {
     [...graphKeys.workspace(wsId), folderId ?? '', includeOrphans ? '1' : '0', includeGhosts ? '1' : '0'] as const,
   wikilinkTargets: (wsId: string) => [...graphKeys.root, 'targets', wsId] as const,
   document: (docId: string, depth: 1 | 2) => [...graphKeys.root, 'doc', docId, depth] as const,
-  entityDossier: (wsId: string, entityId: string) => [...graphKeys.root, 'dossier', wsId, entityId] as const
+  entityDossier: (wsId: string, entityId: string) => [...graphKeys.root, 'dossier', wsId, entityId] as const,
+  gaps: (wsId: string) => [...graphKeys.root, 'gaps', wsId] as const,
+  crossWorkspace: () => [...graphKeys.root, 'cross-workspace'] as const
 }
 
 export function useWorkspaceGraph(
@@ -181,6 +183,79 @@ export function useSplitEntityAlias() {
         body: { alias: args.alias, createStandalone: true }
       }),
     onSuccess: (_res, args) => { void invalidateGraph(cache, args.workspaceId) }
+  })
+}
+
+export function useResolveGhostToDoc() {
+  const cache = useQueryCache()
+  return useMutation({
+    mutation: (args: { workspaceId: string, targetTitleNorm: string, targetDocId: string }) =>
+      apiFetch('/api/workspaces/:wsId/graph/resolve-ghost', {
+        method: 'post',
+        path: { wsId: args.workspaceId },
+        body: {
+          targetTitleNorm: args.targetTitleNorm,
+          targetDocId: args.targetDocId
+        }
+      }),
+    onSuccess: (_res, args) => { void invalidateGraph(cache, args.workspaceId) }
+  })
+}
+
+export function useWorkspaceGraphGaps(
+  wsId: MaybeRefOrGetter<string | null>,
+  enabled: MaybeRefOrGetter<boolean> = true
+) {
+  const { loggedIn } = useUserSession()
+  return useQuery(() => {
+    const id = toValue(wsId)
+    const want = toValue(enabled)
+    return {
+      key: graphKeys.gaps(id ?? ''),
+      query: ({ signal }) => apiFetch('/api/workspaces/:wsId/graph/gaps', {
+        path: { wsId: id ?? '' },
+        signal
+      }),
+      enabled: import.meta.client && loggedIn.value && Boolean(id) && want,
+      staleTime: 10_000
+    }
+  })
+}
+
+export function useDraftEntityPage() {
+  const cache = useQueryCache()
+  return useMutation({
+    mutation: (args: {
+      workspaceId: string
+      title: string
+      entityId?: string | null
+      folderId?: string | null
+      draftWithAi?: boolean
+    }) =>
+      apiFetch('/api/workspaces/:wsId/graph/draft-page', {
+        method: 'post',
+        path: { wsId: args.workspaceId },
+        body: {
+          title: args.title,
+          ...(args.entityId ? { entityId: args.entityId } : {}),
+          ...(args.folderId ? { folderId: args.folderId } : {}),
+          draftWithAi: args.draftWithAi ?? true
+        }
+      }),
+    onSuccess: (_res, args) => { void invalidateGraph(cache, args.workspaceId) }
+  })
+}
+
+export function useCrossWorkspaceGraph(enabled: MaybeRefOrGetter<boolean> = true) {
+  const { loggedIn } = useUserSession()
+  return useQuery(() => {
+    const want = toValue(enabled)
+    return {
+      key: graphKeys.crossWorkspace(),
+      query: ({ signal }) => apiFetch('/api/graph/cross-workspace', { signal }),
+      enabled: import.meta.client && loggedIn.value && want,
+      staleTime: 15_000
+    }
   })
 }
 

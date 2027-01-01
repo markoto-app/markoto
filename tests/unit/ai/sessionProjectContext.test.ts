@@ -16,7 +16,7 @@ import { listMembers } from '../../../server/repos/workspaceMembers'
 import { listReadyKnowledgeBrief } from '../../../server/repos/knowledge'
 import { getDoc } from '../../../server/repos/documents'
 import { countOtherWorkspaceEditors, hasForeignContentActivity } from '../../../server/repos/docProvenance'
-import { ALL_TOOL_DECLARATIONS, CONTEXT_TOOL_DECLARATIONS, KNOWLEDGE_TOOL_DECLARATIONS } from '../../../server/utils/ai/tools/registry'
+import { ALL_TOOL_DECLARATIONS, CONTEXT_TOOL_DECLARATIONS, GRAPH_TOOL_DECLARATIONS, KNOWLEDGE_TOOL_DECLARATIONS } from '../../../server/utils/ai/tools/registry'
 import { docAs, wsRole } from '../../helpers/access'
 
 vi.mock('../../../server/utils/documents/projectContext', () => ({ resolveProjectContext: vi.fn() }))
@@ -86,7 +86,7 @@ describe('resolveSessionWorkspace: project context', () => {
     expect(ws.workspaceId).toBe('ws1')
     expect(ws.members).toEqual([{ userId: 7, name: 'Maya' }])
     expect(ws.exposeKnowledgeTools).toBe(true)
-    expect(names(ws.toolDeclarations)).toEqual(names([...ALL_TOOL_DECLARATIONS, ...KNOWLEDGE_TOOL_DECLARATIONS, ...CONTEXT_TOOL_DECLARATIONS]))
+    expect(names(ws.toolDeclarations)).toEqual(names([...ALL_TOOL_DECLARATIONS, ...KNOWLEDGE_TOOL_DECLARATIONS, ...CONTEXT_TOOL_DECLARATIONS, ...GRAPH_TOOL_DECLARATIONS]))
     expect(ws.contextDocIds).toEqual(['bible'])
   })
 })

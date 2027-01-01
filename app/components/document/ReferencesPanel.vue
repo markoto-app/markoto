@@ -171,7 +171,7 @@ const problemText = (p: ReferenceProblem) => t(`references.problem.${p.kind}`, {
           :description="t('references.style.help')"
           :ui="{ label: 'font-mono text-[10.5px] font-normal uppercase tracking-[0.06em] text-muted', description: 'text-xs text-toned mt-1.5', container: 'mt-2' }"
         >
-          <USelect
+          <USelectMenu
             v-model="styleModel"
             :items="styleItems"
             value-key="value"

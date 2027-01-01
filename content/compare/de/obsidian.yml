@@ -69,8 +69,8 @@ strings:
     text: Tausende Plugins und Themes aus der Community
   - en: Linked notes and graph
     text: Verknüpfte Notizen und Graph
-  - en: Workspace [[wikilinks]], backlinks, local and workspace graph view (Free tier)
-    text: Workspace-[[Wikilinks]], Rückverweise, lokaler und Workspace-Graph (kostenlos)
+  - en: Workspace [[wikilinks]], backlinks, local & workspace graph with AI entity extraction, alias merging, gaps lens, and one-click AI page drafting (Free tier; cross-workspace graph on Pro+)
+    text: Workspace-[[Wikilinks]], Rückverweise, lokaler und Workspace-Graph mit KI-Entitätserkennung, Alias-Zusammenführung, Lücken-Ansicht und KI-Seitenentwurf per Klick (kostenlos; workspace-übergreifend ab Pro)
   - en: Links between notes, graph view, Canvas
     text: Links zwischen Notizen, Graph-Ansicht, Canvas
   - en: Publish to the web

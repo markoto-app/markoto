@@ -896,7 +896,19 @@
       "jobWaiting": "Modification en arrière-plan en cours ; la progression s’affiche au-dessus.",
       "jobStatus": "Vérification de la modification en arrière-plan…",
       "readProjectContext": "Lecture du contexte du projet…",
-      "editProjectContext": "Mise à jour du contexte du projet…"
+      "editProjectContext": "Mise à jour du contexte du projet…",
+      "createDocument": "Création du document « {title} »…",
+      "createDocumentAny": "Création d'un nouveau document…",
+      "readWorkspaceGraph": "Lecture du graphe de l'espace de travail…",
+      "readDocNeighborhood": "Vérification des documents liés…",
+      "searchEntities": "Recherche d'entités pour « {query} »…",
+      "searchEntitiesAny": "Liste des entités de l'espace de travail…",
+      "readEntityDossier": "Lecture du dossier d'entité…",
+      "upsertEntity": "Mise à jour de l'entité « {name} »…",
+      "mergeEntities": "Fusion des entités…",
+      "findGraphGaps": "Analyse des lacunes de connaissances…",
+      "createEntityPage": "Création de la page « {title} » dans l'espace…",
+      "readCrossWorkspaceGraph": "Lecture du graphe inter-espaces…"
     },
     "job": {
       "label": "Modification en arrière-plan",
@@ -1055,7 +1067,8 @@
       "sso": "Authentification unique (SSO) et SCIM",
       "auditLog": "Journal d’audit de l’espace de travail",
       "priceMonthlyPerSeat": "{price} par place et par mois",
-      "pricePlannedPerSeat": "{price} par place et par mois (prévu)"
+      "pricePlannedPerSeat": "{price} par place et par mois (prévu)",
+      "crossWorkspaceGraph": "Graphe inter-espaces de travail"
     },
     "faq": {
       "title": "Questions",
@@ -2311,7 +2324,8 @@
       "guests": "Les invités ne sont pas inclus dans le forfait de cet espace de travail.",
       "brandKit": "Le kit de marque n’est pas inclus dans le forfait de cet espace de travail.",
       "shareControls": "L’expiration du lien, le partage en lecture seule et le nombre de vues ne sont pas inclus dans le forfait de ce document.",
-      "customDomains": "Les domaines personnalisés ne sont pas inclus dans votre forfait."
+      "customDomains": "Les domaines personnalisés ne sont pas inclus dans votre forfait.",
+      "crossWorkspaceGraph": "Le graphe de connaissances inter-espaces n'est pas inclus dans votre offre."
     },
     "limit": {
       "membersPerWorkspace": "Cet espace de travail a atteint la limite de membres de son forfait.",
@@ -3904,7 +3918,8 @@
     "lenses": {
       "hybrid": "Carte mentale",
       "documents": "Documents",
-      "entities": "Entités"
+      "entities": "Entités",
+      "gaps": "Lacunes"
     },
     "entities": {
       "title": "Entités ({n})",
@@ -3914,7 +3929,10 @@
       "split": "Séparer",
       "mergeInto": "Fusionner dans",
       "selectTarget": "Choisir une entité...",
-      "merge": "Fusionner"
+      "merge": "Fusionner",
+      "aiUnavailable": "Aucun fournisseur IA configuré. Ajoutez une clé API dans Paramètres -> Fournisseur IA.",
+      "extractedCount": "{n} entité extraite | {n} entités extraites",
+      "noneFound": "Aucune nouvelle entité trouvée."
     },
     "entityTypes": {
       "organization": "Organisation",
@@ -3923,6 +3941,30 @@
       "technology": "Technologie",
       "concept": "Concept",
       "location": "Lieu"
+    },
+    "draftPage": "Créer et rédiger par IA",
+    "gaps": {
+      "title": "Lacunes de connaissances",
+      "subtitle": "Pages manquantes, entités sans page et notes isolées.",
+      "none": "Aucune lacune détectée dans cet espace de travail.",
+      "missingPages": "Pages manquantes ({n})",
+      "unmaterializedEntities": "Entités sans page ({n})",
+      "orphans": "Documents orphelins ({n})",
+      "clusters": "Groupes déconnectés ({n})",
+      "clusterLabel": "Groupe {index} · {n} document | Groupe {index} · {n} documents"
+    },
+    "crossWorkspace": {
+      "link": "Tous les espaces",
+      "title": "Graphe inter-espaces de travail",
+      "subtitle": "Explorez vos documents et entités partagées à travers tous vos espaces.",
+      "backToWorkspaces": "Espaces de travail",
+      "lockedTitle": "Le graphe inter-espaces est une fonctionnalité payante",
+      "lockedDescription": "Les graphes d'un seul espace sont gratuits. Passez à Pro, Team ou Business pour relier vos espaces.",
+      "upgradeCta": "Voir les offres",
+      "statsWorkspaces": "{n} espace | {n} espaces",
+      "statsBridges": "{n} lien inter-espaces | {n} liens inter-espaces",
+      "bridgeLabel": "partagée entre espaces",
+      "bridgesTitle": "Partagées entre espaces"
     }
   }
 }

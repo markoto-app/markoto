@@ -99,6 +99,7 @@ const rows = computed<Row[]>(() => {
     featureRow('customCss'),
     featureRow('shareControls'),
     featureRow('customDomains'),
+    featureRow('crossWorkspaceGraph'),
     featureRow('brandKit'),
     featureRow('guests'),
     featureRow('sso'),

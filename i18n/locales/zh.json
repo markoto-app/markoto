@@ -896,7 +896,19 @@
       "jobWaiting": "后台编辑进行中；进度显示在上方。",
       "jobStatus": "正在检查后台编辑…",
       "readProjectContext": "正在读取项目上下文…",
-      "editProjectContext": "正在更新项目上下文…"
+      "editProjectContext": "正在更新项目上下文…",
+      "createDocument": "正在创建文档“{title}”…",
+      "createDocumentAny": "正在创建新文档…",
+      "readWorkspaceGraph": "正在读取工作区图谱…",
+      "readDocNeighborhood": "正在检查关联文档…",
+      "searchEntities": "正在搜索“{query}”相关实体…",
+      "searchEntitiesAny": "正在列出工作区实体…",
+      "readEntityDossier": "正在读取实体档案…",
+      "upsertEntity": "正在更新实体“{name}”…",
+      "mergeEntities": "正在合并实体…",
+      "findGraphGaps": "正在扫描工作区知识缺口…",
+      "createEntityPage": "正在工作区创建页面“{title}”…",
+      "readCrossWorkspaceGraph": "正在读取跨工作区图谱…"
     },
     "job": {
       "label": "后台编辑",
@@ -1055,7 +1067,8 @@
       "sso": "单点登录 (SSO) 和 SCIM",
       "auditLog": "工作区审计日志",
       "priceMonthlyPerSeat": "每个席位 {price} / 月",
-      "pricePlannedPerSeat": "每个席位 {price} / 月（计划）"
+      "pricePlannedPerSeat": "每个席位 {price} / 月（计划）",
+      "crossWorkspaceGraph": "跨工作区知识图谱"
     },
     "faq": {
       "title": "常见问题",
@@ -2311,7 +2324,8 @@
       "guests": "此工作区的套餐不包含访客功能。",
       "brandKit": "此工作区的套餐不包含品牌套件。",
       "shareControls": "链接有效期、仅查看共享和查看次数不包含在此文档的套餐中。",
-      "customDomains": "你的套餐不包含自定义域名。"
+      "customDomains": "你的套餐不包含自定义域名。",
+      "crossWorkspaceGraph": "跨工作区知识图谱不包含在您当前的套餐中。"
     },
     "limit": {
       "membersPerWorkspace": "此工作区已达到其套餐的成员上限。",
@@ -3904,7 +3918,8 @@
     "lenses": {
       "hybrid": "知识图谱",
       "documents": "文档",
-      "entities": "实体"
+      "entities": "实体",
+      "gaps": "缺口"
     },
     "entities": {
       "title": "实体 ({n})",
@@ -3914,7 +3929,10 @@
       "split": "拆分",
       "mergeInto": "合并到",
       "selectTarget": "选择实体...",
-      "merge": "合并"
+      "merge": "合并",
+      "aiUnavailable": "未配置 AI 提供商。请在设置 -> AI 提供商中添加 API 密钥。",
+      "extractedCount": "已提取 {n} 个实体",
+      "noneFound": "未找到新实体。"
     },
     "entityTypes": {
       "organization": "组织",
@@ -3923,6 +3941,30 @@
       "technology": "技术",
       "concept": "概念",
       "location": "地点"
+    },
+    "draftPage": "创建并由 AI 起草",
+    "gaps": {
+      "title": "知识缺口",
+      "subtitle": "缺失的页面、尚无专属页面的实体以及孤立笔记。",
+      "none": "此工作区中未发现知识缺口。",
+      "missingPages": "缺失的页面 ({n})",
+      "unmaterializedEntities": "无页面的实体 ({n})",
+      "orphans": "孤立文档 ({n})",
+      "clusters": "未连接的集群 ({n})",
+      "clusterLabel": "集群 {index} · {n} 篇文档"
+    },
+    "crossWorkspace": {
+      "link": "全部工作区",
+      "title": "跨工作区知识图谱",
+      "subtitle": "探索您所属的所有工作区中的文档与共享实体。",
+      "backToWorkspaces": "工作区",
+      "lockedTitle": "跨工作区图谱为付费功能",
+      "lockedDescription": "单工作区图谱面向所有用户免费。升级至 Pro、Team 或 Business 以跨工作区关联图谱与共享实体。",
+      "upgradeCta": "查看套餐",
+      "statsWorkspaces": "{n} 个工作区",
+      "statsBridges": "{n} 条跨工作区桥接",
+      "bridgeLabel": "跨工作区共享",
+      "bridgesTitle": "跨工作区共享"
     }
   }
 }

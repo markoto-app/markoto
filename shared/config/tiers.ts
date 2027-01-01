@@ -171,12 +171,20 @@ export interface TierCaps {
    * committed tier; markoto.app: Pro and up.
    */
   customDomains: boolean
+  /**
+   * Feature switch: cross-workspace knowledge graph federation across all
+   * workspaces a user belongs to. Single-workspace graphs are always free;
+   * cross-workspace federation is a paid feature on hosted markoto.app
+   * (`TIER_FREE_FEATURE_CROSS_WORKSPACE_GRAPH=false`). On in every
+   * committed tier for self-hosters.
+   */
+  crossWorkspaceGraph: boolean
 }
 
 /** Numeric cap fields that accept `unlimited` (stored as `null`). */
 export type UnlimitedCapField = 'membersPerWorkspace' | 'historyDays' | 'webToolsPerDay' | 'mcpToolCallsPerDay' | 'aiJobUnitsPerJob' | 'aiJobsPerDay'
 /** On/off feature switches. */
-export type FeatureField = 'customCss' | 'mcpWrite' | 'aiImage' | 'aiVoice' | 'aiStrongModel' | 'sso' | 'auditLog' | 'guests' | 'brandKit' | 'shareControls' | 'customDomains'
+export type FeatureField = 'customCss' | 'mcpWrite' | 'aiImage' | 'aiVoice' | 'aiStrongModel' | 'sso' | 'auditLog' | 'guests' | 'brandKit' | 'shareControls' | 'customDomains' | 'crossWorkspaceGraph'
 /** Plain positive-number cap fields. */
 export type NumericCapField = Exclude<keyof TierCaps, UnlimitedCapField | FeatureField>
 
@@ -189,7 +197,7 @@ export const UNLIMITED_CAP_FIELDS: readonly UnlimitedCapField[] = [
   'aiJobsPerDay'
 ]
 
-export const FEATURE_FIELDS: readonly FeatureField[] = ['customCss', 'mcpWrite', 'aiImage', 'aiVoice', 'aiStrongModel', 'sso', 'auditLog', 'guests', 'brandKit', 'shareControls', 'customDomains']
+export const FEATURE_FIELDS: readonly FeatureField[] = ['customCss', 'mcpWrite', 'aiImage', 'aiVoice', 'aiStrongModel', 'sso', 'auditLog', 'guests', 'brandKit', 'shareControls', 'customDomains', 'crossWorkspaceGraph']
 
 /**
  * Whether `used` more units still fit under `limit` (`null` = no limit).
@@ -216,7 +224,8 @@ const PAID_PLAN_ENTITLEMENTS = {
   mcpWrite: true,
   aiImage: true,
   aiVoice: true,
-  aiStrongModel: true
+  aiStrongModel: true,
+  crossWorkspaceGraph: true
 } as const
 
 // Committed values are the SELF-HOSTER DEFAULTS. Self-hosted instances
@@ -259,7 +268,8 @@ export const DEFAULT_TIERS = {
     guests: true,
     brandKit: true,
     shareControls: true,
-    customDomains: true
+    customDomains: true,
+    crossWorkspaceGraph: true
   },
   pro: {
     litellmBudgetUsd: 5, // 5000 AI Points
@@ -357,7 +367,8 @@ const TIER_FIELD_ENV_SUFFIX: Record<keyof TierCaps, string> = {
   guests: 'FEATURE_GUESTS',
   brandKit: 'FEATURE_BRAND_KIT',
   shareControls: 'FEATURE_SHARE_CONTROLS',
-  customDomains: 'FEATURE_CUSTOM_DOMAINS'
+  customDomains: 'FEATURE_CUSTOM_DOMAINS',
+  crossWorkspaceGraph: 'FEATURE_CROSS_WORKSPACE_GRAPH'
 }
 
 /** Env name of one override, e.g. `TIER_FREE_HISTORY_DAYS`. */

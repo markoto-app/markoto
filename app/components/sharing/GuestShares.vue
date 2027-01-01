@@ -134,9 +134,10 @@ async function remove(userId: number): Promise<void> {
       v-if="available.length > 0"
       class="flex gap-2"
     >
-      <USelect
+      <USelectMenu
         v-model="pick"
         :items="available"
+        value-key="value"
         :placeholder="t('share.guests.pick')"
         size="sm"
         class="flex-1"

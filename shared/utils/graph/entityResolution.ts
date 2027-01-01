@@ -12,6 +12,21 @@ import type { GraphEntityType } from '../../types/graph'
 
 const STOP_WORDS = new Set(['of', 'the', 'and', 'for', 'in', 'on', 'at', 'to', 'a', 'an', 'de', 'der', 'die', 'das', 'und', 'von', 'la', 'le', 'les', 'du', 'des'])
 
+const ORG_SUFFIXES = new Set([
+  'labs', 'lab', 'inc', 'gmbh', 'ag', 'llc', 'ltd', 'corp', 'corporation',
+  'industries', 'technologies', 'technology', 'tech', 'systems', 'group',
+  'holdings', 'co', 'company', 'sa', 'bv', 'nv', 'plc', 'sarl'
+])
+
+/** Strip trailing corporate/descriptor suffixes (e.g. "LatentSpace Labs" -> "latentspace"). */
+export function stripEntitySuffixes(raw: string): string {
+  const words = normalizeLinkTarget(raw).replace(/[.,]/g, '').split(' ').filter(Boolean)
+  while (words.length > 1 && ORG_SUFFIXES.has(words[words.length - 1] ?? '')) {
+    words.pop()
+  }
+  return words.join(' ')
+}
+
 /** Build a set of character trigrams for lexical similarity. */
 function trigrams(s: string): Set<string> {
   const padded = `  ${s} `
@@ -144,6 +159,11 @@ function scoreEntityPair(
   const namesToCheck = [e.canonicalName, ...e.aliases]
   if (namesToCheck.some(n => isAcronymMatch(candidate.name, n))) {
     return { action: 'auto_merge', targetEntityId: e.entityId, score: 0.94, reason: 'acronym' }
+  }
+
+  const candRoot = stripEntitySuffixes(candidate.name)
+  if (candRoot.length >= 3 && namesToCheck.some(n => stripEntitySuffixes(n) === candRoot)) {
+    return { action: 'auto_merge', targetEntityId: e.entityId, score: 0.93, reason: 'alias_hint' }
   }
 
   let best: ResolutionDecision = { action: 'create_new', targetEntityId: null, score: 0, reason: 'none' }

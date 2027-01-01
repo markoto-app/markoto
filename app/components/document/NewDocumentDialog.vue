@@ -519,10 +519,11 @@ async function submit() {
                       :label="t('newDoc.audienceLabel')"
                       :ui="{ label: 'text-xs font-semibold uppercase tracking-wide text-muted', container: 'mt-1.5' }"
                     >
-                      <USelect
+                      <USelectMenu
                         id="newdoc-audience"
                         v-model="audience"
                         :items="audienceItems"
+                        value-key="value"
                         data-testid="newdoc-audience-select"
                         class="w-full"
                       />

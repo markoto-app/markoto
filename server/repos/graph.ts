@@ -159,8 +159,37 @@ async function reconcileIncomingLinksForDoc(doc: DocAccess<'write'>, workspaceId
 }
 
 /**
- * Find workspace documents in `document_search` that contain `[[` or `(/d/`
- * and have no `document_links` rows yet. Used by the backfill sweeper.
+ * Manually resolve an unresolved ghost wikilink title (e.g. `[[LatentSpace]]`)
+ * to an existing workspace document (e.g. `LatentSpace Labs`), updating all
+ * matching `document_links` rows in that workspace.
+ */
+export async function resolveGhostLinkToDoc(
+  ws: WorkspaceAccess<'editor'>,
+  targetTitleNorm: string,
+  targetDocId: string
+): Promise<{ updatedLinks: number }> {
+  const db = useDatabase()
+  const doc = (await db.select({ docId: documents.docId })
+    .from(documents)
+    .where(and(eq(documents.workspaceId, ws.workspaceId), eq(documents.docId, targetDocId)))
+    .limit(1))[0]
+  if (!doc) return { updatedLinks: 0 }
+
+  const res = await db.execute(sql`
+    UPDATE document_links
+    SET target_doc_id = ${targetDocId}, updated_at = now()
+    WHERE workspace_id = ${ws.workspaceId}
+      AND link_type = 'wikilink'
+      AND target_title_norm = ${normalizeLinkTarget(targetTitleNorm)}
+      AND source_doc_id <> ${targetDocId}
+  `)
+  return { updatedLinks: res.rowCount ?? 0 }
+}
+
+/**
+ * Find workspace documents in `document_search` whose `document_links` are
+ * missing or behind `document_search.yjs_id`. Used by the backfill sweeper so
+ * links stay current even if a sync-server store missed a write.
  */
 export async function listUnindexedLinkDocs(_by: SystemActor, limit: number): Promise<Array<{ docId: string, title: string, body: string, yjsId: number | null }>> {
   const result = await useDatabase().execute<{ doc_id: string, title: string, body: string, yjs_id: string | null }>(sql`
@@ -168,8 +197,11 @@ export async function listUnindexedLinkDocs(_by: SystemActor, limit: number): Pr
     FROM documents d
     JOIN document_search s ON s.doc_id = d.doc_id
     WHERE d.workspace_id IS NOT NULL
-      AND (s.body LIKE '%[[%' OR s.body LIKE '%(/d/%')
-      AND NOT EXISTS (SELECT 1 FROM document_links dl WHERE dl.source_doc_id = d.doc_id)
+      AND (s.body LIKE '%[[%' OR s.body LIKE '%(/d/%' OR EXISTS (SELECT 1 FROM document_links dl WHERE dl.source_doc_id = d.doc_id))
+      AND (
+        NOT EXISTS (SELECT 1 FROM document_links dl WHERE dl.source_doc_id = d.doc_id)
+        OR (s.yjs_id IS NOT NULL AND COALESCE((SELECT MAX(dl.yjs_id) FROM document_links dl WHERE dl.source_doc_id = d.doc_id), -1) < s.yjs_id)
+      )
     ORDER BY d.id
     LIMIT ${limit}
   `)

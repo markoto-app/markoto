@@ -43,7 +43,7 @@ Many people use both: Obsidian for their own notes, markoto when a note becomes 
 - **Nothing to install, no account needed to join.** A markoto document opens in any browser. Anyone with the link can edit it, without signing up, if the owner allows it.
 - **Pages and PDF.** markoto shows A4 or Letter pages as you type, with print themes, cover page, headers, footers, page numbers and a table of contents with page numbers. Obsidian's built-in PDF export sets page size and margins; headers, footers and page numbers need plugins, and it doesn't export on mobile.
 - **Comments and history for everyone in the document.** Threads anchored to the text, and every edit with a diff and restore (30 days back on the free plan on markoto.app, unlimited when you self-host). Obsidian keeps file versions with Sync (1 or 12 months).
-- **AI assistant.** markoto's assistant edits the document, answers in comments and can use files uploaded to a workspace. It runs on your own AI provider, or on a small monthly allowance on markoto.app.
+- **AI assistant & intelligent knowledge graph.** markoto's assistant edits the document, answers in comments, uses workspace files and graph entities, and drafts pages for missing `[[wikilinks]]` or entities in one click. The workspace graph automatically extracts entities, merges aliases (like `BESI` and `BE Semiconductor Industries`), highlights knowledge gaps, and federates across workspaces on paid plans. It runs on your own AI provider, or on a small monthly allowance on markoto.app.
 - **Self-hosting.** markoto is source-available and installs on your own server with Docker Compose. Obsidian Sync and Publish are services hosted by Obsidian.
 
 ## Prices

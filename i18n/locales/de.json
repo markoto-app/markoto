@@ -896,7 +896,19 @@
       "jobWaiting": "Bearbeitung im Hintergrund läuft; den Fortschritt siehst du oben.",
       "jobStatus": "Prüft die Bearbeitung im Hintergrund…",
       "readProjectContext": "Liest den Projektkontext…",
-      "editProjectContext": "Aktualisiert den Projektkontext…"
+      "editProjectContext": "Aktualisiert den Projektkontext…",
+      "createDocument": "Erstelle Dokument \"{title}\"…",
+      "createDocumentAny": "Erstelle neues Dokument…",
+      "readWorkspaceGraph": "Lese Workspace-Graphen…",
+      "readDocNeighborhood": "Prüfe verlinkte Dokumente…",
+      "searchEntities": "Suche Entitäten für \"{query}\"…",
+      "searchEntitiesAny": "Liste Workspace-Entitäten auf…",
+      "readEntityDossier": "Lese Entitäts-Dossier…",
+      "upsertEntity": "Aktualisiere Entität \"{name}\"…",
+      "mergeEntities": "Führe Entitäten zusammen…",
+      "findGraphGaps": "Suche Wissenslücken im Workspace…",
+      "createEntityPage": "Erstelle Seite \"{title}\" im Workspace…",
+      "readCrossWorkspaceGraph": "Lese workspace-übergreifenden Graphen…"
     },
     "job": {
       "label": "Bearbeitung im Hintergrund",
@@ -1055,7 +1067,8 @@
       "sso": "Single Sign-on (SSO) und SCIM",
       "auditLog": "Audit-Log des Workspace",
       "priceMonthlyPerSeat": "{price} pro Platz und Monat",
-      "pricePlannedPerSeat": "{price} pro Platz und Monat (geplant)"
+      "pricePlannedPerSeat": "{price} pro Platz und Monat (geplant)",
+      "crossWorkspaceGraph": "Workspace-übergreifender Wissensgraph"
     },
     "faq": {
       "title": "Fragen",
@@ -2311,7 +2324,8 @@
       "guests": "Gäste sind im Tarif dieses Workspace nicht enthalten.",
       "brandKit": "Das Brand-Kit ist im Tarif dieses Workspace nicht enthalten.",
       "shareControls": "Link-Ablauf, reine Ansicht und Aufrufzahlen sind im Tarif dieses Dokuments nicht enthalten.",
-      "customDomains": "Eigene Domains sind in deinem Tarif nicht enthalten."
+      "customDomains": "Eigene Domains sind in deinem Tarif nicht enthalten.",
+      "crossWorkspaceGraph": "Der workspace-übergreifende Wissensgraph ist in deinem Tarif nicht enthalten."
     },
     "limit": {
       "membersPerWorkspace": "Dieser Workspace hat das Mitgliederlimit seines Tarifs erreicht.",
@@ -3904,7 +3918,8 @@
     "lenses": {
       "hybrid": "Wissenskarte",
       "documents": "Dokumente",
-      "entities": "Entitäten"
+      "entities": "Entitäten",
+      "gaps": "Lücken"
     },
     "entities": {
       "title": "Entitäten ({n})",
@@ -3914,7 +3929,10 @@
       "split": "Trennen",
       "mergeInto": "Zusammenführen mit",
       "selectTarget": "Entität wählen...",
-      "merge": "Zusammenführen"
+      "merge": "Zusammenführen",
+      "aiUnavailable": "Kein KI-Anbieter konfiguriert. Hinterlege einen API-Key unter Einstellungen -> KI-Anbieter.",
+      "extractedCount": "{n} Entität extrahiert | {n} Entitäten extrahiert",
+      "noneFound": "Keine neuen Entitäten gefunden."
     },
     "entityTypes": {
       "organization": "Organisation",
@@ -3923,6 +3941,30 @@
       "technology": "Technologie",
       "concept": "Konzept",
       "location": "Ort"
+    },
+    "draftPage": "Erstellen & mit KI entwerfen",
+    "gaps": {
+      "title": "Wissenslücken",
+      "subtitle": "Fehlende Seiten, unverknüpfte Entitäten und isolierte Notizen.",
+      "none": "Keine Wissenslücken in diesem Workspace gefunden.",
+      "missingPages": "Fehlende Seiten ({n})",
+      "unmaterializedEntities": "Entitäten ohne eigene Seite ({n})",
+      "orphans": "Verwaiste Dokumente ({n})",
+      "clusters": "Getrennte Cluster ({n})",
+      "clusterLabel": "Cluster {index} · {n} Dokument | Cluster {index} · {n} Dokumente"
+    },
+    "crossWorkspace": {
+      "link": "Alle Workspaces",
+      "title": "Workspace-übergreifender Wissensgraph",
+      "subtitle": "Entdecke Dokumente und gemeinsame Entitäten über alle deine Workspaces hinweg.",
+      "backToWorkspaces": "Workspaces",
+      "lockedTitle": "Der workspace-übergreifende Graph ist kostenpflichtig",
+      "lockedDescription": "Einzelne Workspace-Graphen sind für alle kostenlos. Upgrade auf Pro, Team oder Business, um Graphen über Workspaces hinweg zu verbinden.",
+      "upgradeCta": "Tarife ansehen",
+      "statsWorkspaces": "{n} Workspace | {n} Workspaces",
+      "statsBridges": "{n} Brücke über Workspaces | {n} Brücken über Workspaces",
+      "bridgeLabel": "workspace-übergreifend geteilt",
+      "bridgesTitle": "Über Workspaces hinweg geteilt"
     }
   }
 }

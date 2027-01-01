@@ -896,7 +896,19 @@
       "jobWaiting": "Modifica in background in corso; l'avanzamento è mostrato qui sopra.",
       "jobStatus": "Controllo della modifica in background…",
       "readProjectContext": "Lettura del contesto del progetto…",
-      "editProjectContext": "Aggiornamento del contesto del progetto…"
+      "editProjectContext": "Aggiornamento del contesto del progetto…",
+      "createDocument": "Creazione del documento \"{title}\"…",
+      "createDocumentAny": "Creazione di un nuovo documento…",
+      "readWorkspaceGraph": "Lettura del grafo del workspace…",
+      "readDocNeighborhood": "Verifica dei documenti collegati…",
+      "searchEntities": "Ricerca di entità per \"{query}\"…",
+      "searchEntitiesAny": "Elenco delle entità del workspace…",
+      "readEntityDossier": "Lettura del dossier dell'entità…",
+      "upsertEntity": "Aggiornamento entità \"{name}\"…",
+      "mergeEntities": "Unione delle entità…",
+      "findGraphGaps": "Analisi delle lacune di conoscenza…",
+      "createEntityPage": "Creazione della pagina \"{title}\" nel workspace…",
+      "readCrossWorkspaceGraph": "Lettura del grafo tra workspace…"
     },
     "job": {
       "label": "Modifica in background",
@@ -1055,7 +1067,8 @@
       "sso": "Single Sign-On (SSO) e SCIM",
       "auditLog": "Registro di audit dell'area di lavoro",
       "priceMonthlyPerSeat": "{price} per posto al mese",
-      "pricePlannedPerSeat": "{price} per posto al mese (previsto)"
+      "pricePlannedPerSeat": "{price} per posto al mese (previsto)",
+      "crossWorkspaceGraph": "Grafo tra workspace"
     },
     "faq": {
       "title": "Domande",
@@ -2311,7 +2324,8 @@
       "guests": "Gli ospiti non sono inclusi nel piano di quest'area di lavoro.",
       "brandKit": "Il kit del brand non è incluso nel piano di quest'area di lavoro.",
       "shareControls": "La scadenza dei link, la condivisione in sola visualizzazione e il conteggio delle visualizzazioni non sono inclusi nel piano di questo documento.",
-      "customDomains": "I domini personalizzati non sono inclusi nel tuo piano."
+      "customDomains": "I domini personalizzati non sono inclusi nel tuo piano.",
+      "crossWorkspaceGraph": "Il grafo tra workspace non è incluso nel tuo piano."
     },
     "limit": {
       "membersPerWorkspace": "Quest'area di lavoro ha raggiunto il limite di membri del suo piano.",
@@ -3904,7 +3918,8 @@
     "lenses": {
       "hybrid": "Mappa della conoscenza",
       "documents": "Documenti",
-      "entities": "Entità"
+      "entities": "Entità",
+      "gaps": "Lacune"
     },
     "entities": {
       "title": "Entità ({n})",
@@ -3914,7 +3929,10 @@
       "split": "Separa",
       "mergeInto": "Unisci in",
       "selectTarget": "Scegli entità...",
-      "merge": "Unisci"
+      "merge": "Unisci",
+      "aiUnavailable": "Nessun provider IA configurato. Aggiungi una chiave API in Impostazioni -> Provider IA.",
+      "extractedCount": "{n} entità estratta | {n} entità estratte",
+      "noneFound": "Nessuna nuova entità trovata."
     },
     "entityTypes": {
       "organization": "Organizzazione",
@@ -3923,6 +3941,30 @@
       "technology": "Tecnologia",
       "concept": "Concetto",
       "location": "Luogo"
+    },
+    "draftPage": "Crea e scrivi con IA",
+    "gaps": {
+      "title": "Lacune di conoscenza",
+      "subtitle": "Pagine mancanti, entità senza pagina e note isolate.",
+      "none": "Nessuna lacuna trovata in questo workspace.",
+      "missingPages": "Pagine mancanti ({n})",
+      "unmaterializedEntities": "Entità senza pagina ({n})",
+      "orphans": "Documenti orfani ({n})",
+      "clusters": "Cluster scollegati ({n})",
+      "clusterLabel": "Cluster {index} · {n} documento | Cluster {index} · {n} documenti"
+    },
+    "crossWorkspace": {
+      "link": "Tutti i workspace",
+      "title": "Grafo tra workspace",
+      "subtitle": "Esplora documenti ed entità condivise tra tutti i tuoi workspace.",
+      "backToWorkspaces": "Workspace",
+      "lockedTitle": "Il grafo tra workspace è una funzione a pagamento",
+      "lockedDescription": "I grafi di un singolo workspace sono gratuiti. Passa a Pro, Team o Business per federare più workspace.",
+      "upgradeCta": "Vedi i piani",
+      "statsWorkspaces": "{n} workspace | {n} workspace",
+      "statsBridges": "{n} ponte tra workspace | {n} ponti tra workspace",
+      "bridgeLabel": "condivisa tra workspace",
+      "bridgesTitle": "Condivise tra workspace"
     }
   }
 }

@@ -32,15 +32,17 @@ Open the **Local graph** tab in the editor's right sidebar (network icon) on any
 
 Open any workspace and switch to the **Graph** tab (`/w/<id>?tab=graph`):
 
-- **Switchable lenses:** toggle between **Knowledge map** (documents + extracted entities), **Documents** (explicit links and project context), and **Entities** (organizations, people, projects, technologies, concepts, and locations connected by typed relations).
-- **Automatic entity extraction & alias merging:** click **Extract entities** (or let background indexing run after edits settle) to extract salient entities and automatically resolve aliases such as `BESI` and `BE Semiconductor Industries` into one canonical node. Click any entity to recategorize it, split an alias back out, merge two entities, or create its canonical page.
+- **Switchable lenses:** toggle between **Knowledge map** (documents + extracted entities), **Documents** (explicit links and project context), **Entities** (organizations, people, projects, technologies, concepts, and locations connected by typed relations), and **Gaps** (missing pages, unmaterialized entities, orphan documents, and disconnected clusters).
+- **Automatic entity extraction & alias merging:** click **Extract entities** (or let background indexing run after edits settle) to extract salient entities and automatically resolve aliases such as `BESI` and `BE Semiconductor Industries` or `LatentSpace` and `LatentSpace Labs` into one canonical node. Click any entity to recategorize it, split an alias back out, merge two entities, or create its canonical page.
+- **One-click Create & AI-draft:** on any unresolved `[[wikilink]]`, entity without a page, or gap item, click **Create & AI-draft** to create the document inside the workspace, bind the entity, reconcile ghost links, and draft a grounded summary from existing workspace mentions.
+- **Cross-workspace graph (Pro, Team, Business, and self-hosted):** open **All workspaces** (`/graph`) to federate graphs across every workspace you belong to and surface shared entities bridging workspaces, computed live at query time with zero cross-tenant writes.
 - **Filter and focus:** search by title, filter to a single folder (and its subfolders), toggle orphans, unresolved links, and project-context links, or group nodes by folder.
 - **Inspect nodes:** click any document node to see its folder, word count, outgoing links, and backlinks; double-click to open it. Click an unresolved dashed node to see every document referencing it and create the missing page in one click.
 - **List view:** switch to **List** for a keyboard-friendly overview of connected documents, orphans, and unresolved links.
 
-## Access via MCP
+## Access via AI & MCP
 
-External agents connected through the [MCP server](/docs/ai/mcp) can read the graph with `get_workspace_graph`, `get_document_neighborhood`, `search_entities`, and `get_entity_dossier` (`documents:read`, available on every plan including Free), and curate entities with `upsert_entity` and `merge_entities` (`documents:write`).
+Both the in-editor AI assistant (on workspace documents) and external agents connected through the [MCP server](/docs/ai/mcp) can read the graph with `get_workspace_graph`, `get_document_neighborhood`, `search_entities`, `get_entity_dossier`, `find_graph_gaps`, and `get_cross_workspace_graph` (`documents:read`), and create or curate pages and entities with `create_entity_page`, `upsert_entity`, and `merge_entities` (`documents:write`).
 
 ## What's next
 

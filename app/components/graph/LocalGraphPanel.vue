@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { SimNode } from './GraphCanvas.vue'
 import GraphCanvas from './GraphCanvas.vue'
-import { useDocumentGraph, useExtractWorkspaceEntities, useInvalidateGraph, useUpdateGraphEntity } from '~/queries/graph'
+import { useDocumentGraph, useDraftEntityPage, useExtractWorkspaceEntities, useInvalidateGraph, useUpdateGraphEntity } from '~/queries/graph'
 import { apiFetch } from '~/utils/api/client'
 import type { DocumentEntityMentionItem } from '~~/shared/types/graph'
+import { collapseHybridGraph } from '~~/shared/utils/graph/collapseHybridGraph'
 
 const props = defineProps<{
   docId: string
@@ -13,6 +14,7 @@ const props = defineProps<{
 
 const { t } = useI18n()
 const router = useRouter()
+const toast = useToast()
 const { showError } = useErrorHandler()
 const invalidateGraph = useInvalidateGraph()
 
@@ -21,11 +23,31 @@ const creatingTitle = ref<string | null>(null)
 const canCreate = computed(() => props.role === 'admin' || props.role === 'editor')
 const { mutateAsync: extractEntities, isLoading: extracting } = useExtractWorkspaceEntities()
 const { mutateAsync: updateEntity } = useUpdateGraphEntity()
+const { mutateAsync: draftPage } = useDraftEntityPage()
 
 const { data, isPending, refetch } = useDocumentGraph(
   () => props.docId,
   depth
 )
+
+// Poll the local graph every 5s while the sidebar is open and the tab is
+// visible so newly typed [[wikilinks]] (indexed after Hocuspocus's 2s save
+// debounce) and background entity extractions appear without a manual reload.
+const visibility = useDocumentVisibility()
+useIntervalFn(() => {
+  if (visibility.value === 'visible') void refetch()
+}, 5_000)
+
+const collapsedLocal = computed(() => {
+  const g = data.value
+  if (!g) return { nodes: [], ghostNodes: [], entities: [], edges: [] }
+  return collapseHybridGraph({
+    nodes: g.nodes,
+    ghostNodes: g.ghostNodes,
+    entities: g.entities,
+    edges: g.edges
+  })
+})
 
 const hasConnections = computed(() => {
   const g = data.value
@@ -40,8 +62,15 @@ const hasConnections = computed(() => {
 async function onExtractDocEntities() {
   if (!canCreate.value || extracting.value) return
   try {
-    await extractEntities({ workspaceId: props.workspaceId, docId: props.docId, force: true })
+    const res = await extractEntities({ workspaceId: props.workspaceId, docId: props.docId, force: true })
     await refetch()
+    if (res.skippedReason === 'ai_unavailable') {
+      toast.add({ title: t('graph.entities.aiUnavailable'), color: 'warning' })
+    } else if (res.entitiesResolved > 0) {
+      toast.add({ title: t('graph.entities.extractedCount', { n: res.entitiesResolved }, res.entitiesResolved), color: 'success' })
+    } else {
+      toast.add({ title: t('graph.entities.noneFound'), color: 'neutral' })
+    }
   } catch (e) {
     showError('graph.extractFailed', e)
   }
@@ -73,6 +102,26 @@ async function createEntityPage(ent: DocumentEntityMentionItem) {
 function openDocument(targetDocId: string) {
   if (targetDocId === props.docId) return
   void router.push(`/d/${targetDocId}`)
+}
+
+async function draftNewPage(title: string, entityId?: string) {
+  if (!canCreate.value || creatingTitle.value) return
+  creatingTitle.value = title
+  try {
+    const res = await draftPage({
+      workspaceId: props.workspaceId,
+      title,
+      entityId: entityId ?? null,
+      draftWithAi: true
+    })
+    await invalidateGraph(props.workspaceId)
+    await refetch()
+    void router.push(`/d/${res.docId}`)
+  } catch (e) {
+    showError('graph.createFailed', e)
+  } finally {
+    creatingTitle.value = null
+  }
 }
 
 async function createGhostPage(title: string) {
@@ -154,11 +203,11 @@ function onNodeSelect(node: SimNode | null) {
         {{ t('common.loading') }}
       </div>
       <GraphCanvas
-        v-else-if="data && (data.nodes.length > 0 || data.ghostNodes.length > 0 || data.entities.length > 0)"
-        :nodes="data.nodes"
-        :ghost-nodes="data.ghostNodes"
-        :entities="data.entities"
-        :edges="data.edges"
+        v-else-if="data && (collapsedLocal.nodes.length > 0 || collapsedLocal.ghostNodes.length > 0 || collapsedLocal.entities.length > 0)"
+        :nodes="collapsedLocal.nodes"
+        :ghost-nodes="collapsedLocal.ghostNodes"
+        :entities="collapsedLocal.entities"
+        :edges="collapsedLocal.edges"
         :active-node-id="docId"
         compact
         @select="onNodeSelect"
@@ -319,17 +368,31 @@ function onNodeSelect(node: SimNode | null) {
                 </template>
               </span>
             </div>
-            <UButton
+            <div
               v-if="!ent.canonicalDocId && canCreate"
-              size="xs"
-              color="neutral"
-              variant="soft"
-              icon="i-lucide-plus"
-              :loading="creatingTitle === ent.canonicalName"
-              @click="createEntityPage(ent)"
+              class="flex items-center gap-1 shrink-0"
             >
-              {{ t('graph.createPage') }}
-            </UButton>
+              <UButton
+                size="xs"
+                color="primary"
+                variant="ghost"
+                :aria-label="t('graph.draftPage')"
+                :loading="creatingTitle === ent.canonicalName"
+                @click="draftNewPage(ent.canonicalName, ent.entityId)"
+              >
+                <CommonSeal class="size-3" />
+              </UButton>
+              <UButton
+                size="xs"
+                color="neutral"
+                variant="soft"
+                icon="i-lucide-plus"
+                :loading="creatingTitle === ent.canonicalName"
+                @click="createEntityPage(ent)"
+              >
+                {{ t('graph.createPage') }}
+              </UButton>
+            </div>
           </li>
         </ul>
       </section>
@@ -349,18 +412,32 @@ function onNodeSelect(node: SimNode | null) {
             class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-md bg-default border border-dashed border-default"
           >
             <span class="text-xs text-muted truncate">{{ ghost.title }}</span>
-            <UButton
+            <div
               v-if="canCreate"
-              size="xs"
-              color="neutral"
-              variant="soft"
-              icon="i-lucide-plus"
-              :loading="creatingTitle === ghost.title"
-              :data-testid="`create-ghost-${ghost.titleNorm}`"
-              @click="createGhostPage(ghost.title)"
+              class="flex items-center gap-1 shrink-0"
             >
-              {{ t('graph.createPage') }}
-            </UButton>
+              <UButton
+                size="xs"
+                color="primary"
+                variant="ghost"
+                :aria-label="t('graph.draftPage')"
+                :loading="creatingTitle === ghost.title"
+                @click="draftNewPage(ghost.title)"
+              >
+                <CommonSeal class="size-3" />
+              </UButton>
+              <UButton
+                size="xs"
+                color="neutral"
+                variant="soft"
+                icon="i-lucide-plus"
+                :loading="creatingTitle === ghost.title"
+                :data-testid="`create-ghost-${ghost.titleNorm}`"
+                @click="createGhostPage(ghost.title)"
+              >
+                {{ t('graph.createPage') }}
+              </UButton>
+            </div>
           </li>
         </ul>
       </section>

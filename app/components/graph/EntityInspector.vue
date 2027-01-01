@@ -12,12 +12,14 @@ const props = defineProps<{
   entity: GraphEntityNode
   allEntities: readonly GraphEntityNode[]
   canEdit: boolean
+  busyTitle?: string | null
 }>()
 
 const emit = defineEmits<{
   close: []
   openDoc: [docId: string]
   createPage: [entity: GraphEntityNode]
+  draftPage: [entity: GraphEntityNode]
   mergedInto: [targetEntityId: string]
 }>()
 
@@ -133,18 +135,35 @@ async function onMerge() {
     >
       {{ t('graph.wikilink.openDoc') }}
     </UButton>
-    <UButton
+    <div
       v-else-if="canEdit"
-      icon="i-lucide-file-plus"
-      color="neutral"
-      variant="soft"
-      size="sm"
-      block
-      data-testid="entity-create-page"
-      @click="emit('createPage', currentEntity)"
+      class="space-y-1.5"
     >
-      {{ t('graph.createPage') }}
-    </UButton>
+      <UButton
+        color="primary"
+        variant="soft"
+        size="sm"
+        block
+        :loading="busyTitle === currentEntity.canonicalName"
+        data-testid="entity-draft-page"
+        @click="emit('draftPage', currentEntity)"
+      >
+        <CommonSeal class="size-3.5" />
+        {{ t('graph.draftPage') }}
+      </UButton>
+      <UButton
+        icon="i-lucide-file-plus"
+        color="neutral"
+        variant="soft"
+        size="sm"
+        block
+        :loading="busyTitle === currentEntity.canonicalName"
+        data-testid="entity-create-page"
+        @click="emit('createPage', currentEntity)"
+      >
+        {{ t('graph.createPage') }}
+      </UButton>
+    </div>
 
     <!-- Category selector (pins override) -->
     <div
@@ -154,9 +173,10 @@ async function onMerge() {
       <p class="text-xs font-medium text-muted">
         {{ t('graph.entities.category') }}
       </p>
-      <USelect
+      <USelectMenu
         :model-value="currentEntity.entityType"
         :items="typeOptions"
+        value-key="value"
         size="xs"
         class="w-full"
         @update:model-value="v => onChangeType(v as GraphEntityType)"
@@ -201,9 +221,10 @@ async function onMerge() {
         {{ t('graph.entities.mergeInto') }}
       </p>
       <div class="flex items-center gap-1.5">
-        <USelect
+        <USelectMenu
           v-model="mergeTargetId"
           :items="mergeOptions"
+          value-key="value"
           :placeholder="t('graph.entities.selectTarget')"
           size="xs"
           class="flex-1 min-w-0"
