@@ -35,7 +35,7 @@ Beaucoup de gens utilisent les deux : Obsidian pour leurs propres notes, markoto
 
 - **Vos fichiers, sur votre appareil.** Obsidian garde les notes sous forme de simples fichiers Markdown dans un dossier qui vous appartient. Vous pouvez les sauvegarder, les mettre dans Git ou les ouvrir dans n'importe quel éditeur. markoto stocke les documents sur un serveur ; pour obtenir un fichier, vous téléchargez le Markdown.
 - **Hors ligne.** Obsidian fonctionne sans connexion sur ordinateur et sur mobile. markoto en a besoin ; il ne conserve que les modifications faites pendant une courte coupure.
-- **Notes liées.** Des liens entre les notes, une vue graphique et Canvas pour disposer ses idées. markoto a des documents distincts, sans liens ni graphe entre eux.
+- **Canvas et plugins locaux.** Obsidian propose Canvas pour les tableaux libres et des milliers de plugins communautaires. markoto inclut les `[[wikiliens]]` d'espace, les rétroliens et un graphe local et d'espace, mais n'a ni Canvas ni système de plugins.
 - **Plugins.** Des milliers de plugins et de thèmes de la communauté ajoutent des tâches, des calendriers, la répétition espacée, d'autres formats d'export et bien plus encore. markoto n'a pas de système de plugins ; vous changez l'apparence d'un document avec des thèmes et du CSS personnalisé.
 - **Synchronisation chiffrée de bout en bout.** Obsidian Sync chiffre votre coffre de bout en bout, et vous pouvez choisir une région à Francfort. markoto est chiffré en transit et au repos, mais ses serveurs peuvent lire les documents.
 - **Gratuit pour tout usage, bien que propriétaire.** L'application Obsidian ne coûte rien, y compris pour le travail ; la licence commerciale est facultative.
@@ -61,7 +61,7 @@ Choisissez **markoto** quand plusieurs personnes écrivent un même document en 
 
 ## Passer de l'un à l'autre
 
-Les deux utilisent Markdown : une note se déplace donc par copier-coller, ou avec **Fichier › Importer** du fichier `.md` dans markoto. Les titres, les listes, les tableaux, les notes de bas de page, les formules entre signes dollar et les diagrammes Mermaid sont conservés. La syntaxe propre à Obsidian, comme les `[[liens wiki]]` et les contenus intégrés, apparaît en texte brut dans markoto. Les callouts comme `> [!NOTE]` s'affichent comme des encarts lorsqu'ils n'ont pas de titre personnalisé. Pour faire le chemin inverse, téléchargez le document en Markdown.
+Les deux utilisent Markdown : une note se déplace donc par copier-coller, ou avec **Fichier › Importer** du fichier `.md` dans markoto. Les titres, les listes, les tableaux, les notes de bas de page, les formules entre signes dollar, les diagrammes Mermaid et les `[[liens wiki]]` sont conservés (les wikiliens relient les documents d'un espace et s'affichent en texte simple dans les PDF). Les inclusions propres à Obsidian (`![[note]]`) apparaissent en texte brut dans markoto. Les callouts comme `> [!NOTE]` s'affichent comme des encarts lorsqu'ils n'ont pas de titre personnalisé. Pour faire le chemin inverse, téléchargez le document en Markdown.
 
 ## Questions
 
@@ -71,7 +71,7 @@ items:
   - q: Plusieurs personnes peuvent-elles modifier une note Obsidian en même temps ?
     a: Pas en direct. Obsidian Sync peut partager un coffre avec 20 personnes au maximum et fusionne leurs changements, mais Obsidian précise que la coédition en direct d'un même fichier n'est pas encore prise en charge. markoto est conçu pour la coédition en direct.
   - q: markoto remplace-t-il Obsidian ?
-    a: Pas pour une base de connaissances personnelle. markoto n'a ni notes liées, ni graphe, ni plugins, ni mode hors ligne. Il remplace l'étape où une note devient un document partagé ou un PDF.
+    a: Pour des espaces collaboratifs, oui : markoto inclut les `[[wikiliens]]`, les rétroliens et un graphe local et d'espace avec la co-édition en direct et des PDF prêts à imprimer. Si vous avez besoin de fichiers locaux hors ligne, de Canvas ou de plugins, Obsidian reste préférable pour un coffre personnel.
   - q: Puis-je ouvrir mon coffre Obsidian dans markoto ?
     a: Pas en tant que coffre. Vous pouvez importer des fichiers Markdown un par un ou coller leur texte dans un document.
   - q: markoto est-il gratuit ?

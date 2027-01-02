@@ -19,6 +19,7 @@ import { duplicateDocument } from '../../documents/duplicateDocument'
 import { useS3Client } from '../../storage/s3'
 import { resolveImageQuota } from '../../storage/imageQuota'
 import { useEnv } from '~~/shared/env/load'
+import { aiStatus } from '~~/shared/ai/statusSteps'
 import { folderWorkspace } from './folderTools'
 
 // Host-style tools: tools that operate AT the user's library level rather than inside a
@@ -66,10 +67,16 @@ export const ExportDocumentAsMarkdownArgs = z.object({
     .describe('The doc id to export.')
 }).describe('Export a document as a markoto Markdown file: YAML frontmatter (title, description, audience, language, templateId, theme) followed by the body without line-number prefixes. Use to deliver the doc to the user as a file, archive a snapshot, or feed it into another tool.')
 
+function reportCreateDocStatus(session: MetaToolContext, title: string | undefined): void {
+  const clean = title?.trim()
+  session.updateStatus('tool', clean ? aiStatus('createDocument', { title: clean }) : aiStatus('createDocumentAny'))
+}
+
 async function handleCreateDocument(
   session: MetaToolContext,
   input: z.output<typeof CreateDocumentArgs>
 ): Promise<ToolResult> {
+  reportCreateDocStatus(session, input.title)
   // Anonymous initiators can't reach this path, every consumer
   // (MCP wrapper + agentic loop's prompt endpoint) requires an
   // authenticated user. The session.initiatorUserId is the real

@@ -1,6 +1,7 @@
 import * as Y from 'yjs'
 import { latestYjsId, readYjsUpdatesAt } from '../../repos/yjsLog'
 import { upsertDocumentSearch } from '../../repos/documentSearch'
+import { syncDocumentLinks } from '../../repos/graph'
 import type { DocAccess } from '../../repos/proofs'
 import { useLogger } from '../platform/logger'
 
@@ -30,6 +31,7 @@ export async function indexNewDocument(doc: DocAccess<'write'>, input: { title: 
       wordCount: wordsIn(input.body),
       sizeBytes: Buffer.byteLength(input.body, 'utf8')
     })
+    await syncDocumentLinks(doc, { title: input.title, body: input.body, yjsId: input.yjsId })
   } catch (e) {
     log.warn('index write failed', { docId: doc.docId, err: e })
   }
@@ -64,6 +66,7 @@ export async function reindexDocument(doc: DocAccess<'write'>): Promise<void> {
       }
     }
     await upsertDocumentSearch(doc, { title, body, yjsId, wordCount: wordsIn(body), sizeBytes: Buffer.byteLength(body, 'utf8') }, { touch: false })
+    await syncDocumentLinks(doc, { title, body, yjsId })
   } catch (e) {
     log.warn('reindex failed', { docId: doc.docId, err: e })
   }

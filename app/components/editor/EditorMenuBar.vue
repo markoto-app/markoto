@@ -59,7 +59,7 @@ const emit = defineEmits<{
   'move-document': []
   'delete-document': []
   'set-view-mode': ['edit' | 'split' | 'preview']
-  'toggle-sidebar': ['document' | 'activity' | 'theme' | 'knowledge' | 'comments' | 'references']
+  'toggle-sidebar': ['document' | 'activity' | 'theme' | 'knowledge' | 'graph' | 'comments' | 'references']
   'toggle-left-panel': []
   'undo': []
   'redo': []
@@ -244,6 +244,12 @@ const viewItems = computed(() => [
           type: 'checkbox' as const,
           checked: props.rightSidebar === 'knowledge',
           onSelect: () => emit('toggle-sidebar', 'knowledge')
+        }, {
+          label: t('graph.local.title'),
+          icon: 'i-lucide-network',
+          type: 'checkbox' as const,
+          checked: props.rightSidebar === 'graph',
+          onSelect: () => emit('toggle-sidebar', 'graph')
         }]
       : [])
   ],

@@ -39,7 +39,8 @@ export const CUSTOM_CSS_HOOKS: readonly CustomCssHook[] = [
   { selector: '.paged-doc .mermaid', what: 'Mermaid diagrams (style the drawing via .mermaid > svg)' },
   { selector: '.paged-doc .katex', what: 'math' },
   { selector: '.paged-doc .page-break', what: 'a <!-- pagebreak --> marker' },
-  { selector: '.paged-doc .markoto-dropcap', what: 'the drop-cap letter' }
+  { selector: '.paged-doc .markoto-dropcap', what: 'the drop-cap letter' },
+  { selector: '.paged-doc .markoto-wikilink', what: '[[wikilink]] references (plain text by default)' }
 ]
 
 /** Cover page parts (only when the theme's cover page is on). */

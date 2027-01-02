@@ -11,7 +11,7 @@ import { resolveBillingContext, type BillingContext } from '../../billing/billin
 import { requireAiProviders } from '../../aiProviders/guard'
 import { assertFreeAllowanceAvailable } from '../../billing/freeAllowance'
 import type { ResolvedAiProviders } from '../../aiProviders/resolve'
-import { ALL_TOOL_DECLARATIONS, CONTEXT_TOOL_DECLARATIONS, KNOWLEDGE_TOOL_DECLARATIONS } from '../../ai/tools/registry'
+import { ALL_TOOL_DECLARATIONS, CONTEXT_TOOL_DECLARATIONS, GRAPH_TOOL_DECLARATIONS, KNOWLEDGE_TOOL_DECLARATIONS } from '../../ai/tools/registry'
 import { buildDocumentContext } from '../documentContextPrompt'
 import { buildProjectContextBlock } from '../projectContextPrompt'
 import { resolveProjectContext } from '../../documents/projectContext'
@@ -93,7 +93,12 @@ export async function resolveSessionWorkspace(rawWorkspaceId: string | null, use
     workspaceAccess,
     knowledgeFiles,
     members: members.filter(m => m.role !== 'guest').map(m => ({ userId: m.userId, name: m.name })),
-    toolDeclarations: [...ALL_TOOL_DECLARATIONS, ...(exposeKnowledgeTools ? KNOWLEDGE_TOOL_DECLARATIONS : []), ...contextTools],
+    toolDeclarations: [
+      ...ALL_TOOL_DECLARATIONS,
+      ...(exposeKnowledgeTools ? KNOWLEDGE_TOOL_DECLARATIONS : []),
+      ...contextTools,
+      ...GRAPH_TOOL_DECLARATIONS
+    ],
     exposeKnowledgeTools
   }
 }

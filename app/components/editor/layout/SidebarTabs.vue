@@ -113,5 +113,20 @@ const { t } = useI18n()
         @click="emit('toggle', 'knowledge')"
       />
     </UTooltip>
+    <UTooltip
+      v-if="hasKnowledgeAccess"
+      :text="t('graph.local.title')"
+    >
+      <UButton
+        icon="i-lucide-network"
+        color="neutral"
+        :variant="rightSidebar === 'graph' ? 'soft' : 'ghost'"
+        size="xs"
+        :aria-label="t('graph.local.title')"
+        :aria-pressed="rightSidebar === 'graph'"
+        data-testid="sidebar-tab-graph"
+        @click="emit('toggle', 'graph')"
+      />
+    </UTooltip>
   </div>
 </template>

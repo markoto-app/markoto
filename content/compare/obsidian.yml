@@ -107,9 +107,9 @@ rows:
       checked: '2026-11-04'
   - feature: Linked notes and graph
     markoto:
-      value: false
-      source: /docs/writing/markdown-reference
-      checked: '2026-11-04'
+      value: Workspace [[wikilinks]], backlinks, local & workspace graph with AI entity extraction, alias merging, gaps lens, and one-click AI page drafting (Free tier; cross-workspace graph on Pro+)
+      source: /docs/workspaces/graph-view
+      checked: '2027-01-01'
     competitor:
       value: Links between notes, graph view, Canvas
       source: https://obsidian.md/

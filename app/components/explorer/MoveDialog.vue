@@ -78,9 +78,10 @@ const pickedWs = ref<string | undefined>(undefined)
           v-else
           class="space-y-2"
         >
-          <USelect
+          <USelectMenu
             v-model="pickedWs"
             :items="workspaceOptions"
+            value-key="value"
             class="w-full"
             :placeholder="t('explorer.move.pickWorkspace')"
           />

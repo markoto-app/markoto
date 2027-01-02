@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { EditorView, keymap, drawSelection } from '@codemirror/view'
+import { autocompletion, type CompletionSource } from '@codemirror/autocomplete'
+import { EditorView, keymap, drawSelection, tooltips } from '@codemirror/view'
 import { EditorState, Compartment } from '@codemirror/state'
 import { markdown, markdownLanguage, pasteURLAsLink } from '@codemirror/lang-markdown'
 import { languages } from '@codemirror/language-data'
@@ -12,7 +13,8 @@ import { editorKeymap } from '~/utils/editor/collabHistory'
 import { promptBarClearance } from '~/utils/editor/promptBarClearance'
 import { markotoMarkdownHighlight } from '~/utils/markdown/markdownHighlight'
 import { commentDecorationsExtension, setCommentRanges, setFlashRange, type CommentRange } from '~/utils/comments/commentDecorations'
-import { citationAssist, type CitationAssistSource } from '~/utils/editor/citationAssist'
+import { citationCompletionSource, citationHoverExtensions, editorTooltipSpace, type CitationAssistSource } from '~/utils/editor/citationAssist'
+import { wikilinkAssistExtensions, wikilinkCompletionSource, type WikilinkAssistSource } from '~/utils/editor/wikilinkAssist'
 import { setSuggestionMarks, suggestingFacet, suggestionExtension, type SuggestionMark } from '~/utils/suggestions/suggestionExtension'
 import type { SuggestPlan } from '~~/shared/utils/suggestions/plan'
 
@@ -27,6 +29,8 @@ const props = withDefaults(defineProps<{
   onCommentClick?: (id: string) => void
   /** Bibliography keys and labels for `@` completion and hover (citationAssist.ts). */
   citationSource?: CitationAssistSource
+  /** Workspace documents for `[[` wikilink completion, hover, and navigation. */
+  wikilinkSource?: WikilinkAssistSource
   /** Suggesting mode: local edits become suggestions instead of changing the text. */
   suggesting?: boolean
   /** Open suggestions to draw (struck and inserted text). */
@@ -35,21 +39,63 @@ const props = withDefaults(defineProps<{
   onSuggestionPlan?: (plan: SuggestPlan) => void
   /** Click / tap on a suggestion in the text. */
   onSuggestionClick?: (id: string) => void
+  /** Inline accept / reject from the editor popover (desktop review). */
+  onSuggestionAccept?: (id: string) => void
+  onSuggestionReject?: (id: string) => void
 }>(), {
   commentRanges: () => [],
   onCommentClick: undefined,
   citationSource: undefined,
+  wikilinkSource: undefined,
   suggesting: false,
   suggestionMarks: () => [],
   onSuggestionPlan: undefined,
-  onSuggestionClick: undefined
+  onSuggestionClick: undefined,
+  onSuggestionAccept: undefined,
+  onSuggestionReject: undefined
 })
 
+const { t } = useI18n()
 const editorRef = ref<HTMLElement | null>(null)
 // `shallowRef`, not `ref`: EditorView has private fields that Vue's deep
 // Proxy strips, leaving consumers an incomplete EditorView type and breaking
 // typecheck. shallowRef preserves the exact instance.
 const view = shallowRef<EditorView | null>(null)
+
+const activeInlineSuggestion = ref<{ id: string, authorName: string, x: number, y: number } | null>(null)
+
+function handleSuggestionClick(id: string) {
+  if (!isMobile.value && props.onSuggestionAccept && editorRef.value) {
+    const mark = props.suggestionMarks.find(m => m.id === id)
+    const target = editorRef.value.querySelector(`[data-suggestion-id="${CSS.escape(id)}"]`)
+    if (mark && target) {
+      const hostRect = editorRef.value.getBoundingClientRect()
+      const elRect = target.getBoundingClientRect()
+      activeInlineSuggestion.value = {
+        id,
+        authorName: mark.authorName,
+        x: Math.max(12, Math.min(hostRect.width - 230, elRect.left - hostRect.left)),
+        y: Math.max(8, elRect.top - hostRect.top - 42)
+      }
+      return
+    }
+  }
+  props.onSuggestionClick?.(id)
+}
+
+function acceptInlineSuggestion() {
+  const cur = activeInlineSuggestion.value
+  if (!cur) return
+  activeInlineSuggestion.value = null
+  props.onSuggestionAccept?.(cur.id)
+}
+
+function rejectInlineSuggestion() {
+  const cur = activeInlineSuggestion.value
+  if (!cur) return
+  activeInlineSuggestion.value = null
+  props.onSuggestionReject?.(cur.id)
+}
 
 // Compartments allow dynamic reconfiguration of readOnly and the responsive theme.
 const editableCompartment = new Compartment()
@@ -237,14 +283,24 @@ onMounted(() => {
     // Comment-anchor underlines + flash + click-to-focus router; the decoration
     // sets are driven by `setCommentRanges` effects dispatched by the watcher below.
     commentDecorationsExtension({ onCommentClick: props.onCommentClick }),
-    // `@` completion of bibliography keys and labels, hover cards on `@key`.
-    ...(props.citationSource ? [citationAssist(props.citationSource)] : []),
+    // `@` citation completion + `[[` workspace wikilink completion share one
+    // autocompletion override so both triggers work side by side.
+    ...(() => {
+      const sources: CompletionSource[] = []
+      if (props.citationSource) sources.push(citationCompletionSource(props.citationSource))
+      if (props.wikilinkSource) sources.push(wikilinkCompletionSource(props.wikilinkSource))
+      return [
+        ...(sources.length > 0 ? [tooltips({ tooltipSpace: editorTooltipSpace }), autocompletion({ override: sources, icons: false })] : []),
+        ...(props.citationSource ? [citationHoverExtensions(props.citationSource)] : []),
+        ...(props.wikilinkSource ? [wikilinkAssistExtensions(props.wikilinkSource)] : [])
+      ]
+    })(),
     // Suggestions: marks for everyone, and in suggesting mode the filter
     // that turns local edits into suggestion writes.
     suggestingCompartment.of(suggestingFacet.of(props.suggesting)),
     suggestionExtension({
       onPlan: plan => props.onSuggestionPlan?.(plan),
-      onSuggestionClick: id => props.onSuggestionClick?.(id)
+      onSuggestionClick: id => handleSuggestionClick(id)
     })
   ]
 
@@ -272,6 +328,9 @@ onMounted(() => {
 // editor update (the plan listener), and CodeMirror refuses a dispatch
 // during an update.
 watch(() => props.suggestionMarks, (marks) => {
+  if (activeInlineSuggestion.value && !marks.some(m => m.id === activeInlineSuggestion.value?.id)) {
+    activeInlineSuggestion.value = null
+  }
   queueMicrotask(() => {
     view.value?.dispatch({ effects: setSuggestionMarks.of([...marks]) })
   })
@@ -333,8 +392,37 @@ defineExpose({ view, flashCommentRange })
 </script>
 
 <template>
-  <div
-    ref="editorRef"
-    class="h-full overflow-hidden"
-  />
+  <div class="relative h-full overflow-hidden">
+    <div
+      ref="editorRef"
+      class="h-full overflow-hidden"
+    />
+    <div
+      v-if="activeInlineSuggestion"
+      class="absolute z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-default bg-default text-xs"
+      :style="{ left: `${activeInlineSuggestion.x}px`, top: `${activeInlineSuggestion.y}px` }"
+      data-testid="inline-suggestion-popover"
+    >
+      <span class="text-muted font-medium pr-1 truncate max-w-32">{{ activeInlineSuggestion.authorName }}</span>
+      <UButton
+        icon="i-lucide-check"
+        size="xs"
+        color="neutral"
+        variant="soft"
+        data-testid="inline-suggestion-accept"
+        @click="acceptInlineSuggestion"
+      >
+        {{ t('suggestions.accept') }}
+      </UButton>
+      <UButton
+        icon="i-lucide-x"
+        size="xs"
+        color="neutral"
+        variant="ghost"
+        :aria-label="t('suggestions.reject')"
+        data-testid="inline-suggestion-reject"
+        @click="rejectInlineSuggestion"
+      />
+    </div>
+  </div>
 </template>

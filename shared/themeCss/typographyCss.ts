@@ -138,6 +138,12 @@ export function typographyBlock(theme: DocTheme): string {
   color: var(--doc-brand);
   text-decoration: underline;
 }`,
+    // Workspace `[[wikilink]]` references render as plain prose by default so
+    // printed pages stay clean; themes or custom CSS can style this hook.
+    `.paged-doc .markoto-wikilink {
+  color: inherit;
+  text-decoration: none;
+}`,
     `.paged-doc ul { list-style-type: disc; padding-left: 1.4em; margin: 0.5em 0; }`,
     `.paged-doc ol { list-style-type: decimal; padding-left: 1.4em; margin: 0.5em 0; }`,
     `.paged-doc li { margin: 0.2em 0; }`,

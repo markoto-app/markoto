@@ -85,7 +85,19 @@ export const AI_STATUS_STEPS = {
   previewJob: 'Trying the change on sample sections…',
   startJob: 'Starting the background edit…',
   jobWaiting: 'Background edit running; its progress shows above.',
-  jobStatus: 'Checking the background edit…'
+  jobStatus: 'Checking the background edit…',
+  createDocument: 'Creating document "{title}"…',
+  createDocumentAny: 'Creating a new document…',
+  readWorkspaceGraph: 'Reading the workspace graph…',
+  readDocNeighborhood: 'Checking linked documents…',
+  searchEntities: 'Searching entities for "{query}"…',
+  searchEntitiesAny: 'Listing workspace entities…',
+  readEntityDossier: 'Reading entity dossier…',
+  upsertEntity: 'Updating entity "{name}"…',
+  mergeEntities: 'Merging entities…',
+  findGraphGaps: 'Scanning workspace for knowledge gaps…',
+  createEntityPage: 'Creating page "{title}" in workspace…',
+  readCrossWorkspaceGraph: 'Reading cross-workspace graph…'
 } as const
 
 export type AiStatusStepKey = keyof typeof AI_STATUS_STEPS

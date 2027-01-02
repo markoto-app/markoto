@@ -20,6 +20,7 @@ access, or invite members.
 - [Roles inside a workspace](/docs/workspaces/roles): what admins, editors, and viewers can each do.
 - [Guests in a workspace](/docs/workspaces/guests): clients and freelancers who see only what you share with them.
 - [Set a default theme for the workspace](/docs/workspaces/default-theme): every new doc starts styled.
+- [Link documents and explore the graph](/docs/workspaces/graph-view): `[[wikilinks]]`, backlinks, automatic entity extraction, knowledge gaps, and cross-workspace graphs.
 
 **Elsewhere**
 - Brand kit, single sign-on and the audit log: [Workspace administration](/docs/workspace-admin).

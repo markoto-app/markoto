@@ -34,7 +34,7 @@ Viele nutzen beides: Obsidian für die eigenen Notizen, markoto, wenn aus einer 
 
 - **Deine Dateien, auf deinem Gerät.** Obsidian speichert Notizen als einfache Markdown-Dateien in einem Ordner, der dir gehört. Du kannst sie sichern, in Git ablegen oder in jedem Editor öffnen. markoto speichert Dokumente auf einem Server; für eine Datei lädst du das Markdown herunter.
 - **Offline.** Obsidian funktioniert auf dem Desktop und auf Mobilgeräten ohne Verbindung. markoto braucht eine; es behält nur Änderungen aus einer kurzen Unterbrechung.
-- **Verknüpfte Notizen.** Links zwischen Notizen, eine Graph-Ansicht und Canvas, um Ideen anzuordnen. markoto hat einzelne Dokumente und keine Links und keinen Graphen dazwischen.
+- **Canvas und lokale Vault-Plugins.** Obsidian bietet Canvas für freie Boards und tausende Plugins aus der Community. markoto enthält Workspace-`[[Wikilinks]]`, Rückverweise sowie einen lokalen und einen Workspace-Graphen, hat aber kein Canvas und kein Plugin-System.
 - **Plugins.** Tausende Plugins und Themes aus der Community bringen Aufgaben, Kalender, Spaced Repetition, weitere Exportformate und vieles mehr. markoto hat kein Plugin-System; das Aussehen eines Dokuments änderst du mit Designs und eigenem CSS.
 - **Ende-zu-Ende-verschlüsselte Synchronisation.** Obsidian Sync verschlüsselt deinen Vault Ende-zu-Ende, und du kannst Frankfurt als Region wählen. markoto verschlüsselt bei der Übertragung und im Speicher, aber seine Server können Dokumente lesen.
 - **Kostenlos für jeden Zweck, auch ohne offenen Quellcode.** Die Obsidian-App kostet nichts, auch beruflich; die kommerzielle Lizenz ist freiwillig.
@@ -60,7 +60,7 @@ Nimm **markoto**, wenn mehrere Personen gleichzeitig an einem Dokument schreiben
 
 ## Zwischen beiden wechseln
 
-Beide nutzen Markdown, eine Notiz nimmst du also per Kopieren und Einfügen mit, oder du importierst die `.md`-Datei in markoto mit **Datei › Importieren**. Überschriften, Listen, Tabellen, Fussnoten, Formeln zwischen Dollarzeichen und Mermaid-Diagramme kommen mit. Obsidian-eigene Syntax wie `[[Wiki-Links]]` und Einbettungen erscheint in markoto als reiner Text. Callouts wie `> [!NOTE]` werden als Hinweisboxen dargestellt, wenn sie keinen eigenen Titel haben. Für den Weg zurück lädst du das Dokument als Markdown herunter.
+Beide nutzen Markdown, eine Notiz nimmst du also per Kopieren und Einfügen mit, oder du importierst die `.md`-Datei in markoto mit **Datei › Importieren**. Überschriften, Listen, Tabellen, Fussnoten, Formeln zwischen Dollarzeichen, Mermaid-Diagramme und `[[Wiki-Links]]` kommen mit (Wikilinks verbinden Dokumente im Workspace und erscheinen im PDF als reiner Text). Obsidian-eigene Einbettungen (`![[Notiz]]`) erscheinen in markoto als reiner Text. Callouts wie `> [!NOTE]` werden als Hinweisboxen dargestellt, wenn sie keinen eigenen Titel haben. Für den Weg zurück lädst du das Dokument als Markdown herunter.
 
 ## Fragen
 
@@ -70,7 +70,7 @@ items:
   - q: Können mehrere Personen gleichzeitig eine Obsidian-Notiz bearbeiten?
     a: Nicht in Echtzeit. Obsidian Sync kann einen Vault mit bis zu 20 Personen teilen und führt deren Änderungen zusammen, aber Obsidian gibt an, dass das gleichzeitige Bearbeiten derselben Datei in Echtzeit noch nicht unterstützt wird. markoto ist für gemeinsames Schreiben in Echtzeit gebaut.
   - q: Ersetzt markoto Obsidian?
-    a: Nicht als persönliche Wissensdatenbank. markoto hat keine verknüpften Notizen, keinen Graphen, keine Plugins und keinen Offline-Modus. Es ersetzt den Schritt, in dem aus einer Notiz ein geteiltes Dokument oder ein PDF wird.
+    a: Für gemeinsame Workspaces ja: markoto bietet `[[Wikilinks]]`, Rückverweise sowie einen lokalen und Workspace-Graphen zusammen mit Live-Bearbeitung und druckfertigen PDFs. Wenn du lokale Offline-Dateien, Canvas oder Community-Plugins brauchst, bleibt Obsidian die bessere Wahl für deinen persönlichen Vault.
   - q: Kann ich meinen Obsidian-Vault in markoto öffnen?
     a: Nicht als Vault. Du kannst einzelne Markdown-Dateien importieren oder ihren Text in ein Dokument einfügen.
   - q: Ist markoto kostenlos?

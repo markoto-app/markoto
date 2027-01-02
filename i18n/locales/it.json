@@ -896,7 +896,19 @@
       "jobWaiting": "Modifica in background in corso; l'avanzamento è mostrato qui sopra.",
       "jobStatus": "Controllo della modifica in background…",
       "readProjectContext": "Lettura del contesto del progetto…",
-      "editProjectContext": "Aggiornamento del contesto del progetto…"
+      "editProjectContext": "Aggiornamento del contesto del progetto…",
+      "createDocument": "Creazione del documento \"{title}\"…",
+      "createDocumentAny": "Creazione di un nuovo documento…",
+      "readWorkspaceGraph": "Lettura del grafo del workspace…",
+      "readDocNeighborhood": "Verifica dei documenti collegati…",
+      "searchEntities": "Ricerca di entità per \"{query}\"…",
+      "searchEntitiesAny": "Elenco delle entità del workspace…",
+      "readEntityDossier": "Lettura del dossier dell'entità…",
+      "upsertEntity": "Aggiornamento entità \"{name}\"…",
+      "mergeEntities": "Unione delle entità…",
+      "findGraphGaps": "Analisi delle lacune di conoscenza…",
+      "createEntityPage": "Creazione della pagina \"{title}\" nel workspace…",
+      "readCrossWorkspaceGraph": "Lettura del grafo tra workspace…"
     },
     "job": {
       "label": "Modifica in background",
@@ -942,7 +954,8 @@
     "activityShort": "Attività",
     "themeShort": "Tema",
     "knowledgeShort": "Conoscenza",
-    "suggestionsShort": "Sugger."
+    "suggestionsShort": "Sugger.",
+    "graphShort": "Grafo"
   },
   "editorCommands": {
     "formatting": "Formattazione",
@@ -1054,7 +1067,8 @@
       "sso": "Single Sign-On (SSO) e SCIM",
       "auditLog": "Registro di audit dell'area di lavoro",
       "priceMonthlyPerSeat": "{price} per posto al mese",
-      "pricePlannedPerSeat": "{price} per posto al mese (previsto)"
+      "pricePlannedPerSeat": "{price} per posto al mese (previsto)",
+      "crossWorkspaceGraph": "Grafo tra workspace"
     },
     "faq": {
       "title": "Domande",
@@ -1656,7 +1670,8 @@
       "sso": "Single Sign-On",
       "audit": "Registro di audit",
       "usage": "Utilizzo",
-      "brand": "Kit del brand"
+      "brand": "Kit del brand",
+      "graph": "Grafo"
     },
     "settings": {
       "title": "Impostazioni dell'area di lavoro",
@@ -2309,7 +2324,8 @@
       "guests": "Gli ospiti non sono inclusi nel piano di quest'area di lavoro.",
       "brandKit": "Il kit del brand non è incluso nel piano di quest'area di lavoro.",
       "shareControls": "La scadenza dei link, la condivisione in sola visualizzazione e il conteggio delle visualizzazioni non sono inclusi nel piano di questo documento.",
-      "customDomains": "I domini personalizzati non sono inclusi nel tuo piano."
+      "customDomains": "I domini personalizzati non sono inclusi nel tuo piano.",
+      "crossWorkspaceGraph": "Il grafo tra workspace non è incluso nel tuo piano."
     },
     "limit": {
       "membersPerWorkspace": "Quest'area di lavoro ha raggiunto il limite di membri del suo piano.",
@@ -2520,6 +2536,11 @@
         "label": "Self-hosting",
         "title": "Codice sorgente disponibile, installabile sui tuoi server.",
         "body": "Installalo sul tuo server con un solo script oppure usa markoto.app, ospitato nell'UE. Usa la tua chiave IA."
+      },
+      "graph": {
+        "label": "Grafo",
+        "title": "Ogni nota, collegata automaticamente.",
+        "body": "Collega i documenti con [[wikilink]]. markoto mappa le entità, unisce gli alias, individua le pagine mancanti e le scrive in un clic."
       }
     },
     "chips": {
@@ -2544,7 +2565,8 @@
       "history": "Il registro delle attività con modifiche di più persone e dell'IA; una modifica aperta con le differenze, poi ripristinata.",
       "share": "La finestra di condivisione con il link del documento, il suo codice QR e chi può aprirlo.",
       "sharePdf": "Pagine del PDF esportato disposte a ventaglio: la copertina, la sintesi e una pagina con un grafico.",
-      "yours": "Impostazioni del provider IA: l'assistente di scrittura collegato al provider dell'utente e verificato."
+      "yours": "Impostazioni del provider IA: l'assistente di scrittura collegato al provider dell'utente e verificato.",
+      "graph": "Il grafo di conoscenza del workspace con documenti collegati, entità estratte e collegamenti non risolti."
     },
     "tone": {
       "toDark": "Passa alla modalità scura",
@@ -3846,5 +3868,109 @@
     "failed": "Impossibile inviare il tuo feedback",
     "tellUs": "Raccontaci cosa è successo",
     "menu": "Invia feedback"
+  },
+  "graph": {
+    "createPage": "Crea pagina",
+    "createFailed": "Impossibile creare la pagina.",
+    "local": {
+      "title": "Grafo locale",
+      "depth1": "1 passo",
+      "depth2": "2 passi",
+      "openWorkspace": "Grafo workspace",
+      "emptyHint": "Collega documenti con [[Titolo]] per vedere le connessioni qui.",
+      "emptyDescription": "Scrivi [[ nell’editor per collegare un altro documento di questo workspace o aggiungi contesto di progetto.",
+      "outgoing": "In uscita ({n})",
+      "backlinks": "Backlink ({n})",
+      "contextLinks": "Contesto progetto ({n})",
+      "unresolved": "Non risolti ({n})"
+    },
+    "workspace": {
+      "allFolders": "Tutte le cartelle",
+      "searchPlaceholder": "Cerca documento o link...",
+      "showOrphans": "Orfani",
+      "showUnresolved": "Non risolti",
+      "showContext": "Link di contesto",
+      "groupByFolder": "Raggruppa per cartella",
+      "zoomIn": "Ingrandisci",
+      "zoomOut": "Riduci",
+      "fitView": "Adatta alla vista",
+      "canvasMode": "Grafo",
+      "listMode": "Elenco",
+      "emptyTitle": "Nessun documento in questa vista",
+      "emptyDescription": "Crea documenti o modifica i filtri sopra per esplorare il grafo.",
+      "noUnresolved": "Tutti i wikilink puntano a documenti esistenti."
+    },
+    "stats": {
+      "documents": "{n} documento | {n} documenti",
+      "links": "{n} link | {n} link",
+      "contextLinks": "{n} link di contesto | {n} link di contesto",
+      "orphans": "{n} orfano | {n} orfani",
+      "unresolved": "{n} non risolto | {n} non risolti",
+      "entities": "{n} entità | {n} entità"
+    },
+    "inspector": {
+      "words": "{n} parola | {n} parole",
+      "connections": "{n} connessione | {n} connessioni",
+      "orphan": "Orfano",
+      "referencedIn": "Citato in {n} documento | Citato in {n} documenti"
+    },
+    "wikilink": {
+      "openDoc": "Apri documento",
+      "missingPage": "La pagina non esiste ancora",
+      "rootFolder": "Radice workspace"
+    },
+    "extractFailed": "Impossibile estrarre le entità.",
+    "entityUpdateFailed": "Impossibile aggiornare l’entità.",
+    "lenses": {
+      "hybrid": "Mappa della conoscenza",
+      "documents": "Documenti",
+      "entities": "Entità",
+      "gaps": "Lacune"
+    },
+    "entities": {
+      "title": "Entità ({n})",
+      "extract": "Estrai entità",
+      "category": "Categoria",
+      "aliases": "Alias",
+      "split": "Separa",
+      "mergeInto": "Unisci in",
+      "selectTarget": "Scegli entità...",
+      "merge": "Unisci",
+      "aiUnavailable": "Nessun provider IA configurato. Aggiungi una chiave API in Impostazioni -> Provider IA.",
+      "extractedCount": "{n} entità estratta | {n} entità estratte",
+      "noneFound": "Nessuna nuova entità trovata."
+    },
+    "entityTypes": {
+      "organization": "Organizzazione",
+      "person": "Persona",
+      "project": "Progetto",
+      "technology": "Tecnologia",
+      "concept": "Concetto",
+      "location": "Luogo"
+    },
+    "draftPage": "Crea e scrivi con IA",
+    "gaps": {
+      "title": "Lacune di conoscenza",
+      "subtitle": "Pagine mancanti, entità senza pagina e note isolate.",
+      "none": "Nessuna lacuna trovata in questo workspace.",
+      "missingPages": "Pagine mancanti ({n})",
+      "unmaterializedEntities": "Entità senza pagina ({n})",
+      "orphans": "Documenti orfani ({n})",
+      "clusters": "Cluster scollegati ({n})",
+      "clusterLabel": "Cluster {index} · {n} documento | Cluster {index} · {n} documenti"
+    },
+    "crossWorkspace": {
+      "link": "Tutti i workspace",
+      "title": "Grafo tra workspace",
+      "subtitle": "Esplora documenti ed entità condivise tra tutti i tuoi workspace.",
+      "backToWorkspaces": "Workspace",
+      "lockedTitle": "Il grafo tra workspace è una funzione a pagamento",
+      "lockedDescription": "I grafi di un singolo workspace sono gratuiti. Passa a Pro, Team o Business per federare più workspace.",
+      "upgradeCta": "Vedi i piani",
+      "statsWorkspaces": "{n} workspace | {n} workspace",
+      "statsBridges": "{n} ponte tra workspace | {n} ponti tra workspace",
+      "bridgeLabel": "condivisa tra workspace",
+      "bridgesTitle": "Condivise tra workspace"
+    }
   }
 }

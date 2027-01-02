@@ -145,6 +145,7 @@ const pageCount = ref(0)
 // Unknown citation keys / labels from the last preview render (References panel).
 const referenceProblems = ref<ReferenceProblem[]>([])
 const citationSource = useCitationSource(bibliography, language)
+const wikilinkSource = useWikilinkSource(toRef(props, 'docId'), docWorkspaceId, docWorkspaceRole)
 
 const { textContent, wordCount, charCount } = useDocTextStats({ docId: props.docId, ydoc, ytext, synced, isOwner, requiresPassword })
 
@@ -427,10 +428,13 @@ useHead({
             :comment-ranges="commentRanges"
             :on-comment-click="onCommentClickInEditor"
             :citation-source="citationSource"
+            :wikilink-source="wikilinkSource"
             :suggesting="suggesting"
             :suggestion-marks="suggestions.marks.value"
             :on-suggestion-plan="suggestions.applyPlan"
             :on-suggestion-click="suggestionMode.onSuggestionClick"
+            :on-suggestion-accept="suggestionMode.canReview.value ? (id => void suggestions.resolve('accept', { ids: [id] })) : undefined"
+            :on-suggestion-reject="suggestionMode.canReview.value ? (id => void suggestions.resolve('reject', { ids: [id] })) : undefined"
           />
         </EditorImageDropZone>
 
@@ -526,21 +530,17 @@ useHead({
           />
           <EditorLayoutReferencesSidebar
             v-else-if="rightSidebar === 'references'"
-            :bibliography="bibliography"
-            :language="language"
-            :problems="referenceProblems"
-            :read-only="isReadOnly"
-            :suggest-only="suggestOnly"
-            :view="editorView"
+            v-bind="{ bibliography, language, problems: referenceProblems, readOnly: isReadOnly, suggestOnly, view: editorView }"
             @close="closeSidebar"
           />
-          <!-- Same upload/list/delete surface as the workspace overview, scoped to
-               this doc's workspace. Rendered only with hasKnowledgeAccess, so
-               workspaceId / docWorkspaceRole are non-null here. -->
           <EditorLayoutKnowledgeSidebar
             v-else-if="rightSidebar === 'knowledge' && docWorkspaceId && docWorkspaceRole"
-            :workspace-id="docWorkspaceId"
-            :role="docWorkspaceRole"
+            v-bind="{ workspaceId: docWorkspaceId, role: docWorkspaceRole }"
+            @close="closeSidebar"
+          />
+          <EditorLayoutGraphSidebar
+            v-else-if="rightSidebar === 'graph' && docWorkspaceId && docWorkspaceRole"
+            v-bind="{ docId, workspaceId: docWorkspaceId, role: docWorkspaceRole }"
             @close="closeSidebar"
           />
           <EditorLayoutLeftPanel

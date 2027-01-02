@@ -896,7 +896,19 @@
       "jobWaiting": "Background edit running; its progress shows above.",
       "jobStatus": "Checking the background edit…",
       "readProjectContext": "Reading the project context…",
-      "editProjectContext": "Updating the project context…"
+      "editProjectContext": "Updating the project context…",
+      "createDocument": "Creating document \"{title}\"…",
+      "createDocumentAny": "Creating a new document…",
+      "readWorkspaceGraph": "Reading the workspace graph…",
+      "readDocNeighborhood": "Checking linked documents…",
+      "searchEntities": "Searching entities for \"{query}\"…",
+      "searchEntitiesAny": "Listing workspace entities…",
+      "readEntityDossier": "Reading entity dossier…",
+      "upsertEntity": "Updating entity \"{name}\"…",
+      "mergeEntities": "Merging entities…",
+      "findGraphGaps": "Scanning workspace for knowledge gaps…",
+      "createEntityPage": "Creating page \"{title}\" in workspace…",
+      "readCrossWorkspaceGraph": "Reading cross-workspace graph…"
     },
     "job": {
       "label": "Background edit",
@@ -942,7 +954,8 @@
     "activityShort": "Activity",
     "themeShort": "Theme",
     "knowledgeShort": "Knowledge",
-    "suggestionsShort": "Suggest"
+    "suggestionsShort": "Suggest",
+    "graphShort": "Graph"
   },
   "editorCommands": {
     "formatting": "Formatting",
@@ -1054,7 +1067,8 @@
       "sso": "Single sign-on (SSO) and SCIM",
       "auditLog": "Workspace audit log",
       "priceMonthlyPerSeat": "{price} per seat per month",
-      "pricePlannedPerSeat": "{price} per seat per month (planned)"
+      "pricePlannedPerSeat": "{price} per seat per month (planned)",
+      "crossWorkspaceGraph": "Cross-workspace knowledge graph"
     },
     "faq": {
       "title": "Questions",
@@ -1656,7 +1670,8 @@
       "sso": "Single sign-on",
       "audit": "Audit log",
       "usage": "Usage",
-      "brand": "Brand kit"
+      "brand": "Brand kit",
+      "graph": "Graph"
     },
     "settings": {
       "title": "Workspace settings",
@@ -2309,7 +2324,8 @@
       "guests": "Guests aren't included in this workspace's plan.",
       "brandKit": "The brand kit isn't included in this workspace's plan.",
       "shareControls": "Link expiry, view-only sharing and view counts aren't included in this document's plan.",
-      "customDomains": "Custom domains aren't included in your plan."
+      "customDomains": "Custom domains aren't included in your plan.",
+      "crossWorkspaceGraph": "Cross-workspace knowledge graph isn't included in your plan."
     },
     "limit": {
       "membersPerWorkspace": "This workspace has reached the member limit of its plan.",
@@ -2520,6 +2536,11 @@
         "label": "Self-hosting",
         "title": "Source-available and self-hostable.",
         "body": "Run it on your own server with one script, or use markoto.app, hosted in the EU. Bring your own AI key."
+      },
+      "graph": {
+        "label": "Graph",
+        "title": "Every note, connected automatically.",
+        "body": "Link documents with [[wikilinks]]. markoto maps entities, merges aliases, spots missing pages, and drafts them in one click."
       }
     },
     "chips": {
@@ -2544,7 +2565,8 @@
       "history": "The activity log with edits by several people and the AI; one edit opened as a diff, then restored.",
       "share": "The share dialog with the document link, its QR code and who may open it.",
       "sharePdf": "Pages of the exported PDF fanned out: the cover, the summary and a page with a chart.",
-      "yours": "AI provider settings: the writing assistant connected to the user’s own provider and verified."
+      "yours": "AI provider settings: the writing assistant connected to the user’s own provider and verified.",
+      "graph": "The workspace knowledge graph showing connected documents, extracted entities, and unresolved links."
     },
     "tone": {
       "toDark": "Switch to dark mode",
@@ -3846,5 +3868,109 @@
     "failed": "Could not send your feedback",
     "tellUs": "Tell us what happened",
     "menu": "Send feedback"
+  },
+  "graph": {
+    "createPage": "Create page",
+    "createFailed": "Could not create page.",
+    "local": {
+      "title": "Local graph",
+      "depth1": "1 hop",
+      "depth2": "2 hops",
+      "openWorkspace": "Workspace graph",
+      "emptyHint": "Link documents with [[Title]] to see connections here.",
+      "emptyDescription": "Type [[ in the editor to link to another document in this workspace, or attach project context documents.",
+      "outgoing": "Outgoing ({n})",
+      "backlinks": "Backlinks ({n})",
+      "contextLinks": "Project context ({n})",
+      "unresolved": "Unresolved ({n})"
+    },
+    "workspace": {
+      "allFolders": "All folders",
+      "searchPlaceholder": "Find a document or link...",
+      "showOrphans": "Orphans",
+      "showUnresolved": "Unresolved",
+      "showContext": "Context links",
+      "groupByFolder": "Group by folder",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fitView": "Fit to view",
+      "canvasMode": "Graph",
+      "listMode": "List",
+      "emptyTitle": "No documents in this view",
+      "emptyDescription": "Create documents or adjust the filters above to explore your workspace graph.",
+      "noUnresolved": "All wikilinks point to existing documents."
+    },
+    "stats": {
+      "documents": "{n} document | {n} documents",
+      "links": "{n} link | {n} links",
+      "contextLinks": "{n} context link | {n} context links",
+      "orphans": "{n} orphan | {n} orphans",
+      "unresolved": "{n} unresolved | {n} unresolved",
+      "entities": "{n} entity | {n} entities"
+    },
+    "inspector": {
+      "words": "{n} word | {n} words",
+      "connections": "{n} connection | {n} connections",
+      "orphan": "Orphan",
+      "referencedIn": "Referenced in {n} document | Referenced in {n} documents"
+    },
+    "wikilink": {
+      "openDoc": "Open document",
+      "missingPage": "Page does not exist yet",
+      "rootFolder": "Workspace root"
+    },
+    "extractFailed": "Could not extract entities.",
+    "entityUpdateFailed": "Could not update entity.",
+    "lenses": {
+      "hybrid": "Knowledge map",
+      "documents": "Documents",
+      "entities": "Entities",
+      "gaps": "Gaps"
+    },
+    "entities": {
+      "title": "Entities ({n})",
+      "extract": "Extract entities",
+      "category": "Category",
+      "aliases": "Aliases",
+      "split": "Split",
+      "mergeInto": "Merge into",
+      "selectTarget": "Select entity...",
+      "merge": "Merge",
+      "aiUnavailable": "No AI provider configured. Add an API key in Settings -> AI provider to extract entities.",
+      "extractedCount": "Extracted {n} entity | Extracted {n} entities",
+      "noneFound": "No new entities found."
+    },
+    "entityTypes": {
+      "organization": "Organization",
+      "person": "Person",
+      "project": "Project",
+      "technology": "Technology",
+      "concept": "Concept",
+      "location": "Location"
+    },
+    "draftPage": "Create & AI-draft",
+    "gaps": {
+      "title": "Knowledge gaps",
+      "subtitle": "Missing pages, unlinked entities, and isolated notes.",
+      "none": "No knowledge gaps found in this workspace.",
+      "missingPages": "Missing pages ({n})",
+      "unmaterializedEntities": "Entities without a page ({n})",
+      "orphans": "Orphan documents ({n})",
+      "clusters": "Disconnected clusters ({n})",
+      "clusterLabel": "Cluster {index} · {n} document | Cluster {index} · {n} documents"
+    },
+    "crossWorkspace": {
+      "link": "All workspaces",
+      "title": "Cross-workspace knowledge graph",
+      "subtitle": "Explore documents and shared entities across every workspace you belong to.",
+      "backToWorkspaces": "Workspaces",
+      "lockedTitle": "Cross-workspace graph is a paid feature",
+      "lockedDescription": "Single-workspace graphs are free for everyone. Upgrade to Pro, Team, or Business to federate graphs and surface shared entities across workspaces.",
+      "upgradeCta": "View plans",
+      "statsWorkspaces": "{n} workspace | {n} workspaces",
+      "statsBridges": "{n} cross-workspace bridge | {n} cross-workspace bridges",
+      "bridgeLabel": "shared across workspaces",
+      "bridgesTitle": "Shared across workspaces"
+    }
   }
 }

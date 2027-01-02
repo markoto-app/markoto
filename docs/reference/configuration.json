@@ -3560,6 +3560,24 @@
       "deprecatedNames": []
     },
     {
+      "name": "TIER_FREE_FEATURE_CROSS_WORKSPACE_GRAPH",
+      "namespace": "tiers",
+      "key": "TIER_FREE_FEATURE_CROSS_WORKSPACE_GRAPH",
+      "type": "boolean",
+      "services": [
+        "app"
+      ],
+      "names": {
+        "app": "TIER_FREE_FEATURE_CROSS_WORKSPACE_GRAPH"
+      },
+      "scope": "both",
+      "required": null,
+      "secret": false,
+      "default": null,
+      "passedByCompose": true,
+      "deprecatedNames": []
+    },
+    {
       "name": "TIER_PRO_LITELLM_BUDGET_USD",
       "namespace": "tiers",
       "key": "TIER_PRO_LITELLM_BUDGET_USD",
@@ -4055,6 +4073,24 @@
       ],
       "names": {
         "app": "TIER_PRO_FEATURE_CUSTOM_DOMAINS"
+      },
+      "scope": "hosted",
+      "required": null,
+      "secret": false,
+      "default": null,
+      "passedByCompose": false,
+      "deprecatedNames": []
+    },
+    {
+      "name": "TIER_PRO_FEATURE_CROSS_WORKSPACE_GRAPH",
+      "namespace": "tiers",
+      "key": "TIER_PRO_FEATURE_CROSS_WORKSPACE_GRAPH",
+      "type": "boolean",
+      "services": [
+        "app"
+      ],
+      "names": {
+        "app": "TIER_PRO_FEATURE_CROSS_WORKSPACE_GRAPH"
       },
       "scope": "hosted",
       "required": null,
@@ -4568,6 +4604,24 @@
       "deprecatedNames": []
     },
     {
+      "name": "TIER_TEAM_FEATURE_CROSS_WORKSPACE_GRAPH",
+      "namespace": "tiers",
+      "key": "TIER_TEAM_FEATURE_CROSS_WORKSPACE_GRAPH",
+      "type": "boolean",
+      "services": [
+        "app"
+      ],
+      "names": {
+        "app": "TIER_TEAM_FEATURE_CROSS_WORKSPACE_GRAPH"
+      },
+      "scope": "hosted",
+      "required": null,
+      "secret": false,
+      "default": null,
+      "passedByCompose": false,
+      "deprecatedNames": []
+    },
+    {
       "name": "TIER_BUSINESS_LITELLM_BUDGET_USD",
       "namespace": "tiers",
       "key": "TIER_BUSINESS_LITELLM_BUDGET_USD",
@@ -5063,6 +5117,24 @@
       ],
       "names": {
         "app": "TIER_BUSINESS_FEATURE_CUSTOM_DOMAINS"
+      },
+      "scope": "hosted",
+      "required": null,
+      "secret": false,
+      "default": null,
+      "passedByCompose": false,
+      "deprecatedNames": []
+    },
+    {
+      "name": "TIER_BUSINESS_FEATURE_CROSS_WORKSPACE_GRAPH",
+      "namespace": "tiers",
+      "key": "TIER_BUSINESS_FEATURE_CROSS_WORKSPACE_GRAPH",
+      "type": "boolean",
+      "services": [
+        "app"
+      ],
+      "names": {
+        "app": "TIER_BUSINESS_FEATURE_CROSS_WORKSPACE_GRAPH"
       },
       "scope": "hosted",
       "required": null,

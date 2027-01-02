@@ -81,7 +81,8 @@ const tabs = computed<TabDef[]>(() => [
   { name: 'suggestions', icon: 'i-lucide-file-diff', label: t('mobileTabBar.suggestionsShort'), visible: (props.suggestionCount ?? 0) > 0, isPanel: true },
   { name: 'activity', icon: 'i-lucide-activity', label: t('mobileTabBar.activityShort'), visible: true, isPanel: true },
   { name: 'theme', icon: 'i-lucide-palette', label: t('mobileTabBar.themeShort'), visible: props.canEditTheme, isPanel: true },
-  { name: 'knowledge', icon: 'i-lucide-library', label: t('mobileTabBar.knowledgeShort'), visible: props.hasKnowledgeAccess, isPanel: true }
+  { name: 'knowledge', icon: 'i-lucide-library', label: t('mobileTabBar.knowledgeShort'), visible: props.hasKnowledgeAccess, isPanel: true },
+  { name: 'graph', icon: 'i-lucide-network', label: t('mobileTabBar.graphShort'), visible: props.hasKnowledgeAccess, isPanel: true }
 ])
 
 const visibleTabs = computed(() => tabs.value.filter(t => t.visible))

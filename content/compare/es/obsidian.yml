@@ -69,6 +69,8 @@ strings:
     text: Miles de plugins y temas de la comunidad
   - en: Linked notes and graph
     text: Notas enlazadas y grafo
+  - en: Workspace [[wikilinks]], backlinks, local & workspace graph with AI entity extraction, alias merging, gaps lens, and one-click AI page drafting (Free tier; cross-workspace graph on Pro+)
+    text: '[[Wikilinks]] en espacios, retroenlaces, grafo local y de espacio con extracción de entidades por IA, fusión de alias, vista de lagunas y borrador de páginas con IA en un clic (plan gratuito; entre espacios en Pro+)'
   - en: Links between notes, graph view, Canvas
     text: Enlaces entre notas, vista de grafo, Canvas
   - en: Publish to the web
