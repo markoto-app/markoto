@@ -42,11 +42,11 @@ test('Tour: AI in the document', async ({ page, editor, tour }) => {
 
   const clip = await tour.clip('ai')
   await clip.frame(6)
-  // Switch into Suggesting mode so the AI's edits arrive as reviewable proposals.
-  await clip.click(editor.page.suggestions.modeToggle, {
-    after: () => expect(editor.page.suggestions.modeToggle).toHaveAttribute('data-mode', 'suggesting')
+  // Turn on the AI prompt bar's Suggest switch so the AI proposes edits as suggestions.
+  await clip.click(page.getByTestId('ai-prompt-bar-suggest'), {
+    after: () => expect(page.getByTestId('ai-prompt-bar-suggest')).toHaveAttribute('aria-pressed', 'true')
   })
-  await clip.frame(4)
+  await clip.frame(6)
   await clip.click(editor.page.ai.promptBarInput)
   await clip.type(demo.aiPrompt, 4)
   await clip.frame(4)
@@ -57,23 +57,32 @@ test('Tour: AI in the document', async ({ page, editor, tour }) => {
   await clip.record(async () => (await editor.page.ai.promptBar.getAttribute('data-active')) === 'false', { everyMs: 400, maxFrames: 400 })
   await editor.page.waitForAiIdle()
   await settlePreview(page, 1000)
-  await clip.frame(10)
 
-  // Open the Suggestions panel and click Accept so the user sees the proposal land.
+  // Pause clearly so the viewer sees the underlined AI suggestion in the editor.
+  await clip.frame(18)
+
+  // Click directly on the first line of the suggested text in the editor to open the inline Accept popover.
   await clip.cursor(true)
-  await clip.click(editor.page.sidebar.suggestions, {
-    after: () => editor.page.suggestions.panel.waitFor({ state: 'visible', timeout: 10_000 })
+  const suggestedText = page.locator('.cm-suggest-ins').first()
+  await expect(suggestedText).toBeVisible({ timeout: 15_000 })
+  const sBox = await suggestedText.boundingBox()
+  const clickTarget = sBox ? { x: Math.round(sBox.x + 48), y: Math.round(sBox.y + 14) } : suggestedText
+  await clip.click(clickTarget, {
+    after: () => expect(page.getByTestId('inline-suggestion-popover')).toBeVisible({ timeout: 10_000 })
   })
-  await clip.frame(6)
-  const firstCard = editor.page.suggestions.card.first()
-  if (await firstCard.isVisible().catch(() => false)) {
-    const acceptAll = page.getByTestId('suggestions-accept-all')
-    if (await acceptAll.isVisible().catch(() => false)) {
-      await clip.click(acceptAll)
-    } else {
-      await clip.click(editor.page.suggestions.acceptIn(firstCard))
-    }
-    await expect(editor.page.suggestions.card).toHaveCount(0, { timeout: 15_000 })
+  await clip.frame(14)
+
+  // Click Accept right in the editor's inline popover.
+  await clip.click(page.getByTestId('inline-suggestion-accept'), {
+    after: () => expect(page.getByTestId('inline-suggestion-popover')).toBeHidden({ timeout: 15_000 })
+  })
+  // If the AI split its proposal into multiple suggestions, accept any remaining quietly.
+  while (await page.locator('.cm-suggest-ins').first().isVisible().catch(() => false)) {
+    const remBox = await page.locator('.cm-suggest-ins').first().boundingBox()
+    if (remBox) await page.mouse.click(remBox.x + 24, remBox.y + 12)
+    else await page.locator('.cm-suggest-ins').first().click()
+    await page.getByTestId('inline-suggestion-accept').click()
+    await page.waitForTimeout(300)
   }
   await clip.cursor(false)
   await settlePreview(page, 1200)
@@ -85,10 +94,10 @@ test('Tour: AI in the document', async ({ page, editor, tour }) => {
   expect((await editor.page.docText()).split('\n')[0]).toBe(`# ${demo.title}`)
   expectNumbersFrom(added, [demo.aiDescription, demo.markdown])
   await editor.page.dismissToasts().catch(() => {})
-  await clip.frame(10)
+  await clip.frame(18)
   const box = await page.locator('iframe').first().boundingBox()
   await clip.done({
-    description: 'In suggestion mode, the AI proposes an executive summary with a key-figures table and the author accepts it in one click.',
+    description: 'In suggestion mode, the AI proposes an executive summary with a key-figures table and the author accepts it inline in the editor.',
     focus: box ? { x: Math.round(box.x), y: Math.round(box.y), w: Math.round(box.width), h: Math.round(Math.min(box.height, 900 - box.y)) } : { x: 720, y: 120, w: 720, h: 760 }
   })
 })

@@ -63,25 +63,25 @@ export function editDecisionList(mcpToolCount: number): Segment[] {
     { at: at(5, 3), kind: 'card', card: { type: 'chapter', n: 2, label: 'Layout', title: 'Headers, footers, page numbers.', sub: 'Charts, diagrams, math and footnotes too.' } },
     { at: at(7, 1), kind: 'clip', scene: 'rich', parts: [[1.0, 'end']] },
 
-    { at: at(10, 3), kind: 'card', card: { type: 'chapter', n: 3, label: 'Themes', title: 'Change the look, not the Markdown.', sub: 'Templates and themes, your fonts, a cover.' } },
+    { at: at(10, 1), kind: 'card', card: { type: 'chapter', n: 3, label: 'Themes', title: 'Change the look, not the Markdown.', sub: 'Templates and themes, your fonts, a cover.' } },
     // The template picker (business tab), then the new document in its design.
-    { at: at(12, 1), kind: 'clip', scene: 'templates', parts: [[4.6, 7.0], [8.6, 11.6]] },
+    { at: at(11, 3), kind: 'clip', scene: 'templates', parts: [[4.6, 7.0], [8.6, 11.6]] },
     // The new accent colour reaching the chart, then the cover.
-    { at: at(14, 1), kind: 'clip', scene: 'themes', parts: [[6.0, 8.6], [16.0, 'end']] },
+    { at: at(13, 3), kind: 'clip', scene: 'themes', parts: [[6.0, 8.6], [16.0, 'end']] },
 
-    { at: at(16, 1), kind: 'card', card: { type: 'chapter', n: 4, label: 'AI', title: 'An assistant that *writes with you.*', sub: 'It suggests edits; you accept in one click.' } },
-    // Suggesting mode on, prompt sent, AI suggestion arrives, user clicks Accept.
-    { at: at(17, 3), kind: 'clip', scene: 'ai', parts: [[0, 6.0], [-4.5, 'end']] },
+    { at: at(15, 3), kind: 'card', card: { type: 'chapter', n: 4, label: 'AI', title: 'An assistant that *writes with you.*', sub: 'It suggests edits; you accept in one click.' } },
+    // Suggesting toggle + prompt, then the AI suggestion arriving, inline click in editor, and Accept (played near 1.0x so every beat is clear).
+    { at: at(17, 1), kind: 'clip', scene: 'ai', parts: [[0, 3.0], [-7.5, 'end']] },
 
-    { at: at(20, 3), kind: 'card', card: { type: 'chapter', n: 5, label: 'Knowledge', title: 'Answers from your own files.', sub: 'PDF, Word or Excel files.' } },
+    { at: at(21, 1), kind: 'card', card: { type: 'chapter', n: 5, label: 'Knowledge', title: 'Answers from your own files.', sub: 'PDF, Word or Excel files.' } },
     // Upload, processed, the question, the search, the answer.
-    { at: at(22, 1), kind: 'clip', scene: 'knowledge', parts: [[1.4, 3.4], [6.6, 7.8], [9.4, 11.4], [13.8, 14.3], [15.9, 17.0]] },
+    { at: at(22, 3), kind: 'clip', scene: 'knowledge', parts: [[1.4, 3.4], [6.6, 7.8], [9.4, 11.4], [13.8, 14.3], [15.9, 17.0]] },
 
     { at: at(25, 1), kind: 'card', card: { type: 'chapter', n: 6, label: 'Knowledge graph', title: 'Every note, *connected.*', sub: 'Wikilinks, entities and missing pages.' } },
     { at: at(26, 3), kind: 'clip', scene: 'graph', parts: [[0, 'end']] },
 
-    { at: at(30, 1), kind: 'card', card: { type: 'chapter', n: 7, label: 'Collaboration', title: 'Write together, live.', sub: 'Cursors, comments, @mentions.' } },
-    { at: at(31, 3), kind: 'clip', scene: 'collab', parts: [[0, 'end']] },
+    { at: at(30, 3), kind: 'card', card: { type: 'chapter', n: 7, label: 'Collaboration', title: 'Write together, live.', sub: 'Cursors, comments, @mentions.' } },
+    { at: at(32, 1), kind: 'clip', scene: 'collab', parts: [[0, 'end']] },
 
     { at: at(34, 3), kind: 'card', card: { type: 'chapter', n: 8, label: 'History', title: 'Every change, with a diff.', sub: 'Restore any version in one click.' } },
     { at: at(36, 1), kind: 'clip', scene: 'history', parts: [[0, 'end']] },

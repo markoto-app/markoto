@@ -433,6 +433,8 @@ useHead({
             :suggestion-marks="suggestions.marks.value"
             :on-suggestion-plan="suggestions.applyPlan"
             :on-suggestion-click="suggestionMode.onSuggestionClick"
+            :on-suggestion-accept="suggestionMode.canReview.value ? (id => void suggestions.resolve('accept', { ids: [id] })) : undefined"
+            :on-suggestion-reject="suggestionMode.canReview.value ? (id => void suggestions.resolve('reject', { ids: [id] })) : undefined"
           />
         </EditorImageDropZone>
 

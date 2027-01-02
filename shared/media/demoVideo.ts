@@ -4,14 +4,14 @@
 // for a year (server/utils/rendering/mediaAssetHeaders.ts).
 
 export const DEMO_VIDEO = {
-  src: '/media/markoto-demo-229beea361.mp4',
+  src: '/media/markoto-demo-dddfb33089.mp4',
   poster: '/media/markoto-demo-poster-ae35dca33c.webp',
   /** WebVTT captions (English): the text of the video's cards. */
-  captions: '/media/markoto-demo-captions-a1b1e08400.vtt',
+  captions: '/media/markoto-demo-captions-87a66c67d3.vtt',
   width: 1920,
   height: 1080,
   /** Whole seconds. */
   durationSeconds: 119,
   /** When this cut was built (VideoObject uploadDate). */
-  published: '2027-01-01'
+  published: '2027-01-02'
 } as const

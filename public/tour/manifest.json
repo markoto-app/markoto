@@ -463,7 +463,7 @@
     },
     {
       "id": "ai",
-      "description": "In suggestion mode, the AI proposes an executive summary with a key-figures table and the author accepts it in one click.",
+      "description": "In suggestion mode, the AI proposes an executive summary with a key-figures table and the author accepts it inline in the editor.",
       "poster": {
         "light": {
           "src": "/tour/light/ai/poster-1920.webp",
@@ -510,9 +510,9 @@
           "height": 1080
         }
       },
-      "duration": 29.33,
+      "duration": 20.67,
       "focus": {
-        "x": 524,
+        "x": 676,
         "y": 131,
         "w": 764,
         "h": 764
@@ -657,7 +657,7 @@
     },
     {
       "id": "graph",
-      "description": "From [[wikilinks]] in the editor to the Local graph sidebar and the full interconnected workspace knowledge graph.",
+      "description": "From [[wikilinks]] in the editor to a clean 5-node Local graph and a slow zoom-out across a 28-document workspace constellation.",
       "poster": {
         "light": {
           "src": "/tour/light/graph/poster-1920.webp",
@@ -704,7 +704,7 @@
           "height": 1080
         }
       },
-      "duration": 9.67,
+      "duration": 12.17,
       "focus": {
         "x": 216,
         "y": 144,

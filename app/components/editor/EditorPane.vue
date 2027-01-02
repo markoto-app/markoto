@@ -39,6 +39,9 @@ const props = withDefaults(defineProps<{
   onSuggestionPlan?: (plan: SuggestPlan) => void
   /** Click / tap on a suggestion in the text. */
   onSuggestionClick?: (id: string) => void
+  /** Inline accept / reject from the editor popover (desktop review). */
+  onSuggestionAccept?: (id: string) => void
+  onSuggestionReject?: (id: string) => void
 }>(), {
   commentRanges: () => [],
   onCommentClick: undefined,
@@ -47,14 +50,52 @@ const props = withDefaults(defineProps<{
   suggesting: false,
   suggestionMarks: () => [],
   onSuggestionPlan: undefined,
-  onSuggestionClick: undefined
+  onSuggestionClick: undefined,
+  onSuggestionAccept: undefined,
+  onSuggestionReject: undefined
 })
 
+const { t } = useI18n()
 const editorRef = ref<HTMLElement | null>(null)
 // `shallowRef`, not `ref`: EditorView has private fields that Vue's deep
 // Proxy strips, leaving consumers an incomplete EditorView type and breaking
 // typecheck. shallowRef preserves the exact instance.
 const view = shallowRef<EditorView | null>(null)
+
+const activeInlineSuggestion = ref<{ id: string, authorName: string, x: number, y: number } | null>(null)
+
+function handleSuggestionClick(id: string) {
+  if (!isMobile.value && props.onSuggestionAccept && editorRef.value) {
+    const mark = props.suggestionMarks.find(m => m.id === id)
+    const target = editorRef.value.querySelector(`[data-suggestion-id="${CSS.escape(id)}"]`)
+    if (mark && target) {
+      const hostRect = editorRef.value.getBoundingClientRect()
+      const elRect = target.getBoundingClientRect()
+      activeInlineSuggestion.value = {
+        id,
+        authorName: mark.authorName,
+        x: Math.max(12, Math.min(hostRect.width - 230, elRect.left - hostRect.left)),
+        y: Math.max(8, elRect.top - hostRect.top - 42)
+      }
+      return
+    }
+  }
+  props.onSuggestionClick?.(id)
+}
+
+function acceptInlineSuggestion() {
+  const cur = activeInlineSuggestion.value
+  if (!cur) return
+  activeInlineSuggestion.value = null
+  props.onSuggestionAccept?.(cur.id)
+}
+
+function rejectInlineSuggestion() {
+  const cur = activeInlineSuggestion.value
+  if (!cur) return
+  activeInlineSuggestion.value = null
+  props.onSuggestionReject?.(cur.id)
+}
 
 // Compartments allow dynamic reconfiguration of readOnly and the responsive theme.
 const editableCompartment = new Compartment()
@@ -259,7 +300,7 @@ onMounted(() => {
     suggestingCompartment.of(suggestingFacet.of(props.suggesting)),
     suggestionExtension({
       onPlan: plan => props.onSuggestionPlan?.(plan),
-      onSuggestionClick: id => props.onSuggestionClick?.(id)
+      onSuggestionClick: id => handleSuggestionClick(id)
     })
   ]
 
@@ -287,6 +328,9 @@ onMounted(() => {
 // editor update (the plan listener), and CodeMirror refuses a dispatch
 // during an update.
 watch(() => props.suggestionMarks, (marks) => {
+  if (activeInlineSuggestion.value && !marks.some(m => m.id === activeInlineSuggestion.value?.id)) {
+    activeInlineSuggestion.value = null
+  }
   queueMicrotask(() => {
     view.value?.dispatch({ effects: setSuggestionMarks.of([...marks]) })
   })
@@ -348,8 +392,37 @@ defineExpose({ view, flashCommentRange })
 </script>
 
 <template>
-  <div
-    ref="editorRef"
-    class="h-full overflow-hidden"
-  />
+  <div class="relative h-full overflow-hidden">
+    <div
+      ref="editorRef"
+      class="h-full overflow-hidden"
+    />
+    <div
+      v-if="activeInlineSuggestion"
+      class="absolute z-30 flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-default bg-default text-xs"
+      :style="{ left: `${activeInlineSuggestion.x}px`, top: `${activeInlineSuggestion.y}px` }"
+      data-testid="inline-suggestion-popover"
+    >
+      <span class="text-muted font-medium pr-1 truncate max-w-32">{{ activeInlineSuggestion.authorName }}</span>
+      <UButton
+        icon="i-lucide-check"
+        size="xs"
+        color="neutral"
+        variant="soft"
+        data-testid="inline-suggestion-accept"
+        @click="acceptInlineSuggestion"
+      >
+        {{ t('suggestions.accept') }}
+      </UButton>
+      <UButton
+        icon="i-lucide-x"
+        size="xs"
+        color="neutral"
+        variant="ghost"
+        :aria-label="t('suggestions.reject')"
+        data-testid="inline-suggestion-reject"
+        @click="rejectInlineSuggestion"
+      />
+    </div>
+  </div>
 </template>
